@@ -1324,6 +1324,7 @@ ja:
     cat_rank_of: "%{cat} · %{total}サイト中"
     percentile: "追跡中のサイトの%{p}%より上位"
     change_1m: 前月比
+    change_12m: "1年前比"
     metric_visits: 訪問数
     metric_rank: 順位
     range: "%{n}か月"

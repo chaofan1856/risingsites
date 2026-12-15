@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   get "sitemap.xml" => "seo#index", as: :sitemap, format: false
   get "sitemaps/pages.xml" => "seo#pages", as: :sitemap_pages, format: false
   get "sitemaps/articles.xml" => "seo#articles", as: :sitemap_articles, format: false
+  get "covers/:file.jpg" => "covers#show", as: :cover, constraints: { file: /[a-z0-9-]+/ }, format: false
   get "sitemaps/sites-:n.xml" => "seo#sites", as: :sitemap_sites, format: false, constraints: { n: /\d+/ }
   get "badge/:id" => "badges#show", as: :badge, constraints: { id: %r{[^/]+} }, format: false
 
@@ -17,6 +18,7 @@ Rails.application.routes.draw do
       get "analytics" => "analytics#show"
       resources :sites, only: %i[index show create update] do
         post :recrawl, on: :member
+        post :batch, on: :collection
       end
       resources :claims, only: %i[index update destroy]
       resources :subscribers, only: %i[index destroy] do
@@ -28,6 +30,8 @@ Rails.application.routes.draw do
       resources :articles, only: %i[index show create update destroy] do
         post :preview, on: :collection
         post :monthly_draft, on: :collection
+        get :cover, on: :member, action: :cover_data
+        post :cover, on: :member
       end
       get "social" => "social#show"
       post "social/check" => "social#check"

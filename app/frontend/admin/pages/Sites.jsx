@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
-  Alert, App as AntApp, Button, Card, Checkbox, Col, Descriptions, Divider, Drawer, Form, Input, Modal, Row, Select, Space, Switch, Table, Tag, Tooltip, Typography,
+  Alert, App as AntApp, Button, Card, Checkbox, Col, Descriptions, Divider, Drawer, Form, Input, Modal, Popconfirm, Row, Segmented, Select, Space, Switch, Table, Tag, Tooltip, Typography,
 } from 'antd';
 import { EditOutlined, ExportOutlined, LockOutlined, PlusOutlined, ReloadOutlined } from '@ant-design/icons';
 import { api } from '../api';
@@ -11,6 +11,9 @@ const FILTERS = [
   { value: 'adult', label: '成人内容' }, { value: 'spam', label: '垃圾 / 博彩' }, { value: 'unlisted', label: '首页打不开' },
   { value: 'noname', label: '缺名称' }, { value: 'lookup', label: '用户查询加入' }, { value: 'claimed', label: '站长认领' },
   { value: 'reviewed', label: '人工核对过' }, { value: 'review', label: '待核对（暂不上榜）' },
+];
+const WHY = [
+  { value: '', label: '全部' }, { value: 'junk_name', label: '名称不像样' }, { value: 'no_desc', label: '没有简介' }, { value: 'same_name', label: '同名的一批' },
 ];
 const SORTS = [{ value: 'rank', label: '按排名' }, { value: 'growth', label: '按 3 个月增长' }, { value: 'new', label: '最近加入' }, { value: 'updated', label: '最近修改' }];
 
@@ -32,24 +35,29 @@ function StatusTags({ s }) {
 
 export default function Sites() {
   const initial = Object.fromEntries(new URLSearchParams(window.location.search));
-  const [query, setQuery] = useState({ filter: initial.filter || '', category: initial.category || '', sort: initial.sort || 'rank', q: '', page: 1, per: 50 });
+  const [query, setQuery] = useState({ filter: initial.filter || '', why: initial.why || '', category: initial.category || '', sort: initial.sort || 'rank', q: '', page: 1, per: 50 });
+  const [picked, setPicked] = useState([]);
   const [data, loading, reload] = useApi('/sites', query);
   const { categories } = useMeta();
   const [openId, setOpenId] = useState(null);
   const [adding, setAdding] = useState(false);
   const catLabel = Object.fromEntries(categories.map((c) => [c.value, c.label]));
-  const set = (patch) => setQuery((q) => ({ ...q, page: 1, ...patch }));
+  const set = (patch) => { setPicked([]); setQuery((q) => ({ ...q, page: 1, ...patch })); };
+  const reviewing = query.filter === 'review';
   const act = useAction();
   // Quick decisions in the review list: let it onto the boards, or hide it.
   const decide = (r, site, done) => async (e) => {
     e.stopPropagation();
     if (await act(() => api(`/sites/${r.id}`, { method: 'PATCH', body: { site, locked: true } }), done)) reload();
   };
+  const batch = async (what, done) => {
+    if (await act(() => api('/sites/batch', { method: 'POST', body: { ids: picked, do: what } }), done)) { setPicked([]); reload(); }
+  };
 
   useEffect(() => {
-    const p = new URLSearchParams(Object.entries({ filter: query.filter, category: query.category, sort: query.sort === 'rank' ? '' : query.sort }).filter(([, v]) => v));
+    const p = new URLSearchParams(Object.entries({ filter: query.filter, why: query.filter === 'review' ? query.why : '', category: query.category, sort: query.sort === 'rank' ? '' : query.sort }).filter(([, v]) => v));
     window.history.replaceState({}, '', `/admin/sites${[...p].length ? `?${p}` : ''}`);
-  }, [query.filter, query.category, query.sort]);
+  }, [query.filter, query.why, query.category, query.sort]);
 
   return (
     <Card>
@@ -67,8 +75,22 @@ export default function Sites() {
         </Space>
         <Button type="primary" icon={<PlusOutlined />} onClick={() => setAdding(true)}>添加网站</Button>
       </Space>
-      <Table rowKey="id" size="middle" loading={loading} dataSource={data?.items || []} scroll={{ x: query.filter === 'review' ? 1120 : 1000 }}
-        onRow={(r) => ({ onClick: () => setOpenId(r.id), style: { cursor: 'pointer' } })}
+      {reviewing && (
+        <Space wrap style={{ marginBottom: 16, width: '100%', justifyContent: 'space-between' }}>
+          <Segmented value={query.why} onChange={(why) => set({ why })} options={WHY} />
+          <Space>
+            <Typography.Text type="secondary">已选 {picked.length} 个</Typography.Text>
+            <Button disabled={!picked.length} onClick={() => batch('approve', `已让 ${picked.length} 个网站上榜`)}>批量可以上榜</Button>
+            <Popconfirm title={`隐藏选中的 ${picked.length} 个网站？`} description="隐藏后不在任何榜单和搜索里出现，可以在“手动隐藏”里找回。" disabled={!picked.length}
+              onConfirm={() => batch('hide', `已隐藏 ${picked.length} 个网站`)}>
+              <Button danger disabled={!picked.length}>批量隐藏</Button>
+            </Popconfirm>
+          </Space>
+        </Space>
+      )}
+      <Table rowKey="id" size="middle" loading={loading} dataSource={data?.items || []}
+        rowSelection={reviewing ? { selectedRowKeys: picked, onChange: setPicked, preserveSelectedRowKeys: false } : undefined} scroll={{ x: query.filter === 'review' ? 1120 : 1000 }}
+        onRow={(r) => ({ onClick: (e) => { if (!e.target.closest('.ant-table-selection-column')) setOpenId(r.id); }, style: { cursor: 'pointer' } })}
         pagination={{ current: query.page, pageSize: query.per, total: data?.total, showSizeChanger: true, pageSizeOptions: [20, 50, 100, 200],
           showTotal: (t) => `共 ${fmtNum(t)} 个`, onChange: (page, per) => setQuery((q) => ({ ...q, page, per })) }}
         columns={[

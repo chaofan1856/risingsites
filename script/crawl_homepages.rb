@@ -2,6 +2,8 @@
 # category, payment services, adult flag and whether the domain is a real website.
 #   bin/rails runner script/crawl_homepages.rb            # top 100,000 not crawled in 25 days
 #   LIMIT=1000000 THREADS=96 bin/rails runner script/crawl_homepages.rb
+#   MISSING=1 bin/rails runner script/crawl_homepages.rb  # listed sites with no description or a
+#                                                        # placeholder name, however recently crawled
 # Safe to stop and restart: finished sites are skipped.
 $stdout.sync = true
 limit = Integer(ENV.fetch("LIMIT", 100_000))
@@ -9,8 +11,12 @@ threads = Integer(ENV.fetch("THREADS", 64))
 fresh = 25.days.ago
 hand_checked = JSON.parse(File.read(Rails.root.join("db/data/sites.json"))).keys.to_set
 
-jobs = Site.where("latest_rank <= ?", limit).where("crawled_at IS NULL OR crawled_at < ?", fresh)
-           .order(:latest_rank).pluck(:id, :domain)
+jobs = if ENV["MISSING"]
+  Site.visible.where("translate(coalesce(sites.description, ''), #{Site::BLANKS}, '') = '' OR btrim(sites.name) ~* '^(#{Site::JUNK_NAME})$'")
+      .where(claimed_at: nil).order(:latest_rank).pluck(:id, :domain)
+else
+  Site.where("latest_rank <= ?", limit).where("crawled_at IS NULL OR crawled_at < ?", fresh).order(:latest_rank).pluck(:id, :domain)
+end
 total = jobs.size
 puts "#{total} sites to crawl with #{threads} threads"
 queue = Queue.new

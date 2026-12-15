@@ -52,7 +52,9 @@ class HomepageCrawl
     head = html
     title = clean(head[%r{<title[^>]*>(.*?)</title>}im, 1])
     site_name = meta(head, "og:site_name")
-    description = meta(head, "description") || meta(head, "og:description")
+    name = pick_name(site_name, title)
+    description = meta(head, "description") || meta(head, "og:description") || meta(head, "twitter:description") ||
+                  json_ld_description(html) || first_sentence(html, name)
     lang = head[/<html[^>]*\blang\s*=\s*["']?([a-zA-Z]{2,3}(?:[-_][a-zA-Z0-9]{2,4})?)/i, 1]&.downcase&.tr("_", "-")
     text = [title, site_name, description, @domain].compact.join(" ").downcase
     adult = head.match?(/RTA-5042-1996-1400-1577-RTA|<meta[^>]+name=["']rating["'][^>]+content=["'](adult|mature|RTA)/i) || self.class.adult_text?(title, @domain, description)
@@ -60,8 +62,8 @@ class HomepageCrawl
     Result.new(
       status: :ok,
       listed: same_site?(page[:host]) && !SiteClassifier.placeholder?(title, description),
-      name: pick_name(site_name, title),
-      description: description&.truncate(200),
+      name: name,
+      description: description&.truncate(200, separator: " "),
       lang: lang,
       country: country_for(lang),
       category: SiteClassifier.category(@domain, text),
@@ -106,8 +108,13 @@ class HomepageCrawl
       fetch(URI.join(uri.to_s, res["location"].to_s), hops + 1)
     when Net::HTTPSuccess
       type = res["content-type"].to_s
-      body = res.body.to_s
-      { host: uri.host, html: type.blank? || type.include?("html"), body: to_utf8(body, type) }
+      body = to_utf8(res.body.to_s, type)
+      # A tiny page that only forwards (meta refresh or a script setting location) counts as a redirect.
+      if body.size < 5_000 && (to = soft_redirect(body)) && (next_uri = (URI.join(uri.to_s, to) rescue nil)) &&
+         next_uri.is_a?(URI::HTTP) && same_site?(next_uri.host) && next_uri.to_s != uri.to_s
+        return fetch(next_uri, hops + 1)
+      end
+      { host: uri.host, html: type.blank? || type.include?("html"), body: body }
     when Net::HTTPForbidden, Net::HTTPUnauthorized, Net::HTTPTooManyRequests, Net::HTTPServiceUnavailable
       { host: uri.host, html: true, blocked: true, body: "" } if res["content-type"].to_s.include?("html")
     end
@@ -141,6 +148,41 @@ class HomepageCrawl
     s.force_encoding("UTF-8").scrub("")
   rescue StandardError
     body.dup.force_encoding("UTF-8").scrub("")
+  end
+
+  def soft_redirect(body)
+    body[/<meta[^>]+http-equiv\s*=\s*["']?refresh["']?[^>]*content\s*=\s*["'][^"']*url\s*=\s*['"]?([^"'>\s]+)/i, 1] ||
+      body[/(?:window\.|document\.)?location(?:\.href)?\s*=\s*["']([^"']+)["']/, 1] ||
+      body[/location\.replace\(\s*["']([^"']+)["']/, 1]
+  end
+
+  # schema.org description in a JSON-LD block (WebSite, Organization…).
+  def json_ld_description(html)
+    html.scan(%r{<script[^>]+application/ld\+json[^>]*>(.*?)</script>}im).each do |(json)|
+      text = json[/"description"\s*:\s*"((?:[^"\\]|\\.){20,400})"/, 1] or next
+      text = (JSON.parse(%("#{text}")) rescue text)
+      return clean(text) if text.present?
+    end
+    nil
+  end
+
+  # Last resort: the first paragraph that reads like a sentence and names the site itself
+  # (so not a news teaser, a menu, a cookie notice or a script warning).
+  NOT_ABOUT = /\A(home|menu|skip|search|log ?in|sign (in|up)|cookie|©|copyright)\b|cookies?\b|javascript|enable js|browser|\bclick here\b/i
+
+  def first_sentence(html, name)
+    names = [name.to_s.downcase.strip, @domain.split(".").first].reject { |n| n.size < 3 }
+    return if names.empty?
+    body = html.sub(%r{.*?<body[^>]*>}im, "").gsub(%r{<(script|style|nav|header|footer|noscript)\b.*?</\1>}im, " ")
+    body.scan(%r{<p[^>]*>(.*?)</p>}im).first(15).each do |(p)|
+      text = clean(p) or next
+      next if text.size < 50 || text.size > 400 || text.match?(NOT_ABOUT) || !text[0, 220].match?(/[.!?。！？](\s|\z)/)
+      next unless names.any? { |n| text.downcase.include?(n) }
+      next if text.match?(/\A[A-Z][A-Z .,]{2,40}\s+[—–-]\s/) # a news dateline
+      next if text.split.size >= 6 && text.split.count { |w| w.match?(/\A[A-Z][a-z]*\z/) } > text.split.size * 0.6 # a row of menu words
+      return text
+    end
+    nil
   end
 
   def meta(head, name)

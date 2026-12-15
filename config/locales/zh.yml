@@ -1324,6 +1324,7 @@ zh:
     cat_rank_of: "%{cat} · 共 %{total} 个"
     percentile: 超过 %{p}% 的被跟踪网站
     change_1m: 比上月
+    change_12m: "比一年前"
     metric_visits: 访问量
     metric_rank: 排名
     range: "%{n} 个月"

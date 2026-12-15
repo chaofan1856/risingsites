@@ -58,7 +58,8 @@ class Site < ApplicationRecord
     attrs[:adult] = true if r.adult && !keep_listed
     attrs[:spam] = r.spam.present? && !keep_listed unless claimed_at || reviewed_at
     attrs[:html_lang] = r.lang if r.lang
-    attrs[:name] = r.name if name.blank? && r.name.present?
+    better_name = r.name.present? && !r.name.strip.match?(JUNK_NAME_RE)
+    attrs[:name] = r.name if better_name && (name.blank? || (name.strip.match?(JUNK_NAME_RE) && !keep_listed))
     attrs[:description] = r.description if description.blank? && r.description.present?
     attrs[:country] = r.country if country.blank? && r.country.present?
     attrs[:category] = r.category if category.in?([nil, "other"]) && r.category.present? && !claimed_at && !reviewed_at

@@ -68,7 +68,7 @@
     <div class="stat">
       <span><%= t("site.growth") %></span>
       <strong><%= growth_badge(g) %></strong>
-      <small><%= t("site.change_1m") %> <%= growth_badge(s.change_over(1)) %></small>
+      <small><%= t("site.change_1m") %> <%= growth_badge(s.change_over(1)) %><% if (yoy = s.change_over(12)) %> · <%= t("site.change_12m") %> <%= growth_badge(yoy) %><% end %></small>
     </div>
     <div class="stat">
       <span><%= t("site.web_rank") %></span>

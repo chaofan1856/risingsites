@@ -1324,6 +1324,7 @@ ko:
     cat_rank_of: "%{cat} · 사이트 %{total}개"
     percentile: "추적 중인 사이트의 %{p}%보다 앞서요"
     change_1m: 지난달 대비
+    change_12m: "1년 전 대비"
     metric_visits: 방문 수
     metric_rank: 순위
     range: "%{n}개월"

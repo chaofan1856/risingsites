@@ -26,7 +26,9 @@ module Admin
       end
 
       def destroy
-        Article.find(params[:id]).destroy!
+        article = Article.find(params[:id])
+        ArticleCover.remove(article.cover_url) unless Article.where(cover_url: article.cover_url).where.not(id: article.id).exists?
+        article.destroy!
         clear_public_cache
         head :no_content
       end
@@ -36,6 +38,18 @@ module Admin
         md = ArticleMarkdown.new(params[:body].to_s.first(100_000))
         missing = ArticleMarkdown.domains_in(params[:body]) - Site.visible.where(domain: ArticleMarkdown.domains_in(params[:body])).pluck(:domain)
         render json: { html: md.to_html, missing_sites: missing }
+      end
+
+      def cover_data = render(json: ArticleCover.data_for(Article.find(params[:id])))
+
+      # The cover drawn in the console, as a JPEG data URL.
+      def cover
+        article = Article.find(params[:id])
+        article.update!(cover_url: ArticleCover.save!(article, params[:image]))
+        clear_public_cache
+        render json: row(article)
+      rescue ArgumentError => e
+        render json: { error: e.message }, status: :unprocessable_content
       end
 
       # Drafts of this month's data story in every language (MonthlyArticleDraft).

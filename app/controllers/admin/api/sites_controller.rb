@@ -11,6 +11,14 @@ module Admin
         "noname" => -> { Site.where(name: nil).where.not(latest_rank: nil) },
         "review" => -> { Site.needs_review }
       }.freeze
+      # Narrower views of the review list: why a site is waiting.
+      REVIEW_WHY = {
+        "junk_name" => ->(s) { s.where("translate(sites.name, #{Site::BLANKS}, '') = '' OR btrim(sites.name) ~* '^(#{Site::JUNK_NAME})$'") },
+        "no_desc" => ->(s) { s.where("translate(coalesce(sites.description, ''), #{Site::BLANKS}, '') = ''") },
+        # Several waiting sites with the same name: usually one operator's batch of domains.
+        "same_name" => ->(s) { s.where(name: Site.needs_review.group(:name).having("count(*) > 1").select(:name)) }
+      }.freeze
+      BATCH = { "approve" => { board_approved: true }, "hide" => { hidden: true } }.freeze
       SORTS = { "rank" => "latest_rank ASC NULLS LAST", "growth" => "growth_3m DESC NULLS LAST",
                 "new" => "created_at DESC", "updated" => "updated_at DESC" }.freeze
       EDITABLE = %i[name description category country hidden adult spam listed board_approved].freeze
@@ -18,11 +26,14 @@ module Admin
       def index
         scope = FILTERS.fetch(params[:filter].to_s, -> { Site.all }).call
         scope = scope.where(category: params[:category]) if params[:category].in?(Site::CATEGORIES)
+        scope = REVIEW_WHY[params[:why]].call(scope) if params[:filter] == "review" && REVIEW_WHY.key?(params[:why])
         if (q = params[:q].to_s.strip.downcase).present?
           like = "%#{Site.sanitize_sql_like(q)}%"
           scope = scope.where("sites.domain LIKE :q OR lower(sites.name) LIKE :q", q: like)
         end
-        scope = scope.order(Arel.sql(SORTS.fetch(params[:sort].to_s, SORTS["rank"])), :id)
+        order = SORTS.fetch(params[:sort].to_s, SORTS["rank"])
+        order = "sites.name, #{order}" if params[:why] == "same_name" # keep each batch together
+        scope = scope.order(Arel.sql(order), :id)
         rows, page = paginate(scope)
         render json: { items: rows.map { |s| row(s) }, **page }
       end
@@ -61,6 +72,16 @@ module Admin
         site.save!(validate: false)
         clear_public_cache
         render json: row(site)
+      end
+
+      # The review list's bulk buttons: approve for the boards, or hide, up to 500 at once.
+      def batch
+        attrs = BATCH[params[:do].to_s] or return render(json: { error: "未知操作" }, status: :unprocessable_content)
+        ids = Array(params[:ids]).map(&:to_i).uniq.first(500)
+        return render(json: { error: "请先勾选网站" }, status: :unprocessable_content) if ids.empty?
+        n = Site.where(id: ids).update_all(attrs.merge(reviewed_at: Time.current, updated_at: Time.current))
+        clear_public_cache
+        render json: { updated: n }
       end
 
       # Fetch the homepage again (name, description, payments…). Checked fields are kept.

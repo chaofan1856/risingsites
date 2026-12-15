@@ -1324,6 +1324,7 @@ ru:
     cat_rank_of: "%{cat} · сайтов: %{total}"
     percentile: "Опережает %{p}% сайтов в базе"
     change_1m: к прошлому месяцу
+    change_12m: "к прошлому году"
     metric_visits: Визиты
     metric_rank: Место
     range: "%{n} мес."

@@ -106,3 +106,98 @@ class QualityTest < ActionDispatch::IntegrationTest
     end
   end
 end
+
+class MoreQualityTest < ActionDispatch::IntegrationTest
+  setup { build_world }
+
+  def sign_in = post("/admin/api/session", params: { email: "admin", password: "admin" }, as: :json)
+
+  def crawl_html(domain, html)
+    c = HomepageCrawl.new(domain)
+    c.define_singleton_method(:robots_blocks_home?) { false }
+    c.define_singleton_method(:fetch) { |*| { host: domain, html: true, body: html } }
+    c.call
+  end
+
+  test "crawler: descriptions from twitter tags, JSON-LD, or a sentence naming the site" do
+    r = crawl_html("tw.example", %(<html><head><title>Tw</title><meta name="twitter:description" content="A tool for writing notes quickly."></head></html>))
+    assert_equal "A tool for writing notes quickly.", r.description
+    r = crawl_html("ld.example", %(<html><head><title>LD</title><script type="application/ld+json">{"@type":"WebSite","description":"Britain\\u2019s railway, run and looked after."}</script></head></html>))
+    assert_equal "Britain’s railway, run and looked after.", r.description
+    r = crawl_html("acme.example", %(<html><head><title>Acme</title></head><body><nav><p>Home. Blog. About.</p></nav><p>We use cookies to improve this site, see our policy.</p><p>Acme makes sturdy garden tools for small farms and gardens.</p></body></html>))
+    assert_equal "Acme makes sturdy garden tools for small farms and gardens.", r.description
+    # A paragraph that doesn't name the site (a news teaser) is not a description.
+    r = crawl_html("news.example", %(<html><head><title>Daily Paper</title></head><body><p>The new government has a critical opportunity to change course this year.</p></body></html>))
+    assert_nil r.description
+  end
+
+  test "crawler: a page that only forwards is followed" do
+    c = HomepageCrawl.new("fwd.example")
+    assert_equal "/de/", c.send(:soft_redirect, %(<meta http-equiv="refresh" content="0; url=/de/">))
+    assert_equal "https://fwd.example/home", c.send(:soft_redirect, %(<script>window.location.href = "https://fwd.example/home"</script>))
+  end
+
+  test "a better crawl replaces a placeholder name, never a checked one" do
+    s = make_site("ph.example", name: "Redirecting...", category: "dev", base_rank: 50_000)
+    s.apply_crawl!(HomepageCrawl::Result.new(status: :ok, listed: true, name: "Photo Hub", providers: []))
+    assert_equal "Photo Hub", s.reload.name
+    s.update_columns(name: "Home", reviewed_at: Time.current)
+    s.apply_crawl!(HomepageCrawl::Result.new(status: :ok, listed: true, name: "Other", providers: []))
+    assert_equal "Home", s.reload.name
+  end
+
+  test "review list: reasons, same-name batches and bulk actions" do
+    a = make_site("clone1.example", name: "H2h", category: "other", base_rank: 20_000, growth: 3.0)
+    b = make_site("clone2.example", name: "H2h", category: "other", base_rank: 20_500, growth: 3.0)
+    c = make_site("lone.example", name: "Loading...", category: "dev", base_rank: 21_000, growth: 3.0)
+    [a, b].each { _1.update_columns(description: nil) }
+    sign_in
+    get "/admin/api/sites", params: { filter: "review", why: "same_name" }, as: :json
+    assert_equal %w[clone1.example clone2.example], response.parsed_body["items"].map { _1["domain"] }
+    get "/admin/api/sites", params: { filter: "review", why: "junk_name" }, as: :json
+    assert_equal %w[lone.example], response.parsed_body["items"].map { _1["domain"] }
+    post "/admin/api/sites/batch", params: { ids: [a.id, b.id], do: "hide" }, as: :json
+    assert_equal 2, response.parsed_body["updated"]
+    assert a.reload.hidden && b.reload.hidden
+    post "/admin/api/sites/batch", params: { ids: [c.id], do: "approve" }, as: :json
+    assert Site.trending.exists?(c.id)
+    post "/admin/api/sites/batch", params: { ids: [c.id], do: "delete" }, as: :json
+    assert_response :unprocessable_content
+  end
+
+  test "article covers: drawn in the console, uploaded as JPEG, served and replaced" do
+    Dir.mktmpdir do |dir|
+      ENV["COVERS_DIR"] = dir
+      art = Article.create!(locale: "zh", slug: "covered", title: "封面测试", body: "{{site github.com}}", published_at: 1.hour.ago)
+      sign_in
+      get "/admin/api/articles/#{art.id}/cover", as: :json
+      assert_equal "封面测试", response.parsed_body["title"]
+      assert_equal "github.com", response.parsed_body["sites"].first["domain"]
+      jpeg = "\xFF\xD8\xFF\xE0fakejpeg".b
+      post "/admin/api/articles/#{art.id}/cover", params: { image: "data:image/jpeg;base64,#{Base64.strict_encode64(jpeg)}" }, as: :json
+      url = art.reload.cover_url
+      assert_match %r{\A/covers/covered-zh-[0-9a-f]{8}\.jpg\z}, url
+      get url
+      assert_equal "image/jpeg", response.media_type
+      assert_equal jpeg, response.body.b
+      post "/admin/api/articles/#{art.id}/cover", params: { image: Base64.strict_encode64("<svg/>") }, as: :json
+      assert_response :unprocessable_content
+      post "/admin/api/articles/#{art.id}/cover", params: { image: Base64.strict_encode64(jpeg) }, as: :json
+      assert_not File.exist?(File.join(dir, File.basename(url))), "old cover removed"
+      get "/articles/covered"
+      assert_includes response.body, %(property="og:image" content="http://www.example.com#{art.reload.cover_url}")
+    ensure
+      ENV.delete("COVERS_DIR")
+    end
+  end
+
+  test "site page: change against a year ago once there are 13 months" do
+    months = (0..12).map { |i| Date.new(2025, 11, 1) >> i }
+    s = make_site("year.example", name: "Year", category: "dev", base_rank: 8_000, growth: 1.05, months: months)
+    assert s.change_over(12)
+    get "/sites/year.example"
+    assert_includes response.body, "比一年前"
+    get "/sites/github.com"
+    assert_not_includes response.body, "比一年前" # only 3 months in the test world
+  end
+end

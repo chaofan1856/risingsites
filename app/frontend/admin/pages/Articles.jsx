@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Alert, App as AntApp, Button, Card, Col, DatePicker, Drawer, Form, Input, Popconfirm, Row, Segmented, Select, Space, Table, Tabs, Tag, Tooltip, Typography } from 'antd';
-import { EyeOutlined, PlusOutlined, TranslationOutlined } from '@ant-design/icons';
+import { EyeOutlined, PictureOutlined, PlusOutlined, TranslationOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import { api } from '../api';
+import { drawCover } from '../cover';
 import { LOCALE_NAMES, LOCALES, fmtDate, useAction, useApi } from '../shared';
 
 const STATUS = { published: <Tag color="green">已发布</Tag>, scheduled: <Tag color="blue">定时发布</Tag>, draft: <Tag>草稿</Tag> };
@@ -142,12 +143,28 @@ export default function Articles() {
   };
   const remove = async (row) => { if (await act(() => api(`/articles/${row.id}`, { method: 'DELETE' }), '已删除')) reload(); };
   const [drafting, setDrafting] = useState(false);
+  const [covering, setCovering] = useState(null);
+  // Draw the cover here and upload it.
+  const makeCover = async (id) => {
+    const data = await api(`/articles/${id}/cover`);
+    await document.fonts?.ready;
+    return api(`/articles/${id}/cover`, { method: 'POST', body: { image: drawCover(data) } });
+  };
+  const cover = async (a) => {
+    setCovering(a.id);
+    const r = await act(() => makeCover(a.id), a.cover_url ? '封面已重新生成' : '封面已生成');
+    setCovering(null);
+    if (r) reload();
+  };
   const { message } = AntApp.useApp();
   const monthly = async () => {
     setDrafting(true);
     const r = await act(() => api('/articles/monthly_draft', { method: 'POST' }), null);
     setDrafting(false);
     if (!r) return;
+    // Covers for the new drafts, drawn here.
+    const all = await api('/articles');
+    for (const a of all.filter((x) => x.slug === r.slug && r.created.includes(x.locale))) await makeCover(a.id).catch(() => {});
     message[r.created.length ? 'success' : 'info'](r.created.length ? `已生成 ${r.created.length} 种语言的草稿，看过后再发布` : '本月的数据文章已经生成过了');
     reload();
   };
@@ -162,22 +179,29 @@ export default function Articles() {
       <Space style={{ marginBottom: 16 }} wrap>
         <Segmented value={locale} onChange={setLocale} options={[{ value: '', label: '全部语言' }, ...LOCALES.map((l) => ({ value: l, label: LOCALE_NAMES[l] }))]} />
       </Space>
-      <Table rowKey="id" loading={loading} dataSource={rows || []} pagination={{ pageSize: 30, hideOnSinglePage: true }} scroll={{ x: 860 }}
+      <Table rowKey="id" loading={loading} dataSource={rows || []} pagination={{ pageSize: 30, hideOnSinglePage: true }} scroll={{ x: 980 }}
         locale={{ emptyText: '还没有文章。可以用每月数据写一篇，比如“本月增长最快的 AI 工具”，用 {{site 域名}} 插入网站卡片。' }}
         columns={[
           { title: '标题', render: (_, a) => (
+            <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+              {a.cover_url ? <img src={a.cover_url} alt="" style={{ width: 96, height: 50, objectFit: 'cover', borderRadius: 6, flex: 'none' }} />
+                : <div style={{ width: 96, height: 50, borderRadius: 6, background: '#f2f3f5', flex: 'none', display: 'grid', placeItems: 'center', color: '#86909c', fontSize: 12 }}>无封面</div>}
             <div>
               <a onClick={() => open(a)}><Typography.Text strong>{a.title}</Typography.Text></a>
               <div><Typography.Text type="secondary" style={{ fontSize: 12 }}>/articles/{a.slug}</Typography.Text></div>
+            </div>
             </div>
           ) },
           { title: '语言', dataIndex: 'locale', width: 100, render: (l) => LOCALE_NAMES[l] },
           { title: '其他语言', width: 160, render: (_, a) => (a.translations.length ? a.translations.map((l) => <Tag key={l}>{LOCALE_NAMES[l]}</Tag>) : <Typography.Text type="secondary">—</Typography.Text>) },
           { title: '状态', dataIndex: 'status', width: 100, render: (s) => STATUS[s] },
           { title: '发布时间', dataIndex: 'published_at', width: 170, render: fmtDate },
-          { title: '', width: 190, render: (_, a) => (
+          { title: '', width: 220, render: (_, a) => (
             <Space size={0}>
               <Button type="link" size="small" onClick={() => open(a)}>编辑</Button>
+              <Tooltip title={a.cover_url ? '用最新的标题和网站重新生成封面图' : '生成封面图：标题加文中前三个网站，也用作分享图'}>
+                <Button type="link" size="small" icon={<PictureOutlined />} loading={covering === a.id} onClick={() => cover(a)} />
+              </Tooltip>
               {a.translations.length < LOCALES.length - 1 && <Tooltip title="用这篇的内容新建另一种语言的版本"><Button type="link" size="small" icon={<TranslationOutlined />} onClick={() => translate(a)} /></Tooltip>}
               {a.status === 'published' && <Button type="link" size="small" icon={<EyeOutlined />} href={publicPath(a)} target="_blank" />}
               <Popconfirm title="删除这篇文章？" description="删除后无法恢复。" onConfirm={() => remove(a)}><Button type="link" size="small" danger>删除</Button></Popconfirm>

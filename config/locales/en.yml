@@ -1324,6 +1324,7 @@ en:
     cat_rank_of: "%{cat} · %{total} sites"
     percentile: Ahead of %{p}% of tracked sites
     change_1m: vs last month
+    change_12m: "vs a year ago"
     metric_visits: Visits
     metric_rank: Rank
     range: "%{n} mo"
