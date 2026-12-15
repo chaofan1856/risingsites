@@ -1,4 +1,0 @@
-# Public contact channels shown on /contact. Leave a handle empty ("") until it is ready:
-# the page then shows "coming soon" instead of a link.
-x: ""          # X (Twitter) handle without @, e.g. risingsites
-telegram: ""   # Telegram username, channel or group without @, e.g. risingsites

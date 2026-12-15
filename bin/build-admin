@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Builds the admin console (app/frontend/admin) into app/assets/builds/admin.js.
+# Uses the esbuild binary from node_modules directly, so Node.js is not needed.
+# Pass --watch to rebuild on every change.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+ESBUILD="node_modules/@esbuild/$(uname -s | tr 'A-Z' 'a-z')-$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/')/bin/esbuild"
+[ -x "$ESBUILD" ] || { echo "esbuild not found at $ESBUILD (copy node_modules from a machine that has it)"; exit 1; }
+exec "$ESBUILD" app/frontend/admin/index.jsx --bundle --minify --format=esm --jsx=automatic --loader:.js=jsx \
+  --outdir=app/assets/builds --entry-names=admin --public-path=/assets --legal-comments=none \
+  --define:process.env.NODE_ENV=\"production\" --log-level=warning "$@"

@@ -1,0 +1,105 @@
+# Settings edited in the admin (系统设置). Plain values live in `value` (jsonb); API keys and
+# credentials in `secret`, encrypted at rest and never sent back to the browser.
+# Each field may fall back to an environment variable, then to a default.
+class Setting < ApplicationRecord
+  encrypts :secret
+
+  LOCALES = %w[zh en ja ko ru es].freeze
+
+  # key => { group:, type: (:string, :bool, :locales, :secret), env:, default: }
+  FIELDS = {
+    # 网站信息
+    "site.notice"           => { group: "site", type: :bool, default: true },
+    "site.x"                => { group: "site", type: :string },
+    "site.telegram"         => { group: "site", type: :string },
+
+    # 邮件（Resend）
+    "mail.resend_api_key"   => { group: "mail", type: :secret, env: "RESEND_API_KEY" },
+    "mail.from"             => { group: "mail", type: :string, env: "MAIL_FROM", default: "RisingSites <report@risingsites.com>" },
+    "mail.reply_to"         => { group: "mail", type: :string },
+    "mail.notify_to"        => { group: "mail", type: :string, env: "NOTIFY_EMAIL" },
+
+    # SEO
+    "seo.indexing"          => { group: "seo", type: :bool, default: false },
+    "seo.titles"            => { group: "seo", type: :locales },
+    "seo.descriptions"      => { group: "seo", type: :locales },
+    "seo.og_image"          => { group: "seo", type: :string },
+    "seo.google_verification" => { group: "seo", type: :string },
+    "seo.bing_verification"   => { group: "seo", type: :string },
+    "seo.baidu_verification"  => { group: "seo", type: :string },
+    "seo.naver_verification"  => { group: "seo", type: :string },
+    "seo.yandex_verification" => { group: "seo", type: :string },
+
+    # 访问统计（Google Analytics）
+    "analytics.ga_measurement_id" => { group: "analytics", type: :string, env: "GA_MEASUREMENT_ID" },
+    "analytics.gtm_id"            => { group: "analytics", type: :string, env: "GTM_ID" },
+    "analytics.ga_property_id"    => { group: "analytics", type: :string },
+    "analytics.ga_credentials"    => { group: "analytics", type: :secret }
+  }.freeze
+
+  GROUPS = FIELDS.values.map { |f| f[:group] }.uniq.freeze
+  HANDLE = /\A[A-Za-z0-9_]{1,32}\z/
+
+  validates :key, inclusion: { in: FIELDS.keys }, uniqueness: true
+
+  # All stored values, read once per request (Current is reset between requests).
+  def self.values
+    Current.settings ||= all.to_h { |s| [ s.key, s.secret? ? s.secret : s.value ] }
+  end
+
+  def self.get(key)
+    field = FIELDS.fetch(key)
+    v = values[key]
+    v = ENV[field[:env]].presence if v.blank? && v != false && field[:env]
+    v.nil? ? field[:default] : v
+  end
+
+  # A per-language value (seo.titles…) for one locale, or nil.
+  def self.localized(key, locale = I18n.locale) = get(key).to_h[locale.to_s].presence
+
+  def self.secret?(key) = FIELDS.dig(key, :type) == :secret
+
+  # One group as the admin sees it: secrets only as set / not set (and from which env var).
+  def self.group_values(name)
+    FIELDS.select { |_, f| f[:group] == name }.to_h do |key, f|
+      if f[:type] == :secret
+        stored = values[key].present?
+        env = f[:env] && ENV[f[:env]].present? ? f[:env] : nil
+        [ key, { set: stored || env.present?, from_env: (env unless stored) } ]
+      else
+        [ key, get(key) ]
+      end
+    end
+  end
+
+  # Blank secrets keep the stored one; pass clear: [keys] to remove secrets.
+  def self.update_all_from(params, clear: [])
+    transaction do
+      params.each do |key, raw|
+        field = FIELDS[key] or next
+        record = find_or_initialize_by(key: key)
+        if field[:type] == :secret
+          next if raw.blank?
+          record.secret = raw.to_s.strip
+        else
+          record.value = cast(field[:type], raw)
+        end
+        record.save!
+      end
+      where(key: Array(clear) & FIELDS.keys.select { |k| secret?(k) }).destroy_all
+    end
+    Current.settings = nil
+  end
+
+  def self.cast(type, raw)
+    case type
+    when :bool then ActiveModel::Type::Boolean.new.cast(raw) || false
+    when :locales then (raw.respond_to?(:to_h) ? raw.to_h : {}).stringify_keys.slice(*LOCALES).transform_values { |v| v.to_s.strip }.compact_blank
+    else raw.to_s.strip
+    end
+  end
+
+  def self.mail_ready? = get("mail.resend_api_key").present? && get("mail.from").present?
+
+  def secret? = self.class.secret?(key)
+end

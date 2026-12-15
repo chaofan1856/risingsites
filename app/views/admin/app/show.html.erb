@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <title>管理后台 · RisingSites 飞网</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <%= csrf_meta_tags %>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <style>
+      html, body { margin: 0; background: #f5f7fb; }
+      #root:empty::before { content: "正在加载…"; display: grid; place-items: center; min-height: 100vh; color: #8c8c8c; font: 14px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+    </style>
+    <%= javascript_include_tag "admin", type: "module" %>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>管理后台需要启用 JavaScript。</noscript>
+  </body>
+</html>

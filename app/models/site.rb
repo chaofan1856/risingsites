@@ -2,6 +2,7 @@ class Site < ApplicationRecord
   CATEGORIES = %w[ai dev design productivity finance ecommerce education media social games travel health gov other].freeze
 
   has_many :monthly_ranks, -> { order(:month) }, dependent: :delete_all
+  has_many :site_claims, dependent: :delete_all
 
   validates :domain, presence: true, uniqueness: true
 

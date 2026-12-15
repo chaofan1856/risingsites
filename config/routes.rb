@@ -6,15 +6,32 @@ Rails.application.routes.draw do
   get "sitemaps/sites-:n.xml" => "seo#sites", as: :sitemap_sites, format: false, constraints: { n: /\d+/ }
   get "badge/:id" => "badges#show", as: :badge, constraints: { id: %r{[^/]+} }, format: false
 
+  # 管理后台: React + Ant Design console (app/frontend/admin) and its JSON API.
   namespace :admin do
-    root "dashboard#index"
-    resources :sites, only: %i[index edit update] do
-      post :toggle_hidden, on: :member
+    namespace :api, defaults: { format: :json } do
+      resource :session, only: %i[show create destroy]
+      get "meta" => "meta#show"
+      get "dashboard" => "dashboard#show"
+      post "cache/clear" => "dashboard#clear_cache"
+      get "analytics" => "analytics#show"
+      resources :sites, only: %i[index show create update] do
+        post :recrawl, on: :member
+      end
+      resources :claims, only: %i[index update destroy]
+      resources :subscribers, only: %i[index destroy] do
+        post :send_monthly, on: :collection
+        post :send_test, on: :collection
+      end
+      resources :ads, only: %i[index create update destroy]
+      resources :emails, only: :index
+      resources :seo_pages, only: %i[index create update destroy]
+      post "settings/mail/test" => "settings#mail_test"
+      get "settings/mail/domains" => "settings#mail_domains"
+      get "settings/:group" => "settings#show"
+      patch "settings/:group" => "settings#update"
     end
-    resources :claims, only: :index do
-      post :done, on: :member
-    end
-    resources :subscribers, only: %i[index destroy]
+    root "app#show"
+    get "*path" => "app#show", format: false
   end
 
   scope "(:locale)", locale: /en|zh|ko|ja|ru|es/ do

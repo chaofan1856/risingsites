@@ -26,3 +26,6 @@
 # Ignore key files for decrypting credentials and more.
 /config/*.key
 
+
+# Front-end packages (copied from a local install). Built bundles in app/assets/builds are committed, so servers need no Node.
+/node_modules

@@ -10,10 +10,38 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_000001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_000002) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
+
+  create_table "ads", force: :cascade do |t|
+    t.string "slot", null: false
+    t.string "advertiser", null: false
+    t.jsonb "title", default: {}, null: false
+    t.jsonb "body", default: {}, null: false
+    t.string "url", null: false
+    t.date "starts_on"
+    t.date "ends_on"
+    t.boolean "enabled", default: true, null: false
+    t.string "note"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["slot"], name: "index_ads_on_slot"
+  end
+
+  create_table "email_messages", force: :cascade do |t|
+    t.string "kind"
+    t.string "to_address", null: false
+    t.string "subject"
+    t.string "status", default: "sending", null: false
+    t.string "provider_id"
+    t.string "error"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_email_messages_on_created_at"
+    t.index ["to_address"], name: "index_email_messages_on_to_address"
+  end
 
   create_table "monthly_ranks", force: :cascade do |t|
     t.bigint "site_id", null: false
@@ -23,6 +51,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_000001) do
     t.index ["month"], name: "index_monthly_ranks_on_month"
     t.index ["site_id", "month"], name: "index_monthly_ranks_on_site_id_and_month", unique: true
     t.index ["site_id"], name: "index_monthly_ranks_on_site_id"
+  end
+
+  create_table "seo_pages", force: :cascade do |t|
+    t.string "path", null: false
+    t.string "title"
+    t.text "description"
+    t.boolean "noindex", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["path"], name: "index_seo_pages_on_path", unique: true
+  end
+
+  create_table "settings", force: :cascade do |t|
+    t.string "key", null: false
+    t.jsonb "value"
+    t.text "secret"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["key"], name: "index_settings_on_key", unique: true
   end
 
   create_table "site_claims", force: :cascade do |t|

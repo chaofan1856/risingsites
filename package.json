@@ -1,0 +1,16 @@
+{
+  "name": "risingsites-admin",
+  "private": true,
+  "scripts": {
+    "build": "esbuild app/frontend/admin/index.jsx --bundle --minify --format=esm --jsx=automatic --loader:.js=jsx --outdir=app/assets/builds --entry-names=admin --public-path=/assets --define:process.env.NODE_ENV=\\\"production\\\""
+  },
+  "dependencies": {
+    "@ant-design/icons": "^5.6.1",
+    "@ant-design/v5-patch-for-react-19": "^1.0.3",
+    "antd": "^5.29.3",
+    "dayjs": "^1.11.23",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
