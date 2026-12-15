@@ -25,14 +25,14 @@
 </section>
 
 <section class="quick-grid" aria-label="<%= t("home2.tools_title") %>">
-  <% [[:trending, trending_path, "#f5222d", '<path d="M3 14l5-5 3 3 6-6M12 6h5v5"/>'],
-      [:newly_listed, newly_listed_path, "#fa8c16", '<path d="M10 3v14M3 10h14"/>'],
-      [:top, top_path, "#faad14", '<path d="M4 16V9M10 16V4M16 16v-5"/>'],
-      [:monetized, monetized_path, "#13a8a8", '<rect x="3" y="5" width="14" height="10" rx="2"/><path d="M3 9h14"/>'],
-      [:compare, compare_path, "#1677ff", '<path d="M4 7h11l-3-3M16 13H5l3 3"/>'],
-      [:tld, tld_check_path, "#722ed1", '<circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2.5 2.5 2.5 11.5 0 14M10 3c-2.5 2.5-2.5 11.5 0 14"/>']].each do |key, path, color, icon| %>
+  <% [[:trending, trending_path, "#f5222d", :trending_up],
+      [:newly_listed, newly_listed_path, "#fa8c16", :sprout],
+      [:top, top_path, "#faad14", :trophy],
+      [:monetized, monetized_path, "#13a8a8", :coin],
+      [:compare, compare_path, "#1677ff", :scale],
+      [:tld, tld_check_path, "#722ed1", :globe]].each do |key, path, color, ic| %>
     <%= link_to path, class: "quick", style: "--c: #{color}" do %>
-      <span class="quick-icon"><svg viewBox="0 0 20 20" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><%= raw icon %></svg></span>
+      <span class="quick-icon"><%= icon(ic) %></span>
       <span class="quick-text"><b><%= key == :tld ? t("nav.tld_check") : t("nav.#{key}") %></b><small><%= t("home2.tool_#{key}") %></small></span>
     <% end %>
   <% end %>

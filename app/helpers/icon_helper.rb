@@ -66,7 +66,7 @@ module IconHelper
   def icon(name, cls = nil)
     key = EMOJI[name.to_s] || name.to_s.to_sym
     body = ICONS[key] or return name.to_s
-    %(<svg class="ic#{" #{cls}" if cls}" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">#{body}</svg>).html_safe
+    %(<svg class="ic ic-#{key.to_s.tr("_", "-")}#{" #{cls}" if cls}" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">#{body}</svg>).html_safe
   end
 
   # Filled logos of the site's channels (ContactInfo).
