@@ -80,6 +80,7 @@ class GrowthTest < ActionDispatch::IntegrationTest
     get "/boards"
     assert_includes response.body, %(href="/countries/jp")
     assert_select "details.nav-menu a[href='/countries']"
+    assert_select "header nav > a[href='/countries']", 0
     get "/en/boards"
     assert_includes response.body, "Rankings by country"
   end
