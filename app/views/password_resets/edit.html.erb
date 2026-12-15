@@ -1,0 +1,23 @@
+<% content_for :title, t("reset.edit_title") %>
+<% content_for(:head) { tag.meta(name: "robots", content: "noindex") } %>
+<% if @user %>
+  <%= render layout: "logins/shell" do %>
+    <h2><%= t("reset.edit_title") %></h2>
+    <p class="muted"><%= @user.email %></p>
+    <% if @error %><p class="claim-msg bad"><%= t("login.error_#{@error}", n: User::PASSWORD_MIN) %></p><% end %>
+    <%= form_with url: edit_password_reset_path(token: params[:token]), method: :patch, class: "login-email", data: { turbo: false } do |f| %>
+      <label for="reset-password"><%= t("account.new_label") %></label>
+      <%= render "logins/password_field", id: "reset-password", new: true %>
+      <%= f.button t("reset.edit_button"), class: "btn block" %>
+    <% end %>
+  <% end %>
+<% else %>
+  <div class="page login-page">
+    <section class="card login-note">
+      <span class="login-note-icon bad" aria-hidden="true"><%= icon(:alert) %></span>
+      <h1><%= t("reset.expired_title") %></h1>
+      <p><%= t("reset.expired_body") %></p>
+      <%= link_to t("reset.again"), new_password_reset_path, class: "btn" %>
+    </section>
+  </div>
+<% end %>

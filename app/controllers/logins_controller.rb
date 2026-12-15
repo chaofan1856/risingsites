@@ -1,9 +1,8 @@
-# Visitor sign-in: Google, or a one-time link sent by email (for places Google can't be
-# reached). Links from emails open a page with a button, because mail scanners open links.
+# Visitor log-in: email and password, or Google. Sign-up is RegistrationsController and
+# forgotten passwords PasswordResetsController; all three share the login page look.
 class LoginsController < ApplicationController
+  include LoginThrottle
   GOOGLE_STATE = :rs_google # short-lived encrypted cookie: state, nonce, locale, return_to
-
-  before_action :side_panel, only: %i[new email]
 
   def new
     return redirect_to(safe_return_to(params[:return_to]) || account_path, status: :see_other) if signed_in?
@@ -11,38 +10,18 @@ class LoginsController < ApplicationController
     @google = GoogleAuth.ready?
   end
 
-  def email
+  def create
     @return_to = safe_return_to(params[:return_to])
     @google = GoogleAuth.ready?
-    return redirect_to(login_sent_path, status: :see_other) if params[:website].present? # bots fill in every field
-    key = ["login-mail", request.remote_ip, Time.current.strftime("%Y%m%d%H")]
-    if (Rails.cache.increment(key, 1, expires_in: 1.hour) || 1) > User::PER_HOUR
-      @error = :busy
-      return render(:new, status: :too_many_requests)
+    @email = params[:email].to_s.strip.first(254)
+    return render_error(:busy, :too_many_requests) if throttled?("login", 20) || throttled?("login-#{@email.downcase}", 10)
+    user = User.authenticate(@email, params[:password])
+    unless user
+      known = User.find_by(email: @email.downcase)
+      return render_error(known && !known.password? ? :no_password : :wrong, :unprocessable_content)
     end
-    unless User.request_login(params[:email], I18n.locale.to_s)
-      @error = :email
-      @email = params[:email].to_s.first(254)
-      return render(:new, status: :unprocessable_content)
-    end
-    cookies.encrypted[:rs_return] = { value: @return_to, expires: 1.hour, httponly: true, same_site: :lax } if @return_to
-    redirect_to login_sent_path, status: :see_other
-  end
-
-  def sent
-  end
-
-  def link_page
-    @user = User.find_by_token_for(:login, params[:token])
-  end
-
-  def link
-    user = User.find_by_token_for(:login, params[:token])
-    return redirect_to(login_link_path(token: params[:token]), status: :see_other) unless user
     sign_in!(user)
-    to = safe_return_to(cookies.encrypted[:rs_return])
-    cookies.delete(:rs_return)
-    redirect_to to || account_path(welcome: 1), status: :see_other
+    redirect_to @return_to || account_path(welcome: 1), status: :see_other
   end
 
   def google
@@ -82,9 +61,8 @@ class LoginsController < ApplicationController
 
   private
 
-  # Left panel of the login page: this month's three fastest risers and two site-wide numbers.
-  def side_panel
-    @risers = Site.trending.limit(3).to_a
-    @panel_stats = { sites: Site.ranked_count, rising: Site.trending.where("growth_3m >= 1").count }
+  def render_error(error, status)
+    @error = error
+    render :new, status: status
   end
 end

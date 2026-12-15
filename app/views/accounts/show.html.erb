@@ -3,6 +3,7 @@
 <% u = current_user %>
 <div class="page account-page">
   <% if @welcome %><p class="claim-msg good"><%= icon(:check_circle) %> <%= t("account.welcome") %></p><% end %>
+  <% if @notice %><p class="claim-msg good"><%= icon(:check_circle) %> <%= t("account.#{@notice}") %></p><% end %>
   <section class="card account-card">
     <%= user_avatar(u, size: 64) %>
     <div class="account-who">
@@ -20,6 +21,22 @@
         <li><span class="perk-icon" aria-hidden="true"><%= icon(ic) %></span><span><b><%= t("login.perks.#{key}.t") %></b><small><%= t("login.perks.#{key}.d") %></small></span><% if path %><%= link_to "#{t("account.try")} ›", path, class: "more" %><% end %></li>
       <% end %>
     </ul>
+  </section>
+
+  <section class="card account-password" id="password">
+    <h2><%= t(u.password? ? "account.password_t" : "account.password_set_t") %></h2>
+    <p class="muted small"><%= t(u.password? ? "account.password_d" : "account.password_set_d") %></p>
+    <% if @password_error %><p class="claim-msg bad"><%= t(@password_error == :wrong ? "account.password_wrong" : "login.error_short", n: User::PASSWORD_MIN) %></p><% end %>
+    <%= form_with url: account_password_path, method: :patch, class: "login-email account-password-form", data: { turbo: false } do |f| %>
+      <input type="email" name="email" value="<%= u.email %>" autocomplete="username" hidden>
+      <% if u.password? %>
+        <label for="current-password"><%= t("account.current_label") %></label>
+        <%= render "logins/password_field", id: "current-password", name: "current_password" %>
+      <% end %>
+      <label for="new-password"><%= t("account.new_label") %></label>
+      <%= render "logins/password_field", id: "new-password", new: true %>
+      <%= f.button t("account.password_button"), class: "btn" %>
+    <% end %>
   </section>
 
   <section class="card account-danger">

@@ -1,31 +1,28 @@
-# A visitor who signed in (with Google or a link sent by email) to see full boards, the whole
-# history of a site and CSV downloads. Only the email, name and picture are kept.
+# A visitor account (email + their own password, or Google) that unlocks full boards, the whole
+# history of a site and CSV downloads. Passwords are stored only as bcrypt hashes.
 class User < ApplicationRecord
   EMAIL = /\A[^@\s]+@[^@\s]+\.[^@\s]+\z/
-  LOGIN_LINK_TTL = 30.minutes
+  PASSWORD_MIN = 8
+  RESET_TTL = 30.minutes
   RESEND_AFTER = 1.minute
-  PER_HOUR = 10 # login emails asked for from one address (IP) per hour
   COOKIE = :rs_user
+
+  # Google accounts may have no password, so the length check is our own.
+  has_secure_password validations: false, reset_token: { expires_in: RESET_TTL }
 
   normalizes :email, with: ->(e) { e.to_s.strip.downcase }
   validates :email, presence: true, uniqueness: true, format: { with: EMAIL }, length: { maximum: 254 }
   validates :locale, inclusion: { in: Setting::LOCALES }
+  validates :password, length: { minimum: PASSWORD_MIN, maximum: 72 }, allow_nil: true
+  validates :password, presence: true, on: :signup
 
-  # A login link works once: signing in changes last_sign_in_at.
-  generates_token_for(:login, expires_in: LOGIN_LINK_TTL) { last_sign_in_at&.to_i }
-  # The cookie that keeps someone signed in; "sign out everywhere" changes signed_out_at.
-  generates_token_for(:cookie, expires_in: 1.year) { signed_out_at&.to_i }
+  # The cookie that keeps someone signed in; "sign out everywhere" and a new password change it.
+  generates_token_for(:cookie, expires_in: 1.year) { [signed_out_at&.to_i, password_salt&.last(10)] }
 
-  # Sends a login link unless one went out a moment ago. nil when the address is not valid.
-  def self.request_login(email, locale)
-    user = find_or_initialize_by(email: email.to_s.strip.downcase)
-    user.locale = locale if user.new_record?
-    return nil unless user.save
-    if user.login_sent_at.nil? || user.login_sent_at < RESEND_AFTER.ago
-      UserMailer.login(user, locale).deliver_now
-      user.update_column(:login_sent_at, Time.current)
-    end
-    user
+  # The account for an email and password, or nil. Runs bcrypt even for unknown emails so the
+  # answer takes the same time either way.
+  def self.authenticate(email, password)
+    authenticate_by(email: email.to_s.strip.downcase, password: password.to_s)
   end
 
   # The account for a Google sign-in: matched by Google's id, then by (verified) email.
@@ -38,6 +35,15 @@ class User < ApplicationRecord
     user.save!
     user
   end
+
+  # Emails a link to choose a new password, unless one went out a moment ago.
+  def send_password_reset(locale)
+    return if reset_sent_at && reset_sent_at > RESEND_AFTER.ago
+    UserMailer.password_reset(self, locale).deliver_now
+    update_column(:reset_sent_at, Time.current)
+  end
+
+  def password? = password_digest.present?
 
   def signed_in!
     update!(sign_in_count: sign_in_count + 1, last_sign_in_at: Time.current)

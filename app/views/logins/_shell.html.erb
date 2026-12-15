@@ -1,0 +1,16 @@
+<%# Login, sign-up and password pages: the blue panel saying what an account unlocks, then the form. %>
+<div class="page login-page">
+  <div class="login-shell card">
+    <aside class="login-pitch">
+      <span class="login-logo"><%= render "shared/logo", size: 36 %><b><%= t("brand_full") %></b></span>
+      <h1><%= t("login.pitch_title") %></h1>
+      <p><%= t("login.pitch_lead") %></p>
+      <ul class="login-perks">
+        <% [[:grid, :boards], [:calendar, :history], [:download, :csv], [:shield, :free]].each do |ic, key| %>
+          <li><span class="perk-icon" aria-hidden="true"><%= icon(ic) %></span><span><b><%= t("login.perks.#{key}.t") %></b><small><%= t("login.perks.#{key}.d") %></small></span></li>
+        <% end %>
+      </ul>
+    </aside>
+    <section class="login-form-side"><%= yield %></section>
+  </div>
+</div>

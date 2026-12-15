@@ -1,0 +1,14 @@
+<% content_for :title, t("reset.title") %>
+<% content_for(:head) { tag.meta(name: "robots", content: "noindex") } %>
+<%= render layout: "logins/shell" do %>
+  <h2><%= t("reset.title") %></h2>
+  <p class="muted"><%= t("reset.lead") %></p>
+  <% if @error %><p class="claim-msg bad"><%= t("login.error_#{@error}") %></p><% end %>
+  <%= form_with url: new_password_reset_path, method: :post, class: "login-email", data: { turbo: false } do |f| %>
+    <label for="reset-email-input"><%= t("login.email_label") %></label>
+    <%= f.email_field :email, id: "reset-email-input", required: true, maxlength: 254, autocomplete: "email", placeholder: "you@example.com" %>
+    <input type="text" name="website" value="" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <%= f.button with_icon(:mail, t("reset.button")), class: "btn block" %>
+  <% end %>
+  <p class="login-terms"><%= link_to "‹ #{t("reset.back")}", login_path %></p>
+<% end %>

@@ -1,0 +1,24 @@
+<% content_for :title, t("login.signup_title") %>
+<% content_for :description, t("login.pitch_lead") %>
+<% content_for(:head) { tag.meta(name: "robots", content: "noindex") } %>
+<%= render layout: "logins/shell" do %>
+  <h2><%= t("login.signup_title") %></h2>
+  <p class="muted"><%= t("login.has_account") %> <%= link_to t("login.login_link"), login_path(return_to: @return_to) %></p>
+  <% if @error %><p class="claim-msg bad"><%= t("login.error_#{@error}", n: User::PASSWORD_MIN) %><% if @error == :taken %> <%= link_to t("login.login_link"), login_path(return_to: @return_to) %><% end %></p><% end %>
+
+  <% if @google || Rails.env.development? %>
+    <%= render "logins/google_button", return_to: @return_to, label: t("login.google_signup") %>
+    <div class="login-or"><span><%= t("login.or") %></span></div>
+  <% end %>
+
+  <%= form_with url: signup_path, method: :post, class: "login-email", data: { turbo: false } do |f| %>
+    <%= hidden_field_tag :return_to, @return_to if @return_to %>
+    <label for="signup-email-input"><%= t("login.email_label") %></label>
+    <%= f.email_field :email, id: "signup-email-input", value: @email, required: true, maxlength: 254, autocomplete: "email", placeholder: "you@example.com" %>
+    <label for="signup-password"><%= t("login.password_label") %></label>
+    <%= render "logins/password_field", id: "signup-password", new: true %>
+    <input type="text" name="website" value="" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <%= f.button t("login.signup_button"), class: "btn block" %>
+  <% end %>
+  <p class="login-terms"><%= t("login.terms_html", privacy: link_to(t("privacy.title"), privacy_path(anchor: "account"))) %></p>
+<% end %>
