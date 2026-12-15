@@ -69,6 +69,7 @@ Rails.application.routes.draw do
     patch "claims/:key" => "claims#update", as: :update_claim
     post "claims/:key/feedback" => "claims#feedback", as: :claim_feedback
     get "login" => "logins#new", as: :login
+    get "signup" => "logins#new", as: :signup # same page: the first login creates the account
     post "login/email" => "logins#email", as: :login_email
     get "login/sent" => "logins#sent", as: :login_sent
     get "login/link/:token" => "logins#link_page", as: :login_link, constraints: { token: %r{[^/]+} }

@@ -1631,8 +1631,9 @@ es:
     more: "Cómo estimamos"
   login:
     header: "Entrar"
+    header_signup: "Registrarse"
     title: "Entrar o registrarse"
-    lead: "¿Sin cuenta? Se crea sola. No necesitas contraseña."
+    lead: "¿Primera vez? Al entrar te registras al momento: sin formularios ni contraseña."
     pitch_title: "Entra y ve más"
     pitch_lead: "Una cuenta gratis abre todos los datos. Solo guardamos tu correo y nunca enviamos publicidad."
     perks: {"boards":{"t":"Rankings completos","d":"Recorre cada ranking hasta el final, no solo los 50 primeros."},"history":{"t":"Historial completo","d":"Todos los meses registrados de cada sitio, no solo los últimos 12."},"csv":{"t":"Descargas CSV","d":"Descarga rankings, informes mensuales e historial de sitios como hojas de cálculo."},"free":{"t":"Gratis","d":"Sin pagos ni tarjeta, y puedes borrar tu cuenta cuando quieras."}}

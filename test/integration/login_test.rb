@@ -168,4 +168,18 @@ class LoginTest < ActionDispatch::IntegrationTest
     assert_response :no_content
     assert_equal 0, User.count
   end
+
+  test "signing up is the same as logging in: /signup opens the login page, the first login makes the account" do
+    get "/signup"
+    assert_response :success
+    assert_select "form[action='/login/email']"
+    assert_select ".login-btn", text: /登录 \/ 注册/
+    assert_difference -> { User.count }, 1 do
+      post "/login/email", params: { email: "New.Person@Example.com" }, headers: { "Sec-Fetch-Site" => "same-origin" }
+    end
+    assert_equal "new.person@example.com", User.last.email
+    get "/en/signup"
+    assert_select ".login-btn", text: %r{Log in / Sign up}
+  end
+
 end

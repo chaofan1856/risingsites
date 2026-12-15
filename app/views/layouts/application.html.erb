@@ -71,7 +71,7 @@
           <% if signed_in? %>
             <%= link_to account_path, class: "account-btn", title: current_user.email do %><%= user_avatar(current_user, size: 28) %><span class="hide-sm"><%= current_user.display_name.truncate(14) %></span><% end %>
           <% else %>
-            <%= link_to t("login.header"), login_path, class: "login-btn", rel: "nofollow" %>
+            <%= link_to login_path, class: "login-btn", rel: "nofollow" do %><%= t("login.header") %><span class="hide-sm"> / <%= t("login.header_signup") %></span><% end %>
           <% end %>
           <details class="lang-menu">
             <summary class="lang-btn" aria-label="Language">

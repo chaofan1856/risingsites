@@ -1631,8 +1631,9 @@ en:
     more: "How we estimate"
   login:
     header: "Log in"
+    header_signup: "Sign up"
     title: "Log in or sign up"
-    lead: "No account yet? One is made for you. No password needed."
+    lead: "First time here? Logging in signs you up: no form, no password."
     pitch_title: "Log in to see more"
     pitch_lead: "A free account unlocks the full data. We keep only your email and never send ads."
     perks: {"boards":{"t":"Full boards","d":"Page through every board to the end, not just the top 50."},"history":{"t":"Full history","d":"Every month on record for each site, not just the last 12."},"csv":{"t":"CSV downloads","d":"Download boards, monthly reports and site history as spreadsheets."},"free":{"t":"Free","d":"No fees, no card, and you can delete your account any time."}}
