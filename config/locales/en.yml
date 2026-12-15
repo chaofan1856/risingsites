@@ -380,7 +380,8 @@ en:
       travel: Getting around — trip planning, flights and hotels, guides, maps.
       health: Health and fitness — workouts, diet, sleep, mental health.
       gov: "Government and public services: official portals, benefits, taxes, exams and notices."
-      other: "Everything else — search engines, portals, tech companies and telecoms."
+      business: "Companies and business services — corporate sites, jobs, real estate, logistics, advertising, hardware makers."
+      other: "Everything else — search engines, portals, telecoms, nonprofits and other sites outside the categories above."
   about:
     title: About us
     h1: About RisingSites
@@ -1515,6 +1516,7 @@ en:
     travel: Travel
     health: Health
     gov: "Government"
+    business: "Business"
     other: "Other"
   consent:
     text: "We’d like to use Google Analytics to count visits and improve the site. Its cookies are set only if you accept; everything works either way."
@@ -1578,3 +1580,33 @@ en:
     more: "More articles"
     data_note: "Site cards in this article show the latest data (%{month}). Visits are estimates."
     latest: "Latest articles"
+  auto_article:
+    month_fmt: "%{month} %{year}"
+    months: ["January","February","March","April","May","June","July","August","September","October","November","December"]
+    title: "%{month} traffic report: %{leader} grew fastest"
+    title_plain: "%{month} traffic report"
+    summary: "Of the %{sites} sites we track, %{up} gained visits in %{month} and %{down} lost them. Here is who grew fastest, who is new, and which fields are heating up."
+    intro: "Every month RisingSites estimates website traffic from public rankings. In %{month}, the %{sites} sites we track drew about %{visits} visits between them. Here are the changes worth a look."
+    h_risers: "Fastest-growing sites"
+    risers_lead: "The %{n} sites whose visits grew most since last month (ranked below the top 1,000 only — the giants barely move in percent):"
+    riser_line: "Ranked #%{rank}, about %{visits} visits a month, **%{g}** on last month."
+    h_new: "New this month"
+    new_lead: "%{count} sites entered the list for the first time. The highest-ranked:"
+    new_line: "Straight in at #%{rank}, with about %{visits} visits a month."
+    h_cats: "By category"
+    cats_lead: "Total visits per category, compared with last month:"
+    cat_line: "**%{cat}**: %{g}, led by %{leader}"
+    cat_line_plain: "**%{cat}**: %{g}"
+    h_data: "About the data"
+    data: "Visits are estimated from the public Tranco ranking. They are good for trends and for comparing sites, not exact figures. See [how we estimate](%{methodology}), or the full [%{month} report](%{report})."
+  confidence:
+    label: "Estimate confidence: %{level}"
+    levels: {"high":"high","medium":"medium","low":"low"}
+    range: "Real monthly visits are likely between %{low} and %{high}"
+    why: "Why"
+    high: "%{domain} ranks #%{rank} worldwide. In the top 10,000 the public lists mostly agree, so the estimate is steadiest — usually within half either way."
+    medium: "%{domain} ranks #%{rank} worldwide. Ranks in this range move around month to month, so the estimate may be off by about a factor of two."
+    low: "%{domain} ranks #%{rank} worldwide. Past the top 100,000 sites are close together and ranks jump about, so treat the estimate as a rough guide — it may be off two or three times over."
+    short_history: "We also only have %{n} month(s) of data for this site, so the trend is still settling."
+    how: "Visits are converted from the public Tranco ranking, not reported by the site itself. They are good for trends and for comparing similar sites."
+    more: "How we estimate"

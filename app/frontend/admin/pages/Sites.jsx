@@ -10,7 +10,7 @@ const FILTERS = [
   { value: '', label: '全部' }, { value: 'visible', label: '前台可见' }, { value: 'hidden', label: '手动隐藏' },
   { value: 'adult', label: '成人内容' }, { value: 'spam', label: '垃圾 / 博彩' }, { value: 'unlisted', label: '首页打不开' },
   { value: 'noname', label: '缺名称' }, { value: 'lookup', label: '用户查询加入' }, { value: 'claimed', label: '站长认领' },
-  { value: 'reviewed', label: '人工核对过' },
+  { value: 'reviewed', label: '人工核对过' }, { value: 'review', label: '待核对（暂不上榜）' },
 ];
 const SORTS = [{ value: 'rank', label: '按排名' }, { value: 'growth', label: '按 3 个月增长' }, { value: 'new', label: '最近加入' }, { value: 'updated', label: '最近修改' }];
 
@@ -24,6 +24,7 @@ function StatusTags({ s }) {
   if (!s.listed) tags.push(<Tag key="l" color="orange">首页打不开</Tag>);
   if (!s.latest_rank) tags.push(<Tag key="r">无排名</Tag>);
   if (s.latest_rank && !s.name && !s.hidden) tags.push(<Tag key="n" color="orange">缺名称</Tag>);
+  if (s.visible && !s.board_ready) tags.push(<Tooltip key="b" title="缺少像样的名称或简介，暂不进增长榜、新站榜和变现榜"><Tag color="orange">待核对</Tag></Tooltip>);
   if (s.claimed_at) tags.push(<Tag key="c" color="blue">站长</Tag>);
   if (s.reviewed_at) tags.push(<Tooltip key="k" title={`人工核对于 ${fmtDate(s.reviewed_at)}，自动抓取不会覆盖`}><LockOutlined style={{ color: '#86909c' }} /></Tooltip>);
   return <Space size={[0, 4]} wrap>{tags}</Space>;
@@ -38,6 +39,12 @@ export default function Sites() {
   const [adding, setAdding] = useState(false);
   const catLabel = Object.fromEntries(categories.map((c) => [c.value, c.label]));
   const set = (patch) => setQuery((q) => ({ ...q, page: 1, ...patch }));
+  const act = useAction();
+  // Quick decisions in the review list: let it onto the boards, or hide it.
+  const decide = (r, site, done) => async (e) => {
+    e.stopPropagation();
+    if (await act(() => api(`/sites/${r.id}`, { method: 'PATCH', body: { site, locked: true } }), done)) reload();
+  };
 
   useEffect(() => {
     const p = new URLSearchParams(Object.entries({ filter: query.filter, category: query.category, sort: query.sort === 'rank' ? '' : query.sort }).filter(([, v]) => v));
@@ -46,6 +53,10 @@ export default function Sites() {
 
   return (
     <Card>
+      {query.filter === 'review' && (
+        <Alert type="info" showIcon style={{ marginBottom: 16 }}
+          message="这些网站排名涨得快、是新站或已经收费，但名称或简介不像样（比如只有“Home”“Redirecting…”，或者没有简介也没有分类），所以暂时不进增长榜、新站榜和变现榜。点开看看：是正常网站就点“可以上榜”（也可以顺手补上名称和简介），是垃圾站就隐藏。" />
+      )}
       <Space wrap style={{ marginBottom: 16, width: '100%', justifyContent: 'space-between' }}>
         <Space wrap>
           <Input.Search placeholder="域名或名称" allowClear onSearch={(q) => set({ q })} style={{ width: 220 }} />
@@ -56,13 +67,13 @@ export default function Sites() {
         </Space>
         <Button type="primary" icon={<PlusOutlined />} onClick={() => setAdding(true)}>添加网站</Button>
       </Space>
-      <Table rowKey="id" size="middle" loading={loading} dataSource={data?.items || []} scroll={{ x: 900 }}
+      <Table rowKey="id" size="middle" loading={loading} dataSource={data?.items || []} scroll={{ x: query.filter === 'review' ? 1120 : 1000 }}
         onRow={(r) => ({ onClick: () => setOpenId(r.id), style: { cursor: 'pointer' } })}
         pagination={{ current: query.page, pageSize: query.per, total: data?.total, showSizeChanger: true, pageSizeOptions: [20, 50, 100, 200],
           showTotal: (t) => `共 ${fmtNum(t)} 个`, onChange: (page, per) => setQuery((q) => ({ ...q, page, per })) }}
         columns={[
           { title: '排名', dataIndex: 'latest_rank', width: 90, render: (r) => (r ? `#${fmtNum(r)}` : '—') },
-          { title: '网站', render: (_, r) => (
+          { title: '网站', width: 220, render: (_, r) => (
             <div style={{ minWidth: 0 }}>
               <Typography.Text strong>{r.name || <Typography.Text type="secondary">（没有名称）</Typography.Text>}</Typography.Text>
               <div><Typography.Text type="secondary" style={{ fontSize: 12 }}>{r.domain}</Typography.Text></div>
@@ -73,7 +84,14 @@ export default function Sites() {
           { title: '月访问（估）', dataIndex: 'latest_visits', width: 120, align: 'right', render: fmtNum },
           { title: '3 个月', dataIndex: 'growth_3m', width: 90, align: 'right', render: (g) => <span style={{ color: g > 0 ? '#f53f3f' : g < 0 ? '#00a870' : undefined }}>{fmtPct(g)}</span> },
           { title: '状态', width: 210, render: (_, r) => <StatusTags s={r} /> },
-          { title: '', width: 48, render: (_, r) => <Button type="text" size="small" icon={<EditOutlined />} aria-label="编辑" /> },
+          query.filter === 'review'
+            ? { title: '处理', width: 170, render: (_, r) => (
+              <Space size={4}>
+                <Button size="small" type="primary" ghost onClick={decide(r, { board_approved: true }, '已确认，可以上榜')}>可以上榜</Button>
+                <Button size="small" danger onClick={decide(r, { hidden: true }, '已隐藏')}>隐藏</Button>
+              </Space>
+            ) }
+            : { title: '', width: 48, render: (_, r) => <Button type="text" size="small" icon={<EditOutlined />} aria-label="编辑" /> },
         ]} />
       <SiteDrawer id={openId} onClose={() => setOpenId(null)} onSaved={reload} />
       <AddSite open={adding} onClose={() => setAdding(false)} onAdded={(s) => { setAdding(false); reload(); setOpenId(s.id); }} />
@@ -158,6 +176,7 @@ function SiteDrawer({ id, onClose, onSaved }) {
               <Form.Item name="adult" label="成人内容" valuePropName="checked" style={{ margin: 0 }}><Switch /></Form.Item>
               <Form.Item name="spam" label="垃圾 / 博彩" valuePropName="checked" style={{ margin: 0 }}><Switch /></Form.Item>
               <Form.Item name="listed" label="首页能打开" valuePropName="checked" style={{ margin: 0 }}><Switch /></Form.Item>
+              <Form.Item name="board_approved" label="允许上榜" tooltip="没有像样的名称或简介的网站，默认不进增长榜、新站榜和变现榜。确认是正常网站就打开" valuePropName="checked" style={{ margin: 0 }}><Switch /></Form.Item>
             </Space>
             <Form.Item name="locked" valuePropName="checked" extra="勾选后，自动抓取和重新分类都不会改动这里的名称、分类和标记。">
               <Checkbox>人工核对过，锁定这些信息</Checkbox>

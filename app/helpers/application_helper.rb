@@ -82,9 +82,9 @@ module ApplicationHelper
   end
 
   CATEGORY_ICONS = { "ai" => :sparkles, "dev" => :code, "design" => :palette, "productivity" => :zap, "finance" => :wallet, "ecommerce" => :bag,
-                     "education" => :book, "media" => :newspaper, "social" => :users, "games" => :gamepad, "travel" => :plane, "health" => :heart_pulse, "gov" => :landmark, "other" => :globe }.freeze
+                     "education" => :book, "media" => :newspaper, "social" => :users, "games" => :gamepad, "travel" => :plane, "health" => :heart_pulse, "gov" => :landmark, "business" => :briefcase, "other" => :globe }.freeze
   CATEGORY_COLORS = { "ai" => "#7c3aed", "dev" => "#2563eb", "design" => "#db2777", "productivity" => "#d97706", "finance" => "#059669", "ecommerce" => "#ea580c",
-                      "education" => "#4f46e5", "media" => "#dc2626", "social" => "#0891b2", "games" => "#c026d3", "travel" => "#0284c7", "health" => "#e11d48", "gov" => "#0f766e", "other" => "#64748b" }.freeze
+                      "education" => "#4f46e5", "media" => "#dc2626", "social" => "#0891b2", "games" => "#c026d3", "travel" => "#0284c7", "health" => "#e11d48", "gov" => "#0f766e", "business" => "#65a30d", "other" => "#64748b" }.freeze
 
   def category_icon(key) = icon(CATEGORY_ICONS[key.to_s] || :folder)
   # Inline style giving a category tile its own accent colour (used by .cat-icon / .cat-hero-icon).

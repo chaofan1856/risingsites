@@ -37,7 +37,7 @@ export default function Dashboard() {
   ];
   const hiddenRows = [
     ['手动隐藏', s.hidden, 'hidden'], ['成人内容', s.adult, 'adult'], ['垃圾 / 博彩', s.spam, 'spam'],
-    ['人工核对过', s.reviewed, 'reviewed'], ['站长认领', s.claimed, 'claimed'],
+    ['待核对（暂不上榜）', d.review, 'review'], ['人工核对过', s.reviewed, 'reviewed'], ['站长认领', s.claimed, 'claimed'],
   ];
   const catTotal = Object.values(d.categories).reduce((a, b) => a + b, 0) || 1;
   const catLabel = Object.fromEntries(categories.map((c) => [c.value, c.label]));

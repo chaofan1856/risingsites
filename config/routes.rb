@@ -27,6 +27,7 @@ Rails.application.routes.draw do
       resources :emails, only: :index
       resources :articles, only: %i[index show create update destroy] do
         post :preview, on: :collection
+        post :monthly_draft, on: :collection
       end
       get "social" => "social#show"
       post "social/check" => "social#check"

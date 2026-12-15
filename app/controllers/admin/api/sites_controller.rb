@@ -8,11 +8,12 @@ module Admin
         "adult" => -> { Site.where(adult: true) }, "spam" => -> { Site.where(spam: true) },
         "unlisted" => -> { Site.where(listed: false) }, "lookup" => -> { Site.where(latest_rank: nil) },
         "claimed" => -> { Site.where.not(claimed_at: nil) }, "reviewed" => -> { Site.where.not(reviewed_at: nil) },
-        "noname" => -> { Site.where(name: nil).where.not(latest_rank: nil) }
+        "noname" => -> { Site.where(name: nil).where.not(latest_rank: nil) },
+        "review" => -> { Site.needs_review }
       }.freeze
       SORTS = { "rank" => "latest_rank ASC NULLS LAST", "growth" => "growth_3m DESC NULLS LAST",
                 "new" => "created_at DESC", "updated" => "updated_at DESC" }.freeze
-      EDITABLE = %i[name description category country hidden adult spam listed].freeze
+      EDITABLE = %i[name description category country hidden adult spam listed board_approved].freeze
 
       def index
         scope = FILTERS.fetch(params[:filter].to_s, -> { Site.all }).call
@@ -49,7 +50,7 @@ module Admin
 
       def update
         site = Site.find(params[:id])
-        attrs = params.require(:site).permit(*EDITABLE)
+        attrs = params.fetch(:site, {}).permit(*EDITABLE)
         attrs[:category] = nil if attrs.key?(:category) && !attrs[:category].in?(Site::CATEGORIES)
         attrs[:country] = attrs[:country].to_s.strip.upcase.presence if attrs.key?(:country)
         attrs[:name] = attrs[:name].to_s.strip.presence if attrs.key?(:name)
@@ -77,7 +78,8 @@ module Admin
       def row(s)
         { id: s.id, domain: s.domain, name: s.name, category: s.category, country: s.country, latest_rank: s.latest_rank,
           latest_visits: s.latest_visits, growth_3m: s.growth_3m, hidden: s.hidden, adult: s.adult, spam: s.spam, listed: s.listed,
-          claimed_at: s.claimed_at, reviewed_at: s.reviewed_at, updated_at: s.updated_at, visible: visible?(s) }
+          claimed_at: s.claimed_at, reviewed_at: s.reviewed_at, updated_at: s.updated_at, visible: visible?(s),
+          board_approved: s.board_approved, board_ready: s.board_ready? }
       end
 
       def visible?(s) = !s.adult && !s.spam && !s.hidden && s.listed && s.name.present? && s.latest_rank.present?

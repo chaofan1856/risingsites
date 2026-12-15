@@ -601,7 +601,7 @@
  },
  "hp.com": {
   "name": "HP",
-  "category": "",
+  "category": "business",
   "description": "Computers and printers maker",
   "country": "US"
  },
@@ -703,7 +703,7 @@
  },
  "trustpilot.com": {
   "name": "Trustpilot",
-  "category": "",
+  "category": "business",
   "description": "Consumer business reviews platform",
   "country": "DK"
  },
@@ -775,7 +775,7 @@
  },
  "tp-link.com": {
   "name": "TP-Link",
-  "category": "",
+  "category": "business",
   "description": "Networking hardware maker",
   "country": "CN"
  },
@@ -1015,13 +1015,13 @@
  },
  "indeed.com": {
   "name": "Indeed",
-  "category": "",
+  "category": "business",
   "description": "Job search website",
   "country": "US"
  },
  "intel.com": {
   "name": "Intel",
-  "category": "",
+  "category": "business",
   "description": "Semiconductor company website",
   "country": "US"
  },
@@ -1069,7 +1069,7 @@
  },
  "huawei.com": {
   "name": "Huawei",
-  "category": "",
+  "category": "business",
   "description": "Huawei corporate and product site",
   "country": "CN"
  },
@@ -1279,7 +1279,7 @@
  },
  "mediatek.com": {
   "name": "MediaTek",
-  "category": "",
+  "category": "business",
   "description": "Semiconductor chip company",
   "country": "TW"
  },
@@ -1507,7 +1507,7 @@
  },
  "tencent.com": {
   "name": "Tencent",
-  "category": "",
+  "category": "business",
   "description": "Tencent corporate website",
   "country": "CN"
  },
@@ -1657,7 +1657,7 @@
  },
  "asus.com": {
   "name": "ASUS",
-  "category": "",
+  "category": "business",
   "description": "Computer hardware maker",
   "country": "TW"
  },
@@ -1777,7 +1777,7 @@
  },
  "lenovo.com": {
   "name": "Lenovo",
-  "category": "",
+  "category": "business",
   "description": "Computer and electronics maker",
   "country": "CN"
  },
@@ -1825,7 +1825,7 @@
  },
  "mckinsey.com": {
   "name": "McKinsey",
-  "category": "",
+  "category": "business",
   "description": "Management consulting firm",
   "country": "US"
  },
@@ -1969,7 +1969,7 @@
  },
  "deloitte.com": {
   "name": "Deloitte",
-  "category": "",
+  "category": "business",
   "description": "Professional services and consulting firm",
   "country": "GB"
  },
@@ -2059,7 +2059,7 @@
  },
  "lg.com": {
   "name": "LG",
-  "category": "",
+  "category": "business",
   "description": "Consumer electronics manufacturer",
   "country": "KR"
  },
@@ -2455,7 +2455,7 @@
  },
  "consultant.ru": {
   "name": "КонсультантПлюс",
-  "category": "",
+  "category": "business",
   "description": "Russian legal reference database",
   "country": "RU"
  },
@@ -2521,7 +2521,7 @@
  },
  "netgear.com": {
   "name": "Netgear",
-  "category": "",
+  "category": "business",
   "description": "Networking hardware manufacturer",
   "country": "US"
  },
@@ -2659,7 +2659,7 @@
  },
  "amd.com": {
   "name": "AMD",
-  "category": "",
+  "category": "business",
   "description": "Semiconductor and processor maker",
   "country": "US"
  },
@@ -2839,7 +2839,7 @@
  },
  "mikrotik.com": {
   "name": "MikroTik",
-  "category": "",
+  "category": "business",
   "description": "Networking equipment manufacturer",
   "country": "LV"
  },
@@ -2863,7 +2863,7 @@
  },
  "siemens.com": {
   "name": "Siemens",
-  "category": "",
+  "category": "business",
   "description": "Industrial technology company",
   "country": "DE"
  },
@@ -3157,7 +3157,7 @@
  },
  "poste.it": {
   "name": "Poste Italiane",
-  "category": "",
+  "category": "business",
   "description": "Italian postal and banking services",
   "country": "IT"
  },
@@ -3199,7 +3199,7 @@
  },
  "jusbrasil.com.br": {
   "name": "Jusbrasil",
-  "category": "",
+  "category": "business",
   "description": "Brazilian legal information portal",
   "country": "BR"
  },
@@ -3295,7 +3295,7 @@
  },
  "naukri.com": {
   "name": "Naukri",
-  "category": "",
+  "category": "business",
   "description": "Indian job search portal",
   "country": "IN"
  },
@@ -3463,7 +3463,7 @@
  },
  "justdial.com": {
   "name": "Justdial",
-  "category": "",
+  "category": "business",
   "description": "Indian local business search",
   "country": "IN"
  },
@@ -3511,7 +3511,7 @@
  },
  "bbb.org": {
   "name": "BBB",
-  "category": "",
+  "category": "business",
   "description": "Business ratings and consumer reviews",
   "country": "US"
  },
@@ -3937,7 +3937,7 @@
  },
  "xfinity.com": {
   "name": "Xfinity",
-  "category": "",
+  "category": "business",
   "description": "Comcast internet and TV services",
   "country": "US"
  },
@@ -3967,7 +3967,7 @@
  },
  "gartner.com": {
   "name": "Gartner",
-  "category": "",
+  "category": "business",
   "description": "Research and advisory company",
   "country": "US"
  },
@@ -3985,7 +3985,7 @@
  },
  "sinoptik.ua": {
   "name": "Sinoptik",
-  "category": "",
+  "category": "media",
   "description": "Ukrainian weather forecast",
   "country": "UA"
  },
@@ -4225,7 +4225,7 @@
  },
  "bpcl.in": {
   "name": "BPCL",
-  "category": "",
+  "category": "business",
   "description": "Bharat Petroleum Corporation website",
   "country": "IN"
  },
@@ -4351,7 +4351,7 @@
  },
  "synology.com": {
   "name": "Synology",
-  "category": "",
+  "category": "business",
   "description": "NAS storage hardware and software",
   "country": "TW"
  },
@@ -4813,7 +4813,7 @@
  },
  "sony.com": {
   "name": "Sony",
-  "category": "",
+  "category": "business",
   "description": "Electronics and entertainment company",
   "country": "JP"
  },
@@ -4843,7 +4843,7 @@
  },
  "broadcom.com": {
   "name": "Broadcom",
-  "category": "",
+  "category": "business",
   "description": "Semiconductor and software company",
   "country": "US"
  },
@@ -4867,7 +4867,7 @@
  },
  "logitech.com": {
   "name": "Logitech",
-  "category": "",
+  "category": "business",
   "description": "Computer peripherals manufacturer",
   "country": "CH"
  },
@@ -5485,7 +5485,7 @@
  },
  "bytedance.com": {
   "name": "ByteDance",
-  "category": "",
+  "category": "business",
   "description": "Technology company behind TikTok",
   "country": "CN"
  },
@@ -5503,7 +5503,7 @@
  },
  "pwc.com": {
   "name": "PwC",
-  "category": "",
+  "category": "business",
   "description": "Professional services and accounting firm",
   "country": "GB"
  },
@@ -5653,7 +5653,7 @@
  },
  "hh.ru": {
   "name": "HeadHunter",
-  "category": "",
+  "category": "business",
   "description": "Russian job search site",
   "country": "RU"
  },

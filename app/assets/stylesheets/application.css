@@ -1723,3 +1723,21 @@ main:focus { outline: none; }
   .article-head h1 { font-size: 24px; }
   .article-site svg { display: none; }
 }
+
+/* Estimate confidence under the site figures */
+.confidence { margin: -4px 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 13px; }
+.confidence summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 14px; cursor: pointer; list-style: none; }
+.confidence summary::-webkit-details-marker { display: none; }
+.confidence summary b { font-weight: 600; }
+.conf-range { color: var(--ink-3); }
+.conf-why { margin-left: auto; color: var(--brand); white-space: nowrap; }
+.conf-why::after { content: " ▾"; }
+.confidence[open] .conf-why::after { content: " ▴"; }
+.conf-dots { display: inline-flex; gap: 3px; }
+.conf-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.conf-high .conf-dots i.on { background: #16a34a; }
+.conf-medium .conf-dots i.on { background: #d97706; }
+.conf-low .conf-dots i.on { background: #dc2626; }
+.conf-body { padding: 0 14px 12px; color: var(--ink-2); line-height: 1.6; }
+.conf-body p { margin: 6px 0 0; }
+@media (max-width: 640px) { .conf-why { margin-left: 0; } }

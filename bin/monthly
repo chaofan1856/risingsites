@@ -24,6 +24,7 @@ step "Registration dates"       bin/rails runner script/registration_dates.rb
 step "Reclassify"               bin/rails runner script/reclassify.rb
 step "Clear page cache"         bin/rails runner 'Rails.cache.clear'
 step "Warm stats cache"         bin/rails runner 'CacheWarmer.run(log: ->(m) { puts m })'
+step "Draft monthly article"    bin/rails runner 'puts "drafts: #{MonthlyArticleDraft.new.create!.join(", ").presence || "already there"}"'
 if [ "${SOCIAL:-}" = "1" ]; then
   step "Post to Telegram and X"  bin/rails runner script/post_social.rb
 fi

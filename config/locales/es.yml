@@ -380,7 +380,8 @@ es:
       travel: "Viajar: planificación de viajes, vuelos y hoteles, guías y mapas."
       health: "Salud y forma física: ejercicio, alimentación, sueño y salud mental."
       gov: "Gobierno y servicios públicos: portales oficiales, ayudas, impuestos, exámenes y avisos."
-      other: "Todo lo demás: buscadores, portales, empresas tecnológicas y telecomunicaciones."
+      business: "Empresas y servicios para negocios: webs corporativas, empleo, inmobiliarias, logística, publicidad, fabricantes de hardware."
+      other: "Otros: buscadores, portales, telecomunicaciones, organizaciones sin ánimo de lucro y demás sitios fuera de las categorías anteriores."
   about:
     title: Sobre nosotros
     h1: Sobre RisingSites
@@ -1515,6 +1516,7 @@ es:
     travel: Viajes
     health: Salud
     gov: "Gobierno"
+    business: "Negocios"
     other: "Otros"
   consent:
     text: "Nos gustaría usar Google Analytics para contar visitas y mejorar el sitio. Sus cookies solo se ponen si aceptas; funciona igual en ambos casos."
@@ -1578,3 +1580,33 @@ es:
     more: "Más artículos"
     data_note: "Las fichas de sitios de este artículo muestran los datos más recientes (%{month}). Las visitas son estimaciones."
     latest: "Últimos artículos"
+  auto_article:
+    month_fmt: "%{month} de %{year}"
+    months: ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"]
+    title: "Tráfico web en %{month}: %{leader}, el que más creció"
+    title_plain: "Tráfico web en %{month}"
+    summary: "De los %{sites} sitios que seguimos, %{up} ganaron visitas en %{month} y %{down} las perdieron. Quién creció más, quién es nuevo y qué temas están en alza."
+    intro: "Cada mes RisingSites estima el tráfico de los sitios a partir de rankings públicos. En %{month}, los %{sites} sitios que seguimos sumaron unas %{visits} visitas. Estos son los cambios que vale la pena mirar."
+    h_risers: "Los que más crecen"
+    risers_lead: "Los %{n} sitios cuyas visitas más crecieron respecto al mes pasado (solo por debajo del puesto 1.000: los gigantes apenas se mueven en porcentaje):"
+    riser_line: "Puesto %{rank}, unas %{visits} visitas al mes, **%{g}** frente al mes pasado."
+    h_new: "Nuevos este mes"
+    new_lead: "%{count} sitios entraron en la lista por primera vez. Los mejor situados:"
+    new_line: "Entra directamente en el puesto %{rank}, con unas %{visits} visitas al mes."
+    h_cats: "Por categoría"
+    cats_lead: "Visitas totales por categoría frente al mes pasado:"
+    cat_line: "**%{cat}**: %{g}, liderada por %{leader}"
+    cat_line_plain: "**%{cat}**: %{g}"
+    h_data: "Sobre los datos"
+    data: "Las visitas se estiman a partir del ranking público de Tranco. Sirven para ver tendencias y comparar sitios, no son cifras exactas. Consulta [cómo las estimamos](%{methodology}) o el [informe completo de %{month}](%{report})."
+  confidence:
+    label: "Fiabilidad de la estimación: %{level}"
+    levels: {"high":"alta","medium":"media","low":"baja"}
+    range: "Las visitas reales al mes probablemente estén entre %{low} y %{high}"
+    why: "Por qué"
+    high: "%{domain} ocupa el puesto %{rank} mundial. Entre los 10.000 primeros los rankings públicos coinciden bastante, así que la estimación es la más estable: suele desviarse menos de la mitad."
+    medium: "%{domain} ocupa el puesto %{rank} mundial. En este tramo los puestos cambian de un mes a otro y la estimación puede desviarse alrededor del doble."
+    low: "%{domain} ocupa el puesto %{rank} mundial. Más allá de los 100.000 primeros los sitios están muy juntos y los puestos saltan mucho, así que la estimación es solo orientativa: puede desviarse dos o tres veces."
+    short_history: "Además, solo tenemos %{n} mes(es) de datos de este sitio y la tendencia aún no es estable."
+    how: "Las visitas se calculan a partir del ranking público de Tranco; no son cifras publicadas por el propio sitio. Sirven para ver tendencias y comparar sitios parecidos."
+    more: "Cómo estimamos"

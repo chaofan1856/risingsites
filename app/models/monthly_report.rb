@@ -11,6 +11,8 @@ class MonthlyReport
   CACHE_FOR = DataMonth::STATS_TTL
   # Same rule as Site.visible, for the "s" alias used below.
   LISTED = Site::VISIBLE_SQL.gsub("sites.", "s.").freeze
+  # Movers and newcomers also need a real name and description, like the boards.
+  BOARD = "#{LISTED} AND #{Site::BOARD_READY_SQL.gsub("sites.", "s.")}".freeze
 
   attr_reader :month, :prev_month
 
@@ -33,7 +35,7 @@ class MonthlyReport
         FROM monthly_ranks a
         JOIN monthly_ranks b ON b.site_id = a.site_id AND b.month = (a.month - INTERVAL '1 month')::date
         JOIN sites s ON s.id = a.site_id
-        WHERE #{LISTED} AND a.rank > #{HEAD_RANK} AND b.visits > 0
+        WHERE #{BOARD} AND a.rank > #{HEAD_RANK} AND b.visits > 0
         ORDER BY a.month, growth DESC
       SQL
       list = counts.keys.sort
@@ -70,16 +72,16 @@ class MonthlyReport
     end
   end
 
-  def risers(n = 10) = entries(:risers, n, "#{LISTED} AND a.rank > #{HEAD_RANK} AND b.visits > 0 AND a.visits > b.visits", "a.visits::float / b.visits DESC")
-  def fallers(n = 5) = entries(:fallers, n, "#{LISTED} AND a.rank > #{HEAD_RANK} AND b.visits > 0 AND a.visits < b.visits", "a.visits::float / b.visits ASC")
-  def newcomers(n = 10) = first_issue? ? [] : entries(:newcomers, n, "#{LISTED} AND s.first_seen_on = '#{month.iso8601}'", "a.rank")
+  def risers(n = 10) = entries(:risers, n, "#{BOARD} AND a.rank > #{HEAD_RANK} AND b.visits > 0 AND a.visits > b.visits", "a.visits::float / b.visits DESC")
+  def fallers(n = 5) = entries(:fallers, n, "#{BOARD} AND a.rank > #{HEAD_RANK} AND b.visits > 0 AND a.visits < b.visits", "a.visits::float / b.visits ASC")
+  def newcomers(n = 10) = first_issue? ? [] : entries(:newcomers, n, "#{BOARD} AND s.first_seen_on = '#{month.iso8601}'", "a.rank")
   def top(n = 10) = entries(:top, n, LISTED, "a.rank")
 
   def categories
     rows = cached(:categories) do
       ActiveRecord::Base.connection.select_all(<<~SQL).to_a
         SELECT s.category, count(*) AS count, sum(a.visits) AS now, sum(b.visits) AS before,
-               (array_agg(a.site_id ORDER BY a.visits::float / b.visits DESC) FILTER (WHERE a.visits > b.visits))[1] AS leader_id
+               (array_agg(a.site_id ORDER BY a.visits::float / b.visits DESC) FILTER (WHERE a.visits > b.visits AND #{Site::BOARD_READY_SQL.gsub("sites.", "s.")}))[1] AS leader_id
         #{from_sql} AND #{LISTED} AND b.visits > 0 AND s.category IS NOT NULL
         GROUP BY s.category
       SQL

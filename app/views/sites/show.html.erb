@@ -83,6 +83,21 @@
     </div>
   </section>
 
+  <% if (conf = s.estimate_confidence) %>
+    <details class="confidence conf-<%= conf[:level] %>">
+      <summary>
+        <span class="conf-dots" aria-hidden="true"><% 3.times do |i| %><i class="<%= "on" if i < conf[:dots] %>"></i><% end %></span>
+        <b><%= t("confidence.label", level: t("confidence.levels.#{conf[:level]}")) %></b>
+        <span class="conf-range"><%= t("confidence.range", low: compact_number(conf[:low]), high: compact_number(conf[:high])) %></span>
+        <span class="conf-why"><%= t("confidence.why") %></span>
+      </summary>
+      <div class="conf-body">
+        <p><%= t("confidence.#{s.latest_rank <= 10_000 ? "high" : s.latest_rank <= 100_000 ? "medium" : "low"}", domain: s.domain, rank: number_with_delimiter(s.latest_rank)) %><% if conf[:months] < 3 %> <%= t("confidence.short_history", n: conf[:months]) %><% end %></p>
+        <p><%= t("confidence.how") %> <%= link_to "#{t("confidence.more")} ›", methodology_path %></p>
+      </div>
+    </details>
+  <% end %>
+
   <div class="report-body">
     <div class="report-main">
       <section class="board-card trend-card" id="trend">

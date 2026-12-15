@@ -22,6 +22,7 @@ module Admin
           months: MonthlyRank.distinct.count(:month),
           sites: sites.transform_values(&:to_i),
           categories: Site.visible.group(:category).count,
+          review: Site.needs_review.count,
           new_lookups_7d: Site.where(latest_rank: nil).where("created_at > ?", 7.days.ago).count,
           claims: { verified: claims.count, feedback_open: claims.where.not(feedback: [ nil, "" ]).where(feedback_done_at: nil).count },
           subscribers: { active: Subscriber.active.count, pending: Subscriber.where(confirmed_at: nil, unsubscribed_at: nil).count,

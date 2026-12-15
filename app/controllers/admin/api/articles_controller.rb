@@ -38,6 +38,14 @@ module Admin
         render json: { html: md.to_html, missing_sites: missing }
       end
 
+      # Drafts of this month's data story in every language (MonthlyArticleDraft).
+      def monthly_draft
+        draft = MonthlyArticleDraft.new
+        made = draft.create!
+        return render(json: { error: "只有一个月的数据，还没有可比较的变化" }, status: :unprocessable_content) if made.empty? && !Article.exists?(slug: draft.slug)
+        render json: { slug: draft.slug, created: made }
+      end
+
       private
 
       def article_params = params.require(:article).permit(:locale, :slug, :title, :summary, :body, :cover_url, :published_at)

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Alert, Button, Card, Col, DatePicker, Drawer, Form, Input, Popconfirm, Row, Segmented, Select, Space, Table, Tabs, Tag, Tooltip, Typography } from 'antd';
+import { Alert, App as AntApp, Button, Card, Col, DatePicker, Drawer, Form, Input, Popconfirm, Row, Segmented, Select, Space, Table, Tabs, Tag, Tooltip, Typography } from 'antd';
 import { EyeOutlined, PlusOutlined, TranslationOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import { api } from '../api';
@@ -141,9 +141,24 @@ export default function Articles() {
     setEdit({ locale: next, slug: full.slug, title: full.title, summary: full.summary, body: full.body, cover_url: full.cover_url });
   };
   const remove = async (row) => { if (await act(() => api(`/articles/${row.id}`, { method: 'DELETE' }), '已删除')) reload(); };
+  const [drafting, setDrafting] = useState(false);
+  const { message } = AntApp.useApp();
+  const monthly = async () => {
+    setDrafting(true);
+    const r = await act(() => api('/articles/monthly_draft', { method: 'POST' }), null);
+    setDrafting(false);
+    if (!r) return;
+    message[r.created.length ? 'success' : 'info'](r.created.length ? `已生成 ${r.created.length} 种语言的草稿，看过后再发布` : '本月的数据文章已经生成过了');
+    reload();
+  };
 
   return (
-    <Card title="文章" extra={<Button type="primary" icon={<PlusOutlined />} onClick={() => open(null)}>写文章</Button>}>
+    <Card title="文章" extra={(
+      <Space>
+        <Tooltip title="用本月数据写一篇“涨得最快的网站”文章，6 种语言各一份草稿。每月数据更新后也会自动生成"><Button loading={drafting} onClick={monthly}>生成本月数据文章</Button></Tooltip>
+        <Button type="primary" icon={<PlusOutlined />} onClick={() => open(null)}>写文章</Button>
+      </Space>
+    )}>
       <Space style={{ marginBottom: 16 }} wrap>
         <Segmented value={locale} onChange={setLocale} options={[{ value: '', label: '全部语言' }, ...LOCALES.map((l) => ({ value: l, label: LOCALE_NAMES[l] }))]} />
       </Space>

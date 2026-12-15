@@ -29,7 +29,7 @@ class HomepageCrawl
   ADULT_WORDS = /porn|xxx|hentai|bold ?web ?series|\bjav\b|\Ajav\d|\b\d+av\b|onlyfans|\bleaked\b|\bleaks?\b.*\bvideos\b|成人|av女優|アダルト|야동|성인|\bescorts?\b(?!\s+(carriers?|ships?|vessels?|destroyers?|missions?|duty|fighters?))|blocked due to legislation|\bnsfw\b|sex ?(cams?|videos?|chat)|色情|порно/
   # Descriptions are longer and wordier, so only unmistakable terms count there ("leaked"
   # alone would catch news sites). "Jav…" is often a cut-off "JavaScript".
-  ADULT_DESCRIPTION_WORDS = /porn|hentai|\bxxx\s+(videos?|movies?|tube|porn|sex)|\bfree\s+xxx\b|sex\s?(videos?|stories|story|cams?|chat|tube)|\badult\s+(videos?|games?|films?|movies?|content|sites?|humor)|\berotica?\b|\bnsfw\b|\bescorts?\b(?!\s+(carriers?|ships?|vessels?|destroyers?|missions?|duty|fighters?))|\bbokep\b|\bjav\b(?![.…a-z])|camrips?|\bmms\b.*\b(desi|leaked)|desi\s+(sex|mms)|色情|成人(影片|视频|視頻|网站|網站)|порно|хентай|секс|야동|アダルト|エロ/i
+  ADULT_DESCRIPTION_WORDS = /porn|hentai|\bxxx\s+(videos?|movies?|tube|porn|sex)|\bfree\s+xxx\b|sex\s?(videos?|stories|story|cams?|chat|tube)|\badult\s+(videos?|games?|films?|movies?|content|sites?|humor)|\berotica?\b|\bnsfw\b|\bescorts?\b(?!\s+(carriers?|ships?|vessels?|destroyers?|missions?|duty|fighters?))|\bbokep\b|\bjav\b(?![.…a-z])|camrips?|\bmms\b.*\b(desi|leaked)|desi\s+(sex|mms)|色情|成人(影片|视频|視頻|网站|網站|内容|內容)|日本AV|国产AV|國產AV|порно|хентай|секс|야동|アダルト|エロ/i
 
   def self.adult_text?(name, domain, description)
     "#{name} #{domain}".downcase.match?(ADULT_WORDS) || "#{name} #{description}".match?(ADULT_DESCRIPTION_WORDS)
@@ -150,7 +150,7 @@ class HomepageCrawl
 
   def clean(s)
     return if s.nil?
-    v = Nokogiri::HTML5.fragment(s.gsub(/<[^>]+>/, " ")).text.gsub(/\s+/, " ").strip # decodes every entity (&eacute; …)
+    v = Nokogiri::HTML5.fragment(s.gsub(/<[^>]+>/, " ")).text.gsub(/[[:space:]\u200b\ufeff]+/, " ").strip # decodes every entity (&eacute; …); &nbsp; counts as a space
     v.presence
   end
 

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_110000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -124,6 +124,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_110000) do
     t.datetime "claimed_at"
     t.boolean "hidden", default: false, null: false
     t.datetime "reviewed_at"
+    t.boolean "board_approved", default: false, null: false
     t.index ["category"], name: "index_sites_on_category"
     t.index ["country"], name: "index_sites_on_country"
     t.index ["description"], name: "index_sites_on_description_trgm", opclass: :gin_trgm_ops, using: :gin
