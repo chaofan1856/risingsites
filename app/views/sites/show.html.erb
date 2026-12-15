@@ -30,7 +30,7 @@
         <span class="status-tag st-<%= status %>"><%= t("site2.status.#{status}") %></span>
         <% if s.claimed_at %><span class="chip owner-chip" title="<%= t("claim.owner_chip_title") %>"><%= icon(:check_circle) %> <%= t("claim.owner_chip") %></span><% end %>
         <%= flag_tag(s, full: true) %>
-        <%= link_to category_label(s.category), category_path(id: s.category), class: "chip" %>
+        <%= link_to site_topic(s), category_path(id: s.category, sub: s.subcategory), class: "chip" %>
         <span class="chip">.<%= s.tld %></span>
         <span class="chip"><%= t("site.age") %> <%= age_label(s.age_months) %></span>
         <%= link_to new_claim_path(id: s.domain), class: "chip claim-chip", rel: "nofollow" do %><%= icon(:pen) %> <%= t("claim.link") %><% end %>
@@ -54,7 +54,7 @@
   </section>
 
   <nav class="section-nav" aria-label="<%= t("site2.on_this_page") %>">
-    <% [[:trend, "#trend"], [:boards, "#boards"], [:domain, "#domain"], [:similar, "#similar"], [:history, "#history"], [:faq, "#faq"]].each do |key, href| %>
+    <% [[:trend, "#trend"], [:boards, "#boards"], [:domain, "#domain"], [:similar, "#similar"], [:history, "#history"], [:faq, "#faq"]].reject { |k, _| k == :similar && @similar.empty? }.each do |key, href| %>
       <a href="<%= href %>"><%= t("site2.nav.#{key}") %></a>
     <% end %>
   </nav>
@@ -156,8 +156,9 @@
         <%= render "shared/csv_link", url: site_history_path(id: s.domain) %>
       </section>
 
+      <% if @similar.any? %>
       <section class="board-card" id="similar">
-        <header class="board-head"><h2><%= t("site.similar") %></h2><%= link_to "#{t("site.compare_similar")} ›", compare_path(d: ([s] + @similar.first(4)).map(&:domain).join(",")), class: "more" %></header>
+        <header class="board-head"><h2><%= t("site.similar") %></h2><%= link_to "#{t("similar.all")} ›", similar_site_path(id: s.domain), class: "more" %></header>
         <div class="similar-grid">
           <% @similar.each do |n| %>
             <%= link_to site_path(id: n.domain), class: "similar-card" do %>
@@ -167,7 +168,9 @@
             <% end %>
           <% end %>
         </div>
+        <%= link_to "#{t("site.compare_similar")} ›", compare_path(d: ([s] + @similar.first(4)).map(&:domain).join(",")), class: "card-more" %>
       </section>
+      <% end %>
 
       <section class="board-card" id="faq">
         <header class="board-head"><h2><%= t("site.faq_title") %></h2></header>

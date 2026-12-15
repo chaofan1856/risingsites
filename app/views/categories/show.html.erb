@@ -13,6 +13,12 @@
     <div class="cat-hero-text">
       <h1><%= t("cat2.show_h1", name: name) %></h1>
       <p class="lead"><%= t("cat2.desc.#{@key}") %></p>
+      <% if @subs.any? %>
+        <nav class="sub-chips" aria-label="<%= t("subcat.label") %>">
+          <%= link_to t("subcat.all"), category_path(id: @key, anchor: "all-sites"), class: ["chip", ("on" if @sub.nil?)] %>
+          <% @subs.each do |k, n| %><%= link_to category_path(id: @key, sub: k, anchor: "all-sites"), class: ["chip", ("on" if @sub == k)] do %><%= subcategory_label(@key, k) %> <small><%= number_with_delimiter(n) %></small><% end %><% end %>
+        </nav>
+      <% end %>
     </div>
     <div class="site-actions">
       <%= link_to "#{t("cat2.compare_top")} ›", compare_path(d: @lists[:top].first(4).map(&:domain).join(",")), class: "btn" %>
@@ -74,9 +80,9 @@
 
       <section class="board-card" id="all-sites">
         <header class="board-head">
-          <h2><%= t("cat2.all_title", name: name, n: number_with_delimiter(@total)) %></h2>
+          <h2><%= t("cat2.all_title", name: (@sub ? "#{name} · #{subcategory_label(@key, @sub)}" : name), n: number_with_delimiter(@total)) %></h2>
           <div class="seg sort-seg">
-            <% CategoriesController::SORTS.each do |so| %><%= link_to t("cat2.sort_site_#{so}"), category_path(id: @key, sort: (so unless so == "visits"), anchor: "all-sites"), class: ("on" if @sort == so) %><% end %>
+            <% CategoriesController::SORTS.each do |so| %><%= link_to t("cat2.sort_site_#{so}"), category_path(id: @key, sub: @sub, sort: (so unless so == "visits"), anchor: "all-sites"), class: ("on" if @sort == so) %><% end %>
           </div>
         </header>
         <div class="table-wrap">
@@ -97,7 +103,7 @@
           </table>
         </div>
         <% if @pages > 1 %>
-          <% here = { id: @key, sort: (@sort unless @sort == "visits"), anchor: "all-sites" } %>
+          <% here = { id: @key, sub: @sub, sort: (@sort unless @sort == "visits"), anchor: "all-sites" } %>
           <nav class="pager">
             <%= link_to "‹ #{t("boards.prev")}", category_path(**here, page: (@page - 1 if @page > 2)), class: ("disabled" if @page <= 1) %>
             <% pages = ([1, @pages] + ((@page - 2)..(@page + 2)).to_a).select { |p| p.between?(1, @pages) }.uniq.sort %>

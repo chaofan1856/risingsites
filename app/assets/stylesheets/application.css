@@ -1832,3 +1832,33 @@ main:focus { outline: none; }
 }
 .seg-lock { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--ink-3); padding: 4px 10px; border-radius: 6px; }
 .seg-lock:hover { color: var(--brand); }
+
+/* Similar sites page, and the finer-topic chips on category pages. */
+.similar-page { max-width: 960px; margin: 0 auto; display: grid; gap: 16px; }
+.similar-hero { display: flex; align-items: center; gap: 18px; padding: 22px 24px; flex-wrap: wrap; }
+.similar-hero-text { flex: 1; min-width: 240px; }
+.similar-hero h1 { font-size: 26px; margin: 0 0 4px; }
+.similar-hero .muted { margin: 0 0 8px; }
+.similar-how { display: flex; gap: 8px; align-items: flex-start; margin: 0; color: var(--ink-3); font-size: 13.5px; }
+.similar-list { list-style: none; margin: 0; padding: 0; }
+.similar-list li { display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-top: 1px solid var(--line-2); }
+.similar-list li:first-child { border-top: 0; }
+.sl-num { width: 24px; flex: none; text-align: center; font-weight: 700; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.sl-main { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; color: var(--ink); }
+.sl-main:hover { color: var(--ink); }
+.sl-main:hover b { color: var(--brand); }
+.sl-name { display: grid; min-width: 0; }
+.sl-name small { color: var(--ink-3); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sl-topic { font-size: 12px; color: var(--ink-3); }
+.sl-spark .spark { display: block; }
+.sl-num-col { display: grid; justify-items: end; flex: none; min-width: 72px; font-variant-numeric: tabular-nums; }
+.sl-vs { flex: none; }
+.sub-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.sub-chips .chip small { color: var(--ink-3); margin-left: 2px; }
+.sub-chips .chip.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.sub-chips .chip.on small { color: rgba(255,255,255,.8); }
+@media (max-width: 640px) {
+  .similar-hero { padding: 18px 16px; }
+  .similar-list li { padding: 12px 14px; gap: 10px; flex-wrap: wrap; }
+  .sl-vs { display: none; }
+}

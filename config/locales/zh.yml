@@ -384,8 +384,13 @@ zh:
       travel: 出行相关：行程规划、机票酒店、攻略、地图等。
       health: 健康和运动：健身计划、饮食、睡眠、心理健康等。
       gov: "政府机关和公共服务：政务、社保、税务、考试和公告等。"
-      business: "公司和商业服务：企业官网、招聘、房产、物流、广告营销、硬件厂商等。"
+      business: "公司和商业服务：企业官网、SaaS、广告营销、物流、制造业、法律财会等。"
       other: "其他：搜索引擎、门户、电信、公益组织等不属于以上分类的网站。"
+      books: "读书相关：电子书、网络小说、有声书、书店和出版社、书评等。"
+      food: "吃喝相关：菜谱、外卖、餐厅点评、咖啡和酒水等。"
+      auto: "汽车相关：车企官网、二手车、配件维修、电动车、摩托车等。"
+      jobs: "找工作和招人：招聘网站、兼职和自由职业、人事工具等。"
+      realestate: "买房租房：房源网站、租房平台、房产中介等。"
   about:
     title: 关于我们
     h1: 关于飞网
@@ -1537,6 +1542,11 @@ zh:
     gov: "政府"
     business: "商业"
     other: "其他"
+    books: "阅读"
+    food: "美食"
+    auto: "汽车"
+    jobs: "招聘"
+    realestate: "房产"
   consent:
     text: "我们想用 Google Analytics 统计访问量，用来改进网站。你同意后才会设置统计 Cookie，不同意也能正常使用。"
     accept: "同意"
@@ -1721,3 +1731,38 @@ zh:
     mail_body: "点下面的按钮设置新的飞网密码。链接 %{minutes} 分钟内有效，只能用一次。"
     mail_button: "设置新密码"
     mail_ignore: "如果不是你本人操作，忽略这封邮件就好，你的密码不会改变。"
+  subcat:
+    label: "细分"
+    all: "全部"
+    ai: {"chat":"聊天助手","image":"图片视频","writing":"写作","code":"编程"}
+    dev: {"hosting":"主机与云","code":"代码与开发工具","security":"网络安全","network":"网络宽带","software":"软件下载","builder":"建站工具"}
+    design: {"photo":"摄影图库","fonts":"字体图标","templates":"模板素材","wallpaper":"壁纸","tools":"设计工具"}
+    productivity: {"email":"邮箱","docs":"文档 PDF","translate":"翻译","storage":"网盘传输","privacy":"VPN 与密码","planning":"笔记任务"}
+    finance: {"banking":"银行","crypto":"加密货币","investing":"投资理财","insurance":"保险","payments":"支付","loans":"贷款信用","accounting":"税务记账","fundraising":"众筹捐款"}
+    ecommerce: {"marketplace":"综合商城","fashion":"服饰美妆","electronics":"数码家电","home":"家居园艺","grocery":"生鲜超市","deals":"优惠比价"}
+    education: {"homework":"作业题库","courses":"在线课程","language":"语言词典","university":"高校","reference":"百科研究"}
+    books: {"ebooks":"电子书","novels":"网络小说","bookstore":"书店出版","reviews":"书评"}
+    media: {"news":"新闻","video":"视频影视","music":"音乐电台","sports":"体育","anime":"动漫","weather":"天气","tech":"科技媒体"}
+    social: {"forum":"论坛问答","network":"社交网络","dating":"交友","chat":"聊天通讯"}
+    games: {"browser":"网页小游戏","pc":"主机与 PC","mobile":"手游","guides":"攻略模组","esports":"电竞","pachinko":"弹珠机"}
+    travel: {"hotels":"酒店住宿","flights":"机票航空","transit":"公交铁路","maps":"地图导航","tourism":"旅游景点"}
+    food: {"recipes":"菜谱","delivery":"外卖","restaurants":"餐厅点评","drinks":"咖啡酒水"}
+    auto: {"makers":"汽车品牌","marketplace":"二手车","parts":"配件维修","ev":"电动车","moto":"摩托车"}
+    health: {"medical":"医疗问诊","pharmacy":"药房","fitness":"健身饮食","mental":"心理健康"}
+    jobs: {"listings":"招聘求职","freelance":"兼职自由职业","hr":"人事工具"}
+    realestate: {"buy":"买房","rent":"租房","agents":"中介平台"}
+    gov: {"services":"政务服务","law":"法律治安","tax":"税务社保","foreign":"外交签证"}
+    business: {"saas":"企业软件","marketing":"广告营销","logistics":"物流快递","industry":"制造工业","legal":"法律财会"}
+  similar:
+    title: "和 %{domain} 相似的网站"
+    h1: "和 %{domain} 相似的网站"
+    meta: "%{n} 个和 %{domain} 相似的网站和替代品，附每月访问量和增长。"
+    crumb: "相似网站"
+    visits: "每月约 %{n} 次访问"
+    back: "网站详情"
+    how: "按网站介绍里的关键词、细分类别、访问量、语言和国家综合排序，越靠前越像。"
+    none_title: "暂时没找到相似网站"
+    none_body: "这个网站的介绍太少，我们还没法判断它和哪些网站相似。"
+    browse: "浏览%{name}类网站"
+    vs: "对比"
+    all: "查看全部相似网站"

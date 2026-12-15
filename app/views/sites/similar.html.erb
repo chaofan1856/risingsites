@@ -1,0 +1,50 @@
+<% s = @site %>
+<% content_for :title, t("similar.title", domain: s.domain) %>
+<% content_for :description, t("similar.meta", domain: s.domain, n: @similar.size) %>
+<% if @similar.size < 3 %><% content_for :head do %><meta name="robots" content="noindex, follow"><% end %><% end %>
+<%= breadcrumb_ld([[t("site.home"), root_url], [category_label(s.category), category_url(id: s.category)], [s.domain, site_url(id: s.domain)], [t("similar.crumb"), similar_site_url(id: s.domain)]]) %>
+<%= site_list_ld(t("similar.title", domain: s.domain), @similar) %>
+<div class="page similar-page">
+  <nav class="crumbs"><%= link_to t("site.home"), root_path %><span>/</span><%= link_to category_label(s.category), category_path(id: s.category) %><span>/</span><%= link_to s.domain, site_path(id: s.domain) %><span>/</span><b><%= t("similar.crumb") %></b></nav>
+
+  <header class="card similar-hero">
+    <%= site_avatar(s, size: 56) %>
+    <div class="similar-hero-text">
+      <h1><%= t("similar.h1", domain: s.domain) %></h1>
+      <p class="muted"><%= site_blurb(s) %></p>
+      <p class="chips">
+        <%= link_to site_topic(s), category_path(id: s.category, sub: s.subcategory), class: "chip" %>
+        <span class="chip"><%= t("similar.visits", n: compact_number(s.latest_visits)) %></span>
+        <%= link_to "#{t("similar.back")} ›", site_path(id: s.domain), class: "chip" %>
+      </p>
+    </div>
+    <% if @similar.any? %>
+      <%= link_to "#{t("site.compare_similar")} ›", compare_path(d: ([s] + @similar.first(4)).map(&:domain).join(",")), class: "btn" %>
+    <% end %>
+  </header>
+
+  <p class="note similar-how"><%= icon(:bulb) %> <%= t("similar.how") %></p>
+
+  <% if @similar.empty? %>
+    <section class="card login-note">
+      <h2><%= t("similar.none_title") %></h2>
+      <p><%= t("similar.none_body") %></p>
+      <%= link_to "#{t("similar.browse", name: category_label(s.category))} ›", category_path(id: s.category), class: "btn ghost" %>
+    </section>
+  <% else %>
+    <ol class="similar-list card">
+      <% @similar.each_with_index do |n, i| %>
+        <li>
+          <span class="sl-num"><%= i + 1 %></span>
+          <%= link_to site_path(id: n.domain), class: "sl-main" do %>
+            <%= site_avatar(n, size: 40) %>
+            <span class="sl-name"><b><%= n.domain %> <%= flag_tag(n) %></b><small><%= site_blurb(n) %></small><span class="sl-topic"><%= site_topic(n) %></span></span>
+          <% end %>
+          <span class="sl-spark hide-sm"><%= sparkline(n.monthly_ranks.last(6).map(&:visits), width: 120, height: 32) %></span>
+          <span class="sl-num-col"><b><%= compact_number(n.latest_visits) %></b><%= growth_badge(n.growth_3m) %></span>
+          <%= link_to t("similar.vs"), compare_path(d: [s.domain, n.domain].join(",")), class: "btn ghost sm sl-vs", rel: "nofollow" %>
+        </li>
+      <% end %>
+    </ol>
+  <% end %>
+</div>

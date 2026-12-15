@@ -384,8 +384,13 @@ ja:
       travel: 旅行と移動 — 旅の計画、航空券とホテル、ガイド、地図。
       health: 健康とフィットネス — 運動、食事、睡眠、メンタルヘルス。
       gov: "官公庁と公共サービス：行政手続き、年金・保険、税金、試験、お知らせなど。"
-      business: "企業とビジネスサービス — 企業サイト、求人、不動産、物流、広告、ハードウェアメーカーなど。"
+      business: "企業とビジネスサービス：企業サイト、SaaS、広告・マーケティング、物流、製造、法務・会計など。"
       other: "その他 — 検索エンジン、ポータル、通信、非営利団体など、上のどれにも入らないサイト。"
+      books: "読書に関するサイト：電子書籍、Web 小説、オーディオブック、書店・出版社、書評など。"
+      food: "食に関するサイト：レシピ、フードデリバリー、レストラン情報、コーヒーやお酒など。"
+      auto: "車に関するサイト：自動車メーカー、中古車、部品・整備、電気自動車、バイクなど。"
+      jobs: "仕事探しと採用：求人サイト、副業・フリーランス、人事ツールなど。"
+      realestate: "住まい探し：物件サイト、賃貸、不動産会社など。"
   about:
     title: 私たちについて
     h1: RisingSitesについて
@@ -1537,6 +1542,11 @@ ja:
     gov: "行政・公共"
     business: "ビジネス"
     other: "その他"
+    books: "本・読書"
+    food: "グルメ"
+    auto: "自動車"
+    jobs: "求人"
+    realestate: "不動産"
   consent:
     text: "サイト改善のため、Google Analytics でアクセスを集計したいと考えています。集計用 Cookie は同意した場合だけ設定され、同意しなくても普通に使えます。"
     accept: "同意する"
@@ -1709,3 +1719,38 @@ ja:
     mail_body: "下のボタンから新しいパスワードを設定してください。リンクは %{minutes} 分間、一度だけ有効です。"
     mail_button: "パスワードを設定する"
     mail_ignore: "心当たりがない場合は、このメールを無視してください。パスワードは変わりません。"
+  subcat:
+    label: "トピック"
+    all: "すべて"
+    ai: {"chat":"チャット AI","image":"画像・動画","writing":"文章作成","code":"コーディング"}
+    dev: {"hosting":"サーバー・クラウド","code":"コード・開発ツール","security":"セキュリティ","network":"回線・通信","software":"ソフトウェア","builder":"サイト作成"}
+    design: {"photo":"写真・素材","fonts":"フォント・アイコン","templates":"テンプレート","wallpaper":"壁紙","tools":"デザインツール"}
+    productivity: {"email":"メール","docs":"文書・PDF","translate":"翻訳","storage":"ストレージ・共有","privacy":"VPN・パスワード","planning":"メモ・タスク"}
+    finance: {"banking":"銀行","crypto":"暗号資産","investing":"投資","insurance":"保険","payments":"決済","loans":"ローン","accounting":"税務・会計","fundraising":"クラウドファンディング"}
+    ecommerce: {"marketplace":"総合通販","fashion":"ファッション・コスメ","electronics":"家電・デジタル","home":"インテリア・園芸","grocery":"食料品","deals":"クーポン・比較"}
+    education: {"homework":"宿題・試験","courses":"オンライン講座","language":"語学・辞書","university":"大学","reference":"百科・研究"}
+    books: {"ebooks":"電子書籍","novels":"小説","bookstore":"書店・出版","reviews":"書評"}
+    media: {"news":"ニュース","video":"動画・映画","music":"音楽・ラジオ","sports":"スポーツ","anime":"アニメ・マンガ","weather":"天気","tech":"テクノロジー"}
+    social: {"forum":"掲示板・Q&A","network":"SNS","dating":"出会い","chat":"チャット"}
+    games: {"browser":"ブラウザゲーム","pc":"PC・家庭用","mobile":"スマホゲーム","guides":"攻略・MOD","esports":"eスポーツ","pachinko":"パチンコ・スロット"}
+    travel: {"hotels":"ホテル・宿","flights":"航空券","transit":"電車・バス","maps":"地図","tourism":"観光"}
+    food: {"recipes":"レシピ","delivery":"デリバリー","restaurants":"レストラン","drinks":"コーヒー・お酒"}
+    auto: {"makers":"メーカー","marketplace":"中古車","parts":"部品・整備","ev":"電気自動車","moto":"バイク"}
+    health: {"medical":"医療","pharmacy":"薬局","fitness":"フィットネス","mental":"メンタルヘルス"}
+    jobs: {"listings":"求人サイト","freelance":"副業・フリーランス","hr":"人事ツール"}
+    realestate: {"buy":"売買","rent":"賃貸","agents":"不動産会社"}
+    gov: {"services":"行政サービス","law":"法律・警察","tax":"税・年金","foreign":"外交・ビザ"}
+    business: {"saas":"業務ソフト","marketing":"広告・マーケティング","logistics":"物流","industry":"製造・工業","legal":"法務"}
+  similar:
+    title: "%{domain} に似たサイト"
+    h1: "%{domain} に似たサイト"
+    meta: "%{domain} に似たサイト・代替サービス %{n} 件。月間訪問数と伸び率つき。"
+    crumb: "類似サイト"
+    visits: "月間約 %{n} 訪問"
+    back: "サイト詳細"
+    how: "サイト紹介文のキーワード、トピック、訪問数、言語、国を合わせて並べています。上ほど似ています。"
+    none_title: "似たサイトはまだ見つかりません"
+    none_body: "このサイトの紹介文が少なく、似たサイトを判断できません。"
+    browse: "%{name}のサイトを見る"
+    vs: "比較"
+    all: "類似サイトをすべて見る"

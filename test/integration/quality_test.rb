@@ -10,7 +10,7 @@ class QualityTest < ActionDispatch::IntegrationTest
   test "classifier: business sites, other languages and domain words" do
     c = ->(domain, text) { SiteClassifier.category(domain, text) }
     assert_equal "business", c.("acme.com", "Semiconductor company and electronics manufacturer")
-    assert_equal "business", c.("jobs.example", "Find jobs and careers near you")
+    assert_equal "jobs", c.("jobs.example", "Find jobs and careers near you")
     assert_equal "media", c.("gazete.example", "Haberler, son dakika haberleri")
     assert_equal "ecommerce", c.("laden.example", "Mode günstig kaufen, versandkostenfrei")
     assert_equal "media", c.("meteo.example", "Previsioni del tempo per le città")

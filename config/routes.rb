@@ -60,6 +60,7 @@ Rails.application.routes.draw do
     get "top" => "boards#top", as: :top
     get "monetized" => "boards#monetized", as: :monetized
     get "sites/:id/history.csv" => "sites#history", as: :site_history, constraints: { id: %r{[^/]+} }, format: false, defaults: { format: "csv" }
+    get "sites/:id/similar" => "sites#similar", as: :similar_site, constraints: { id: %r{[^/]+} }
     get "sites/:id" => "sites#show", as: :site, constraints: { id: %r{[^/]+} }
     post "sites/:id/recheck" => "sites#recheck", as: :recheck_site, constraints: { id: %r{[^/]+} }
     get "sites/:id/claim" => "claims#new", as: :new_claim, constraints: { id: %r{[^/]+} }

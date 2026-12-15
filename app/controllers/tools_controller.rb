@@ -19,7 +19,7 @@ class ToolsController < ApplicationController
     @positions = @sites.to_h { |s| [s.id, s.board_positions] }
     @suggestions = Site.visible.order(:latest_rank).limit(200).pluck(:domain)
     @presets = presets if @sites.size < 2
-    @quick_add = @full || @sites.empty? ? [] : @sites.first.similar(12).where.not(domain: domains).limit(6).pluck(:domain)
+    @quick_add = @full || @sites.empty? ? [] : @sites.first.similar(12).map(&:domain).without(*domains).first(6)
   end
 
   MAX_FOLLOW = 100

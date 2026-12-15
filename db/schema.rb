@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_170000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_190000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -125,6 +125,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_170000) do
     t.datetime "reviewed_at"
     t.boolean "board_approved", default: false, null: false
     t.float "growth_12m"
+    t.virtual "search_vector", type: :tsvector, as: "to_tsvector('simple'::regconfig, (((COALESCE(name, ''::character varying))::text || ' '::text) || COALESCE(description, ''::text)))", stored: true
+    t.string "subcategory", limit: 24
+    t.index ["category", "subcategory"], name: "index_sites_on_category_and_subcategory"
     t.index ["category"], name: "index_sites_on_category"
     t.index ["country"], name: "index_sites_on_country"
     t.index ["description"], name: "index_sites_on_description_trgm", opclass: :gin_trgm_ops, using: :gin
@@ -135,6 +138,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_170000) do
     t.index ["latest_rank"], name: "index_sites_on_latest_rank"
     t.index ["listed"], name: "index_sites_on_listed"
     t.index ["name"], name: "index_sites_on_name_trgm", opclass: :gin_trgm_ops, using: :gin
+    t.index ["search_vector"], name: "index_sites_on_search_vector", using: :gin
   end
 
   create_table "social_posts", force: :cascade do |t|

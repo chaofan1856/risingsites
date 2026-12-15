@@ -384,8 +384,13 @@ ko:
       travel: 여행 — 여행 계획, 항공권과 호텔, 가이드, 지도.
       health: 건강과 운동 — 운동, 식단, 수면, 마음 건강.
       gov: "정부 기관과 공공 서비스: 민원, 복지, 세금, 시험, 공고 등."
-      business: "기업과 비즈니스 서비스 — 기업 사이트, 채용, 부동산, 물류, 광고, 하드웨어 제조사 등."
+      business: "기업과 비즈니스 서비스: 기업 사이트, SaaS, 광고·마케팅, 물류, 제조, 법률·회계 등."
       other: "기타 — 검색 엔진, 포털, 통신사, 비영리 단체 등 위 분류에 속하지 않는 사이트."
+      books: "독서 관련: 전자책, 웹소설, 오디오북, 서점과 출판사, 서평 등."
+      food: "먹고 마시는 것: 레시피, 배달, 맛집 정보, 커피와 와인 등."
+      auto: "자동차: 제조사, 중고차, 부품과 정비, 전기차, 오토바이 등."
+      jobs: "일자리: 채용 사이트, 프리랜서와 부업, 인사 도구 등."
+      realestate: "집 구하기: 매물 사이트, 임대, 중개업체 등."
   about:
     title: 소개
     h1: RisingSites 소개
@@ -1537,6 +1542,11 @@ ko:
     gov: "정부·공공"
     business: "비즈니스"
     other: "기타"
+    books: "도서"
+    food: "음식"
+    auto: "자동차"
+    jobs: "채용"
+    realestate: "부동산"
   consent:
     text: "사이트를 개선하기 위해 Google Analytics로 방문 수를 세고 싶습니다. 통계 쿠키는 동의할 때만 설정되며, 동의하지 않아도 그대로 쓸 수 있습니다."
     accept: "동의"
@@ -1709,3 +1719,38 @@ ko:
     mail_body: "아래 버튼을 눌러 새 RisingSites 비밀번호를 설정하세요. 링크는 %{minutes}분 동안 한 번만 쓸 수 있어요."
     mail_button: "새 비밀번호 설정"
     mail_ignore: "직접 요청하지 않았다면 이 메일은 무시하셔도 돼요. 비밀번호는 바뀌지 않아요."
+  subcat:
+    label: "세부 분류"
+    all: "전체"
+    ai: {"chat":"챗봇","image":"이미지·영상","writing":"글쓰기","code":"코딩"}
+    dev: {"hosting":"호스팅·클라우드","code":"코드·개발 도구","security":"보안","network":"인터넷·통신","software":"소프트웨어","builder":"사이트 빌더"}
+    design: {"photo":"사진·스톡","fonts":"폰트·아이콘","templates":"템플릿","wallpaper":"배경화면","tools":"디자인 도구"}
+    productivity: {"email":"이메일","docs":"문서·PDF","translate":"번역","storage":"저장·공유","privacy":"VPN·비밀번호","planning":"메모·할 일"}
+    finance: {"banking":"은행","crypto":"암호화폐","investing":"투자","insurance":"보험","payments":"결제","loans":"대출","accounting":"세무·회계","fundraising":"펀딩·기부"}
+    ecommerce: {"marketplace":"종합몰","fashion":"패션·뷰티","electronics":"전자제품","home":"가구·원예","grocery":"식료품","deals":"할인·비교"}
+    education: {"homework":"숙제·시험","courses":"온라인 강의","language":"언어·사전","university":"대학","reference":"백과·연구"}
+    books: {"ebooks":"전자책","novels":"소설","bookstore":"서점·출판","reviews":"서평"}
+    media: {"news":"뉴스","video":"동영상·영화","music":"음악·라디오","sports":"스포츠","anime":"애니·만화","weather":"날씨","tech":"IT·기술"}
+    social: {"forum":"커뮤니티·Q&A","network":"소셜 네트워크","dating":"데이팅","chat":"메신저"}
+    games: {"browser":"웹 게임","pc":"PC·콘솔","mobile":"모바일 게임","guides":"공략·모드","esports":"e스포츠","pachinko":"파친코"}
+    travel: {"hotels":"호텔·숙소","flights":"항공권","transit":"대중교통","maps":"지도","tourism":"관광"}
+    food: {"recipes":"레시피","delivery":"배달","restaurants":"맛집","drinks":"커피·음료"}
+    auto: {"makers":"제조사","marketplace":"중고차","parts":"부품·정비","ev":"전기차","moto":"오토바이"}
+    health: {"medical":"의료","pharmacy":"약국","fitness":"피트니스","mental":"마음 건강"}
+    jobs: {"listings":"채용 공고","freelance":"프리랜서·부업","hr":"인사 도구"}
+    realestate: {"buy":"매매","rent":"임대","agents":"중개"}
+    gov: {"services":"민원 서비스","law":"법·치안","tax":"세금·연금","foreign":"외교·비자"}
+    business: {"saas":"업무 소프트웨어","marketing":"광고·마케팅","logistics":"물류","industry":"제조·산업","legal":"법률"}
+  similar:
+    title: "%{domain}와 비슷한 사이트"
+    h1: "%{domain}와 비슷한 사이트"
+    meta: "%{domain}와 비슷한 사이트·대안 %{n}곳, 월 방문수와 성장률 포함."
+    crumb: "비슷한 사이트"
+    visits: "월 약 %{n} 방문"
+    back: "사이트 정보"
+    how: "사이트 소개의 키워드, 세부 분류, 방문수, 언어, 국가를 종합해 정렬했어요. 위에 있을수록 비슷해요."
+    none_title: "아직 비슷한 사이트가 없어요"
+    none_body: "사이트 소개가 너무 짧아 비슷한 사이트를 찾지 못했어요."
+    browse: "%{name} 사이트 보기"
+    vs: "비교"
+    all: "비슷한 사이트 모두 보기"

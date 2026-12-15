@@ -1,5 +1,5 @@
 class Site < ApplicationRecord
-  CATEGORIES = %w[ai dev design productivity finance ecommerce education media social games travel health gov business other].freeze
+  CATEGORIES = %w[ai dev design productivity finance ecommerce education books media social games travel food auto health jobs realestate gov business other].freeze
 
   has_many :monthly_ranks, -> { order(:month) }, dependent: :delete_all
   has_many :site_claims, dependent: :delete_all
@@ -52,6 +52,13 @@ class Site < ApplicationRecord
   # Stores a HomepageCrawl::Result. Names, descriptions, countries and categories are only
   # filled in when empty, so hand-checked details are never overwritten.
   # keep_listed: hand-checked sites stay listed even when their homepage turns bots away.
+  # Keep the finer topic in step when a category or description is edited by hand.
+  before_save :refresh_subcategory, if: -> { will_save_change_to_category? || will_save_change_to_description? || will_save_change_to_name? }
+
+  def refresh_subcategory
+    self.subcategory = SiteClassifier.subcategory(category, [name, description].compact.join(" "))
+  end
+
   def apply_crawl!(r, keep_listed: false)
     attrs = { crawled_at: Time.current, payment_providers: r.providers || [] }
     # An owner's own profile (claimed_at) and hand-checked sites keep what they say.
@@ -65,6 +72,7 @@ class Site < ApplicationRecord
     attrs[:description] = r.description if description.blank? && r.description.present?
     attrs[:country] = r.country if country.blank? && r.country.present?
     attrs[:category] = r.category if category.in?([nil, "other"]) && r.category.present? && !claimed_at && !reviewed_at
+    attrs[:subcategory] = SiteClassifier.subcategory(attrs[:category] || category, [attrs[:name] || name, attrs[:description] || description].compact.join(" "))
     update_columns(attrs)
   end
 
@@ -112,9 +120,7 @@ class Site < ApplicationRecord
     rows.size < 4 ? rows.last.visits : rows.last.visits - rows[-4].visits
   end
 
-  def similar(limit = 6)
-    Site.visible.where(category: category).where.not(id: id).order(:latest_rank).limit(limit)
-  end
+  def similar(limit = 6) = SimilarSites.new(self).call(limit)
 
   # Percentage change in estimated visits over the last n months.
   def change_over(months)

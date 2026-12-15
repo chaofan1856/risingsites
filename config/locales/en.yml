@@ -384,8 +384,13 @@ en:
       travel: Getting around — trip planning, flights and hotels, guides, maps.
       health: Health and fitness — workouts, diet, sleep, mental health.
       gov: "Government and public services: official portals, benefits, taxes, exams and notices."
-      business: "Companies and business services — corporate sites, jobs, real estate, logistics, advertising, hardware makers."
+      business: "Companies and business services: corporate sites, SaaS, advertising, logistics, manufacturing, legal and accounting."
       other: "Everything else — search engines, portals, telecoms, nonprofits and other sites outside the categories above."
+      books: "Reading: e-books, web novels, audiobooks, bookshops, publishers and book reviews."
+      food: "Eating and drinking: recipes, food delivery, restaurant guides, coffee and wine."
+      auto: "Cars: carmakers, used-car marketplaces, parts and repair, electric vehicles and motorbikes."
+      jobs: "Work: job boards, freelance and side gigs, and HR tools."
+      realestate: "Homes: property listings, rentals and estate agents."
   about:
     title: About us
     h1: About RisingSites
@@ -1537,6 +1542,11 @@ en:
     gov: "Government"
     business: "Business"
     other: "Other"
+    books: "Books"
+    food: "Food"
+    auto: "Cars"
+    jobs: "Jobs"
+    realestate: "Real estate"
   consent:
     text: "We’d like to use Google Analytics to count visits and improve the site. Its cookies are set only if you accept; everything works either way."
     accept: "Accept"
@@ -1709,3 +1719,38 @@ en:
     mail_body: "Click the button below to choose a new RisingSites password. The link works for %{minutes} minutes, once."
     mail_button: "Choose a new password"
     mail_ignore: "If you didn't ask for this, just ignore this email. Your password won't change."
+  subcat:
+    label: "Topics"
+    all: "All"
+    ai: {"chat":"Chat assistants","image":"Images & video","writing":"Writing","code":"Coding"}
+    dev: {"hosting":"Hosting & cloud","code":"Code & dev tools","security":"Security","network":"Internet & broadband","software":"Software","builder":"Site builders"}
+    design: {"photo":"Photos & stock","fonts":"Fonts & icons","templates":"Templates","wallpaper":"Wallpapers","tools":"Design tools"}
+    productivity: {"email":"Email","docs":"Docs & PDF","translate":"Translation","storage":"Storage & sharing","privacy":"VPN & passwords","planning":"Notes & tasks"}
+    finance: {"banking":"Banking","crypto":"Crypto","investing":"Investing","insurance":"Insurance","payments":"Payments","loans":"Loans & credit","accounting":"Tax & accounting","fundraising":"Fundraising"}
+    ecommerce: {"marketplace":"Marketplaces","fashion":"Fashion & beauty","electronics":"Electronics","home":"Home & garden","grocery":"Groceries","deals":"Deals & coupons"}
+    education: {"homework":"Homework & exams","courses":"Courses","language":"Languages & dictionaries","university":"Universities","reference":"Reference & research"}
+    books: {"ebooks":"E-books","novels":"Novels & stories","bookstore":"Bookshops & publishers","reviews":"Book reviews"}
+    media: {"news":"News","video":"Video & TV","music":"Music & radio","sports":"Sports","anime":"Anime & comics","weather":"Weather","tech":"Tech news"}
+    social: {"forum":"Forums & Q&A","network":"Social networks","dating":"Dating","chat":"Chat & messaging"}
+    games: {"browser":"Browser games","pc":"PC & console","mobile":"Mobile games","guides":"Guides & mods","esports":"Esports","pachinko":"Pachinko"}
+    travel: {"hotels":"Hotels & stays","flights":"Flights","transit":"Trains & transit","maps":"Maps","tourism":"Sights & tourism"}
+    food: {"recipes":"Recipes","delivery":"Food delivery","restaurants":"Restaurants","drinks":"Coffee & drinks"}
+    auto: {"makers":"Carmakers","marketplace":"Used cars","parts":"Parts & repair","ev":"Electric cars","moto":"Motorbikes"}
+    health: {"medical":"Medical","pharmacy":"Pharmacies","fitness":"Fitness & diet","mental":"Mental health"}
+    jobs: {"listings":"Job boards","freelance":"Freelance & gigs","hr":"HR tools"}
+    realestate: {"buy":"Homes for sale","rent":"Rentals","agents":"Agents & portals"}
+    gov: {"services":"Public services","law":"Law & police","tax":"Tax & pensions","foreign":"Foreign affairs & visas"}
+    business: {"saas":"Business software","marketing":"Advertising","logistics":"Logistics","industry":"Industry","legal":"Legal"}
+  similar:
+    title: "Sites like %{domain}"
+    h1: "Sites like %{domain}"
+    meta: "%{n} sites and alternatives like %{domain}, with monthly visits and growth."
+    crumb: "Similar sites"
+    visits: "About %{n} visits a month"
+    back: "Site details"
+    how: "Ranked by shared words in what the sites say about themselves, topic, traffic, language and country; the closest come first."
+    none_title: "No similar sites yet"
+    none_body: "This site says too little about itself for us to tell what it's like."
+    browse: "Browse %{name}"
+    vs: "Compare"
+    all: "All similar sites"

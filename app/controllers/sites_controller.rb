@@ -2,6 +2,7 @@ class SitesController < ApplicationController
   HISTORY_FREE = 12
   rate_limit to: 60, within: 1.minute, only: :search, with: -> { too_many_requests }
   PER_PAGE = 20
+  SIMILAR_PAGE = 24
 
   def show
     domain = SiteSearch.normalize(params[:id])
@@ -24,6 +25,18 @@ class SitesController < ApplicationController
     @similar = @site.similar(6).includes(:monthly_ranks).to_a
     @neighbors = @site.neighbors
     @positions = @site.board_positions
+    @month = DataMonth.current
+  end
+
+  # Sites like this one (SimilarSites): a page of its own, for "alternatives to X" searches.
+  def similar
+    domain = SiteSearch.normalize(params[:id])
+    return redirect_to(similar_site_path(id: domain), status: :moved_permanently) if domain.present? && domain != params[:id]
+    @site = Site.visible.find_by(domain: domain)
+    return redirect_to(site_path(id: domain), status: :see_other) unless @site
+    response.headers["Cache-Control"] = signed_in? ? PageCache::PRIVATE : PageCache::CACHE_CONTROL
+    response.headers["Vary"] = "Cookie"
+    @similar = @site.similar(SIMILAR_PAGE).includes(:monthly_ranks).to_a
     @month = DataMonth.current
   end
 

@@ -88,11 +88,16 @@ module ApplicationHelper
   end
 
   CATEGORY_ICONS = { "ai" => :sparkles, "dev" => :code, "design" => :palette, "productivity" => :zap, "finance" => :wallet, "ecommerce" => :bag,
-                     "education" => :book, "media" => :newspaper, "social" => :users, "games" => :gamepad, "travel" => :plane, "health" => :heart_pulse, "gov" => :landmark, "business" => :briefcase, "other" => :globe }.freeze
+                     "education" => :book, "media" => :newspaper, "social" => :users, "games" => :gamepad, "travel" => :plane, "health" => :heart_pulse, "gov" => :landmark, "business" => :building, "other" => :globe,
+                     "books" => :book_open, "food" => :utensils, "auto" => :car, "jobs" => :briefcase, "realestate" => :house }.freeze
   CATEGORY_COLORS = { "ai" => "#7c3aed", "dev" => "#2563eb", "design" => "#db2777", "productivity" => "#d97706", "finance" => "#059669", "ecommerce" => "#ea580c",
-                      "education" => "#4f46e5", "media" => "#dc2626", "social" => "#0891b2", "games" => "#c026d3", "travel" => "#0284c7", "health" => "#e11d48", "gov" => "#0f766e", "business" => "#65a30d", "other" => "#64748b" }.freeze
+                      "education" => "#4f46e5", "media" => "#dc2626", "social" => "#0891b2", "games" => "#c026d3", "travel" => "#0284c7", "health" => "#e11d48", "gov" => "#0f766e", "business" => "#65a30d", "other" => "#64748b",
+                      "books" => "#9333ea", "food" => "#f97316", "auto" => "#475569", "jobs" => "#0d9488", "realestate" => "#b45309" }.freeze
 
   def category_icon(key) = icon(CATEGORY_ICONS[key.to_s] || :folder)
+  def subcategory_label(category, sub) = t("subcat.#{category}.#{sub}", default: sub.to_s)
+  # "Media · News" for a site with a finer topic, else just the category.
+  def site_topic(site) = [category_label(site.category), (subcategory_label(site.category, site.subcategory) if site.subcategory)].compact.join(" · ")
   # Inline style giving a category tile its own accent colour (used by .cat-icon / .cat-hero-icon).
   def category_style(key) = "--c: #{CATEGORY_COLORS[key.to_s] || "#64748b"}"
 
