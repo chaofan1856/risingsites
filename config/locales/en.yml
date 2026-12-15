@@ -474,7 +474,7 @@ en:
   privacy:
     title: Privacy policy
     badge: Your privacy
-    intro: RisingSites needs no sign-up and doesn't track you. This page explains what information we come into contact with, where it is kept and how to delete it.
+    intro: "RisingSites needs no account. We use Google Analytics to count visits only if you click “Accept”. This page explains what information we see, where it is kept and how to delete it."
     updated: "Last updated: %{date}"
     toc:
       short: In short
@@ -488,25 +488,26 @@ en:
       rights: What you can do
       changes: Changes
       contact: Contact
+      analytics: "Visit statistics"
     short:
       - ok: true
-        t: No sign-up
-        d: There are no accounts, so we don't know who you are.
+        t: "No sign-up"
+        d: "There are no accounts, so we don't know who you are."
       - ok: true
-        t: No cookies
-        d: We set no cookies and run no third-party ads or analytics.
+        t: "Analytics only with your OK"
+        d: "Google Analytics loads and sets its cookies only after you click “Accept”. Everything works the same if you don’t."
       - ok: true
-        t: No selling data
-        d: We never sell or rent visitor information.
+        t: "No selling data"
+        d: "We never sell or rent visitor information."
       - ok: false
-        t: Kept in your browser
-        d: Things like "recently viewed" stay in your own browser and can be cleared in one click.
+        t: "Kept in your browser"
+        d: "Things like \"recently viewed\" stay in your own browser and can be cleared in one click."
       - ok: false
-        t: Server logs
-        d: Like every website, our server keeps short-term access logs to fix problems.
+        t: "Server logs"
+        d: "Like every website, our server keeps short-term access logs to fix problems."
       - ok: false
-        t: Domain lookups
-        d: Names you check are sent to the registries, without any of your details.
+        t: "Domain lookups"
+        d: "Names you check are sent to the registries, without any of your details."
     collect_intro: Nothing on RisingSites needs a login. We don't collect
     collect_no:
       - "Your name, phone number or anything else that directly identifies you; your email is kept only if you subscribe to the monthly report (see “Monthly report emails” below)"
@@ -518,24 +519,27 @@ en:
     col_what: What it holds
     col_where: Used on
     local_items:
-      - key: theme
-        what: Your light or dark mode choice
-        where: Every page
-      - key: rs_recent
-        what: Sites you viewed recently (up to 10)
-        where: Home and site pages
-      - key: rs_cmp
-        what: Comparisons you ran recently (up to 6)
-        where: Compare page
-      - key: rs_tld
-        what: Names you checked recently (up to 8)
-        where: Domain check page
+      - key: "theme"
+        what: "Your light or dark mode choice"
+        where: "Every page"
+      - key: "rs_recent"
+        what: "Sites you viewed recently (up to 10)"
+        where: "Home and site pages"
+      - key: "rs_cmp"
+        what: "Comparisons you ran recently (up to 6)"
+        where: "Compare page"
+      - key: "rs_tld"
+        what: "Names you checked recently (up to 8)"
+        where: "Domain check page"
+      - key: "rs_consent"
+        what: "Your analytics choice (accepted or declined)"
+        where: "All pages"
     clear_title: Clear these records
     clear_has: This browser holds RisingSites records.
     clear_none: This browser holds no RisingSites records.
     clear_btn: Clear all
     cleared: Cleared
-    no_cookies: RisingSites sets no cookies. Clearing site data in your browser settings does the same thing.
+    no_cookies: "RisingSites itself sets no cookies. Only after you accept analytics does Google Analytics set its cookies (named _ga…). The “Clear” button above also clears your choice, so we ask again next time."
     server_intro: Like almost every website, our server automatically keeps technical logs when you load a page. They include
     server_items:
       - Your IP address
@@ -554,9 +558,9 @@ en:
       - We never pass the names you check to any registrar or third party, and never use them to register domains.
       - "When an owner claims a site, we keep only the verification code, how it was verified, the site details you edit and any feedback you choose to write. No email or name is needed or kept. The secret in your management link is stored only as a one-way fingerprint, so even we can't read it."
     third:
-      - RisingSites uses no third-party analytics, ad networks, share buttons or web fonts. All scripts, styles and ads come from our own server.
-      - Pages link to other sites, such as listed sites and registrars like Namecheap and Porkbun. When you click, you leave RisingSites and that site's own privacy policy applies. They learn only that you came from our domain, not which page you were on.
-      - The "RisingSites badge" that site owners embed is served by our server, so loading it creates the server log entry described above.
+      - "RisingSites uses no third-party ad networks, social share buttons or web fonts. The only third-party service is Google Analytics, and it loads only after you accept; all other scripts, styles and ads come from our own server."
+      - "Pages link to other sites, such as listed sites and registrars like Namecheap and Porkbun. When you click, you leave RisingSites and that site's own privacy policy applies. They learn only that you came from our domain, not which page you were on."
+      - "The \"RisingSites badge\" that site owners embed is served by our server, so loading it creates the server log entry described above."
     ads:
       - RisingSites shows ads — that is how the site pays its way. We sell ad spots directly to advertisers, and every ad is labelled "Ad".
       - Ad text and images come from our own server. No third-party ad code is loaded, and we use no cookies, tracking pixels or device fingerprinting, and no personalised ads based on your browsing. Every visitor sees the same ads, rotated only by page position and date.
@@ -564,13 +568,24 @@ en:
       - Clicking an ad opens the advertiser's site, where their privacy policy applies.
       - If we ever switch to a third-party ad network, we will update this policy first and ask for your consent where needed.
     rights:
-      - Clear RisingSites records from your browser at any time, with the button above or in your browser settings.
-      - Use every feature without giving any personal information.
-      - If you believe we hold personal information about you, contact us to see it or have it deleted, and we will handle it in reasonable time.
-      - If you own a listed site and want its category or description corrected, contact us too.
+      - "Clear RisingSites records from your browser at any time, with the button above or in your browser settings."
+      - "Use every feature without giving any personal information."
+      - "If you believe we hold personal information about you, contact us to see it or have it deleted, and we will handle it in reasonable time."
+      - "If you own a listed site and want its category or description corrected, contact us too."
+      - "Withdraw your analytics consent at any time: under “Visit statistics” above, click “Choose again” and pick “Decline”."
     changes: "If this policy changes, we will update the date at the top and explain what is collected before any new feature goes live."
     children: RisingSites isn't designed for children, and we don't knowingly collect children's personal information.
     contact: For any privacy question, use the contact details on the About page.
+    analytics_items:
+      - "We use Google Analytics 4 to see how many people visit, which pages they read, and which countries and sites they come from, so we know what to improve first."
+      - "The analytics code loads only after you click “Accept”. If you decline or don’t choose, no Google code is loaded and nothing is sent to Google."
+      - "Google processes the analytics data under its own privacy policy. In our admin we only see totals (visits, top pages, countries, sources), never who you are, and we never link this data to your email or anything else."
+      - "You can change your choice at any time:"
+    consent_status:
+      granted: "Now: analytics accepted"
+      denied: "Now: analytics declined"
+      none: "Now: no choice yet"
+    consent_btn: "Choose again"
   ads:
     label: Ad
     go: Learn more
@@ -883,7 +898,7 @@ en:
             link: contact
           - id: track
             q: "Does RisingSites track me? Does it use cookies?"
-            a: "No, and no cookies either. RisingSites has no third-party analytics or ad code. Like every website, our server keeps access logs for a short time to fix problems."
+            a: "RisingSites itself sets no cookies and never sells visitor information. Google Analytics loads and sets its cookies only if you accept visit statistics; everything works the same if you don’t. Like every website, our server keeps access logs for a short time to fix problems."
             link: privacy
           - id: history
             q: "How do I clear my “Recently viewed” history?"
@@ -941,7 +956,7 @@ en:
     stat_sites: "Sites listed"
     stat_pages: "Page types with ads"
     stat_langs: "Languages"
-    stat_tracking: "Third-party trackers"
+    stat_tracking: "ad trackers"
     who_title: "Who will see your ad"
     who:
       - icon: "🚀"
@@ -1475,3 +1490,8 @@ en:
     health: Health
     gov: "Government"
     other: "Other"
+  consent:
+    text: "We’d like to use Google Analytics to count visits and improve the site. Its cookies are set only if you accept; everything works either way."
+    accept: "Accept"
+    decline: "Decline"
+    more: "Privacy policy"

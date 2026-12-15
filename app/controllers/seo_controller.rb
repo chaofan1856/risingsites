@@ -4,15 +4,15 @@ class SeoController < ActionController::Base
 
   before_action { expires_in 6.hours, public: true }
 
+  # While 后台 → SEO → 允许搜索引擎收录 is off, the whole site is closed to crawlers.
   def robots
-    render plain: <<~TXT, content_type: "text/plain"
-      User-agent: *
-      Disallow: /search
-      Disallow: /*/search
-      Disallow: /badge/
-
-      Sitemap: #{sitemap_url}
-    TXT
+    expires_in 1.hour, public: true
+    rules = if Setting.get("seo.indexing")
+      ["Disallow: /search", "Disallow: /*/search", "Disallow: /badge/", "Disallow: /claims/", "Disallow: /*/claims/", "Disallow: /admin"]
+    else
+      ["Disallow: /"]
+    end
+    render plain: "User-agent: *\n#{rules.join("\n")}\n\nSitemap: #{sitemap_url}\n", content_type: "text/plain"
   end
 
   def index

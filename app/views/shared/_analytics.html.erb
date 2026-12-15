@@ -1,0 +1,33 @@
+<%# Google Analytics, loaded only after the visitor accepts (rs_consent = "granted"). Before
+    that, and after "decline", no Google code runs at all. Ids: 后台 → 系统设置 → 访问统计. %>
+<% if (ids = analytics_ids) %>
+<script>
+  (function () {
+    var ids = <%= raw ids.to_json %>, loaded = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    var pageView = function () { if (loaded && ids.ga) gtag("event", "page_view", { page_location: location.href, page_title: document.title }); };
+    window.rsAnalytics = {
+      load: function () {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement("script");
+        s.async = true;
+        if (ids.gtm) {
+          dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+          s.src = "https://www.googletagmanager.com/gtm.js?id=" + ids.gtm;
+        } else {
+          gtag("js", new Date());
+          gtag("config", ids.ga, { send_page_view: false });
+          s.src = "https://www.googletagmanager.com/gtag/js?id=" + ids.ga;
+        }
+        document.head.appendChild(s);
+        pageView();
+      }
+    };
+    // Turbo swaps pages without a full load: count each page it shows.
+    document.addEventListener("turbo:load", function (e) { if (rsAnalytics.first) pageView(); rsAnalytics.first = true; });
+    try { if (localStorage.getItem("rs_consent") === "granted") rsAnalytics.load(); } catch (e) {}
+  })();
+</script>
+<% end %>

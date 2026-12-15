@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="<%= html_lang %>">
   <head>
-    <title><%= [content_for(:title), t("brand_full")].compact.join(" · ") %></title>
+    <title><%= seo_title %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-    <meta name="description" content="<%= content_for(:description) || t("tagline") %>">
-    <meta name="robots" content="noindex">
+    <meta name="description" content="<%= seo_description %>">
+    <%= seo_meta_tags %>
     <%= csp_meta_tag %>
     <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -12,10 +12,11 @@
     <% end %><link rel="alternate" hreflang="x-default" href="<%= locale_switch_path(:en) %>">
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+    <%= render "shared/analytics" %>
     <%= yield :head %>
   </head>
   <body>
-    <div class="demo-bar"><%= t("demo_notice") %></div>
+    <% if Setting.get("site.notice") %><div class="demo-bar"><%= t("demo_notice") %></div><% end %>
     <header class="header">
       <div class="wrap header-row">
         <%= link_to root_path, class: "logo" do %>
@@ -247,7 +248,7 @@
         var privacyBox = function () {
           var btn = document.getElementById("clear-local"), status = document.getElementById("local-status");
           if (!btn) return;
-          var keys = ["theme", "rs_recent", "rs_cmp", "rs_tld"];
+          var keys = ["theme", "rs_recent", "rs_cmp", "rs_tld", "rs_consent"];
           var show = function () {
             var has = false;
             try { has = keys.some(function (k) { return localStorage.getItem(k) !== null; }); } catch (e) {}
@@ -327,5 +328,6 @@
         });
       }
     </script>
+    <%= render "shared/consent" %>
   </body>
 </html>

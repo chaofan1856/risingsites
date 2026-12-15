@@ -474,7 +474,7 @@ es:
   privacy:
     title: Política de privacidad
     badge: Tu privacidad
-    intro: RisingSites no necesita registro y no te rastrea. Esta página explica con qué información tenemos contacto, dónde se guarda y cómo borrarla.
+    intro: "RisingSites no necesita registro. Solo contamos visitas con Google Analytics si pulsas «Aceptar». Esta página explica qué información vemos, dónde se guarda y cómo borrarla."
     updated: "Última actualización: %{date}"
     toc:
       short: En resumen
@@ -488,25 +488,26 @@ es:
       rights: Lo que puedes hacer
       changes: Cambios
       contact: Contacto
+      analytics: "Estadísticas de visitas"
     short:
       - ok: true
-        t: Sin registro
-        d: No hay cuentas, así que no sabemos quién eres.
+        t: "Sin registro"
+        d: "No hay cuentas, así que no sabemos quién eres."
       - ok: true
-        t: Sin cookies
-        d: No usamos cookies ni anuncios o analíticas de terceros.
+        t: "Estadísticas solo si aceptas"
+        d: "Google Analytics se carga y pone sus cookies solo después de que pulses «Aceptar». Si no aceptas, todo funciona igual."
       - ok: true
-        t: No vendemos datos
-        d: Nunca vendemos ni alquilamos información de los visitantes.
+        t: "No vendemos datos"
+        d: "Nunca vendemos ni alquilamos información de los visitantes."
       - ok: false
-        t: Guardado en tu navegador
-        d: Cosas como «vistos recientemente» se quedan en tu propio navegador y se pueden borrar con un clic.
+        t: "Guardado en tu navegador"
+        d: "Cosas como «vistos recientemente» se quedan en tu propio navegador y se pueden borrar con un clic."
       - ok: false
-        t: Registros del servidor
-        d: Como cualquier sitio web, nuestro servidor guarda registros de acceso temporales para solucionar problemas.
+        t: "Registros del servidor"
+        d: "Como cualquier sitio web, nuestro servidor guarda registros de acceso temporales para solucionar problemas."
       - ok: false
-        t: Consultas de dominios
-        d: Los nombres que compruebas se envían a los registros, sin ninguno de tus datos.
+        t: "Consultas de dominios"
+        d: "Los nombres que compruebas se envían a los registros, sin ninguno de tus datos."
     collect_intro: "Nada en RisingSites requiere iniciar sesión. No recopilamos:"
     collect_no:
       - "Tu nombre, teléfono ni nada más que te identifique directamente; tu correo solo se guarda si te suscribes al informe mensual (ver «Informe mensual por correo» más abajo)"
@@ -518,24 +519,27 @@ es:
     col_what: Qué guarda
     col_where: Dónde se usa
     local_items:
-      - key: theme
-        what: Tu elección de modo claro u oscuro
-        where: Todas las páginas
-      - key: rs_recent
-        what: Sitios que viste recientemente (hasta 10)
-        where: Páginas de inicio y de sitios
-      - key: rs_cmp
-        what: Comparaciones que hiciste recientemente (hasta 6)
-        where: Página de comparación
-      - key: rs_tld
-        what: Nombres que comprobaste recientemente (hasta 8)
-        where: Página de comprobación de dominios
+      - key: "theme"
+        what: "Tu elección de modo claro u oscuro"
+        where: "Todas las páginas"
+      - key: "rs_recent"
+        what: "Sitios que viste recientemente (hasta 10)"
+        where: "Páginas de inicio y de sitios"
+      - key: "rs_cmp"
+        what: "Comparaciones que hiciste recientemente (hasta 6)"
+        where: "Página de comparación"
+      - key: "rs_tld"
+        what: "Nombres que comprobaste recientemente (hasta 8)"
+        where: "Página de comprobación de dominios"
+      - key: "rs_consent"
+        what: "Tu elección sobre las estadísticas (aceptar o rechazar)"
+        where: "Todas las páginas"
     clear_title: Borrar estos registros
     clear_has: Este navegador guarda registros de RisingSites.
     clear_none: Este navegador no guarda registros de RisingSites.
     clear_btn: Borrar todo
     cleared: Borrado
-    no_cookies: RisingSites no usa cookies. Borrar los datos del sitio en los ajustes de tu navegador tiene el mismo efecto.
+    no_cookies: "RisingSites no pone cookies propias. Solo si aceptas las estadísticas, Google Analytics pone sus cookies (cuyo nombre empieza por _ga). El botón «Borrar» de arriba también borra tu elección, así que te volveremos a preguntar."
     server_intro: "Como casi todos los sitios web, nuestro servidor guarda automáticamente registros técnicos cuando cargas una página. Incluyen:"
     server_items:
       - Tu dirección IP
@@ -554,9 +558,9 @@ es:
       - Nunca pasamos los nombres que compruebas a ningún registrador ni a terceros, y nunca los usamos para registrar dominios.
       - "Cuando un propietario reclama un sitio, guardamos solo el código de verificación, cómo se verificó, los datos del sitio que edites y los comentarios que decidas escribir. No hace falta ni guardamos correo ni nombre. El secreto de tu enlace de gestión se guarda solo como una huella irreversible, así que ni nosotros podemos leerlo."
     third:
-      - RisingSites no usa analíticas de terceros, redes publicitarias, botones para compartir ni fuentes web externas. Todos los scripts, estilos y anuncios vienen de nuestro propio servidor.
-      - Las páginas enlazan a otros sitios, como los sitios de la lista y registradores como Namecheap y Porkbun. Al hacer clic, sales de RisingSites y se aplica la política de privacidad de ese sitio. Solo saben que llegaste desde nuestro dominio, no desde qué página.
-      - La «insignia de RisingSites» que insertan los dueños de sitios se sirve desde nuestro servidor, así que cargarla genera la entrada en el registro del servidor descrita arriba.
+      - "RisingSites no usa redes publicitarias de terceros, botones para compartir en redes ni fuentes externas. El único servicio de terceros es Google Analytics, y solo se carga si lo aceptas; el resto de scripts, estilos y anuncios salen de nuestro propio servidor."
+      - "Las páginas enlazan a otros sitios, como los sitios de la lista y registradores como Namecheap y Porkbun. Al hacer clic, sales de RisingSites y se aplica la política de privacidad de ese sitio. Solo saben que llegaste desde nuestro dominio, no desde qué página."
+      - "La «insignia de RisingSites» que insertan los dueños de sitios se sirve desde nuestro servidor, así que cargarla genera la entrada en el registro del servidor descrita arriba."
     ads:
       - "RisingSites muestra anuncios: así se financia el sitio. Vendemos los espacios directamente a los anunciantes y cada anuncio lleva la etiqueta «Anuncio»."
       - Los textos e imágenes de los anuncios vienen de nuestro propio servidor. No se carga código publicitario de terceros y no usamos cookies, píxeles de seguimiento ni huellas digitales del dispositivo, ni anuncios personalizados según tu navegación. Todos los visitantes ven los mismos anuncios, que rotan solo según la posición en la página y la fecha.
@@ -564,13 +568,24 @@ es:
       - Al hacer clic en un anuncio se abre el sitio del anunciante, donde se aplica su política de privacidad.
       - Si algún día pasamos a una red publicitaria de terceros, primero actualizaremos esta política y pediremos tu consentimiento cuando sea necesario.
     rights:
-      - Borrar en cualquier momento los registros de RisingSites de tu navegador, con el botón de arriba o en los ajustes del navegador.
-      - Usar todas las funciones sin dar ninguna información personal.
-      - Si crees que tenemos información personal sobre ti, contáctanos para verla o pedir que se borre, y lo gestionaremos en un plazo razonable.
-      - Si eres dueño de un sitio de la lista y quieres corregir su categoría o descripción, contáctanos también.
+      - "Borrar en cualquier momento los registros de RisingSites de tu navegador, con el botón de arriba o en los ajustes del navegador."
+      - "Usar todas las funciones sin dar ninguna información personal."
+      - "Si crees que tenemos información personal sobre ti, contáctanos para verla o pedir que se borre, y lo gestionaremos en un plazo razonable."
+      - "Si eres dueño de un sitio de la lista y quieres corregir su categoría o descripción, contáctanos también."
+      - "Retirar tu consentimiento a las estadísticas cuando quieras: en «Estadísticas de visitas», arriba, pulsa «Elegir de nuevo» y elige «Rechazar»."
     changes: "Si esta política cambia, actualizaremos la fecha de arriba y explicaremos qué se recopila antes de lanzar cualquier función nueva."
     children: RisingSites no está pensado para niños y no recopilamos a sabiendas información personal de menores.
     contact: Para cualquier pregunta sobre privacidad, usa los datos de contacto de la página Sobre nosotros.
+    analytics_items:
+      - "Usamos Google Analytics 4 para saber cuántas personas nos visitan, qué páginas leen y desde qué países y sitios llegan, y así decidir qué mejorar primero."
+      - "El código de estadísticas solo se carga después de pulsar «Aceptar». Si rechazas o no eliges, no se carga ningún código de Google ni se envía ningún dato a Google."
+      - "Google trata los datos de estadísticas según su propia política de privacidad. En nuestro panel solo vemos totales (visitas, páginas más vistas, países, fuentes), nunca quién eres, y no relacionamos estos datos con tu correo ni con nada más."
+      - "Puedes cambiar tu elección cuando quieras:"
+    consent_status:
+      granted: "Ahora: estadísticas aceptadas"
+      denied: "Ahora: estadísticas rechazadas"
+      none: "Ahora: sin elegir"
+    consent_btn: "Elegir de nuevo"
   ads:
     label: Anuncio
     go: Más información
@@ -883,7 +898,7 @@ es:
             link: contact
           - id: track
             q: "¿RisingSites me rastrea? ¿Usa cookies?"
-            a: "No, y tampoco usa cookies. RisingSites no tiene analíticas ni código de anuncios de terceros. Como cualquier web, el servidor guarda los registros de acceso durante poco tiempo para resolver fallos."
+            a: "RisingSites no pone cookies propias ni vende datos de los visitantes. Google Analytics solo se carga y pone sus cookies si aceptas las estadísticas; si no, todo funciona igual. Como cualquier web, nuestro servidor guarda registros de acceso durante poco tiempo para resolver problemas."
             link: privacy
           - id: history
             q: "¿Cómo borro mi historial de «Vistos recientemente»?"
@@ -941,7 +956,7 @@ es:
     stat_sites: "Sitios en la lista"
     stat_pages: "Tipos de página con anuncios"
     stat_langs: "Idiomas"
-    stat_tracking: "Rastreadores de terceros"
+    stat_tracking: "rastreadores publicitarios"
     who_title: "Quién verá tu anuncio"
     who:
       - icon: "🚀"
@@ -1475,3 +1490,8 @@ es:
     health: Salud
     gov: "Gobierno"
     other: "Otros"
+  consent:
+    text: "Nos gustaría usar Google Analytics para contar visitas y mejorar el sitio. Sus cookies solo se ponen si aceptas; funciona igual en ambos casos."
+    accept: "Aceptar"
+    decline: "Rechazar"
+    more: "Política de privacidad"

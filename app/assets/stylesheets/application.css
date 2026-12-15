@@ -1605,3 +1605,12 @@ h2 > .ic, .card-head h2 > .ic, .section-bar h2 > .ic { color: var(--brand); marg
   .subscribe-icon { grid-row: auto; }
   .subscribe-form, .subscribe-note { grid-column: 1; flex-direction: column; }
 }
+
+/* Cookie consent for Google Analytics (shared/_consent) */
+.consent { position: fixed; z-index: 60; right: 16px; bottom: 16px; width: min(400px, calc(100vw - 32px)); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 6px 24px rgba(29,33,41,.12); padding: 16px; font-size: 14px; }
+.consent[hidden] { display: none; }
+.consent p { margin: 0 0 12px; color: var(--ink-2); line-height: 1.6; }
+.consent p a { color: var(--brand); }
+.consent-actions { display: flex; gap: 8px; }
+.consent-actions .btn { flex: 1; padding: 8px 14px; font-size: 14px; }
+@media (max-width: 640px) { .consent { left: 12px; right: 12px; bottom: 12px; width: auto; } }

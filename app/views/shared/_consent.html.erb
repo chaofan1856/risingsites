@@ -1,0 +1,44 @@
+<%# Asks once whether Google Analytics may run. Shown only when analytics is set up. %>
+<% if analytics_ids %>
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="<%= t("consent.more") %>" hidden data-turbo-permanent>
+  <p><%= t("consent.text") %> <%= link_to t("consent.more"), privacy_path(anchor: "analytics") %></p>
+  <div class="consent-actions">
+    <button type="button" class="btn" data-consent="granted"><%= t("consent.accept") %></button>
+    <button type="button" class="btn ghost" data-consent="denied"><%= t("consent.decline") %></button>
+  </div>
+</div>
+<script>
+  (function () {
+    if (window.rsConsent) return; // Turbo re-runs body scripts; the banner is permanent
+    var box = document.getElementById("consent");
+    var get = function () { try { return localStorage.getItem("rs_consent"); } catch (e) { return "denied"; } };
+    // Removes Google Analytics cookies (_ga, _ga_XXXX) on this domain and its parents.
+    var dropCookies = function () {
+      var parts = location.hostname.split(".");
+      document.cookie.split(";").forEach(function (c) {
+        var name = c.split("=")[0].trim();
+        if (!/^_ga/.test(name)) return;
+        for (var i = 0; i < parts.length; i++) {
+          document.cookie = name + "=; Max-Age=0; path=/; domain=." + parts.slice(i).join(".");
+        }
+        document.cookie = name + "=; Max-Age=0; path=/";
+      });
+    };
+    window.rsConsent = {
+      get: get,
+      ask: function () { box.hidden = false; },
+      set: function (v) {
+        var before = get();
+        try { localStorage.setItem("rs_consent", v); } catch (e) {}
+        box.hidden = true;
+        document.dispatchEvent(new CustomEvent("rs:consent", { detail: v }));
+        if (v === "granted") return window.rsAnalytics && rsAnalytics.load();
+        dropCookies();
+        if (before === "granted") location.reload(); // unload the code that already ran
+      }
+    };
+    box.querySelectorAll("[data-consent]").forEach(function (b) { b.addEventListener("click", function () { rsConsent.set(b.dataset.consent); }); });
+    if (!get()) box.hidden = false;
+  })();
+</script>
+<% end %>

@@ -46,7 +46,10 @@ class ClaimsController < ApplicationController
 
   def feedback
     note = params[:feedback].to_s.strip.first(2000)
-    @claim.update!(feedback: note, feedback_at: Time.current) if note.present?
+    if note.present?
+      @claim.update!(feedback: note, feedback_at: Time.current, feedback_done_at: nil) # back on the admin's to-do list
+      AdminMailer.owner_feedback(@claim).deliver_later if Setting.get("mail.notify_to").present?
+    end
     redirect_to claim_path(key: params[:key], sent: 1, anchor: "feedback"), status: :see_other
   end
 
