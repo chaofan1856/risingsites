@@ -534,6 +534,9 @@ en:
       - key: "rs_consent"
         what: "Your analytics choice (accepted or declined)"
         where: "All pages"
+      - key: "rs_follow"
+        what: "Sites you follow (up to 100)"
+        where: "Site pages, Following"
     clear_title: Clear these records
     clear_has: This browser holds RisingSites records.
     clear_none: This browser holds no RisingSites records.
@@ -951,6 +954,14 @@ en:
     current_text: "Monthly reports only pick the highlights. The full Trending, New sites and Top 100 boards are updated every month."
     archive_title: "Past reports"
     archive_count: "%{n} issues"
+    hl:
+      title: "This month in short"
+      mood_up: "Of the sites whose visits changed, %{p}% went up."
+      mood_down: "Of the sites whose visits changed, %{p}% went down."
+      cat_best: "The fastest-growing category was %{cat}, at %{g} overall."
+      cat_worst: "The category that fell most was %{cat}, at %{g} overall."
+      top10_in: "New in the top 10: %{list}."
+      newcomer: "%{count} sites made the list for the first time; the highest was %{domain} at #%{rank}."
   adv:
     title: "Advertise"
     badge: "Advertising"
@@ -1356,6 +1367,7 @@ en:
     not_found_body: The address may be misspelled, or the domain may not exist (it has no DNS records). Check the spelling and try again.
     unavailable: n/a
     not_measured: "Free public data can't tell us these, so we don't show them: traffic sources, search keywords and visits by country."
+    range_all: "All"
   search:
     title: Search results
     results_for: Results for “%{q}”
@@ -1498,3 +1510,29 @@ en:
     accept: "Accept"
     decline: "Decline"
     more: "Privacy policy"
+  country:
+    nav: "Countries"
+    index_title: "Top sites by country"
+    index_desc: "The biggest and fastest-growing sites in %{n} countries and regions."
+    show_title: "Top websites in %{name}"
+    show_h1: "Top websites in %{name}"
+    summary: "RisingSites lists %{n} sites from %{name}, with about %{visits} visits a month in total — %{share}% of all listed sites."
+    all_categories: "All categories"
+    growth_note: "Sorted by 3-month growth. The global top 1,000 are left out, since their percentages barely move."
+    others: "Other countries"
+    note: "A site’s country comes from its domain ending (like .jp) or its page language, so it is a best guess. Countries with fewer than %{min} listed sites don’t get their own board yet."
+    all_title: "Sites from %{name} (%{n})"
+  csv:
+    download: "Download CSV"
+    hint: "Visits are RisingSites estimates. Free to use — please credit RisingSites."
+  follow:
+    title: "Following"
+    lead: "Tap “Follow” on any site page to see its latest visits and changes here, all together."
+    empty: "You aren’t following any sites yet. Pick a few from the boards."
+    count: "%{n} sites"
+    remove: "Unfollow"
+    compare: "Compare the first 5"
+    missing: "These sites aren’t ranked right now: %{list}"
+    note: "Your list is kept only in this browser on this device — no account needed, and nothing is stored on our server. It goes away if you switch devices or clear your browser data."
+    btn_on: "Following"
+    btn_off: "Follow"

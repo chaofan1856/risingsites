@@ -122,7 +122,7 @@
         <h2><%= t("compare2.trend_title") %></h2>
         <div class="tabs">
           <span class="seg"><label for="m-visits"><%= t("site.metric_visits") %></label><label for="m-index"><%= t("compare.metric_index") %></label><label for="m-rank"><%= t("site.metric_rank") %></label></span>
-          <span class="seg"><% [6, 12, 18].each do |n| %><label for="r<%= n %>"><%= t("site.range", n: n) %></label><% end %></span>
+          <span class="seg"><% [6, 12, 18].each do |n| %><label for="r<%= n %>"><%= n == 18 ? t("site.range_all") : t("site.range", n: n) %></label><% end %></span>
         </div>
       </header>
       <div class="legend legend-row">
@@ -130,7 +130,7 @@
       </div>
       <div class="panes">
         <% [6, 12, 18].each do |n| %>
-          <% window = @sites.map { |s| [s, s.monthly_ranks.select { |r| r.month > (@month << n) }] } %>
+          <% window = @sites.map { |s| [s, n == 18 ? s.monthly_ranks.to_a : s.monthly_ranks.select { |r| r.month > (@month << n) }] } %>
           <div class="pane p-visits-<%= n %>">
             <%= line_chart(window.map { |s, rows| { label: s.domain, points: rows.map { |r| [r.month, r.visits] } } }, log: true) %>
             <p class="note"><%= t("compare.log_note") %></p>

@@ -92,6 +92,30 @@ class MonthlyReport
     end.sort_by { |c| -(c[:growth] || -9) }
   end
 
+  # Three to five plain-language points for the top of the issue, picked from the figures
+  # above. Each is [locale key under monthly.hl, interpolation values]; the view words them.
+  def highlights
+    return [] if first_issue?
+    list = []
+    st = stats
+    moved = st[:up] + st[:down]
+    list << [:mood_up, { p: (st[:up] * 100.0 / moved).round }] if moved.positive? && st[:up] >= st[:down]
+    list << [:mood_down, { p: (st[:down] * 100.0 / moved).round }] if moved.positive? && st[:up] < st[:down]
+    cats = categories.select { |c| c[:growth] && c[:count] >= 10 }
+    if cats.size >= 2
+      list << [:cat_best, { cat: cats.first[:key], g: cats.first[:growth] }] if cats.first[:growth].positive?
+      list << [:cat_worst, { cat: cats.last[:key], g: cats.last[:growth] }] if cats.last[:growth].negative?
+    end
+    # The top 10 here is of listed sites, so compare with last month's listed top 10, not rank 10.
+    before = entries(:prev_top, 10, "#{LISTED} AND b.rank IS NOT NULL", "b.rank").map { |e| e.site.id }
+    entered = top(10).select { |e| e.prev_rank && before.exclude?(e.site.id) }
+    list << [:top10_in, { domains: entered.map { |e| e.site.domain } }] if entered.any?
+    if (fresh = newcomers(1).first)
+      list << [:newcomer, { domain: fresh.site.domain, rank: fresh.rank, count: st[:newcomers] }]
+    end
+    list.first(5)
+  end
+
   # Six months of visits ending this month, for sparklines.
   def trail(entries_list)
     ids = entries_list.map { |e| e.site.id }

@@ -534,6 +534,9 @@ ja:
       - key: "rs_consent"
         what: "アクセス集計への選択（同意・同意しない）"
         where: "すべてのページ"
+      - key: "rs_follow"
+        what: "フォローしたサイト（最大100件）"
+        where: "サイトページ、フォロー中のサイト"
     clear_title: 記録を消す
     clear_has: このブラウザにはRisingSitesの記録があります。
     clear_none: このブラウザにはRisingSitesの記録はありません。
@@ -951,6 +954,14 @@ ja:
     current_text: "月報は要点だけを取り上げています。急上昇、新着サイト、トップ100の全ランキングは毎月更新しています。"
     archive_title: "過去の月報"
     archive_count: "全%{n}号"
+    hl:
+      title: "今月のポイント"
+      mood_up: "アクセス数が変わったサイトのうち、%{p}% が増加しました。"
+      mood_down: "アクセス数が変わったサイトのうち、%{p}% が減少しました。"
+      cat_best: "最も伸びたカテゴリは%{cat}で、全体で %{g} でした。"
+      cat_worst: "最も落ちたカテゴリは%{cat}で、全体で %{g} でした。"
+      top10_in: "新たにトップ10入り：%{list}。"
+      newcomer: "今月は %{count} サイトが初めてランクインし、最上位は %{domain}（%{rank} 位）でした。"
   adv:
     title: "広告掲載"
     badge: "広告のご案内"
@@ -1356,6 +1367,7 @@ ja:
     not_found_body: URLのつづりが間違っているか、ドメインが存在しない（DNSの記録がない）可能性があります。つづりを確認して、もう一度お試しください。
     unavailable: なし
     not_measured: "流入元、検索キーワード、国別の訪問数は無料の公開データでは分からないため、表示していません。"
+    range_all: "すべて"
   search:
     title: 検索結果
     results_for: "「%{q}」の検索結果"
@@ -1498,3 +1510,29 @@ ja:
     accept: "同意する"
     decline: "同意しない"
     more: "プライバシーポリシー"
+  country:
+    nav: "国別"
+    index_title: "国・地域別ランキング"
+    index_desc: "%{n} の国・地域ごとに、いちばん人気のサイトと伸びているサイトを紹介します。"
+    show_title: "%{name}のサイトランキング"
+    show_h1: "%{name}のサイトランキング"
+    summary: "RisingSites には%{name}のサイトが %{n} 件あり、月間アクセスは合計約 %{visits}、全体の %{share}% です。"
+    all_categories: "すべてのカテゴリ"
+    growth_note: "直近3か月の伸び率順です。世界トップ1000のサイトは変化率が小さいため除いています。"
+    others: "ほかの国・地域"
+    note: "サイトの国はドメイン（.jp など）やページの言語から推定しています。掲載サイトが %{min} 件未満の国は、まだ個別のランキングがありません。"
+    all_title: "%{name}のサイト（%{n}）"
+  csv:
+    download: "CSV をダウンロード"
+    hint: "アクセス数は RisingSites の推定値です。自由に使えますが、出典として RisingSites を明記してください。"
+  follow:
+    title: "フォロー中のサイト"
+    lead: "サイトのページで「フォロー」を押すと、最新のアクセス数と増減をここでまとめて確認できます。"
+    empty: "まだフォローしているサイトはありません。ランキングから選んでみましょう。"
+    count: "%{n} サイト"
+    remove: "フォロー解除"
+    compare: "先頭の5件を比較"
+    missing: "次のサイトは現在ランキングにありません：%{list}"
+    note: "フォローリストはこの端末のブラウザにだけ保存されます。登録は不要で、サーバーには保存しません。端末を変えたりブラウザのデータを消したりすると消えます。"
+    btn_on: "フォロー中"
+    btn_off: "フォロー"

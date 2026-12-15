@@ -102,7 +102,8 @@ module ApplicationHelper
     return "" if code.blank?
     name = country_name(code)
     if full
-      tag.span(safe_join([tag.span(country_flag(code), class: "flag", aria: { hidden: true }), name], " "), class: "chip country-chip")
+      body = safe_join([tag.span(country_flag(code), class: "flag", aria: { hidden: true }), name], " ")
+      CountryStats.find(code) ? link_to(body, country_path(code: code.downcase), class: "chip country-chip") : tag.span(body, class: "chip country-chip")
     else
       tag.span(country_flag(code), class: "flag", title: name, role: "img", aria: { label: name })
     end

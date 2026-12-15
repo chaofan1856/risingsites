@@ -53,4 +53,25 @@ module SeoHelper
     ga = Setting.get("analytics.ga_measurement_id").presence
     { gtm: gtm, ga: (ga unless gtm) } if gtm || ga
   end
+
+  # schema.org data for search engines. Only drawn on pages that are open to indexing.
+  def json_ld(data)
+    return unless seo_indexable?
+    tag.script(raw({ "@context" => "https://schema.org" }.merge(data).to_json.gsub("</", "<\\/")), type: "application/ld+json")
+  end
+
+  # Home › … › this page. crumbs: [[name, url], …]; the last one is the page itself.
+  def breadcrumb_ld(crumbs)
+    json_ld("@type" => "BreadcrumbList", "itemListElement" => crumbs.each_with_index.map do |(name, url), i|
+      { "@type" => "ListItem", "position" => i + 1, "name" => name, "item" => url }
+    end)
+  end
+
+  # A ranked list of sites (boards, categories, countries). first: the position of sites[0].
+  def site_list_ld(name, sites, first: 1)
+    json_ld("@type" => "ItemList", "name" => name, "itemListOrder" => "https://schema.org/ItemListOrderAscending",
+            "itemListElement" => sites.first(50).each_with_index.map do |s, i|
+              { "@type" => "ListItem", "position" => first + i, "name" => s.domain, "url" => site_url(id: s.domain) }
+            end)
+  end
 end

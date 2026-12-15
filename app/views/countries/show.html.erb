@@ -1,0 +1,86 @@
+<% name = country_name(@code) %>
+<% content_for :title, t("country.show_title", name: name) %>
+<% content_for :description, t("country.summary", name: name, n: number_with_delimiter(@country[:count]), visits: compact_number(@country[:visits]), share: (@country[:share] * 100).round(1)) %>
+<% here = { code: @code.downcase, category: @category, sort: (@sort unless @sort == "visits") } %>
+<%= breadcrumb_ld([[t("site.home"), root_url], [t("country.index_title"), countries_url], [name, country_url(code: @code.downcase)]]) %>
+<%= site_list_ld(t("country.show_h1", name: name), @sites, first: @offset + 1) %>
+<div class="page catpage">
+  <nav class="crumbs"><%= link_to t("site.home"), root_path %><span>/</span><%= link_to t("country.index_title"), countries_path %><span>/</span><b><%= name %></b></nav>
+
+  <header class="cat-hero card">
+    <span class="country-flag big" aria-hidden="true"><%= country_flag(@code) %></span>
+    <div class="cat-hero-text">
+      <h1><%= t("country.show_h1", name: name) %></h1>
+      <p class="lead"><%= t("country.summary", name: name, n: number_with_delimiter(@country[:count]), visits: compact_number(@country[:visits]), share: (@country[:share] * 100).round(1)) %></p>
+    </div>
+    <div class="site-actions">
+      <%= link_to "#{t("cat2.compare_top")} ›", compare_path(d: @country[:top].join(",")), class: "btn" %>
+    </div>
+  </header>
+
+  <div class="report-body">
+    <div class="report-main">
+      <section class="board-card" id="all-sites">
+        <header class="board-head">
+          <h2><%= t("country.all_title", name: name, n: number_with_delimiter(@total)) %></h2>
+          <div class="seg sort-seg">
+            <% CountriesController::SORTS.each do |so| %><%= link_to t("cat2.sort_site_#{so}"), country_path(**here, sort: (so unless so == "visits"), page: nil, anchor: "all-sites"), class: ("on" if @sort == so) %><% end %>
+          </div>
+        </header>
+        <div class="filter-chips">
+          <%= link_to t("country.all_categories"), country_path(**here, category: nil, page: nil, anchor: "all-sites"), class: ["chip", ("on" if @category.nil?)] %>
+          <% @cats.each do |cat, n| %>
+            <%= link_to "#{category_label(cat)} #{number_with_delimiter(n)}", country_path(**here, category: cat, page: nil, anchor: "all-sites"), class: ["chip", ("on" if @category == cat)] %>
+          <% end %>
+        </div>
+        <% if @sort == "growth" %><p class="note pad-note"><%= t("country.growth_note") %></p><% end %>
+        <div class="table-wrap">
+          <table class="sites">
+            <thead><tr><th>#</th><th><%= t("table.site") %></th><th class="num"><%= t("table.visits") %></th><th class="num"><%= t("table.growth") %></th><th class="num hide-sm"><%= t("cat2.global_rank") %></th><th class="hide-sm"><%= t("table.trend") %></th></tr></thead>
+            <tbody>
+              <% @sites.each_with_index do |s, i| %>
+                <tr>
+                  <td class="no"><span class="rank-badge r<%= @offset + i + 1 %>"><%= number_with_delimiter(@offset + i + 1) %></span></td>
+                  <td><%= link_to site_path(id: s.domain), class: "site-cell" do %><%= site_avatar(s) %><span><span class="domain"><%= s.domain %></span><% if s.new_site? %> <span class="tag-new"><%= t("table.new") %></span><% end %><small><%= s.description %></small></span><% end %></td>
+                  <td class="num strong"><%= compact_number(s.latest_visits) %></td>
+                  <td class="num"><%= growth_badge(s.growth_3m) %></td>
+                  <td class="num hide-sm muted">#<%= number_with_delimiter(s.latest_rank) %></td>
+                  <td class="hide-sm"><%= sparkline(s.monthly_ranks.map(&:visits)) %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+        <% if @pages > 1 %>
+          <nav class="pager">
+            <%= link_to "‹ #{t("boards.prev")}", country_path(**here, page: (@page - 1 if @page > 2), anchor: "all-sites"), class: ("disabled" if @page <= 1) %>
+            <% pages = ([1, @pages] + ((@page - 2)..(@page + 2)).to_a).select { |p| p.between?(1, @pages) }.uniq.sort %>
+            <% pages.each_with_index do |p, i| %>
+              <% if i.positive? && p - pages[i - 1] > 1 %><span class="gap">…</span><% end %>
+              <%= link_to p, country_path(**here, page: (p if p > 1), anchor: "all-sites"), class: ["pg", ("on" if p == @page)] %>
+            <% end %>
+            <%= link_to "#{t("boards.next")} ›", country_path(**here, page: [@page + 1, @pages].min, anchor: "all-sites"), class: ("disabled" if @page >= @pages) %>
+          </nav>
+        <% end %>
+        <%= render "shared/csv_link", url: country_path(**here, format: :csv) %>
+      </section>
+    </div>
+
+    <aside class="report-side">
+      <section class="board-card">
+        <header class="board-head"><h2><%= t("country.others") %></h2><%= link_to "#{t("cat2.all_link")} ›", countries_path, class: "more" %></header>
+        <ul class="other-cats">
+          <% @others.each do |c| %>
+            <li><%= link_to country_path(code: c[:code].downcase) do %>
+              <span class="country-flag sm" aria-hidden="true"><%= country_flag(c[:code]) %></span>
+              <span class="oc-name"><b><%= country_name(c[:code]) %></b><small><%= t("home3.cat_count", n: c[:count]) %></small></span>
+              <%= growth_badge(c[:median]) %>
+            <% end %></li>
+          <% end %>
+        </ul>
+      </section>
+      <%= render "shared/ad", slot: :category_side %>
+    </aside>
+  </div>
+  <p class="note"><%= t("country.note", min: CountryStats::MIN_SITES) %> <%= t("estimate_note") %></p>
+</div>

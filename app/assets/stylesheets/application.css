@@ -1614,3 +1614,42 @@ h2 > .ic, .card-head h2 > .ic, .section-bar h2 > .ic { color: var(--brand); marg
 .consent-actions { display: flex; gap: 8px; }
 .consent-actions .btn { flex: 1; padding: 8px 14px; font-size: 14px; }
 @media (max-width: 640px) { .consent { left: 12px; right: 12px; bottom: 12px; width: auto; } }
+
+/* Country boards */
+.country-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin: 18px 0; }
+.country-card { display: flex; flex-direction: column; gap: 12px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.country-card:hover { border-color: var(--brand); box-shadow: 0 4px 14px rgba(22,119,255,.08); }
+.country-card header { display: flex; align-items: center; gap: 10px; }
+.country-card .cat-big-name { flex: 1; }
+.country-top { font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.country-flag { font-size: 28px; line-height: 1; width: 40px; text-align: center; flex: none; }
+.country-flag.big { font-size: 46px; width: 64px; }
+.country-flag.sm { font-size: 20px; width: 28px; }
+.filter-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 12px; }
+.filter-chips .chip { text-decoration: none; }
+.filter-chips .chip.on { background: var(--brand); color: #fff; border-color: var(--brand); }
+a.country-chip { text-decoration: none; color: inherit; }
+a.country-chip:hover { border-color: var(--brand); color: var(--brand); }
+
+/* CSV download */
+.csv-link { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 10px 16px 14px; font-size: 13px; }
+.csv-link a { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--brand); text-decoration: none; }
+.csv-link a:hover { text-decoration: underline; }
+.csv-link .muted { font-size: 12px; }
+
+/* Follow */
+.follow-btn .ic { transition: fill .15s; }
+.follow-btn.on { color: var(--orange); border-color: #ffd591; background: #fff7e6; }
+.follow-btn.on .ic { fill: currentColor; }
+[data-theme="dark"] .follow-btn.on { background: rgba(250,140,22,.12); border-color: rgba(250,140,22,.4); }
+.follow-link { position: relative; }
+.follow-count { position: absolute; top: -3px; right: -4px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--orange); color: #fff; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; }
+.btn.sm { padding: 3px 10px; font-size: 12px; min-height: 0; }
+.empty-card { padding: 28px; text-align: center; }
+.empty-card .cta-btns { justify-content: center; margin-top: 12px; }
+
+/* Monthly report: this month in short */
+.mr-points { margin: 16px 0; }
+.mr-points ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14.5px; line-height: 1.7; color: var(--ink); }
+.mr-points ul a { color: var(--brand); font-weight: 600; text-decoration: none; }
+.mr-points ul a:hover { text-decoration: underline; }

@@ -22,6 +22,21 @@ class ToolsController < ApplicationController
     @quick_add = @full || @sites.empty? ? [] : @sites.first.similar(12).where.not(domain: domains).limit(6).pluck(:domain)
   end
 
+  MAX_FOLLOW = 100
+
+  # Followed sites live in the visitor's browser (localStorage "rs_follow"); the page
+  # script puts them in ?d= so the list can be drawn here. Nothing is stored on the server.
+  def following
+    domains = parse_domains(params[:d]).first(MAX_FOLLOW)
+    found = Site.visible.where(domain: domains).where.not(latest_rank: nil).includes(:monthly_ranks).index_by(&:domain)
+    @sites = domains.filter_map { |d| found[d] }
+    @sort = params[:sort].presence_in(%w[growth visits]) || "visits"
+    @sites = @sort == "growth" ? @sites.sort_by { |s| -(s.growth_3m || -9) } : @sites.sort_by(&:latest_rank)
+    @missing = domains - found.keys
+    @month = DataMonth.current
+    @asked = params.key?(:d)
+  end
+
   EXAMPLE_NAMES = %w[risingsites feiwang launchpad nightowl pixelmint].freeze
 
   def tld

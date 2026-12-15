@@ -12,6 +12,18 @@ class ApplicationController < ActionController::Base
 
   private
 
+  CSV_PER_HOUR = 30
+
+  # Sends a CSV download (see SitesCsv). The data is the same as on the page, but a script
+  # could pull every board in every combination, so downloads are capped per visitor.
+  def send_csv(data_or_scope, name)
+    key = "csv:#{request.remote_ip}:#{Time.current.strftime("%Y%m%d%H")}"
+    return too_many_requests if (Rails.cache.increment(key, 1, expires_in: 1.hour) || 1) > CSV_PER_HOUR
+    data = data_or_scope.is_a?(String) ? data_or_scope : SitesCsv.sites(data_or_scope)
+    expires_in 1.hour, public: true
+    send_data data, type: "text/csv; charset=utf-8", filename: "#{name}.csv", disposition: "attachment"
+  end
+
   # For rate_limit: a friendly page in the visitor's language (also sent to scripts as 429).
   def too_many_requests
     response.headers["Retry-After"] = "300"

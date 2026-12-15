@@ -1,0 +1,49 @@
+<% content_for :title, t("follow.title") %>
+<% content_for :noindex, true %>
+<div class="page catpage" data-follow-page data-asked="<%= @asked %>">
+  <nav class="crumbs"><%= link_to t("site.home"), root_path %><span>/</span><b><%= t("follow.title") %></b></nav>
+  <header class="board-hero card">
+    <div>
+      <h1><%= icon(:star) %> <%= t("follow.title") %></h1>
+      <p class="lead"><%= t("follow.lead") %></p>
+    </div>
+    <div class="board-meta"><span class="chip"><%= t("board2.updated", month: month_label(@month)) %></span></div>
+  </header>
+
+  <% if @sites.empty? %>
+    <section class="card empty-card">
+      <p class="empty"><%= t("follow.empty") %></p>
+      <div class="cta-btns"><%= link_to "#{t("nav.trending")} ›", trending_path, class: "btn" %><%= link_to "#{t("nav.top")} ›", top_path, class: "btn ghost" %></div>
+    </section>
+  <% else %>
+    <section class="board-card">
+      <header class="board-head">
+        <h2><%= t("follow.count", n: @sites.size) %></h2>
+        <div class="seg sort-seg">
+          <% %w[visits growth].each do |so| %><%= link_to t("cat2.sort_site_#{so}"), following_path(d: params[:d], sort: (so unless so == "visits")), class: ("on" if @sort == so) %><% end %>
+        </div>
+      </header>
+      <div class="table-wrap">
+        <table class="sites">
+          <thead><tr><th><%= t("table.site") %></th><th class="num"><%= t("table.visits") %></th><th class="num"><%= t("site.change_n", n: 1) %></th><th class="num"><%= t("table.growth") %></th><th class="num hide-sm"><%= t("cat2.global_rank") %></th><th class="hide-sm"><%= t("table.trend") %></th><th></th></tr></thead>
+          <tbody>
+            <% @sites.each do |s| %>
+              <tr data-domain="<%= s.domain %>">
+                <td><%= link_to site_path(id: s.domain), class: "site-cell" do %><%= site_avatar(s) %><span><span class="domain"><%= s.domain %> <%= flag_tag(s) %></span><small><%= s.description %></small></span><% end %></td>
+                <td class="num strong"><%= compact_number(s.latest_visits) %></td>
+                <td class="num"><%= growth_badge(s.change_over(1)) %></td>
+                <td class="num"><%= growth_badge(s.growth_3m) %></td>
+                <td class="num hide-sm muted">#<%= number_with_delimiter(s.latest_rank) %></td>
+                <td class="hide-sm"><%= sparkline(s.monthly_ranks.map(&:visits)) %></td>
+                <td class="num"><button type="button" class="btn ghost sm" data-unfollow="<%= s.domain %>"><%= t("follow.remove") %></button></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <p class="csv-link"><%= link_to compare_path(d: @sites.first(ToolsController::MAX_COMPARE).map(&:domain).join(",")) do %><%= t("follow.compare") %> ›<% end %></p>
+    </section>
+  <% end %>
+  <% if @missing.any? %><p class="note"><%= t("follow.missing", list: @missing.join(", ")) %></p><% end %>
+  <p class="note"><%= t("follow.note") %></p>
+</div>

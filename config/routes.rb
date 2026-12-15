@@ -41,6 +41,7 @@ Rails.application.routes.draw do
     get "new" => "boards#newly_listed", as: :newly_listed
     get "top" => "boards#top", as: :top
     get "monetized" => "boards#monetized", as: :monetized
+    get "sites/:id/history.csv" => "sites#history", as: :site_history, constraints: { id: %r{[^/]+} }, format: false, defaults: { format: "csv" }
     get "sites/:id" => "sites#show", as: :site, constraints: { id: %r{[^/]+} }
     post "sites/:id/recheck" => "sites#recheck", as: :recheck_site, constraints: { id: %r{[^/]+} }
     get "sites/:id/claim" => "claims#new", as: :new_claim, constraints: { id: %r{[^/]+} }
@@ -62,6 +63,9 @@ Rails.application.routes.draw do
     get "compare" => "tools#compare", as: :compare
     get "tld-check" => "tools#tld", as: :tld_check
     get "categories" => "categories#index", as: :categories
+    get "countries" => "countries#index", as: :countries
+    get "countries/:code" => "countries#show", as: :country, constraints: { code: /[a-zA-Z]{2}/ }
+    get "following" => "tools#following", as: :following
     get "categories/:id" => "categories#show", as: :category
     get "methodology" => "pages#methodology", as: :methodology
     get "about" => "pages#about", as: :about

@@ -47,6 +47,9 @@ class BoardsController < ApplicationController
     scope = scope.reorder(first_seen_on: :desc, latest_rank: :asc) if @sort == "newest"
     scope = scope.reorder(growth_3m: :desc) if @sort == "growth" && key == :monetized
     scope = scope.limit(limit) if limit
+    if request.format.csv?
+      return send_csv(scope, ["risingsites", key.to_s.dasherize, @category, @tld, @provider, @month.strftime("%Y-%m")].compact.join("-"))
+    end
 
     @total = limit ? [scope.count, limit].min : scope.count
     @pages = [(@total / PER_PAGE.to_f).ceil, 1].max

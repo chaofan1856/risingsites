@@ -14,6 +14,10 @@
   <% end %></li>
 <% end %>
 
+<%= breadcrumb_ld([[t("site.home"), root_url], [t("monthly.title"), reports_url], [t("monthly.issue_title", month: month), report_url(month: r.to_param)]]) %>
+<%= json_ld("@type" => "Article", "headline" => t("monthly.issue_title", month: month), "description" => content_for(:description),
+            "datePublished" => r.month.next_month.iso8601, "inLanguage" => html_lang(I18n.locale),
+            "publisher" => { "@type" => "Organization", "name" => "RisingSites", "url" => root_url }) %>
 <div class="page monthpage">
   <header class="card mr-hero">
     <div class="mr-hero-top">
@@ -40,6 +44,25 @@
       <% if (nm = r.next_month) %><%= link_to "#{t("monthly.next")} · #{month_label(nm)} ›", report_path(month: nm.strftime("%Y-%m")), class: "btn ghost" %><% else %><span></span><% end %>
     </nav>
   </header>
+
+  <% if (points = r.highlights).any? %>
+    <section class="summary-box mr-points">
+      <span class="summary-icon" aria-hidden="true"><%= icon(:bulb) %></span>
+      <div>
+        <b><%= t("monthly.hl.title") %></b>
+        <ul>
+          <% points.each do |key, v| %>
+            <li><%= case key
+                    when :mood_up, :mood_down then t("monthly.hl.#{key}", p: v[:p])
+                    when :cat_best, :cat_worst then t("monthly.hl.#{key}", cat: link_to(category_label(v[:cat]), category_path(id: v[:cat])), g: pct_text(v[:g])).html_safe
+                    when :top10_in then t("monthly.hl.top10_in", list: safe_join(v[:domains].map { |d| link_to(d, site_path(id: d)) }, %i[zh ja].include?(I18n.locale) ? "、" : ", ")).html_safe
+                    when :newcomer then t("monthly.hl.newcomer", count: number_with_delimiter(v[:count]), domain: link_to(v[:domain], site_path(id: v[:domain])), rank: number_with_delimiter(v[:rank])).html_safe
+                    end %></li>
+          <% end %>
+        </ul>
+      </div>
+    </section>
+  <% end %>
 
   <% unless r.first_issue? %>
     <div class="mr-grid">
@@ -90,6 +113,7 @@
     </section>
   <% end %>
 
+  <%= render "shared/csv_link", url: report_path(month: r.to_param, format: :csv) %>
   <p class="note">ⓘ <%= t("monthly.estimate_note") %> <%= link_to "#{t("nav.methodology")} ›", methodology_path %></p>
 
   <%= render "shared/subscribe" %>

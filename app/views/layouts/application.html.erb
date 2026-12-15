@@ -43,6 +43,7 @@
             </div>
           </details>
           <%= link_to t("boardsx.nav_categories"), categories_path, class: ("active" if controller_name == "categories") %>
+          <%= link_to t("country.nav"), countries_path, class: ("active" if controller_name == "countries") %>
           <%= nav_link :compare, compare_path %>
           <%= nav_link :tld_check, tld_check_path %>
         </nav>
@@ -53,6 +54,7 @@
           <% end %>
         <% end %>
         <div class="header-tools">
+          <%= link_to following_path, class: "icon-btn follow-link", aria: { label: t("follow.title") }, title: t("follow.title") do %><%= icon(:star) %><span class="follow-count" data-follow-count hidden>0</span><% end %>
           <button type="button" class="icon-btn" id="theme-btn" aria-label="<%= t("ui.theme") %>" title="<%= t("ui.theme") %>">
             <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
           </button>
@@ -91,6 +93,8 @@
           <%= link_to t("terms.title"), terms_path %>
           <%= link_to t("nav.methodology"), methodology_path %>
           <%= link_to t("cat2.index_title"), categories_path %>
+          <%= link_to t("country.index_title"), countries_path %>
+          <%= link_to t("follow.title"), following_path %>
           <%= link_to t("nav.trending"), trending_path %>
           <%= link_to t("nav.compare"), compare_path %>
           <%= link_to t("nav.tld_check"), tld_check_path %>
@@ -248,7 +252,7 @@
         var privacyBox = function () {
           var btn = document.getElementById("clear-local"), status = document.getElementById("local-status");
           if (!btn) return;
-          var keys = ["theme", "rs_recent", "rs_cmp", "rs_tld", "rs_consent"];
+          var keys = ["theme", "rs_recent", "rs_cmp", "rs_tld", "rs_consent", "rs_follow"];
           var show = function () {
             var has = false;
             try { has = keys.some(function (k) { return localStorage.getItem(k) !== null; }); } catch (e) {}
@@ -322,6 +326,38 @@
         if (!window.Turbo) document.addEventListener("DOMContentLoaded", recentCmp);
         document.addEventListener("turbo:load", recent);
         if (!window.Turbo) document.addEventListener("DOMContentLoaded", recent);
+        // Followed sites: kept only in this browser (localStorage "rs_follow", up to 100).
+        var followList = function () { try { return JSON.parse(localStorage.getItem("rs_follow") || "[]"); } catch (e) { return []; } };
+        var followSave = function (list) { try { localStorage.setItem("rs_follow", JSON.stringify(list.slice(0, 100))); } catch (e) {} };
+        var follow = function () {
+          var list = followList();
+          document.querySelectorAll("[data-follow]").forEach(function (b) {
+            var on = list.indexOf(b.dataset.follow) > -1;
+            b.classList.toggle("on", on); b.setAttribute("aria-pressed", on);
+            b.querySelector(".fl-text").textContent = on ? b.dataset.on : b.dataset.off;
+          });
+          var n = document.querySelector("[data-follow-count]");
+          if (n) { n.textContent = list.length; n.hidden = !list.length; }
+          var page = document.querySelector("[data-follow-page]");
+          if (page && page.dataset.asked !== "true" && list.length) {
+            location.replace(location.pathname + "?d=" + encodeURIComponent(list.join(",")));
+          }
+        };
+        document.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-follow]"), u = e.target.closest("[data-unfollow]");
+          if (!b && !u) return;
+          var list = followList(), d = (b || u).dataset.follow || u.dataset.unfollow;
+          list = list.filter(function (x) { return x !== d; });
+          if (b && !b.classList.contains("on")) list.unshift(d);
+          followSave(list);
+          if (u) {
+            var row = u.closest("tr"); if (row) row.remove();
+            history.replaceState(null, "", location.pathname + (list.length ? "?d=" + encodeURIComponent(list.join(",")) : "?d="));
+          }
+          follow();
+        });
+        document.addEventListener("turbo:load", follow);
+        if (!window.Turbo) document.addEventListener("DOMContentLoaded", follow);
         document.addEventListener("keydown", function (e) {
           var q = document.getElementById("top-q") || document.getElementById("home-q");
           if (q && e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }

@@ -534,6 +534,9 @@ zh:
       - key: "rs_consent"
         what: "你对访问统计的选择（同意或不同意）"
         where: "所有页面"
+      - key: "rs_follow"
+        what: "你关注的网站（最多 100 个）"
+        where: "网站详情页、我关注的网站"
     clear_title: 清除这些记录
     clear_has: 这个浏览器里现在保存了飞网的记录。
     clear_none: 这个浏览器里没有飞网的记录。
@@ -951,6 +954,14 @@ zh:
     current_text: 月报只挑重点。完整的增长榜、新站榜和 Top 100 每月更新。
     archive_title: 往期月报
     archive_count: "共 %{n} 期"
+    hl:
+      title: "本月要点"
+      mood_up: "访问量有变化的网站里，%{p}% 在上涨。"
+      mood_down: "访问量有变化的网站里，%{p}% 在下降。"
+      cat_best: "涨得最快的分类是%{cat}，整体 %{g}。"
+      cat_worst: "跌得最多的分类是%{cat}，整体 %{g}。"
+      top10_in: "新进入前 10 名：%{list}。"
+      newcomer: "本月有 %{count} 个网站第一次上榜，排名最高的是 %{domain}（第 %{rank} 名）。"
   adv:
     title: 广告投放
     badge: 广告合作
@@ -1356,6 +1367,7 @@ zh:
     not_found_body: 网址可能拼错了，或者这个域名根本不存在（查不到 DNS 记录）。请检查一下拼写再试。
     unavailable: 暂无
     not_measured: 以下数据免费公开数据拿不到，所以不显示：流量来源、搜索关键词、各国访问占比。
+    range_all: "全部"
   search:
     title: 搜索结果
     results_for: “%{q}”的结果
@@ -1498,3 +1510,29 @@ zh:
     accept: "同意"
     decline: "不同意"
     more: "隐私政策"
+  country:
+    nav: "国家榜"
+    index_title: "国家和地区榜"
+    index_desc: "看看 %{n} 个国家和地区里，各自最热门、涨得最快的网站。"
+    show_title: "%{name}网站排行榜"
+    show_h1: "%{name}网站排行榜"
+    summary: "飞网收录了 %{n} 个%{name}网站，每月合计约 %{visits} 次访问，占全部收录网站的 %{share}%。"
+    all_categories: "全部分类"
+    growth_note: "按近 3 个月涨幅排序，不含全球前 1000 名的大网站（它们的百分比变化很小）。"
+    others: "其他国家和地区"
+    note: "网站的国家来自域名后缀（如 .jp）或网页语言，是估计值。收录少于 %{min} 个网站的国家暂不单独成榜。"
+    all_title: "%{name}的网站（%{n}）"
+  csv:
+    download: "下载 CSV"
+    hint: "访问量是飞网的估计值，可以自由使用，请注明来源 RisingSites。"
+  follow:
+    title: "我关注的网站"
+    lead: "在网站页面点“关注”，就能在这里一起看它们的最新访问量和涨跌。"
+    empty: "你还没有关注任何网站。去榜单里挑几个吧。"
+    count: "共 %{n} 个网站"
+    remove: "取消关注"
+    compare: "对比前 5 个"
+    missing: "这些网站暂时不在榜单里：%{list}"
+    note: "关注列表只保存在你这台设备的浏览器里，不需要注册，我们的服务器也不保存。换设备或清除浏览器数据后会消失。"
+    btn_on: "已关注"
+    btn_off: "关注"

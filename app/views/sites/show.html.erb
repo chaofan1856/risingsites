@@ -13,6 +13,7 @@
   <script type="application/ld+json"><%= raw({ "@context" => "https://schema.org", "@type" => "FAQPage", "mainEntity" => faq.map { |q, a| { "@type" => "Question", "name" => q, "acceptedAnswer" => { "@type" => "Answer", "text" => a } } } }.to_json.gsub("</", "<\\/")) %></script>
 <% end %>
 
+<%= breadcrumb_ld([[t("site.home"), root_url], [category_label(s.category), category_url(id: s.category)], [s.domain, site_url(id: s.domain)]]) %>
 <div class="page report" data-recent="<%= s.domain %>">
   <nav class="crumbs">
     <%= link_to t("site.home"), root_path %><span>/</span>
@@ -37,6 +38,7 @@
     </div>
     <div class="site-actions">
       <a class="btn" href="https://<%= s.domain %>" rel="nofollow noopener" target="_blank"><%= t("site.visit_site") %> ↗</a>
+      <button type="button" class="btn ghost follow-btn" data-follow="<%= s.domain %>" data-on="<%= t("follow.btn_on") %>" data-off="<%= t("follow.btn_off") %>" aria-pressed="false"><%= icon(:star) %> <span class="fl-text"><%= t("follow.btn_off") %></span></button>
       <%= link_to t("site.compare_with"), compare_path(d: s.domain), class: "btn ghost" %>
       <button type="button" class="btn ghost" data-copy="<%= site_url(id: s.domain) %>" data-done="<%= t("site.copied") %>"><%= t("site2.share") %></button>
     </div>
@@ -90,12 +92,12 @@
           <h2><%= t("site.trend_title") %> <span class="badge"><%= t("estimate") %></span></h2>
           <div class="tabs">
             <span class="seg"><label for="m-visits"><%= t("site.metric_visits") %></label><label for="m-rank"><%= t("site.metric_rank") %></label></span>
-            <span class="seg"><% [6, 12, 18].each do |n| %><label for="r<%= n %>"><%= t("site.range", n: n) %></label><% end %></span>
+            <span class="seg"><% [6, 12, 18].each do |n| %><label for="r<%= n %>"><%= n == 18 ? t("site.range_all") : t("site.range", n: n) %></label><% end %></span>
           </div>
         </header>
         <div class="panes">
           <% [6, 12, 18].each do |n| %>
-            <% rows = @ranks.last(n) %>
+            <% rows = n == 18 ? @ranks : @ranks.last(n) %>
             <div class="pane p-visits-<%= n %>"><%= line_chart([{ label: s.domain, points: rows.map { |r| [r.month, r.visits] } }]) %></div>
             <div class="pane p-rank-<%= n %>">
               <%= line_chart([{ label: s.domain, points: rows.map { |r| [r.month, r.rank] }, color: "#fa8c16" }], log: true, invert: true, fmt: ->(v) { "##{number_with_delimiter(v.round)}" }) %>
@@ -133,6 +135,7 @@
         <% if @ranks.size > 6 %>
           <label for="hist-all" class="card-more hist-toggle"><span class="show-more"><%= t("site2.show_all", n: @ranks.size) %> ⌄</span><span class="show-less"><%= t("site2.show_less") %> ⌃</span></label>
         <% end %>
+        <%= render "shared/csv_link", url: site_history_path(id: s.domain) %>
       </section>
 
       <section class="board-card" id="similar">

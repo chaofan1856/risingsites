@@ -6,6 +6,7 @@ class ReportsController < ApplicationController
   def show
     @report = MonthlyReport.find(params[:month])
     return not_found unless @report
+    return send_csv(SitesCsv.report(@report), "risingsites-monthly-#{@report.to_param}") if request.format.csv?
     @risers = @report.risers
     @trail = @report.trail(@risers + @report.newcomers + @report.top)
   end

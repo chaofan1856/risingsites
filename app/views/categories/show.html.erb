@@ -3,6 +3,8 @@
 <% board_paths = { trending: trending_path(category: @key), top: top_path(category: @key), newly_listed: newly_listed_path(category: @key), monetized: monetized_path(category: @key) } %>
 <% trend = @stats.trend %>
 <% chg = ->(n) { trend.size > n && trend[-1 - n].last.positive? ? trend.last.last.to_f / trend[-1 - n].last - 1 : nil } %>
+<%= breadcrumb_ld([[t("site.home"), root_url], [t("cat2.index_title"), categories_url], [name, category_url(id: @key)]]) %>
+<%= site_list_ld(t("cat2.show_h1", name: name), @sites, first: @offset + 1) %>
 <div class="page catpage">
   <nav class="crumbs"><%= link_to t("site.home"), root_path %><span>/</span><%= link_to t("cat2.index_title"), categories_path %><span>/</span><b><%= name %></b></nav>
 
@@ -83,7 +85,7 @@
             <tbody>
               <% @sites.each_with_index do |s, i| %>
                 <tr>
-                  <td class="no"><span class="rank-badge r<%= i + 1 %>"><%= i + 1 %></span></td>
+                  <td class="no"><span class="rank-badge r<%= @offset + i + 1 %>"><%= number_with_delimiter(@offset + i + 1) %></span></td>
                   <td><%= link_to site_path(id: s.domain), class: "site-cell" do %><%= site_avatar(s) %><span><span class="domain"><%= s.domain %> <%= flag_tag(s) %></span><% if s.new_site? %> <span class="tag-new"><%= t("table.new") %></span><% end %><small><%= s.description %></small></span><% end %></td>
                   <td class="num strong"><%= compact_number(s.latest_visits) %></td>
                   <td class="num"><%= growth_badge(s.growth_3m) %></td>

@@ -1,0 +1,33 @@
+<% content_for :title, t("country.index_title") %>
+<% content_for :description, t("country.index_desc", n: @countries.size) %>
+<%= breadcrumb_ld([[t("site.home"), root_url], [t("country.index_title"), countries_url]]) %>
+<div class="page catpage">
+  <nav class="crumbs"><%= link_to t("site.home"), root_path %><span>/</span><b><%= t("country.index_title") %></b></nav>
+  <header class="board-hero card">
+    <div>
+      <h1><%= t("country.index_title") %></h1>
+      <p class="lead"><%= t("country.index_desc", n: @countries.size) %></p>
+    </div>
+    <div class="board-meta"><span class="chip"><%= t("board2.updated", month: month_label(@month)) %></span></div>
+  </header>
+
+  <div class="country-grid">
+    <% max_share = @countries.map { |c| c[:share] }.max.to_f %>
+    <% @countries.each_with_index do |c, i| %>
+      <%= link_to country_path(code: c[:code].downcase), class: "country-card" do %>
+        <header>
+          <span class="country-flag" aria-hidden="true"><%= country_flag(c[:code]) %></span>
+          <span class="cat-big-name"><b><%= country_name(c[:code]) %></b><small><%= t("home3.cat_count", n: c[:count]) %></small></span>
+          <span class="rank-badge r<%= i + 1 %>"><%= i + 1 %></span>
+        </header>
+        <div class="cat-big-stats">
+          <div><small><%= t("cat2.total_visits") %></small><b><%= compact_number(c[:visits]) %></b></div>
+          <div><small><%= t("cat2.median_growth") %></small><b><%= growth_badge(c[:median]) %></b></div>
+        </div>
+        <span class="share-bar" title="<%= t("cat2.share") %>"><i style="width: <%= max_share.zero? ? 0 : (c[:share] / max_share * 100).round(1) %>%"></i></span>
+        <span class="country-top"><%= c[:top].join(" · ") %></span>
+      <% end %>
+    <% end %>
+  </div>
+  <p class="note"><%= t("country.note", min: CountryStats::MIN_SITES) %> <%= t("estimate_note") %></p>
+</div>

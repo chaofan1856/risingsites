@@ -15,6 +15,8 @@
      rows.size < 2 ? tag.span(t("table.new"), class: "tag-new") : rank_delta(rows[-2].rank - rows[-1].rank)
    end %>
 
+<%= breadcrumb_ld([[t("site.home"), root_url], [t("boardsx.all"), boards_url], [t("boards.#{@board}.title"), url_for(only_path: false)]]) unless @filtered %>
+<%= site_list_ld(t("boards.#{@board}.title"), @podium + @sites, first: (@page - 1) * BoardsController::PER_PAGE + 1) unless @filtered %>
 <div class="page boardpage">
   <nav class="board-tabs" aria-label="<%= t("nav2.boards") %>">
     <% boards.each do |key, path| %>
@@ -157,6 +159,8 @@
       <%= link_to "#{t("boards.next")} ›", url_for(current.merge(page: @page + 1).compact), class: ("disabled" if @page >= @pages) %>
     </nav>
   <% end %>
+
+  <%= render "shared/csv_link", url: url_for(current.merge(format: :csv).compact) %>
 
   <section class="card rules" id="rules">
     <header class="card-head"><h2><%= t("board2.rules_title") %></h2><%= link_to "#{t("nav.methodology")} ›", methodology_path, class: "more" %></header>

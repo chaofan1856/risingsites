@@ -1,0 +1,2 @@
+<%# A "download CSV" link under a list. url: the same page with format: :csv. %>
+<p class="csv-link"><%= link_to url, rel: "nofollow", download: true do %><%= icon(:download) %> <%= t("csv.download") %><% end %><span class="muted"><%= t("csv.hint") %></span></p>

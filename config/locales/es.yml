@@ -534,6 +534,9 @@ es:
       - key: "rs_consent"
         what: "Tu elección sobre las estadísticas (aceptar o rechazar)"
         where: "Todas las páginas"
+      - key: "rs_follow"
+        what: "Sitios que sigues (hasta 100)"
+        where: "Páginas de sitios, Sitios que sigues"
     clear_title: Borrar estos registros
     clear_has: Este navegador guarda registros de RisingSites.
     clear_none: Este navegador no guarda registros de RisingSites.
@@ -951,6 +954,14 @@ es:
     current_text: "El informe mensual solo recoge lo más destacado. Los rankings completos de Tendencia, Sitios nuevos y Top 100 se actualizan cada mes."
     archive_title: "Informes anteriores"
     archive_count: "%{n} números"
+    hl:
+      title: "El mes en breve"
+      mood_up: "De los sitios cuyas visitas cambiaron, el %{p}% subió."
+      mood_down: "De los sitios cuyas visitas cambiaron, el %{p}% bajó."
+      cat_best: "La categoría que más creció fue %{cat}, con un %{g} en total."
+      cat_worst: "La categoría que más cayó fue %{cat}, con un %{g} en total."
+      top10_in: "Nuevos en el top 10: %{list}."
+      newcomer: "%{count} sitios entraron por primera vez; el más alto fue %{domain} (n.º %{rank})."
   adv:
     title: "Publicidad"
     badge: "Anúnciate"
@@ -1356,6 +1367,7 @@ es:
     not_found_body: Puede que la dirección esté mal escrita o que el dominio no exista (no tiene registros DNS). Revisa la ortografía y vuelve a intentarlo.
     unavailable: n/d
     not_measured: "Los datos públicos gratuitos no nos dicen esto, así que no lo mostramos: fuentes de tráfico, palabras clave de búsqueda y visitas por país."
+    range_all: "Todo"
   search:
     title: Resultados de búsqueda
     results_for: Resultados para «%{q}»
@@ -1498,3 +1510,29 @@ es:
     accept: "Aceptar"
     decline: "Rechazar"
     more: "Política de privacidad"
+  country:
+    nav: "Países"
+    index_title: "Ranking por país"
+    index_desc: "Los sitios más visitados y los que más crecen en %{n} países y regiones."
+    show_title: "Sitios web más visitados de %{name}"
+    show_h1: "Sitios web más visitados de %{name}"
+    summary: "RisingSites incluye %{n} sitios de %{name}, con unas %{visits} visitas al mes en total: el %{share}% de todos los sitios listados."
+    all_categories: "Todas las categorías"
+    growth_note: "Ordenado por crecimiento en 3 meses. Se excluyen los 1.000 sitios más grandes del mundo, porque su porcentaje apenas cambia."
+    others: "Otros países"
+    note: "El país de un sitio se deduce de su dominio (como .jp) o del idioma de la página, así que es una estimación. Los países con menos de %{min} sitios aún no tienen ranking propio."
+    all_title: "Sitios de %{name} (%{n})"
+  csv:
+    download: "Descargar CSV"
+    hint: "Las visitas son estimaciones de RisingSites. Puedes usarlas libremente, citando a RisingSites."
+  follow:
+    title: "Sitios que sigues"
+    lead: "Pulsa «Seguir» en la página de un sitio y verás aquí sus visitas y cambios más recientes, todo junto."
+    empty: "Aún no sigues ningún sitio. Elige algunos en los rankings."
+    count: "%{n} sitios"
+    remove: "Dejar de seguir"
+    compare: "Comparar los 5 primeros"
+    missing: "Estos sitios no están en el ranking ahora: %{list}"
+    note: "Tu lista se guarda solo en este navegador y en este dispositivo: sin registro y sin guardar nada en nuestro servidor. Se pierde si cambias de dispositivo o borras los datos del navegador."
+    btn_on: "Siguiendo"
+    btn_off: "Seguir"

@@ -21,6 +21,13 @@ class SitesController < ApplicationController
   end
 
   # "Check again" on a site outside the top million: reads the homepage now, once an hour at most.
+  # Every month of one site's rank and estimated visits, as CSV.
+  def history
+    site = Site.find_by(domain: SiteSearch.normalize(params[:id]))
+    return head(:not_found) if site.nil? || site.adult? || site.latest_rank.nil?
+    send_csv(SitesCsv.history(site), "risingsites-#{site.domain}-history")
+  end
+
   def recheck
     site = Site.find_by(domain: SiteSearch.normalize(params[:id]))
     return head(:not_found) if site.nil? || site.adult?

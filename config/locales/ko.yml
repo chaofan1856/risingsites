@@ -534,6 +534,9 @@ ko:
       - key: "rs_consent"
         what: "방문 통계에 대한 선택(동의 또는 거부)"
         where: "모든 페이지"
+      - key: "rs_follow"
+        what: "팔로우한 사이트(최대 100개)"
+        where: "사이트 페이지, 팔로우한 사이트"
     clear_title: 이 기록 지우기
     clear_has: 이 브라우저에 RisingSites 기록이 있습니다.
     clear_none: 이 브라우저에 RisingSites 기록이 없습니다.
@@ -951,6 +954,14 @@ ko:
     current_text: "월간 리포트는 핵심만 골라 담습니다. 급상승, 새 사이트, TOP 100 전체 순위표는 매달 업데이트됩니다."
     archive_title: "지난 리포트"
     archive_count: "총 %{n}호"
+    hl:
+      title: "이번 달 요약"
+      mood_up: "방문 수가 바뀐 사이트 중 %{p}%가 늘었어요."
+      mood_down: "방문 수가 바뀐 사이트 중 %{p}%가 줄었어요."
+      cat_best: "가장 많이 성장한 분류는 %{cat}로, 전체 %{g}였어요."
+      cat_worst: "가장 많이 줄어든 분류는 %{cat}로, 전체 %{g}였어요."
+      top10_in: "새로 상위 10위에 든 사이트: %{list}."
+      newcomer: "이번 달 처음 순위에 든 사이트는 %{count}개이고, 가장 높은 곳은 %{domain}(%{rank}위)이에요."
   adv:
     title: "광고 문의"
     badge: "광고 제휴"
@@ -1356,6 +1367,7 @@ ko:
     not_found_body: 주소를 잘못 입력했거나 존재하지 않는 도메인(DNS 기록 없음)일 수 있어요. 철자를 확인하고 다시 시도해 주세요.
     unavailable: 없음
     not_measured: "무료 공개 데이터로는 알 수 없어서 보여 주지 않는 항목: 유입 경로, 검색 키워드, 국가별 방문 수."
+    range_all: "전체"
   search:
     title: 검색 결과
     results_for: "“%{q}” 검색 결과"
@@ -1498,3 +1510,29 @@ ko:
     accept: "동의"
     decline: "거부"
     more: "개인정보처리방침"
+  country:
+    nav: "국가별"
+    index_title: "국가·지역별 순위"
+    index_desc: "%{n}개 국가·지역별로 가장 인기 있고 빠르게 성장하는 사이트를 보여 드려요."
+    show_title: "%{name} 웹사이트 순위"
+    show_h1: "%{name} 웹사이트 순위"
+    summary: "RisingSites에는 %{name} 사이트 %{n}개가 있고, 한 달 방문은 합계 약 %{visits}회로 전체의 %{share}%예요."
+    all_categories: "전체 분류"
+    growth_note: "최근 3개월 성장률 순이에요. 전 세계 상위 1,000개 사이트는 변화율이 작아서 제외했어요."
+    others: "다른 국가·지역"
+    note: "사이트의 국가는 도메인 끝(.jp 등)이나 페이지 언어로 추정한 값이에요. 등록 사이트가 %{min}개 미만인 국가는 아직 별도 순위가 없어요."
+    all_title: "%{name} 사이트 (%{n})"
+  csv:
+    download: "CSV 다운로드"
+    hint: "방문 수는 RisingSites의 추정치예요. 자유롭게 쓰되 출처로 RisingSites를 밝혀 주세요."
+  follow:
+    title: "팔로우한 사이트"
+    lead: "사이트 페이지에서 ‘팔로우’를 누르면 최신 방문 수와 증감을 여기서 한눈에 볼 수 있어요."
+    empty: "아직 팔로우한 사이트가 없어요. 순위에서 몇 개 골라 보세요."
+    count: "사이트 %{n}개"
+    remove: "팔로우 취소"
+    compare: "처음 5개 비교"
+    missing: "다음 사이트는 지금 순위에 없어요: %{list}"
+    note: "팔로우 목록은 이 기기의 브라우저에만 저장돼요. 가입할 필요 없고 서버에는 저장하지 않아요. 기기를 바꾸거나 브라우저 데이터를 지우면 사라져요."
+    btn_on: "팔로잉"
+    btn_off: "팔로우"
