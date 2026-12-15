@@ -6,7 +6,7 @@ import FormDrawer from '../components/FormDrawer';
 import { LocaleFields, SecretStatus, useAction, useApi, useRouter } from '../shared';
 
 // Loads one settings group into a form and saves it back. Field names drop the group prefix.
-function useSettings(group) {
+export function useSettings(group) {
   const [form] = Form.useForm();
   const [data, loading, reload] = useApi(`/settings/${group}`);
   const [saving, setSaving] = useState(false);

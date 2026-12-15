@@ -40,6 +40,9 @@ def badges
     @suggestions = @site ? [] : search.suggestions(4)
   end
   @examples = Site.trending.limit(3).pluck(:domain)
+  @badge_lang = params[:lang].presence_in(BadgesController::LANGS) || I18n.locale.to_s
+  @badge_style = params[:style].presence_in(BadgesController::STYLES.keys) || "dark"
+  @badge_show = params[:show].presence_in(BadgesController::SHOWS) || "rank"
 end
 
   def methodology

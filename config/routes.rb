@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   get "robots.txt" => "seo#robots", format: false
   get "sitemap.xml" => "seo#index", as: :sitemap, format: false
   get "sitemaps/pages.xml" => "seo#pages", as: :sitemap_pages, format: false
+  get "sitemaps/articles.xml" => "seo#articles", as: :sitemap_articles, format: false
   get "sitemaps/sites-:n.xml" => "seo#sites", as: :sitemap_sites, format: false, constraints: { n: /\d+/ }
   get "badge/:id" => "badges#show", as: :badge, constraints: { id: %r{[^/]+} }, format: false
 
@@ -24,6 +25,12 @@ Rails.application.routes.draw do
       end
       resources :ads, only: %i[index create update destroy]
       resources :emails, only: :index
+      resources :articles, only: %i[index show create update destroy] do
+        post :preview, on: :collection
+      end
+      get "social" => "social#show"
+      post "social/check" => "social#check"
+      post "social/post" => "social#create"
       resources :seo_pages, only: %i[index create update destroy]
       post "settings/mail/test" => "settings#mail_test"
       get "settings/mail/domains" => "settings#mail_domains"
@@ -75,6 +82,8 @@ Rails.application.routes.draw do
     get "faq" => "pages#faq", as: :faq
     get "advertise" => "pages#advertise", as: :advertise
     get "badges" => "pages#badges", as: :badges
+    get "articles" => "articles#index", as: :articles
+    get "articles/:slug" => "articles#show", as: :article, constraints: { slug: /[a-zA-Z0-9-]+/ }
     get "monthly" => "reports#index", as: :reports
     get "monthly/:month" => "reports#show", as: :report, constraints: { month: /\d{4}-\d{2}/ }
 

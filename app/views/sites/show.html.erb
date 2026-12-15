@@ -220,11 +220,11 @@
 
       <section class="board-card">
         <header class="board-head"><h2><%= t("site.badge_title") %></h2></header>
-        <% badge_url = badge_url(id: s.domain, locale: nil) %>
+        <% badge_url = badge_url(id: s.domain, locale: nil, lang: I18n.locale) %>
         <% code = %(<a href="#{site_url(id: s.domain)}"><img src="#{badge_url}" alt="#{s.domain} on RisingSites"></a>) %>
         <div class="method-body">
           <p><%= t("site.badge_body") %></p>
-          <img src="<%= badge_path(id: s.domain, locale: nil) %>" alt="" class="badge-img">
+          <img src="<%= badge_path(id: s.domain, locale: nil, lang: I18n.locale) %>" alt="" class="badge-img">
           <button type="button" class="btn ghost block" data-copy="<%= code %>" data-done="<%= t("site.copied") %>"><%= t("site.copy_code") %></button>
           <%= link_to "#{t("badgepage.title")} ›", badges_path(d: s.domain), class: "small" %>
         </div>

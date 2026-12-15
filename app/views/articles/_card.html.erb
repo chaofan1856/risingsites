@@ -1,0 +1,8 @@
+<%= link_to article_path(slug: article.slug), class: "article-card card" do %>
+  <% if article.cover_url %><img src="<%= article.cover_url %>" alt="" loading="lazy" class="article-cover"><% end %>
+  <span class="article-card-body">
+    <small class="muted"><%= date_label(article.published_at.to_date) %> · <%= t("articles.minutes", n: article.reading_minutes) %></small>
+    <b><%= article.title %></b>
+    <% if article.summary.present? %><span class="article-summary"><%= article.summary %></span><% end %>
+  </span>
+<% end %>

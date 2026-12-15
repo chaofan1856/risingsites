@@ -67,6 +67,16 @@ module IconHelper
     %(<svg class="ic#{" #{cls}" if cls}" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">#{body}</svg>).html_safe
   end
 
+  # Filled logos of the site's channels (ContactInfo).
+  BRAND_ICONS = {
+    x: %(<path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3Zm-1.08 16.18h1.7L7.4 4.73H5.58l11.1 14.45Z"/>),
+    telegram: %(<path fill="currentColor" d="M21.94 4.3 18.9 19.03c-.23 1.03-.83 1.29-1.69.8l-4.66-3.44-2.25 2.17c-.25.25-.46.46-.94.46l.33-4.75 8.64-7.8c.38-.33-.08-.52-.58-.19L7.07 13.02 2.47 11.6c-1-.31-1.02-1 .21-1.48l17.98-6.93c.83-.31 1.56.19 1.28 1.11Z"/>)
+  }.freeze
+
+  def brand_icon(key, size = 18)
+    %(<svg viewBox="0 0 24 24" width="#{size}" height="#{size}" aria-hidden="true">#{BRAND_ICONS.fetch(key.to_sym)}</svg>).html_safe
+  end
+
   # A line icon followed by text, for buttons and links.
   def with_icon(name, text) = safe_join([icon(name), " ", text])
 end

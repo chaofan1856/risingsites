@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_000002) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_110000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -28,6 +28,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_000002) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["slot"], name: "index_ads_on_slot"
+  end
+
+  create_table "articles", force: :cascade do |t|
+    t.string "locale", null: false
+    t.string "slug", null: false
+    t.string "title", null: false
+    t.text "summary"
+    t.text "body", null: false
+    t.string "cover_url"
+    t.datetime "published_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["locale", "published_at"], name: "index_articles_on_locale_and_published_at"
+    t.index ["locale", "slug"], name: "index_articles_on_locale_and_slug", unique: true
   end
 
   create_table "email_messages", force: :cascade do |t|
@@ -119,6 +133,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_000002) do
     t.index ["latest_rank"], name: "index_sites_on_latest_rank"
     t.index ["listed"], name: "index_sites_on_listed"
     t.index ["name"], name: "index_sites_on_name_trgm", opclass: :gin_trgm_ops, using: :gin
+  end
+
+  create_table "social_posts", force: :cascade do |t|
+    t.string "channel", null: false
+    t.string "kind", default: "monthly", null: false
+    t.date "month", null: false
+    t.string "locale", null: false
+    t.text "body", null: false
+    t.string "status", null: false
+    t.string "external_id"
+    t.string "url"
+    t.text "error"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["channel", "kind", "month"], name: "index_social_posts_on_channel_and_kind_and_month"
   end
 
   create_table "subscribers", force: :cascade do |t|

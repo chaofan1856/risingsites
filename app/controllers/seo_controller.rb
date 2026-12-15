@@ -17,6 +17,7 @@ class SeoController < ActionController::Base
 
   def index
     @files = [sitemap_pages_url] + (1..site_files).map { |n| sitemap_sites_url(n: n) }
+    @files << sitemap_articles_url if Article.published.exists?
     render :index, formats: :xml
   end
 
@@ -26,6 +27,12 @@ class SeoController < ActionController::Base
     @entries += CountryStats.overview.map { |c| [->(l) { country_url(code: c[:code].downcase, locale: l) }, nil] }
     @entries += MonthlyRank.distinct.pluck(:month).map { |m| [->(l) { report_url(month: m.strftime("%Y-%m"), locale: l) }, m.next_month] }
     render :urls, formats: :xml
+  end
+
+  # Each article in the languages it is published in, with those translations as alternates.
+  def articles
+    @articles = Article.published.order(:slug, :locale).pluck(:slug, :locale, :updated_at).group_by(&:first)
+    render :articles, formats: :xml
   end
 
   def sites
@@ -41,7 +48,7 @@ class SeoController < ActionController::Base
   def site_files = [(Site.visible.count / SITES_PER_FILE.to_f).ceil, 1].max
 
   def static_routes
-    %i[root boards trending newly_listed top monetized categories countries reports compare tld_check
+    %i[root boards trending newly_listed top monetized categories countries reports articles compare tld_check
        methodology faq about advertise badges contact privacy terms].map { |r| [r, {}] }
   end
 

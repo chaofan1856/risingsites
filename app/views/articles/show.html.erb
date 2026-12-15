@@ -1,0 +1,38 @@
+<% a = @article %>
+<% md = ArticleMarkdown.new(a.body, site_card: ->(d) { render("articles/site_card", site: @sites[d], domain: d) }) %>
+<% html = md.to_html %>
+<% content_for :title, a.title %>
+<% content_for :description, a.summary.presence || strip_tags(html.to_s).squish.truncate(160) %>
+<% content_for :og_image, a.cover_url.start_with?("/") ? "#{request.base_url}#{a.cover_url}" : a.cover_url if a.cover_url %>
+<%= breadcrumb_ld([[t("site.home"), root_url], [t("articles.title"), articles_url], [a.title, article_url(slug: a.slug)]]) %>
+<%= json_ld("@type" => "Article", "headline" => a.title, "description" => a.summary.presence, "inLanguage" => html_lang(a.locale),
+            "datePublished" => a.published_at.iso8601, "dateModified" => a.updated_at.iso8601, "image" => a.cover_url && (a.cover_url.start_with?("/") ? "#{request.base_url}#{a.cover_url}" : a.cover_url),
+            "mainEntityOfPage" => article_url(slug: a.slug), "author" => { "@type" => "Organization", "name" => t("brand_full"), "url" => root_url },
+            "publisher" => { "@type" => "Organization", "name" => t("brand_full"), "logo" => { "@type" => "ImageObject", "url" => "#{request.base_url}/icon.png" } }) %>
+<div class="page article-page">
+  <nav class="crumbs"><%= link_to t("site.home"), root_path %><span>/</span><%= link_to t("articles.title"), articles_path %><span>/</span><b><%= a.title.truncate(40) %></b></nav>
+  <article class="card article-body">
+    <header class="article-head">
+      <h1><%= a.title %></h1>
+      <p class="muted small"><time datetime="<%= a.published_at.iso8601 %>"><%= date_label(a.published_at.to_date) %></time> · <%= t("articles.minutes", n: a.reading_minutes) %></p>
+      <% if a.summary.present? %><p class="lead"><%= a.summary %></p><% end %>
+    </header>
+    <% if a.cover_url %><img src="<%= a.cover_url %>" alt="" class="article-hero-img"><% end %>
+    <% if md.headings.size >= 3 %>
+      <nav class="article-toc" aria-label="<%= t("site2.on_this_page") %>">
+        <b><%= t("site2.on_this_page") %></b>
+        <ol><% md.headings.each do |h| %><li><a href="#<%= h.id %>"><%= h.text.gsub(/[*`]/, "") %></a></li><% end %></ol>
+      </nav>
+    <% end %>
+    <div class="prose"><%= html %></div>
+    <p class="note"><%= t("articles.data_note", month: month_label(DataMonth.current)) %> <%= link_to "#{t("nav.methodology")} ›", methodology_path %></p>
+  </article>
+
+  <% if @more.any? %>
+    <section class="m-section">
+      <h2><%= t("articles.more") %></h2>
+      <div class="article-grid"><% @more.each do |m| %><%= render "articles/card", article: m %><% end %></div>
+    </section>
+  <% end %>
+  <%= render "shared/subscribe", compact: true %>
+</div>

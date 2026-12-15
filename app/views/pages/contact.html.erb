@@ -1,8 +1,4 @@
 <% content_for :title, t("contact.title") %>
-<% icons = {
-  x: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3Zm-1.08 16.18h1.7L7.4 4.73H5.58l11.1 14.45Z"/></svg>',
-  telegram: '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M21.94 4.3 18.9 19.03c-.23 1.03-.83 1.29-1.69.8l-4.66-3.44-2.25 2.17c-.25.25-.46.46-.94.46l.33-4.75 8.64-7.8c.38-.33-.08-.52-.58-.19L7.07 13.02 2.47 11.6c-1-.31-1.02-1 .21-1.48l17.98-6.93c.83-.31 1.56.19 1.28 1.11Z"/></svg>'
-} %>
 <div class="page contactpage">
   <header class="method-hero card">
     <span class="hero-badge"><%= icon("💬") %> <%= t("contact.badge") %></span>
@@ -13,7 +9,7 @@
   <section class="channel-grid">
     <% @channels.each do |c| %>
       <div class="channel-card ch-<%= c.key %><%= " soon" unless c.url %>">
-        <span class="ch-icon"><%= raw icons[c.key] %></span>
+        <span class="ch-icon"><%= brand_icon(c.key, 26) %></span>
         <div class="ch-body">
           <b><%= t("contact.ch.#{c.key}.name") %></b>
           <small><%= t("contact.ch.#{c.key}.desc") %></small>

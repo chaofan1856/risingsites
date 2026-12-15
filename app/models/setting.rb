@@ -19,6 +19,15 @@ class Setting < ApplicationRecord
     "mail.reply_to"         => { group: "mail", type: :string },
     "mail.notify_to"        => { group: "mail", type: :string, env: "NOTIFY_EMAIL" },
 
+    # 社交推送（Telegram 频道、X 账号）
+    "social.locale"         => { group: "social", type: :string, default: "zh" },
+    "social.telegram_bot_token" => { group: "social", type: :secret, env: "TELEGRAM_BOT_TOKEN" },
+    "social.telegram_chat"  => { group: "social", type: :string },
+    "social.x_api_key"      => { group: "social", type: :secret, env: "X_API_KEY" },
+    "social.x_api_secret"   => { group: "social", type: :secret, env: "X_API_SECRET" },
+    "social.x_access_token" => { group: "social", type: :secret, env: "X_ACCESS_TOKEN" },
+    "social.x_access_secret" => { group: "social", type: :secret, env: "X_ACCESS_SECRET" },
+
     # SEO
     "seo.indexing"          => { group: "seo", type: :bool, default: false },
     "seo.titles"            => { group: "seo", type: :locales },

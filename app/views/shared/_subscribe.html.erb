@@ -13,4 +13,10 @@
     <%= f.submit t("sub.button"), class: "btn" %>
   <% end %>
   <p class="subscribe-note"><%= t("sub.note") %> <%= link_to t("sub.privacy_link"), privacy_path(anchor: "subscribe") %></p>
+  <% if (channels = ContactInfo.channels.select(&:url)).any? %>
+    <p class="subscribe-social">
+      <span><%= t("social.or_follow") %></span>
+      <% channels.each do |c| %><a href="<%= c.url %>" target="_blank" rel="noopener" class="social-link"><%= brand_icon(c.key, 16) %> <%= t("social.follow_#{c.key == :x ? "x" : "tg"}") %></a><% end %>
+    </p>
+  <% end %>
 </section>

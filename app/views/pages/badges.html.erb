@@ -1,8 +1,9 @@
 <% content_for :title, t("badgepage.title") %>
 <% content_for :description, t("badgepage.intro") %>
+<% badge_opts = { lang: @badge_lang, style: (@badge_style unless @badge_style == "dark"), show: (@badge_show unless @badge_show == "rank") }.compact %>
 <% snippet = lambda do |domain|
-  img = badge_url(id: domain, locale: nil)
-  link = site_url(id: domain)
+  img = badge_url(id: domain, locale: nil, **badge_opts)
+  link = site_url(id: domain, locale: (@badge_lang unless @badge_lang == "zh"))
   {
     html: %(<a href="#{link}"><img src="#{img}" alt="#{domain} on RisingSites"></a>),
     markdown: "[![#{domain} on RisingSites](#{img})](#{link})"
@@ -17,6 +18,14 @@ end %>
       <label class="sr-only" for="badge-d"><%= t("badgepage.input_label") %></label>
       <input type="text" name="d" id="badge-d" value="<%= @q %>" placeholder="<%= t("badgepage.placeholder") %>" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url">
       <button class="btn"><%= t("badgepage.go") %></button>
+      <div class="badge-opts">
+        <label><span><%= t("badgepage.opt_lang") %></span>
+          <select name="lang" data-autosubmit><% BadgesController::LANGS.each do |l| %><option value="<%= l %>"<%= " selected" if l == @badge_lang %>><%= ApplicationHelper::LANGUAGE_NAMES.dig(l.to_sym, :name) %></option><% end %></select></label>
+        <label><span><%= t("badgepage.opt_style") %></span>
+          <select name="style" data-autosubmit><% BadgesController::STYLES.each_key do |s| %><option value="<%= s %>"<%= " selected" if s == @badge_style %>><%= t("badgepage.style_#{s}") %></option><% end %></select></label>
+        <label><span><%= t("badgepage.opt_show") %></span>
+          <select name="show" data-autosubmit><% BadgesController::SHOWS.each do |s| %><option value="<%= s %>"<%= " selected" if s == @badge_show %>><%= t("badgepage.show_#{s}") %></option><% end %></select></label>
+      </div>
     <% end %>
   </header>
 
@@ -27,8 +36,8 @@ end %>
       <div class="badge-body">
         <div class="badge-preview">
           <span class="muted small"><%= t("badgepage.preview") %></span>
-          <div class="badge-stage light"><img src="<%= badge_path(id: @site.domain, locale: nil) %>" alt="<%= @site.domain %> on RisingSites"></div>
-          <div class="badge-stage dark"><img src="<%= badge_path(id: @site.domain, locale: nil) %>" alt=""></div>
+          <div class="badge-stage light"><img src="<%= badge_path(id: @site.domain, locale: nil, **badge_opts) %>" alt="<%= @site.domain %> on RisingSites"></div>
+          <div class="badge-stage dark"><img src="<%= badge_path(id: @site.domain, locale: nil, **badge_opts) %>" alt=""></div>
         </div>
         <% { html: t("badgepage.html"), markdown: t("badgepage.markdown") }.each do |k, label| %>
           <div class="badge-code">
@@ -62,7 +71,7 @@ end %>
       <h2><%= t("badgepage.examples_title") %></h2>
       <div class="badge-examples">
         <% @examples.each do |d| %>
-          <%= link_to badges_path(d: d), class: "badge-example" do %><img src="<%= badge_path(id: d, locale: nil) %>" alt="<%= d %> on RisingSites"><small><%= d %></small><% end %>
+          <%= link_to badges_path(d: d), class: "badge-example" do %><img src="<%= badge_path(id: d, locale: nil, lang: I18n.locale) %>" alt="<%= d %> on RisingSites"><small><%= d %></small><% end %>
         <% end %>
       </div>
     </section>

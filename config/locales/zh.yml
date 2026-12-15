@@ -1069,6 +1069,14 @@ zh:
         d: 请不要修改图片上的数字，也不要用徽章暗示飞网为你的网站背书。网站被移出排名后，徽章会显示“not ranked”。
     examples_title: 示例
     privacy_note: 徽章图片不设置 Cookie，也不追踪访问你网站的人。
+    opt_lang: "语言"
+    opt_style: "样式"
+    opt_show: "显示内容"
+    style_dark: "深色"
+    style_light: "浅色"
+    show_rank: "全球排名和访问量"
+    show_growth: "3 个月增长"
+    show_category: "分类排名"
   lookup:
     meta: "%{domain} 不在全球前 100 万名网站里，暂无访问量数据。这里有它的首页信息、注册时间和所在国家。"
     badge: "暂无排名"
@@ -1539,3 +1547,32 @@ zh:
     note: "关注列表只保存在你这台设备的浏览器里，不需要注册，我们的服务器也不保存。换设备或清除浏览器数据后会消失。"
     btn_on: "已关注"
     btn_off: "关注"
+  social:
+    tg_title: "📈 飞网月报 · %{month}"
+    stats: "本月收录 %{sites} 个网站，其中 %{up} 个访问量上涨。"
+    risers: "涨得最快"
+    newcomers: "本月新面孔"
+    read: "看完整月报 ›"
+    x_head: "📈 飞网月报 %{month}｜涨得最快："
+    x_sep: "、"
+    x_tail: "完整榜单 👉"
+    follow: "关注我们"
+    follow_x: "在 X 上关注"
+    follow_tg: "Telegram 频道"
+    follow_lead: "每月数据更新后，涨得最快的网站会第一时间发在这里。"
+    or_follow: "也可以关注我们，第一时间看到每月榜单："
+    x_plain: "📈 飞网月报 %{month} 已更新：本月涨得最快的网站和新面孔都在这里。"
+  badge:
+    brand: "飞网"
+    rank: "全球 %{rank} · 月访问 %{visits}"
+    growth: "3 个月 %{pct}"
+    category: "%{category}类 %{rank}"
+    not_ranked: "暂未进入排名"
+  articles:
+    title: "文章"
+    lead: "用飞网的数据讲讲网站流量的变化：哪些网站在起飞，为什么。"
+    empty: "还没有文章，先看看每月的月报吧。"
+    minutes: "约 %{n} 分钟读完"
+    more: "更多文章"
+    data_note: "文中的网站卡片显示的是最新数据（%{month}），访问量都是估算值。"
+    latest: "最新文章"

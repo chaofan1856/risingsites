@@ -19,6 +19,7 @@ class HomeController < ApplicationController
     }
     @categories = category_cards
     @fresh = Site.newly_listed.reorder(first_seen_on: :desc, latest_rank: :asc).includes(:monthly_ranks).limit(8).to_a
+    @articles = Article.published.where(locale: I18n.locale.to_s).newest.limit(3).to_a
     @suggestions = Site.visible.order(:latest_rank).limit(300).pluck(:domain)
   end
 

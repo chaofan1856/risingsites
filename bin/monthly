@@ -5,6 +5,7 @@
 # registration dates → reclassify → clear the page cache. If a step fails, the address in
 # 后台 → 系统设置 → 邮件 → 站长反馈通知 gets an email. Sending the monthly report email stays a
 # button (后台 → 月报订阅), so you can look at the new data first; SEND=1 sends it here too.
+# Posting to the Telegram channel and X account is a button too (后台 → 社交推送); SOCIAL=1 posts here.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 step() {
@@ -22,6 +23,9 @@ step "Crawl homepages"          bin/rails runner script/crawl_homepages.rb
 step "Registration dates"       bin/rails runner script/registration_dates.rb
 step "Reclassify"               bin/rails runner script/reclassify.rb
 step "Clear page cache"         bin/rails runner 'Rails.cache.clear'
+if [ "${SOCIAL:-}" = "1" ]; then
+  step "Post to Telegram and X"  bin/rails runner script/post_social.rb
+fi
 if [ "${SEND:-}" = "1" ]; then
   step "Send monthly report"    bin/rails runner script/send_monthly.rb
 fi

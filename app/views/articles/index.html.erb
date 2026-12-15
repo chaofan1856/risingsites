@@ -1,0 +1,33 @@
+<% content_for :title, t("articles.title") %>
+<% content_for :description, t("articles.lead") %>
+<% content_for :noindex, true if @articles.empty? %>
+<%= breadcrumb_ld([[t("site.home"), root_url], [t("articles.title"), articles_url]]) %>
+<div class="page articles-page">
+  <nav class="crumbs"><%= link_to t("site.home"), root_path %><span>/</span><b><%= t("articles.title") %></b></nav>
+  <header class="board-hero card">
+    <div>
+      <h1><%= icon(:newspaper) %> <%= t("articles.title") %></h1>
+      <p class="lead"><%= t("articles.lead") %></p>
+    </div>
+  </header>
+
+  <% if @articles.empty? %>
+    <section class="card empty-card">
+      <p class="empty"><%= t("articles.empty") %></p>
+      <div class="cta-btns"><%= link_to "#{t("monthly.title")} ›", reports_path, class: "btn" %></div>
+    </section>
+  <% else %>
+    <div class="article-grid">
+      <% @articles.each do |a| %>
+        <%= render "articles/card", article: a %>
+      <% end %>
+    </div>
+    <% if @pages > 1 %>
+      <nav class="pager">
+        <%= link_to "‹ #{t("boards.prev")}", articles_path(page: (@page - 1 if @page > 2)), class: ("disabled" if @page <= 1) %>
+        <span><%= @page %> / <%= @pages %></span>
+        <%= link_to "#{t("boards.next")} ›", articles_path(page: @page + 1), class: ("disabled" if @page >= @pages) %>
+      </nav>
+    <% end %>
+  <% end %>
+</div>

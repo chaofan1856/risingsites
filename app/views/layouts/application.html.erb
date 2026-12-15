@@ -13,8 +13,9 @@
     <link rel="manifest" href="/manifest.webmanifest">
     <meta name="theme-color" content="#1677ff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
-    <% I18n.available_locales.each do |l| %><link rel="alternate" hreflang="<%= html_lang(l) %>" href="<%= locale_switch_path(l) %>">
-    <% end %><link rel="alternate" hreflang="x-default" href="<%= locale_switch_path(:en) %>">
+    <% alternates = @alternate_locales || I18n.available_locales %>
+    <% alternates.each do |l| %><link rel="alternate" hreflang="<%= html_lang(l) %>" href="<%= locale_switch_path(l) %>">
+    <% end %><link rel="alternate" hreflang="x-default" href="<%= locale_switch_path(alternates.include?(:en) ? :en : alternates.first) %>">
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
     <%= render "shared/analytics" %>
@@ -86,12 +87,18 @@
         <div class="footer-brand">
           <strong><%= t("brand_full") %></strong>
           <p><%= t("footer.about") %></p>
+          <% if (channels = ContactInfo.channels.select(&:url)).any? %>
+            <p class="footer-social">
+              <% channels.each do |c| %><a href="<%= c.url %>" target="_blank" rel="noopener" aria-label="<%= t("social.follow_#{c.key == :x ? "x" : "tg"}") %>" title="<%= t("social.follow_#{c.key == :x ? "x" : "tg"}") %>"><%= brand_icon(c.key, 18) %></a><% end %>
+            </p>
+          <% end %>
         </div>
         <nav class="footer-links">
           <%= link_to t("about.title"), about_path %>
           <%= link_to t("contact.title"), contact_path %>
           <%= link_to t("faq.title"), faq_path %>
           <%= link_to t("monthly.title"), reports_path %>
+          <%= link_to t("articles.title"), articles_path %>
           <%= link_to t("sub.page_title"), subscribe_path %>
           <%= link_to t("adv.title"), advertise_path %>
           <%= link_to t("badgepage.title"), badges_path %>
@@ -361,6 +368,10 @@
             history.replaceState(null, "", location.pathname + (list.length ? "?d=" + encodeURIComponent(list.join(",")) : "?d="));
           }
           follow();
+        });
+        // Option menus that apply as soon as they change (badge page).
+        document.addEventListener("change", function (e) {
+          if (e.target.matches("select[data-autosubmit]") && e.target.form) e.target.form.requestSubmit();
         });
         // Chart ranges, list tabs and "show all" are hidden inputs switched by their labels.
         // Make those labels buttons: reachable with Tab, pressed with Enter or Space, and

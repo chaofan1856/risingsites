@@ -15,6 +15,7 @@ class ErrorsController < ApplicationController
     "tld-check" => :tld_check, "tld" => :tld_check, "domain" => :tld_check, "domains" => :tld_check, "whois" => :tld_check,
     "categories" => :categories, "category" => :categories, "cat" => :categories,
     "methodology" => :methodology, "method" => :methodology, "how" => :methodology,
+    "articles" => :articles, "article" => :articles, "blog" => :articles, "news" => :articles, "posts" => :articles,
     "monthly" => :monthly, "month" => :monthly, "report" => :monthly, "reports" => :monthly, "archive" => :monthly,
     "advertise" => :advertise, "ads" => :advertise, "advertising" => :advertise, "sponsor" => :advertise,
     "badges" => :badges, "badge" => :badges, "widget" => :badges, "embed" => :badges,
@@ -73,6 +74,7 @@ class ErrorsController < ApplicationController
     when :categories then [t("cat2.index_title"), categories_path]
     when :methodology then [t("nav.methodology"), methodology_path]
     when :monthly then [t("monthly.title"), reports_path]
+    when :articles then [t("articles.title"), articles_path]
     when :advertise then [t("adv.title"), advertise_path]
     when :badges then [t("badgepage.title"), badges_path]
     when :faq then [t("faq.title"), faq_path]

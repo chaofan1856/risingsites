@@ -1,0 +1,17 @@
+<%# A live card for {{site domain}} in an article: this month's figures, not the ones at writing time. %>
+<% if site %>
+  <a class="article-site card" href="<%= site_path(id: site.domain) %>">
+    <%= site_avatar(site, size: 40) %>
+    <span class="article-site-text">
+      <b><%= site.domain %> <%= flag_tag(site) %></b>
+      <% if site.description.present? %><small><%= site.description.truncate(110) %></small><% end %>
+    </span>
+    <span class="article-site-num">
+      <b><%= compact_number(site.latest_visits) %></b><small><%= t("ui.per_month") %></small>
+      <%= growth_badge(site.growth_3m) %>
+    </span>
+    <%= sparkline(site.monthly_ranks.last(6).map(&:visits), width: 96, height: 30) %>
+  </a>
+<% else %>
+  <p><%= link_to domain, site_path(id: domain) %></p>
+<% end %>

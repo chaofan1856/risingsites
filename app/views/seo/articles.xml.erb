@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<% @articles.each do |slug, rows| %><% links = rows.map { |_, l, at| [l, article_url(slug: slug, locale: (l == I18n.default_locale.to_s ? nil : l)), at] } %><% links.each do |_, loc, at| %>  <url>
+    <loc><%= loc %></loc>
+    <lastmod><%= at.to_date.iso8601 %></lastmod>
+<% links.each do |l, href, _| %>    <xhtml:link rel="alternate" hreflang="<%= hreflang(l.to_sym) %>" href="<%= href %>"/>
+<% end %>  </url>
+<% end %><% end %></urlset>

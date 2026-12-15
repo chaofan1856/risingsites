@@ -1,0 +1,52 @@
+module Admin
+  module Api
+    # 文章: articles per language; translations share a slug.
+    class ArticlesController < BaseController
+      def index
+        scope = Article.order(Arel.sql("published_at IS NOT NULL, published_at DESC"), updated_at: :desc)
+        scope = scope.where(locale: params[:locale]) if params[:locale].present?
+        locales_by_slug = Article.pluck(:slug, :locale).group_by(&:first).transform_values { |r| r.map(&:last) }
+        render json: scope.map { |a| row(a).merge(translations: locales_by_slug[a.slug] - [ a.locale ]) }
+      end
+
+      def show = render(json: row(Article.find(params[:id]), body: true))
+
+      def create
+        article = Article.new(article_params)
+        return render_errors(article) unless article.save
+        clear_public_cache
+        render json: row(article), status: :created
+      end
+
+      def update
+        article = Article.find(params[:id])
+        return render_errors(article) unless article.update(article_params)
+        clear_public_cache
+        render json: row(article)
+      end
+
+      def destroy
+        Article.find(params[:id]).destroy!
+        clear_public_cache
+        head :no_content
+      end
+
+      # The body as it will look, for the editor's preview tab ({{site}} cards as plain links).
+      def preview
+        md = ArticleMarkdown.new(params[:body].to_s.first(100_000))
+        missing = ArticleMarkdown.domains_in(params[:body]) - Site.visible.where(domain: ArticleMarkdown.domains_in(params[:body])).pluck(:domain)
+        render json: { html: md.to_html, missing_sites: missing }
+      end
+
+      private
+
+      def article_params = params.require(:article).permit(:locale, :slug, :title, :summary, :body, :cover_url, :published_at)
+
+      def row(a, body: false)
+        a.as_json(only: %i[id locale slug title summary cover_url published_at updated_at]).merge(status: a.status).tap do |h|
+          h[:body] = a.body if body
+        end
+      end
+    end
+  end
+end

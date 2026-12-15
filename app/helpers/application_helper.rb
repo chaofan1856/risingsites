@@ -52,6 +52,18 @@ module ApplicationHelper
     tag.span("#{arrow} #{number_with_delimiter(delta.abs)}", class: "delta #{cls}")
   end
 
+  # A full date in the page's language (Rails ships no date formats for most of them).
+  def date_label(date)
+    return "" unless date
+    case I18n.locale
+    when :zh, :ja then "#{date.year}年#{date.month}月#{date.day}日"
+    when :ko then "#{date.year}년 #{date.month}월 #{date.day}일"
+    when :en then date.strftime("%b %-d, %Y")
+    when :ru then date.strftime("%d.%m.%Y")
+    else date.strftime("%d/%m/%Y")
+    end
+  end
+
   def month_label(date, short: false)
     return "" unless date
     case I18n.locale

@@ -136,6 +136,13 @@
   </section>
 <% end %>
 
+<% if @articles.any? %>
+  <section class="home-section">
+    <header class="section-bar"><h2><%= icon(:newspaper) %> <%= t("articles.latest") %></h2><%= link_to "#{t("home2.view_all")} ›", articles_path, class: "more" %></header>
+    <div class="article-grid"><% @articles.each do |a| %><%= render "articles/card", article: a %><% end %></div>
+  </section>
+<% end %>
+
 <%= render "shared/subscribe" %>
 
 <section class="card help help-wide">
