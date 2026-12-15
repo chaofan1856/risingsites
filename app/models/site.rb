@@ -23,7 +23,7 @@ class Site < ApplicationRecord
   scope :monetized, -> { visible.where("cardinality(payment_providers) > 0").order(:latest_rank) }
 
   # Every domain in the latest ranked list (the top million), cached until the data changes.
-  def self.ranked_count = Rails.cache.fetch(["ranked-count", DataMonth.current], expires_in: 6.hours) { where.not(latest_rank: nil).count }
+  def self.ranked_count = Rails.cache.fetch(["ranked-count", DataMonth.current], expires_in: DataMonth::STATS_TTL) { where.not(latest_rank: nil).count }
 
   def to_param = domain
 

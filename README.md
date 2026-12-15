@@ -84,6 +84,7 @@ bin/rails test
 
 - 某一步失败时，会给后台“系统设置 → 邮件 → 站长反馈通知”里的邮箱发提醒；网站运行中出错也会提醒（同一个错误 30 分钟内只发一次）。
 - 月报邮件不会自动发出：数据更新完后，在后台“月报订阅”里先发一封测试给自己，再点“发送本月月报”。想自动发送就用 `SEND=1 bin/monthly`。
+- `bin/monthly` 最后会预先算好分类、国家和月报的统计数，数据更新后第一个访客不用等。后台每次清缓存后也会在后台自动重算一遍。
 - Telegram 频道和 X 账号的月报帖子也不会自动发：在后台“社交推送”里看过预览再点发布。想自动发布就用 `SOCIAL=1 bin/monthly`；同一个月每个渠道只会发一次，发帖记录在后台能看到。
 - 文章在后台“文章”里写，每种语言一篇，同一篇文章的各语言版本用同一个网址名。正文里单独一行写 `{{site 域名}}` 会显示该网站的实时数据卡片。
 - `storage/` 要放在部署之间保留的磁盘上：`storage/tranco/` 是每个月的原始榜单，导入时会用它们重建全部历史；`storage/backups/` 是数据库备份。设置了 `BACKUP_REMOTE`，备份会自动再复制一份到服务器以外的地方。备份失败也会发邮件提醒，就算数据库连不上也能发出，这时用的是环境变量里的 `NOTIFY_EMAIL` 和 `RESEND_API_KEY`。
@@ -96,6 +97,6 @@ bin/rails test
 | `bin/rails runner script/import_tranco.rb` | 导入所有月份的排名 |
 | `bin/rails runner script/crawl_homepages.rb` | 抓取首页：名称、简介、语言、收款方式、是否成人或垃圾站 |
 | `bin/rails runner script/registration_dates.rb` | 查询域名注册日期（新站榜要用） |
-| `bin/rails runner script/reclassify.rb` | 按规则重新分类（人工核对过和站长认领的网站不动） |
+| `bin/rails runner script/reclassify.rb` | 按规则重新分类，并隐藏域名停放页、服务器默认页这类空壳网站（人工核对过和站长认领的网站不动）。规则更新后上线时跑一次 |
 | `bin/rails runner script/send_monthly.rb` | 发送月报（`DRY_RUN=1` 只统计，`ONLY=邮箱` 只发一个） |
 | `bin/rails runner script/post_social.rb` | 把本月月报发到 Telegram 频道和 X 账号（`DRY_RUN=1` 只显示帖子内容） |

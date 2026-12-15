@@ -20,6 +20,8 @@ Bundler.require(*Rails.groups)
 
 module Siteradar
   class Application < Rails::Application
+    # Gzip pages, JSON, CSV and SVG for browsers that accept it (pages shrink to about a sixth).
+    config.middleware.use Rack::Deflater
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
     # Error pages are rendered by the app (ErrorsController), in the visitor's language.

@@ -7,7 +7,7 @@ module CountryStats
 
   # [{ code:, count:, visits:, share:, median:, top: [domains] }], largest first.
   def overview
-    Rails.cache.fetch(["country-overview", DataMonth.current], expires_in: 12.hours) do
+    Rails.cache.fetch(["country-overview", DataMonth.current], expires_in: DataMonth::STATS_TTL) do
       rows = Site.connection.select_all(<<~SQL).to_a
         SELECT country AS code, count(*) AS count, sum(latest_visits) AS visits,
                percentile_cont(0.5) WITHIN GROUP (ORDER BY growth_3m) AS median,
@@ -31,7 +31,7 @@ module CountryStats
 
   # Listed sites per category in one country, for the filter chips.
   def categories(code)
-    Rails.cache.fetch(["country-cats", DataMonth.current, code], expires_in: 12.hours) do
+    Rails.cache.fetch(["country-cats", DataMonth.current, code], expires_in: DataMonth::STATS_TTL) do
       scope(code).group(:category).order(Arel.sql("count(*) DESC")).count
     end
   end

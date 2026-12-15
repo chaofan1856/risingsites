@@ -1,10 +1,10 @@
 # Figures for one category, or for all of them at once.
 class CategoryStats
-  # Summing a year and a half of ranks for every listed site takes ~0.5 s, so both
-  # results are kept until the data month changes (script/reclassify.rb clears the cache).
+  # Summing a year and a half of ranks for every listed site takes ~0.5 s, so the results
+  # are kept until the data month changes (script/reclassify.rb and admin edits clear the cache).
   def self.totals_by_month(months)
     since = DataMonth.current << (months - 1)
-    rows = Rails.cache.fetch(["category-totals", DataMonth.current, months], expires_in: 6.hours) do
+    rows = Rails.cache.fetch(["category-totals", DataMonth.current, months], expires_in: DataMonth::STATS_TTL) do
       MonthlyRank.joins(:site).merge(Site.visible).where("monthly_ranks.month >= ?", since)
         .group("sites.category", "monthly_ranks.month").sum(:visits).to_a
     end
@@ -12,7 +12,7 @@ class CategoryStats
   end
 
   def self.overview
-    Rails.cache.fetch(["category-overview", DataMonth.current], expires_in: 6.hours) { build_overview }
+    Rails.cache.fetch(["category-overview", DataMonth.current], expires_in: DataMonth::STATS_TTL) { build_overview }
   end
 
   def self.build_overview
@@ -36,13 +36,24 @@ class CategoryStats
   attr_reader :key
 
   def scope = Site.visible.where(category: key)
-  def count = @count ||= scope.count
-  def visits = @visits ||= scope.sum(:latest_visits)
-  def share = (all = Site.visible.sum(:latest_visits).to_f).zero? ? 0 : visits / all
-  def median_growth = scope.where.not(growth_3m: nil).pick(Arel.sql("percentile_cont(0.5) WITHIN GROUP (ORDER BY growth_3m)"))
-  def growing_share = count.zero? ? 0 : scope.where("growth_3m > 0").count.to_f / count
-  def new_count = Site.newly_listed.where(category: key).count
-  def paying_count = Site.monetized.where(category: key).count
+
+  # The category page's numbers, computed once per data month.
+  def figures
+    @figures ||= Rails.cache.fetch([ "category-figures", DataMonth.current, key ], expires_in: DataMonth::STATS_TTL) do
+      { count: scope.count, visits: scope.sum(:latest_visits), all_visits: Site.visible.sum(:latest_visits),
+        median: scope.where.not(growth_3m: nil).pick(Arel.sql("percentile_cont(0.5) WITHIN GROUP (ORDER BY growth_3m)")),
+        growing: scope.where("growth_3m > 0").count,
+        new_count: Site.newly_listed.where(category: key).count, paying_count: Site.monetized.where(category: key).count }
+    end
+  end
+
+  def count = figures[:count]
+  def visits = figures[:visits]
+  def share = figures[:all_visits].to_f.zero? ? 0 : visits / figures[:all_visits].to_f
+  def median_growth = figures[:median]
+  def growing_share = count.zero? ? 0 : figures[:growing].to_f / count
+  def new_count = figures[:new_count]
+  def paying_count = figures[:paying_count]
   def trend = @trend ||= self.class.totals_by_month(18)[key].sort
 
   # Sites ranked by category on one of the boards.

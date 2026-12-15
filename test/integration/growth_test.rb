@@ -76,6 +76,33 @@ class GrowthTest < ActionDispatch::IntegrationTest
     assert_equal "ja", response.parsed_body["locale"]
   end
 
+  test "pages are gzipped for browsers that accept it" do
+    get "/boards", headers: { "Accept-Encoding" => "gzip" }
+    assert_equal "gzip", response.headers["Content-Encoding"]
+  end
+
+  test "parked and default server pages count as placeholders" do
+    ["Domain Information", "Domain Parked", "IIS Windows Server", "Suspended Domain", "Default page",
+     "vonetize.com is for sale"].each { |t| assert SiteClassifier.placeholder?(t, nil), t }
+    ["Afternic", "GitHub", "Domain names, hosting and email", "Information about the domain name system"]
+      .each { |t| assert_not SiteClassifier.placeholder?(t, nil), t }
+  end
+
+  test "category figures are worked out once and then read back" do
+    real = Rails.cache
+    Rails.cache = ActiveSupport::Cache::MemoryStore.new
+    CacheWarmer.run
+    queries = 0
+    counter = ->(*, payload) { queries += 1 unless payload[:name] == "SCHEMA" || payload[:cached] }
+    ActiveSupport::Notifications.subscribed(counter, "sql.active_record") do
+      stats = CategoryStats.new("ai")
+      [stats.count, stats.visits, stats.share, stats.median_growth, stats.growing_share, stats.new_count, stats.paying_count]
+    end
+    assert_operator queries, :<=, 1
+  ensure
+    Rails.cache = real
+  end
+
   test "country boards are listed with the other boards" do
     get "/boards"
     assert_includes response.body, %(href="/countries/jp")

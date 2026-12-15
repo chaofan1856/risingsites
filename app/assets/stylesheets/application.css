@@ -933,7 +933,7 @@ table.versus tbody tr:hover th.stick { background: var(--hover); }
 .m-cta { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 20px 22px; background: linear-gradient(120deg, var(--brand-soft), var(--card) 70%); }
 .m-cta b { font-size: 17px; }
 .m-cta p { color: var(--ink-3); font-size: 14px; }
-.cta-btns { display: flex; gap: 8px; }
+.cta-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 1100px) {
   .pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pipeline li::after { display: none; }

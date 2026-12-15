@@ -3,6 +3,9 @@
 # without a restart (the month index makes the lookup cheap).
 module DataMonth
   RECHECK = 60 # seconds
+  # Figures computed from one month's data never change until the next import (which moves
+  # the month in every cache key) or an admin edit (which clears the cache), so keep them.
+  STATS_TTL = 35.days
 
   def self.current
     if @current.nil? || @checked_at < Process.clock_gettime(Process::CLOCK_MONOTONIC) - RECHECK

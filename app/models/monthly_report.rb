@@ -8,7 +8,7 @@ class MonthlyReport
   end
 
   HEAD_RANK = 1_000 # head sites barely move in percent; same rule as the growth board
-  CACHE_FOR = 6.hours
+  CACHE_FOR = DataMonth::STATS_TTL
   # Same rule as Site.visible, for the "s" alias used below.
   LISTED = Site::VISIBLE_SQL.gsub("sites.", "s.").freeze
 
