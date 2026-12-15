@@ -38,7 +38,7 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-export function drawCover({ title, brand, kicker, sites = [], growth_label: growthLabel }) {
+export function drawCover({ title, subtitle, brand, kicker, sites = [], growth_label: growthLabel }) {
   const canvas = document.createElement('canvas');
   canvas.width = W;
   canvas.height = H;
@@ -74,6 +74,11 @@ export function drawCover({ title, brand, kicker, sites = [], growth_label: grow
   const lines = wrap(ctx, title, W - pad * 2, sites.length ? 3 : 4);
   const lh = Math.round(size * 1.28);
   lines.forEach((l, i) => ctx.fillText(l, pad, 200 + i * lh));
+  if (subtitle) {
+    ctx.fillStyle = 'rgba(255,255,255,0.72)';
+    ctx.font = `500 32px ${FONT}`;
+    ctx.fillText(subtitle, pad, 200 + (lines.length - 1) * lh + 64, W - pad * 2);
+  }
 
   // Up to three sites as chips along the bottom: smaller type before dropping one, never squeezed text.
   const y = H - pad - 64;

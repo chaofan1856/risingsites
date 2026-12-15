@@ -1,21 +1,23 @@
 class BoardsController < ApplicationController
-  cache_page :index, :trending, :newly_listed, :top, :monetized, params: %w[category tld sort provider page]
+  cache_page :index, :trending, :yearly, :newly_listed, :top, :monetized, params: %w[category tld sort provider page]
   PER_PAGE = 50
   PODIUM = 3
   SORTS = {
     trending: %w[growth visits],
+    yearly: %w[growth visits],
     newly_listed: %w[visits newest],
     top: %w[visits],
     monetized: %w[visits growth]
   }.freeze
   PROVIDERS = PaymentScan::PROVIDERS
 
-  BOARD_ICONS = { trending: :trending_up, newly_listed: :sprout, top: :trophy, monetized: :coin }.freeze
+  BOARD_ICONS = { trending: :trending_up, yearly: :rocket, newly_listed: :sprout, top: :trophy, monetized: :coin }.freeze
 
   def index
     @month = DataMonth.current
     @boards = {
       trending: [Site.trending, trending_path],
+      yearly: [Site.yearly, yearly_path],
       newly_listed: [Site.newly_listed, newly_listed_path],
       top: [Site.top, top_path],
       monetized: [Site.monetized, monetized_path]
@@ -27,6 +29,7 @@ class BoardsController < ApplicationController
   end
 
   def trending = board(:trending, Site.trending)
+  def yearly = board(:yearly, Site.yearly)
   def newly_listed = board(:newly_listed, Site.newly_listed)
   def top = board(:top, Site.top, limit: 100)
   def monetized = board(:monetized, Site.monetized)
@@ -48,6 +51,7 @@ class BoardsController < ApplicationController
     scope = scope.reorder(latest_rank: :asc) if @sort == "visits" && key != :top
     scope = scope.reorder(first_seen_on: :desc, latest_rank: :asc) if @sort == "newest"
     scope = scope.reorder(growth_3m: :desc) if @sort == "growth" && key == :monetized
+    scope = scope.reorder(growth_12m: :desc) if @sort == "growth" && key == :yearly
     scope = scope.limit(limit) if limit
     if request.format.csv?
       return send_csv(scope, ["risingsites", key.to_s.dasherize, @category, @tld, @provider, @month.strftime("%Y-%m")].compact.join("-"))

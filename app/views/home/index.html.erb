@@ -55,7 +55,7 @@
             <li><%= link_to site_path(id: s.domain) do %>
               <span class="rank-badge r<%= i + 1 %>"><%= i + 1 %></span>
               <%= site_avatar(s, size: 34) %>
-              <span class="rank-name"><b><%= s.domain %> <%= flag_tag(s) %><% if s.new_site? %> <span class="tag-new"><%= t("table.new") %></span><% end %></b><small><%= s.description %></small></span>
+              <span class="rank-name"><b><%= s.domain %> <%= flag_tag(s) %><% if s.new_site? %> <span class="tag-new"><%= t("table.new") %></span><% end %></b><small><%= site_blurb(s) %></small></span>
               <span class="rank-value"><b><%= compact_number(s.latest_visits) %></b>
                 <small><% if key == :monetized %><%= s.payment_providers.join(" · ") %><% elsif key == :newly_listed %><%= t("site.age") %> <%= age_label(s.age_months) %><% else %><%= growth_badge(s.growth_3m) %><% end %></small>
               </span>
@@ -128,7 +128,7 @@
         <%= link_to site_path(id: s.domain), class: "fresh-card" do %>
           <span class="fresh-top"><%= site_avatar(s, size: 36) %><span class="tag-new"><%= t("table.new") %></span></span>
           <b><%= s.domain %> <%= flag_tag(s) %></b>
-          <small><%= s.description %></small>
+          <small><%= site_blurb(s) %></small>
           <span class="fresh-meta"><span><%= compact_number(s.latest_visits) %><%= t("home3.per_month_short") %></span><span><%= t("home3.listed_in", month: month_label(s.first_seen_on)) %></span></span>
         <% end %>
       <% end %>

@@ -48,7 +48,7 @@ class SeoController < ActionController::Base
   def site_files = [(Site.visible.count / SITES_PER_FILE.to_f).ceil, 1].max
 
   def static_routes
-    %i[root boards trending newly_listed top monetized categories countries reports articles compare tld_check
+    %i[root boards trending yearly newly_listed top monetized categories countries reports articles compare tld_check
        methodology faq about advertise badges contact privacy terms].map { |r| [r, {}] }
   end
 

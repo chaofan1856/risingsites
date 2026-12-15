@@ -1,0 +1,120 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "78a747a0687fbe74429806fa156d20ba74027b20286e0b502b156a4de3c41d2a",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/monthly_report.rb",
+      "line": 38,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "MonthlyRank.find_by_sql(\"SELECT DISTINCT ON (a.month) a.month, s.domain, a.visits::float / b.visits - 1 AS growth\\nFROM monthly_ranks a\\nJOIN monthly_ranks b ON b.site_id = a.site_id AND b.month = (a.month - INTERVAL '1 month')::date\\nJOIN sites s ON s.id = a.site_id\\nWHERE #{\"#{Site::VISIBLE_SQL.gsub(\"sites.\", \"s.\")} AND #{Site::BOARD_READY_SQL.gsub(\"sites.\", \"s.\")}\"} AND a.rank > #{1000} AND b.visits > 0\\nORDER BY a.month, growth DESC\\n\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "MonthlyReport",
+        "method": "MonthlyReport.summaries"
+      },
+      "user_input": "Site::VISIBLE_SQL.gsub(\"sites.\", \"s.\")",
+      "confidence": "High",
+      "cwe_id": [
+        89
+      ],
+      "note": "Only code constants (LISTED, BOARD, HEAD_RANK), Date#iso8601 of a month parsed with strptime, and n.to_i are interpolated; no request input reaches this SQL."
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "9b831ab373cddf1236369e1a7726d32987e104133878ea96da3857b42235b6e2",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/monthly_report.rb",
+      "line": 64,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "ActiveRecord::Base.connection.select_one(\"SELECT count(*) AS sites,\\n       count(*) FILTER (WHERE s.first_seen_on = '#{month.iso8601}') AS newcomers,\\n       count(*) FILTER (WHERE b.visits IS NOT NULL AND a.visits > b.visits) AS up,\\n       count(*) FILTER (WHERE b.visits IS NOT NULL AND a.visits < b.visits) AS down,\\n       coalesce(sum(a.visits), 0) AS visits\\n#{from_sql}\\n\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "MonthlyReport",
+        "method": "stats"
+      },
+      "user_input": "month.iso8601",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ],
+      "note": "Only code constants (LISTED, BOARD, HEAD_RANK), Date#iso8601 of a month parsed with strptime, and n.to_i are interpolated; no request input reaches this SQL."
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "a1be428362e614cdd798b1b645d3d97e42fae55e990b36085637e67814eb5700",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/monthly_report.rb",
+      "line": 84,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "ActiveRecord::Base.connection.select_all(\"SELECT s.category, count(*) AS count, sum(a.visits) AS now, sum(b.visits) AS before,\\n       (array_agg(a.site_id ORDER BY a.visits::float / b.visits DESC) FILTER (WHERE a.visits > b.visits AND #{Site::BOARD_READY_SQL.gsub(\"sites.\", \"s.\")}))[1] AS leader_id\\n#{from_sql} AND #{Site::VISIBLE_SQL.gsub(\"sites.\", \"s.\")} AND b.visits > 0 AND s.category IS NOT NULL\\nGROUP BY s.category\\n\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "MonthlyReport",
+        "method": "categories"
+      },
+      "user_input": "Site::BOARD_READY_SQL.gsub(\"sites.\", \"s.\")",
+      "confidence": "High",
+      "cwe_id": [
+        89
+      ],
+      "note": "Only code constants (LISTED, BOARD, HEAD_RANK), Date#iso8601 of a month parsed with strptime, and n.to_i are interpolated; no request input reaches this SQL."
+    },
+    {
+      "warning_type": "File Access",
+      "warning_code": 16,
+      "fingerprint": "b38c75eceed7e0bf842dc0af47362fa32dca64b2a92fe9405ad2eb27207a631f",
+      "check_name": "SendFile",
+      "message": "Parameter value used in file name",
+      "file": "app/controllers/covers_controller.rb",
+      "line": 9,
+      "link": "https://brakemanscanner.org/docs/warning_types/file_access/",
+      "code": "send_file((params[:file].to_s[/\\A[a-z0-9-]+\\z/] and ArticleCover.dir.join(\"#{params[:file].to_s[/\\A[a-z0-9-]+\\z/]}.jpg\")), :type => \"image/jpeg\", :disposition => \"inline\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "CoversController",
+        "method": "show"
+      },
+      "user_input": "params[:file].to_s[/\\A[a-z0-9-]+\\z/]",
+      "confidence": "Weak",
+      "cwe_id": [
+        22
+      ],
+      "note": "The file name is cut to [a-z0-9-]+ (and the route has the same constraint), so it cannot leave storage/covers."
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "fd11d77fca1b4a12af96354e69a19d6da75a94ba5ac930f1fe8a5bdc6efcfe99",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/models/monthly_report.rb",
+      "line": 147,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "ActiveRecord::Base.connection.select_values(\"SELECT a.site_id #{from_sql} AND #{where} ORDER BY #{order} LIMIT #{n.to_i}\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "MonthlyReport",
+        "method": "entries"
+      },
+      "user_input": "from_sql",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ],
+      "note": "Only code constants (LISTED, BOARD, HEAD_RANK), Date#iso8601 of a month parsed with strptime, and n.to_i are interpolated; no request input reaches this SQL."
+    }
+  ],
+  "brakeman_version": "8.1.1"
+}

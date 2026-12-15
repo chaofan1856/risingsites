@@ -24,9 +24,9 @@
             <li><%= link_to site_path(id: s.domain) do %>
               <span class="rank-badge r<%= i + 1 %>"><%= i + 1 %></span>
               <%= site_avatar(s, size: 32) %>
-              <span class="rank-name"><b><%= s.domain %> <%= flag_tag(s) %></b><small><%= s.description %></small></span>
+              <span class="rank-name"><b><%= s.domain %> <%= flag_tag(s) %></b><small><%= site_blurb(s) %></small></span>
               <span class="rank-value"><b><%= compact_number(s.latest_visits) %></b>
-                <small><% if key == :monetized %><%= s.payment_providers.first(2).join(" · ") %><% elsif key == :newly_listed %><%= t("site.age") %> <%= age_label(s.age_months) %><% else %><%= growth_badge(s.growth_3m) %><% end %></small>
+                <small><% if key == :monetized %><%= s.payment_providers.first(2).join(" · ") %><% elsif key == :newly_listed %><%= t("site.age") %> <%= age_label(s.age_months) %><% elsif key == :yearly %><%= growth_badge(s.growth_12m) %><% else %><%= growth_badge(s.growth_3m) %><% end %></small>
               </span>
             <% end %></li>
           <% end %>

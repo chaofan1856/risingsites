@@ -2,6 +2,7 @@
 <% month = month_label(r.month) %>
 <% stats = r.stats %>
 <% top_riser = @risers.first %>
+<% if (cover = ReportCover.url(r.month, I18n.locale)) %><% content_for :og_image, "#{request.base_url}#{cover}" %><% end %>
 <% content_for :title, "#{t("monthly.issue_title", month: month)} · #{t("monthly.issue", n: r.issue)}" %>
 <% content_for :description, r.first_issue? ? t("monthly.lead_first", sites: number_with_delimiter(stats[:sites])) : t("monthly.lead", month: month, sites: number_with_delimiter(stats[:sites]), up: number_with_delimiter(stats[:up]), down: number_with_delimiter(stats[:down])) %>
 <% row = lambda do |e, i, value| %>

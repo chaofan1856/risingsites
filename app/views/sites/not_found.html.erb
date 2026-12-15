@@ -13,7 +13,7 @@
         <% @partial.each_with_index do |s, i| %>
           <li><%= link_to site_path(id: s.domain) do %>
             <span class="rank-badge"><%= i + 1 %></span><%= site_avatar(s, size: 34) %>
-            <span class="rank-name"><b><%= s.domain %> <%= flag_tag(s) %></b><small><%= s.description %></small></span>
+            <span class="rank-name"><b><%= s.domain %> <%= flag_tag(s) %></b><small><%= site_blurb(s) %></small></span>
             <span class="rank-value"><b><%= compact_number(s.latest_visits) %></b><small><%= growth_badge(s.growth_3m) %></small></span>
             <span class="chev" aria-hidden="true">›</span>
           <% end %></li>

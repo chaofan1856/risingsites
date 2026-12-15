@@ -27,6 +27,8 @@ Rails.application.routes.draw do
       end
       resources :ads, only: %i[index create update destroy]
       resources :emails, only: :index
+      get "reports/:month/cover" => "report_covers#show", constraints: { month: /\d{4}-\d{2}|latest/ }
+      post "reports/:month/cover" => "report_covers#create", constraints: { month: /\d{4}-\d{2}|latest/ }
       resources :articles, only: %i[index show create update destroy] do
         post :preview, on: :collection
         post :monthly_draft, on: :collection
@@ -50,6 +52,7 @@ Rails.application.routes.draw do
     root "home#index"
     get "boards" => "boards#index", as: :boards
     get "trending" => "boards#trending", as: :trending
+    get "yearly" => "boards#yearly", as: :yearly
     get "new" => "boards#newly_listed", as: :newly_listed
     get "top" => "boards#top", as: :top
     get "monetized" => "boards#monetized", as: :monetized

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_140000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -64,7 +64,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
     t.bigint "visits", null: false
     t.index ["month"], name: "index_monthly_ranks_on_month"
     t.index ["site_id", "month"], name: "index_monthly_ranks_on_site_id_and_month", unique: true
-    t.index ["site_id"], name: "index_monthly_ranks_on_site_id"
   end
 
   create_table "seo_pages", force: :cascade do |t|
@@ -125,11 +124,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
     t.boolean "hidden", default: false, null: false
     t.datetime "reviewed_at"
     t.boolean "board_approved", default: false, null: false
+    t.float "growth_12m"
     t.index ["category"], name: "index_sites_on_category"
     t.index ["country"], name: "index_sites_on_country"
     t.index ["description"], name: "index_sites_on_description_trgm", opclass: :gin_trgm_ops, using: :gin
     t.index ["domain"], name: "index_sites_on_domain", unique: true
     t.index ["domain"], name: "index_sites_on_domain_trgm", opclass: :gin_trgm_ops, using: :gin
+    t.index ["growth_12m"], name: "index_sites_on_growth_12m"
     t.index ["growth_3m"], name: "index_sites_on_growth_3m"
     t.index ["latest_rank"], name: "index_sites_on_latest_rank"
     t.index ["listed"], name: "index_sites_on_listed"

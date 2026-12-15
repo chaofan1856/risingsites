@@ -201,3 +201,73 @@ class MoreQualityTest < ActionDispatch::IntegrationTest
     assert_not_includes response.body, "比一年前" # only 3 months in the test world
   end
 end
+
+class YearlyAndSharingTest < ActionDispatch::IntegrationTest
+  setup { build_world }
+
+  def sign_in = post("/admin/api/session", params: { email: "admin", password: "admin" }, as: :json)
+
+  test "yearly board ranks by change against a year ago, in every menu and on site pages" do
+    a = make_site("yearup.example", name: "Year Up", category: "dev", base_rank: 40_000, growth: 1.2)
+    b = make_site("yearflat.example", name: "Year Flat", category: "dev", base_rank: 30_000, growth: 1.0)
+    a.update_columns(growth_12m: 4.0)
+    b.update_columns(growth_12m: 0.1)
+    assert_equal [a.id, b.id], Site.yearly.where(id: [a.id, b.id]).pluck(:id)
+    get "/yearly"
+    assert_response :success
+    assert_includes response.body, "年度榜"
+    assert_includes response.body, "12 个月变化"
+    assert_operator response.body.index("yearup.example"), :<, response.body.index("yearflat.example")
+    get "/en/yearly"
+    assert_includes response.body, "Yearly risers"
+    get "/boards"
+    assert_includes response.body, %(href="/yearly")
+    assert_equal 1, a.board_positions[:yearly]
+    assert_nil @github.board_positions[:yearly]
+    get "/sites/yearup.example"
+    assert_includes response.body, "年度榜"
+  end
+
+  test "sites without a description get their category and rank instead" do
+    s = make_site("nodesc.example", name: "No Desc", category: "games", base_rank: 12_345)
+    s.update_columns(description: " ")
+    get "/sites/nodesc.example"
+    assert_includes response.body, %(<p class="lead">游戏类网站 · 全球第 #{ActiveSupport::NumberHelper.number_to_delimited(s.reload.latest_rank)} 名</p>)
+    s.update_columns(category: "other")
+    get "/en/sites/nodesc.example"
+    assert_includes response.body, "Ranked #"
+  end
+
+  test "parked and default server pages count as placeholders" do
+    assert SiteClassifier.placeholder?("Domain Default page", nil)
+    assert SiteClassifier.placeholder?("Welcome to CentOS", nil)
+    assert_not SiteClassifier.placeholder?("CentOS Forums", nil)
+  end
+
+  test "monthly report share pictures: drawn per language, used as og:image" do
+    Dir.mktmpdir do |dir|
+      ENV["COVERS_DIR"] = dir
+      month = DataMonth.current.strftime("%Y-%m")
+      sign_in
+      get "/admin/api/reports/latest/cover", as: :json
+      assert_equal month, response.parsed_body["month"]
+      zh = response.parsed_body["locales"].find { _1["locale"] == "zh" }
+      assert_includes zh["title"], "网站流量月报"
+      assert_includes zh["subtitle"], "第"
+      assert_equal 6, response.parsed_body["locales"].size
+      jpeg = Base64.strict_encode64("\xFF\xD8\xFF\xE0report".b)
+      post "/admin/api/reports/latest/cover", params: { locale: "ja", image: jpeg }, as: :json
+      assert_match %r{\A/covers/report-#{month}-ja\.jpg\?v=\d+\z}, response.parsed_body["url"]
+      post "/admin/api/reports/latest/cover", params: { locale: "xx", image: jpeg }, as: :json
+      assert_response :unprocessable_content
+      get "/ja/monthly/#{month}"
+      assert_match %r{property="og:image" content="http://www.example.com/covers/report-#{month}-ja\.jpg\?v=\d+"}, response.body
+      get "/monthly/#{month}"
+      assert_includes response.body, "/og/share-zh.jpg" # not drawn yet: the site-wide picture
+      get "/covers/report-#{month}-ja.jpg"
+      assert_equal "image/jpeg", response.media_type
+    ensure
+      ENV.delete("COVERS_DIR")
+    end
+  end
+end

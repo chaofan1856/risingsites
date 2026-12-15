@@ -150,6 +150,20 @@ export default function Articles() {
     await document.fonts?.ready;
     return api(`/articles/${id}/cover`, { method: 'POST', body: { image: drawCover(data) } });
   };
+  // Share pictures of a monthly report page, one per language.
+  const reportCovers = async (month = 'latest') => {
+    const data = await api(`/reports/${month}/cover`);
+    await document.fonts?.ready;
+    for (const d of data.locales) await api(`/reports/${month}/cover`, { method: 'POST', body: { locale: d.locale, image: drawCover(d) } });
+    return data.month;
+  };
+  const [reporting, setReporting] = useState(false);
+  const makeReportCovers = async () => {
+    setReporting(true);
+    const m = await act(() => reportCovers(), null);
+    setReporting(false);
+    if (m) message.success(`${m} 月报的 6 张分享图已生成`);
+  };
   const cover = async (a) => {
     setCovering(a.id);
     const r = await act(() => makeCover(a.id), a.cover_url ? '封面已重新生成' : '封面已生成');
@@ -165,6 +179,7 @@ export default function Articles() {
     // Covers for the new drafts, drawn here.
     const all = await api('/articles');
     for (const a of all.filter((x) => x.slug === r.slug && r.created.includes(x.locale))) await makeCover(a.id).catch(() => {});
+    await reportCovers().catch(() => {});
     message[r.created.length ? 'success' : 'info'](r.created.length ? `已生成 ${r.created.length} 种语言的草稿，看过后再发布` : '本月的数据文章已经生成过了');
     reload();
   };
@@ -173,6 +188,7 @@ export default function Articles() {
     <Card title="文章" extra={(
       <Space>
         <Tooltip title="用本月数据写一篇“涨得最快的网站”文章，6 种语言各一份草稿。每月数据更新后也会自动生成"><Button loading={drafting} onClick={monthly}>生成本月数据文章</Button></Tooltip>
+        <Tooltip title="给本月的月报页画 6 种语言的分享图（标题加本月涨得最快的 3 个网站），发到社交平台时显示。生成本月数据文章时也会一起画"><Button icon={<PictureOutlined />} loading={reporting} onClick={makeReportCovers}>月报分享图</Button></Tooltip>
         <Button type="primary" icon={<PlusOutlined />} onClick={() => open(null)}>写文章</Button>
       </Space>
     )}>

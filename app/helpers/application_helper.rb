@@ -1,4 +1,10 @@
 module ApplicationHelper
+  # The boards in menu order, with their paths (extra url params go to every path).
+  def board_paths(**params)
+    { trending: trending_path(params), yearly: yearly_path(params), newly_listed: newly_listed_path(params),
+      top: top_path(params), monetized: monetized_path(params) }
+  end
+
   # Big-number units per language, largest first.
   NUMBER_UNITS = {
     zh: [[1e8, " 亿"], [1e4, " 万"]],
@@ -89,6 +95,15 @@ module ApplicationHelper
   def category_icon(key) = icon(CATEGORY_ICONS[key.to_s] || :folder)
   # Inline style giving a category tile its own accent colour (used by .cat-icon / .cat-hero-icon).
   def category_style(key) = "--c: #{CATEGORY_COLORS[key.to_s] || "#64748b"}"
+
+  # The site's description, or for one without: its category and world rank, so a list row
+  # or a site page never shows an empty line.
+  def site_blurb(site)
+    return site.description if site.description.present? && site.description.match?(/[^[:space:]\u200b]/)
+    return "" unless site.latest_rank
+    rank = number_with_delimiter(site.latest_rank)
+    site.category.in?([nil, "other"]) ? t("site.auto_desc_plain", rank: rank) : t("site.auto_desc", category: category_label(site.category), rank: rank)
+  end
 
   def category_label(key)
     key.present? ? t("categories.#{key}", default: key) : ""

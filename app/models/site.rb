@@ -34,6 +34,8 @@ class Site < ApplicationRecord
 
   # Biggest 3-month gain, leaving out head sites whose percentages barely move.
   scope :trending, -> { visible.board_ready.where("latest_rank > ?", 1_000).where.not(growth_3m: nil).order(growth_3m: :desc) }
+  # Biggest gain against the same month a year ago: steadier than 3 months, so short spikes fall away.
+  scope :yearly, -> { visible.board_ready.where("latest_rank > ?", 1_000).where.not(growth_12m: nil).order(growth_12m: :desc) }
   # First seen in the list within 3 months and registered within a year.
   scope :newly_listed, lambda {
     m = DataMonth.current
@@ -141,15 +143,19 @@ class Site < ApplicationRecord
 
   def months_listed = monthly_ranks.size
 
-  # Where the site sits on each board this month, nil when it isn't on one.
-  def board_positions
-    {
-      trending: (Site.trending.where("growth_3m > ?", growth_3m).count + 1 if latest_rank.to_i > 1_000 && growth_3m),
-      newly_listed: (Site.newly_listed.where("latest_rank < ?", latest_rank).count + 1 if new_site?),
-      top: (pos = Site.top.where("latest_rank < ?", latest_rank).count + 1) <= 100 ? pos : nil,
-      monetized: (Site.monetized.where("latest_rank < ?", latest_rank).count + 1 if payment_providers.any?)
-    }
+  BOARD_SCOPES = { trending: -> { trending }, yearly: -> { yearly }, newly_listed: -> { newly_listed },
+                   top: -> { top.limit(100) }, monetized: -> { monetized } }.freeze
+
+  # Each board's order as {site id => place}, worked out once per data month: counting the
+  # sites ahead of one site on every page view took half a second.
+  def self.board_places(key)
+    Rails.cache.fetch(["board-places", key, DataMonth.current], expires_in: DataMonth::STATS_TTL) do
+      BOARD_SCOPES.fetch(key).call.pluck(:id).each_with_index.to_h { |id, i| [id, i + 1] }
+    end
   end
+
+  # Where the site sits on each board this month, nil when it isn't on one.
+  def board_positions = BOARD_SCOPES.keys.index_with { |key| Site.board_places(key)[id] }
 
   def neighbors(each_side = 2)
     above = Site.visible.where("latest_rank < ?", latest_rank).order(latest_rank: :desc).limit(each_side).to_a.reverse

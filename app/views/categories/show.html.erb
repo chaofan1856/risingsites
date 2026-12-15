@@ -50,7 +50,7 @@
                   <li><%= link_to site_path(id: s.domain) do %>
                     <span class="rank-badge r<%= @offset + i + 1 %>"><%= number_with_delimiter(@offset + i + 1) %></span>
                     <%= site_avatar(s, size: 34) %>
-                    <span class="rank-name"><b><%= s.domain %> <%= flag_tag(s) %><% if s.new_site? %> <span class="tag-new"><%= t("table.new") %></span><% end %></b><small><%= s.description %></small></span>
+                    <span class="rank-name"><b><%= s.domain %> <%= flag_tag(s) %><% if s.new_site? %> <span class="tag-new"><%= t("table.new") %></span><% end %></b><small><%= site_blurb(s) %></small></span>
                     <span class="rank-value"><b><%= compact_number(s.latest_visits) %></b>
                       <small><% if key == :monetized %><%= s.payment_providers.join(" · ") %><% elsif key == :newly_listed %><%= t("site.age") %> <%= age_label(s.age_months) %><% else %><%= growth_badge(s.growth_3m) %><% end %></small></span>
                     <span class="chev" aria-hidden="true">›</span>
@@ -86,7 +86,7 @@
               <% @sites.each_with_index do |s, i| %>
                 <tr>
                   <td class="no"><span class="rank-badge r<%= @offset + i + 1 %>"><%= number_with_delimiter(@offset + i + 1) %></span></td>
-                  <td><%= link_to site_path(id: s.domain), class: "site-cell" do %><%= site_avatar(s) %><span><span class="domain"><%= s.domain %> <%= flag_tag(s) %></span><% if s.new_site? %> <span class="tag-new"><%= t("table.new") %></span><% end %><small><%= s.description %></small></span><% end %></td>
+                  <td><%= link_to site_path(id: s.domain), class: "site-cell" do %><%= site_avatar(s) %><span><span class="domain"><%= s.domain %> <%= flag_tag(s) %></span><% if s.new_site? %> <span class="tag-new"><%= t("table.new") %></span><% end %><small><%= site_blurb(s) %></small></span><% end %></td>
                   <td class="num strong"><%= compact_number(s.latest_visits) %></td>
                   <td class="num"><%= growth_badge(s.growth_3m) %></td>
                   <td class="num hide-sm muted">#<%= number_with_delimiter(s.latest_rank) %></td>

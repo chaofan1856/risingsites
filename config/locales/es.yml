@@ -94,6 +94,10 @@ es:
         - Se detectó en la página de inicio un proveedor de pagos como Stripe, Paddle o Lemon Squeezy.
         - Solo indica que el sitio cobra. RisingSites nunca estima ingresos.
         - Ordenados por visitas por defecto; puedes filtrar por proveedor de pagos.
+      yearly:
+        - "Compara las visitas estimadas de este mes con las del mismo mes hace un año; cuanto mayor el crecimiento, más arriba."
+        - "Los sitios que hace un año no estaban en el top millón no tienen cifra y no aparecen."
+        - "Los 1.000 sitios más grandes no participan, porque sus porcentajes apenas cambian."
     page_n: "Página %{n}"
     no_results: Ningún sitio coincide con estos filtros. Prueba con otros.
   site2:
@@ -753,6 +757,7 @@ es:
       newly_listed: Sitios recién llegados
       top: Los 100 más visitados
       monetized: Ya cobran a sus usuarios
+      yearly: "Los que más crecieron en un año"
   err:
     title: Página no encontrada
     h1: Esta página salió volando
@@ -1304,6 +1309,9 @@ es:
     prev: Anterior
     next: Siguiente
     page: Página %{page} de %{pages}
+    yearly:
+      title: "Crecimiento anual"
+      desc: "Sitios cuyas visitas estimadas más crecieron frente al mismo mes del año anterior. Es más estable que el ranking de 3 meses, así que los picos cortos rara vez entran. Los 1.000 sitios más grandes no participan."
   table:
     rank: "#"
     site: Sitio
@@ -1313,8 +1321,9 @@ es:
     web_rank: Puesto web
     age: Antigüedad del dominio
     payments: Pagos
-    trend: Tendencia de 18 meses
+    trend: "Tendencia"
     new: Nuevo
+    growth_12m: "Cambio en 12 meses"
   site:
     report: Informe del sitio
     home: Inicio
@@ -1381,6 +1390,8 @@ es:
     unavailable: n/d
     not_measured: "Los datos públicos gratuitos no nos dicen esto, así que no lo mostramos: fuentes de tráfico, palabras clave de búsqueda y visitas por país."
     range_all: "Todo"
+    auto_desc: "%{category} · n.º %{rank} en el mundo"
+    auto_desc_plain: "Sitio n.º %{rank} en el mundo"
   search:
     title: Resultados de búsqueda
     results_for: Resultados para «%{q}»

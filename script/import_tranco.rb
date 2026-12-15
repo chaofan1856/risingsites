@@ -74,22 +74,23 @@ files.zip(months).each do |f, month|
   log.("#{month.strftime("%Y-%m")}: #{seen.size} ranks")
 end
 conn.execute("CREATE INDEX index_monthly_ranks_on_month ON monthly_ranks (month)")
-conn.execute("CREATE INDEX index_monthly_ranks_on_site_id ON monthly_ranks (site_id)")
 conn.execute("ANALYZE monthly_ranks")
 log.("monthly_ranks: #{MonthlyRank.count}")
 
 # 3. Latest figures on each site.
 conn.execute(<<~SQL)
-  UPDATE sites s SET latest_rank = NULL, latest_visits = NULL, growth_3m = NULL
+  UPDATE sites s SET latest_rank = NULL, latest_visits = NULL, growth_3m = NULL, growth_12m = NULL
   WHERE latest_rank IS NOT NULL
     AND NOT EXISTS (SELECT 1 FROM monthly_ranks m WHERE m.site_id = s.id AND m.month = '#{latest.iso8601}')
 SQL
 conn.execute(<<~SQL)
   UPDATE sites s SET latest_rank = a.rank, latest_visits = a.visits,
          growth_3m = CASE WHEN b.visits > 0 THEN round((a.visits::numeric / b.visits - 1), 4) END,
+         growth_12m = CASE WHEN y.visits > 0 THEN round((a.visits::numeric / y.visits - 1), 4) END,
          first_seen_on = f.first, updated_at = now()
   FROM monthly_ranks a
   LEFT JOIN monthly_ranks b ON b.site_id = a.site_id AND b.month = '#{(latest << 3).iso8601}'
+  LEFT JOIN monthly_ranks y ON y.site_id = a.site_id AND y.month = '#{(latest << 12).iso8601}'
   JOIN (SELECT site_id, min(month) AS first FROM monthly_ranks GROUP BY site_id) f ON f.site_id = a.site_id
   WHERE a.month = '#{latest.iso8601}' AND s.id = a.site_id
 SQL

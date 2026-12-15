@@ -1,15 +1,16 @@
 <% content_for :title, t("boards.#{@board}.title") %>
-<% boards = { trending: trending_path, newly_listed: newly_listed_path, top: top_path, monetized: monetized_path } %>
+<% boards = board_paths %>
 <% current = { category: @category, tld: @tld, sort: (@sort unless @sort == BoardsController::SORTS[@board].first), provider: @provider } %>
 <% furl = ->(changes) { url_for(current.merge(changes).merge(page: nil).compact) } %>
 <% extra = ->(s) do
      case @board
      when :newly_listed then tag.span(age_label(s.age_months), class: "muted")
      when :monetized then safe_join(s.payment_providers.map { |p| tag.span(p, class: "pay") })
+     when :yearly then growth_badge(s.growth_12m)
      else growth_badge(s.growth_3m)
      end
    end %>
-<% extra_head = { newly_listed: t("table.age"), monetized: t("table.payments") }[@board] || t("table.growth") %>
+<% extra_head = { newly_listed: t("table.age"), monetized: t("table.payments"), yearly: t("table.growth_12m") }[@board] || t("table.growth") %>
 <% move = ->(s) do
      rows = s.monthly_ranks.to_a
      rows.size < 2 ? tag.span(t("table.new"), class: "tag-new") : rank_delta(rows[-2].rank - rows[-1].rank)
@@ -86,7 +87,7 @@
             <span class="rank-badge r<%= i + 1 %>"><%= i + 1 %></span>
             <%= link_to site_path(id: s.domain), class: "podium-site" do %>
               <%= site_avatar(s, size: 44) %>
-              <span><b><%= s.domain %> <%= flag_tag(s) %></b><small><%= s.description %></small></span>
+              <span><b><%= s.domain %> <%= flag_tag(s) %></b><small><%= site_blurb(s) %></small></span>
             <% end %>
             <div class="podium-stats">
               <div><small><%= t("table.visits") %></small><b><%= compact_number(s.latest_visits) %></b></div>
@@ -123,7 +124,7 @@
                   <td>
                     <%= link_to site_path(id: s.domain), class: "site-cell" do %>
                       <%= site_avatar(s) %>
-                      <span><span class="domain"><%= s.domain %> <%= flag_tag(s) %></span><% if s.new_site? && @board != :newly_listed %> <span class="tag-new"><%= t("table.new") %></span><% end %><small><%= s.description %></small></span>
+                      <span><span class="domain"><%= s.domain %> <%= flag_tag(s) %></span><% if s.new_site? && @board != :newly_listed %> <span class="tag-new"><%= t("table.new") %></span><% end %><small><%= site_blurb(s) %></small></span>
                     <% end %>
                   </td>
                   <td class="hide-sm"><%= link_to category_label(s.category), furl.(category: s.category), class: "chip" %></td>

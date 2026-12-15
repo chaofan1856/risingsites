@@ -32,7 +32,7 @@
         <% end %>
         <nav class="nav">
           <%= link_to t("nav2.home"), root_path, class: ("active" if current_page?(root_path)) %>
-          <% board_links = { trending: trending_path, newly_listed: newly_listed_path, top: top_path, monetized: monetized_path } %>
+          <% board_links = board_paths %>
           <details class="nav-menu">
             <summary class="<%= "active" if %w[boards reports countries].include?(controller_name) %>"><%= t("nav2.boards") %> <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
             <div class="nav-panel">

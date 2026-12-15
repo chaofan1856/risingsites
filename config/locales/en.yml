@@ -94,6 +94,10 @@ en:
         - A payment provider such as Stripe, Paddle or Lemon Squeezy was found on the homepage.
         - It only suggests the site charges money. RisingSites never estimates revenue.
         - Sorted by visits by default; you can filter by payment provider.
+      yearly:
+        - "Compares this month's estimated visits with the same month a year ago; bigger gains rank higher."
+        - "Sites that weren't in the top million a year ago have no figure and aren't listed."
+        - "The 1,000 biggest sites are left out, since their percentages barely move."
     page_n: "Page %{n}"
     no_results: No sites match these filters. Try different ones.
   site2:
@@ -753,6 +757,7 @@ en:
       newly_listed: Brand-new sites
       top: The 100 most visited
       monetized: Already charging
+      yearly: "Fastest growth over a year"
   err:
     title: Page not found
     h1: This page has flown away
@@ -1304,6 +1309,9 @@ en:
     prev: Previous
     next: Next
     page: Page %{page} of %{pages}
+    yearly:
+      title: "Yearly risers"
+      desc: "Sites whose estimated visits grew most against the same month a year ago. Steadier than the 3-month board, so short spikes rarely make it. The top 1,000 sites are left out."
   table:
     rank: "#"
     site: Site
@@ -1313,8 +1321,9 @@ en:
     web_rank: Web rank
     age: Domain age
     payments: Payments
-    trend: 18-month trend
+    trend: "Trend"
     new: New
+    growth_12m: "12-month change"
   site:
     report: Site report
     home: Home
@@ -1381,6 +1390,8 @@ en:
     unavailable: n/a
     not_measured: "Free public data can't tell us these, so we don't show them: traffic sources, search keywords and visits by country."
     range_all: "All"
+    auto_desc: "%{category} · #%{rank} worldwide"
+    auto_desc_plain: "Ranked #%{rank} worldwide"
   search:
     title: Search results
     results_for: Results for “%{q}”

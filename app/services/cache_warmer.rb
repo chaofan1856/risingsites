@@ -7,6 +7,7 @@ module CacheWarmer
   def run(log: nil)
     started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
     Site.ranked_count
+    Site::BOARD_SCOPES.each_key { |k| Site.board_places(k) }
     CategoryStats.overview
     CategoryStats.totals_by_month(18)
     Site::CATEGORIES.each { |c| CategoryStats.new(c).figures }

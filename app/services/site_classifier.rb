@@ -31,7 +31,7 @@ module SiteClassifier
   # Gambling words that show up squashed into domain names (mawartoto, 1x-cricketwin, slot88).
   GAMBLING_DOMAIN = /toto(?=\d|-|\z)|mawartoto|olxtoto|togel|gacor|casino|kasino|judi(?!c)|slot(s|\d|gacor|online)|1xbet|\A1x-|1win|cricketwin|bet\d{2,}|\d{2,}bet|betting|sportsbook|baccarat|jackpot|satta|matka(?!t)|lottery|lotto|exchbet|\Avbet\z/
   # Placeholder and parked pages: not a real website yet.
-  PLACEHOLDER = /domain (is |may be )?for sale|what is this domain|buy this domain|this domain is (parked|for sale)|parked (free|domain)|domain parking|parking page|\Acoming soon\z|under construction|welcome to nginx|apache2? .*default page|\Ait works!?\z|test page for|\Aindex of \/|default web ?site page|account (has been )?suspended|\Afuture home of|website (is )?coming soon|\A(cpanel|plesk|webmail)\z|\Adomain (information|parked)\z|\Asuspended domain\z|\Aiis windows server\z|\Adefault page\z|\A\S+\.[a-z]{2,}(\.[a-z]{2})? is (now )?for sale|域名出售|该域名|ドメイン.*販売/
+  PLACEHOLDER = /domain (is |may be )?for sale|what is this domain|buy this domain|this domain is (parked|for sale)|parked (free|domain)|domain parking|parking page|\Acoming soon\z|under construction|welcome to nginx|apache2? .*default page|\Ait works!?\z|test page for|\Aindex of \/|default web ?site page|account (has been )?suspended|\Afuture home of|website (is )?coming soon|\A(cpanel|plesk|webmail)\z|\Adomain (information|parked)\z|\Asuspended domain\z|\Aiis windows server\z|\A(domain )?default page\z|\Awelcome to (centos|ubuntu|fedora|openresty|litespeed)|\A\S+\.[a-z]{2,}(\.[a-z]{2})? is (now )?for sale|域名出售|该域名|ドメイン.*販売/
 
   # Words in the domain itself, tried when the homepage text matches nothing.
   DOMAIN_WORDS = [

@@ -29,7 +29,7 @@
           <tbody>
             <% @sites.each do |s| %>
               <tr data-domain="<%= s.domain %>">
-                <td><%= link_to site_path(id: s.domain), class: "site-cell" do %><%= site_avatar(s) %><span><span class="domain"><%= s.domain %> <%= flag_tag(s) %></span><small><%= s.description %></small></span><% end %></td>
+                <td><%= link_to site_path(id: s.domain), class: "site-cell" do %><%= site_avatar(s) %><span><span class="domain"><%= s.domain %> <%= flag_tag(s) %></span><small><%= site_blurb(s) %></small></span><% end %></td>
                 <td class="num strong"><%= compact_number(s.latest_visits) %></td>
                 <td class="num"><%= growth_badge(s.change_over(1)) %></td>
                 <td class="num"><%= growth_badge(s.growth_3m) %></td>

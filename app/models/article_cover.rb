@@ -8,14 +8,22 @@ module ArticleCover
 
   # data: the JPEG, base64 (a data: URL is fine). Returns the new cover_url or raises ArgumentError.
   def save!(article, data)
+    name = "#{article.slug}-#{article.locale}-#{SecureRandom.hex(4)}"
+    write!(name, data)
+    remove(article.cover_url)
+    "/covers/#{name}.jpg"
+  end
+
+  # Checks the uploaded JPEG (base64 or a data: URL) and stores it as storage/covers/<name>.jpg.
+  def write!(name, data)
     bytes = Base64.strict_decode64(data.to_s.sub(%r{\Adata:image/jpeg;base64,}, "")) rescue raise(ArgumentError, "图片数据不对")
     raise ArgumentError, "图片太大了（最多 2 MB）" if bytes.bytesize > MAX_BYTES
     raise ArgumentError, "只支持 JPEG 图片" unless bytes.start_with?("\xFF\xD8\xFF".b)
     FileUtils.mkdir_p(dir)
-    name = "#{article.slug}-#{article.locale}-#{SecureRandom.hex(4)}"
-    File.binwrite(dir.join("#{name}.jpg"), bytes)
-    remove(article.cover_url)
-    "/covers/#{name}.jpg"
+    path = dir.join("#{name}.jpg")
+    File.binwrite("#{path}.part", bytes)
+    File.rename("#{path}.part", path)
+    path
   end
 
   # Deletes a cover file this module made (other cover URLs are left alone).

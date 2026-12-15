@@ -25,7 +25,7 @@
     <%= site_avatar(s, size: 64) %>
     <div class="report-title">
       <h1><%= s.domain %><% if s.new_site? %> <span class="tag-new"><%= t("table.new") %></span><% end %></h1>
-      <p class="lead"><%= s.description %></p>
+      <p class="lead"><%= site_blurb(s) %></p>
       <p class="chips">
         <span class="status-tag st-<%= status %>"><%= t("site2.status.#{status}") %></span>
         <% if s.claimed_at %><span class="chip owner-chip" title="<%= t("claim.owner_chip_title") %>"><%= icon(:check_circle) %> <%= t("claim.owner_chip") %></span><% end %>
@@ -158,7 +158,7 @@
         <div class="similar-grid">
           <% @similar.each do |n| %>
             <%= link_to site_path(id: n.domain), class: "similar-card" do %>
-              <span class="similar-top"><%= site_avatar(n, size: 32) %><span><b><%= n.domain %> <%= flag_tag(n) %></b><small><%= n.description %></small></span></span>
+              <span class="similar-top"><%= site_avatar(n, size: 32) %><span><b><%= n.domain %> <%= flag_tag(n) %></b><small><%= site_blurb(n) %></small></span></span>
               <span class="similar-num"><b><%= compact_number(n.latest_visits) %></b><%= growth_badge(n.growth_3m) %></span>
               <%= sparkline(n.monthly_ranks.last(6).map(&:visits), width: 200, height: 32) %>
             <% end %>
@@ -180,7 +180,7 @@
       <section class="board-card" id="boards">
         <header class="board-head"><h2><%= t("site.positions_title") %></h2></header>
         <ul class="positions">
-          <% { trending: trending_path, newly_listed: newly_listed_path, top: top_path, monetized: monetized_path }.each do |key, path| %>
+          <% board_paths.each do |key, path| %>
             <% pos = @positions[key] %>
             <li class="<%= "on" if pos %>">
               <%= link_to path do %>

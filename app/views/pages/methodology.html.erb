@@ -72,7 +72,7 @@
       <section id="boards" class="m-section">
         <h2><%= t("method2.toc.boards") %></h2>
         <div class="board-rules">
-          <% { trending: trending_path, newly_listed: newly_listed_path, top: top_path, monetized: monetized_path }.each do |key, path| %>
+          <% board_paths.each do |key, path| %>
             <div class="rule-card">
               <header><b><%= t("boards.#{key}.title") %></b><%= link_to "#{t("method2.view_board")} ›", path, class: "more" %></header>
               <ul><% t("board2.rules.#{key}").each do |r| %><li><%= r %></li><% end %></ul>
