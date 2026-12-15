@@ -1,0 +1,36 @@
+<% content_for :title, t("account.title") %>
+<% content_for(:head) { tag.meta(name: "robots", content: "noindex") } %>
+<% u = current_user %>
+<div class="page account-page">
+  <% if @welcome %><p class="claim-msg good"><%= icon(:check_circle) %> <%= t("account.welcome") %></p><% end %>
+  <section class="card account-card">
+    <%= user_avatar(u, size: 64) %>
+    <div class="account-who">
+      <h1><%= u.display_name %></h1>
+      <p class="muted"><%= u.email %><% if u.google_uid %> · <%= t("account.via_google") %><% end %></p>
+      <p class="muted small"><%= t("account.since", date: long_date(u.created_at.to_date)) %></p>
+    </div>
+    <%= button_to with_icon(:log_out, t("account.sign_out")), logout_path, method: :post, class: "btn ghost", form: { data: { turbo: false } } %>
+  </section>
+
+  <section class="card account-perks">
+    <h2><%= t("account.unlocked") %></h2>
+    <ul class="login-perks">
+      <% [[:grid, :boards, trending_path(page: 2)], [:calendar, :history, nil], [:download, :csv, top_path(format: :csv)]].each do |ic, key, path| %>
+        <li><span class="perk-icon" aria-hidden="true"><%= icon(ic) %></span><span><b><%= t("login.perks.#{key}.t") %></b><small><%= t("login.perks.#{key}.d") %></small></span><% if path %><%= link_to "#{t("account.try")} ›", path, class: "more" %><% end %></li>
+      <% end %>
+    </ul>
+  </section>
+
+  <section class="card account-danger">
+    <h2><%= t("account.manage") %></h2>
+    <div class="account-row">
+      <div><b><%= t("account.everywhere_t") %></b><p class="muted small"><%= t("account.everywhere_d") %></p></div>
+      <%= button_to t("account.everywhere_button"), account_sign_out_everywhere_path, method: :post, class: "btn ghost sm", form: { data: { turbo: false } } %>
+    </div>
+    <div class="account-row">
+      <div><b><%= t("account.delete_t") %></b><p class="muted small"><%= t("account.delete_d") %></p></div>
+      <%= button_to t("account.delete_button"), account_path, method: :delete, class: "btn ghost sm danger", form: { data: { turbo: false }, onsubmit: "return confirm(#{t("account.delete_confirm").to_json})" } %>
+    </div>
+  </section>
+</div>

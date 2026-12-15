@@ -39,6 +39,10 @@ class Setting < ApplicationRecord
     "seo.naver_verification"  => { group: "seo", type: :string },
     "seo.yandex_verification" => { group: "seo", type: :string },
 
+    # 用户登录（Google 登录；邮箱登录链接用上面的 Resend）
+    "login.google_client_id"     => { group: "login", type: :string, env: "GOOGLE_CLIENT_ID" },
+    "login.google_client_secret" => { group: "login", type: :secret, env: "GOOGLE_CLIENT_SECRET" },
+
     # 访问统计（Google Analytics）
     "analytics.ga_measurement_id" => { group: "analytics", type: :string, env: "GA_MEASUREMENT_ID" },
     "analytics.gtm_id"            => { group: "analytics", type: :string, env: "GTM_ID" },

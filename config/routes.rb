@@ -4,6 +4,8 @@ Rails.application.routes.draw do
   get "sitemap.xml" => "seo#index", as: :sitemap, format: false
   get "sitemaps/pages.xml" => "seo#pages", as: :sitemap_pages, format: false
   get "sitemaps/articles.xml" => "seo#articles", as: :sitemap_articles, format: false
+  # Google sends people back to this one address (register it in the Google Cloud console).
+  get "auth/google/callback" => "logins#google_callback", as: :google_callback
   get "covers/:file.jpg" => "covers#show", as: :cover, constraints: { file: /[a-z0-9-]+/ }, format: false
   get "sitemaps/sites-:n.xml" => "seo#sites", as: :sitemap_sites, format: false, constraints: { n: /\d+/ }
   get "badge/:id" => "badges#show", as: :badge, constraints: { id: %r{[^/]+} }, format: false
@@ -21,6 +23,7 @@ Rails.application.routes.draw do
         post :batch, on: :collection
       end
       resources :claims, only: %i[index update destroy]
+      resources :users, only: %i[index destroy]
       resources :subscribers, only: %i[index destroy] do
         post :send_monthly, on: :collection
         post :send_test, on: :collection
@@ -65,6 +68,16 @@ Rails.application.routes.draw do
     post "claims/:key/verify" => "claims#verify", as: :verify_claim
     patch "claims/:key" => "claims#update", as: :update_claim
     post "claims/:key/feedback" => "claims#feedback", as: :claim_feedback
+    get "login" => "logins#new", as: :login
+    post "login/email" => "logins#email", as: :login_email
+    get "login/sent" => "logins#sent", as: :login_sent
+    get "login/link/:token" => "logins#link_page", as: :login_link, constraints: { token: %r{[^/]+} }
+    post "login/link/:token" => "logins#link", constraints: { token: %r{[^/]+} }
+    get "login/google" => "logins#google", as: :login_google
+    post "logout" => "logins#destroy", as: :logout
+    get "account" => "accounts#show", as: :account
+    post "account/sign-out-everywhere" => "accounts#sign_out_everywhere", as: :account_sign_out_everywhere
+    delete "account" => "accounts#destroy"
     get "subscribe" => "subscriptions#new", as: :subscribe
     post "subscribe" => "subscriptions#create"
     get "subscribe/sent" => "subscriptions#sent", as: :subscribe_sent

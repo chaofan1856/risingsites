@@ -1,4 +1,5 @@
 class SitesController < ApplicationController
+  HISTORY_FREE = 12
   rate_limit to: 60, within: 1.minute, only: :search, with: -> { too_many_requests }
   PER_PAGE = 20
 
@@ -13,9 +14,13 @@ class SitesController < ApplicationController
       return render("sites/not_found", status: :not_found)
     end
     return show_unranked if @site.latest_rank.nil?
-    @ranks = @site.monthly_ranks.to_a
+    @all_ranks = @site.monthly_ranks.to_a
+    # Without an account: the last 12 months (older months aren't even in the page).
+    @history_locked = !signed_in? && @all_ranks.size > HISTORY_FREE
+    @ranks = @history_locked ? @all_ranks.last(HISTORY_FREE) : @all_ranks
     # A million of these, so no copy is kept on our disk (PageCache), but a CDN may keep one.
-    response.headers["Cache-Control"] = PageCache::CACHE_CONTROL unless params[:checked]
+    response.headers["Cache-Control"] = signed_in? ? PageCache::PRIVATE : PageCache::CACHE_CONTROL unless params[:checked]
+    response.headers["Vary"] = "Cookie"
     @similar = @site.similar(6).includes(:monthly_ranks).to_a
     @neighbors = @site.neighbors
     @positions = @site.board_positions
@@ -27,6 +32,7 @@ class SitesController < ApplicationController
   def history
     site = Site.find_by(domain: SiteSearch.normalize(params[:id]))
     return head(:not_found) if site.nil? || site.adult? || site.latest_rank.nil?
+    return unless require_login!
     send_csv(SitesCsv.history(site), "risingsites-#{site.domain}-history")
   end
 

@@ -75,7 +75,9 @@
   </section>
 
   <%= form_with url: compare_path, method: :get, local: true, class: "board-form" do %>
-    <% if @podium.empty? && @sites.empty? %>
+    <% if @locked %>
+      <%= render "shared/login_wall", text: t("wall.board", n: number_with_delimiter(@total)) %>
+    <% elsif @podium.empty? && @sites.empty? %>
       <div class="card"><p class="empty"><%= t("board2.no_results") %></p></div>
     <% end %>
 

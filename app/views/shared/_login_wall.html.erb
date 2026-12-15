@@ -1,0 +1,9 @@
+<%# What a visitor sees in place of content that needs an account. text: what's behind it. %>
+<section class="card login-wall<%= " slim" if local_assigns[:slim] %>">
+  <span class="login-wall-icon" aria-hidden="true"><%= icon(:lock) %></span>
+  <div class="login-wall-text">
+    <b><%= local_assigns[:text] || t("wall.title") %></b>
+    <small><%= t("wall.body") %></small>
+  </div>
+  <%= link_to t("wall.button"), login_path(return_to: local_assigns[:return_to] || request.fullpath), class: "btn", rel: "nofollow" %>
+</section>

@@ -1,0 +1,11 @@
+<% content_for :title, t("login.sent_title") %>
+<% content_for(:head) { tag.meta(name: "robots", content: "noindex") } %>
+<div class="page login-page">
+  <section class="card login-note">
+    <span class="login-note-icon" aria-hidden="true"><%= icon(:mail) %></span>
+    <h1><%= t("login.sent_title") %></h1>
+    <p><%= t("login.sent_body", minutes: User::LOGIN_LINK_TTL.in_minutes.to_i) %></p>
+    <p class="muted small"><%= t("login.sent_spam") %></p>
+    <%= link_to t("login.sent_again"), login_path, class: "btn ghost" %>
+  </section>
+</div>

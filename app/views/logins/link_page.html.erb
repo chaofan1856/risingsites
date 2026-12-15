@@ -1,0 +1,17 @@
+<% content_for :title, t("login.title") %>
+<% content_for(:head) { tag.meta(name: "robots", content: "noindex") } %>
+<div class="page login-page">
+  <section class="card login-note">
+    <% if @user %>
+      <span class="login-note-icon" aria-hidden="true"><%= icon(:user) %></span>
+      <h1><%= t("login.link_title") %></h1>
+      <p><%= t("login.link_body", email: @user.email) %></p>
+      <%= button_to t("login.link_button"), login_link_path(token: params[:token]), method: :post, class: "btn", form: { data: { turbo: false } } %>
+    <% else %>
+      <span class="login-note-icon bad" aria-hidden="true"><%= icon(:alert) %></span>
+      <h1><%= t("login.link_expired_title") %></h1>
+      <p><%= t("login.link_expired_body") %></p>
+      <%= link_to t("login.sent_again"), login_path, class: "btn" %>
+    <% end %>
+  </section>
+</div>

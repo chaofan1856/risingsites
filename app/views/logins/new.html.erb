@@ -1,0 +1,39 @@
+<% content_for :title, t("login.title") %>
+<% content_for :description, t("login.lead") %>
+<% content_for(:head) { tag.meta(name: "robots", content: "noindex") } %>
+<div class="page login-page">
+  <div class="login-shell card">
+    <aside class="login-pitch">
+      <span class="login-logo"><%= render "shared/logo", size: 36 %><b><%= t("brand_full") %></b></span>
+      <h1><%= t("login.pitch_title") %></h1>
+      <p><%= t("login.pitch_lead") %></p>
+      <ul class="login-perks">
+        <% [[:grid, :boards], [:calendar, :history], [:download, :csv], [:shield, :free]].each do |ic, key| %>
+          <li><span class="perk-icon" aria-hidden="true"><%= icon(ic) %></span><span><b><%= t("login.perks.#{key}.t") %></b><small><%= t("login.perks.#{key}.d") %></small></span></li>
+        <% end %>
+      </ul>
+    </aside>
+
+    <section class="login-form-side">
+      <h2><%= t("login.title") %></h2>
+      <p class="muted"><%= t("login.lead") %></p>
+      <% if params[:failed] %><p class="claim-msg bad"><%= t("login.google_failed") %></p><% end %>
+      <% if @error %><p class="claim-msg bad"><%= t("login.error_#{@error}") %></p><% end %>
+
+      <% if @google || Rails.env.development? %>
+        <%= render "logins/google_button", return_to: @return_to %>
+        <div class="login-or"><span><%= t("login.or") %></span></div>
+      <% end %>
+
+      <%= form_with url: login_email_path, method: :post, class: "login-email", data: { turbo: false } do |f| %>
+        <%= hidden_field_tag :return_to, @return_to if @return_to %>
+        <label for="login-email-input"><%= t("login.email_label") %></label>
+        <%= f.email_field :email, id: "login-email-input", value: @email, required: true, maxlength: 254, autocomplete: "email", placeholder: t("sub.placeholder") %>
+        <input type="text" name="website" value="" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <%= f.button with_icon(:mail, t("login.email_button")), class: "btn block" %>
+      <% end %>
+      <p class="login-hint"><%= t("login.email_hint") %></p>
+      <p class="login-terms"><%= t("login.terms_html", privacy: link_to(t("privacy.title"), privacy_path(anchor: "account"))) %></p>
+    </section>
+  </div>
+</div>

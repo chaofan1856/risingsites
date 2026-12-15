@@ -1,0 +1,7 @@
+<%= t("login.mail_title") %>
+
+<%= t("login.mail_body", minutes: User::LOGIN_LINK_TTL.in_minutes.to_i) %>
+
+<%= @url %>
+
+<% content_for :footer do %><%= t("login.mail_ignore") %><% end %>

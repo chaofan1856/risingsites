@@ -62,7 +62,9 @@ class BoardsController < ApplicationController
     @page = params[:page].to_i.clamp(1, @pages)
     offset = (@page - 1) * PER_PAGE
     take = limit ? [PER_PAGE, limit - offset].min : PER_PAGE
-    rows = scope.offset(offset).limit(take).includes(:monthly_ranks).to_a
+    # Without an account only the first page; the rest isn't even in the page.
+    @locked = @page > 1 && !signed_in?
+    rows = @locked ? [] : scope.offset(offset).limit(take).includes(:monthly_ranks).to_a
 
     @podium = @page == 1 ? rows.shift(PODIUM) : []
     @sites = rows

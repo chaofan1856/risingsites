@@ -105,6 +105,15 @@ module ApplicationHelper
     site.category.in?([nil, "other"]) ? t("site.auto_desc_plain", rank: rank) : t("site.auto_desc", category: category_label(site.category), rank: rank)
   end
 
+  # A signed-in visitor's picture (from Google), or the first letter of their name.
+  def user_avatar(user, size: 32)
+    if user.avatar_url.present?
+      image_tag(user.avatar_url, alt: "", width: size, height: size, class: "user-avatar", referrerpolicy: "no-referrer", loading: "lazy")
+    else
+      tag.span(user.display_name.first.upcase, class: "user-avatar letter", style: "width:#{size}px;height:#{size}px;font-size:#{(size * 0.45).round}px", aria: { hidden: true })
+    end
+  end
+
   def category_label(key)
     key.present? ? t("categories.#{key}", default: key) : ""
   end

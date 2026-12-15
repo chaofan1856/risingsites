@@ -1,7 +1,12 @@
 require "test_helper"
 
 class DownloadsTest < ActionDispatch::IntegrationTest
-  setup { build_world }
+  setup do
+    build_world
+    # Downloads need an account: sign in with a login link.
+    user = User.create!(email: "csv@example.com")
+    post "/login/link/#{user.generate_token_for(:login)}", headers: { "Sec-Fetch-Site" => "same-origin" }
+  end
 
   def csv_rows = response.body.delete_prefix("﻿").split("\r\n").map { |l| l.split(",") }
 

@@ -102,16 +102,17 @@
     <div class="report-main">
       <section class="board-card trend-card" id="trend">
         <input type="radio" name="metric" id="m-visits" checked hidden><input type="radio" name="metric" id="m-rank" hidden>
-        <input type="radio" name="range" id="r6" hidden><input type="radio" name="range" id="r12" hidden><input type="radio" name="range" id="r18" checked hidden>
+        <% ranges = @history_locked ? [6, 12] : [6, 12, 18] %>
+        <input type="radio" name="range" id="r6" hidden><input type="radio" name="range" id="r12" hidden<%= " checked" if @history_locked %>><% unless @history_locked %><input type="radio" name="range" id="r18" checked hidden><% end %>
         <header class="board-head">
           <h2><%= t("site.trend_title") %> <span class="badge"><%= t("estimate") %></span></h2>
           <div class="tabs">
             <span class="seg"><label for="m-visits"><%= t("site.metric_visits") %></label><label for="m-rank"><%= t("site.metric_rank") %></label></span>
-            <span class="seg"><% [6, 12, 18].each do |n| %><label for="r<%= n %>"><%= n == 18 ? t("site.range_all") : t("site.range", n: n) %></label><% end %></span>
+            <span class="seg"><% ranges.each do |n| %><label for="r<%= n %>"><%= n == 18 ? t("site.range_all") : t("site.range", n: n) %></label><% end %><% if @history_locked %><%= link_to login_path(return_to: request.path), class: "seg-lock", rel: "nofollow", title: t("wall.history", n: @all_ranks.size) do %><%= icon(:lock) %> <%= t("site.range_all") %><% end %><% end %></span>
           </div>
         </header>
         <div class="panes">
-          <% [6, 12, 18].each do |n| %>
+          <% ranges.each do |n| %>
             <% rows = n == 18 ? @ranks : @ranks.last(n) %>
             <div class="pane p-visits-<%= n %>"><%= line_chart([{ label: s.domain, points: rows.map { |r| [r.month, r.visits] } }]) %></div>
             <div class="pane p-rank-<%= n %>">
@@ -129,13 +130,14 @@
 
       <section class="board-card" id="history">
         <input type="checkbox" id="hist-all" hidden>
-        <header class="board-head"><h2><%= t("site.history") %></h2><span class="label muted"><%= t("site.months_n", n: @ranks.size) %></span></header>
+        <header class="board-head"><h2><%= t("site.history") %></h2><span class="label muted"><%= t("site.months_n", n: @all_ranks.size) %></span></header>
         <div class="table-wrap">
           <table class="sites history">
             <thead><tr><th><%= t("site.month") %></th><th class="num"><%= t("site.web_rank") %></th><th class="num"><%= t("site.mom_rank") %></th><th class="num"><%= t("site.visits") %></th><th class="num"><%= t("site.mom_visits") %></th></tr></thead>
             <tbody>
               <% @ranks.each_with_index.to_a.reverse.each_with_index do |(r, i), row| %>
-                <% prev = i.positive? ? @ranks[i - 1] : nil %>
+                <% j = i + @all_ranks.size - @ranks.size %>
+                <% prev = j.positive? ? @all_ranks[j - 1] : nil %>
                 <tr class="<%= "more-row" if row >= 6 %>">
                   <td><%= month_label(r.month) %></td>
                   <td class="num">#<%= number_with_delimiter(r.rank) %></td>
@@ -150,6 +152,7 @@
         <% if @ranks.size > 6 %>
           <label for="hist-all" class="card-more hist-toggle"><span class="show-more"><%= t("site2.show_all", n: @ranks.size) %> ⌄</span><span class="show-less"><%= t("site2.show_less") %> ⌃</span></label>
         <% end %>
+        <% if @history_locked %><%= render "shared/login_wall", text: t("wall.history", n: @all_ranks.size), slim: true %><% end %>
         <%= render "shared/csv_link", url: site_history_path(id: s.domain) %>
       </section>
 

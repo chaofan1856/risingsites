@@ -68,6 +68,11 @@
           <button type="button" class="icon-btn" id="theme-btn" aria-label="<%= t("ui.theme") %>" title="<%= t("ui.theme") %>">
             <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
           </button>
+          <% if signed_in? %>
+            <%= link_to account_path, class: "account-btn", title: current_user.email do %><%= user_avatar(current_user, size: 28) %><span class="hide-sm"><%= current_user.display_name.truncate(14) %></span><% end %>
+          <% else %>
+            <%= link_to t("login.header"), login_path, class: "login-btn", rel: "nofollow" %>
+          <% end %>
           <details class="lang-menu">
             <summary class="lang-btn" aria-label="Language">
               <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M2.8 10h14.4M10 2.8c2.4 2.3 2.4 12.1 0 14.4M10 2.8c-2.4 2.3-2.4 12.1 0 14.4"/></svg>

@@ -57,7 +57,7 @@ es:
       - q: "¿Cada cuánto se actualiza?"
         a: Una vez al mes. El mes de los datos actuales aparece arriba en la página.
       - q: "¿Necesito una cuenta?"
-        a: No. Todos los rankings, informes de sitios y herramientas son gratis.
+        a: No hay que pagar. Los rankings, los informes de sitios y las herramientas funcionan sin entrar; con una cuenta gratis tienes los rankings completos, todo el historial y descargas CSV.
     data_month: "Mes de los datos: %{month}"
   board2:
     count: "%{n} sitios"
@@ -481,7 +481,7 @@ es:
   privacy:
     title: Política de privacidad
     badge: Tu privacidad
-    intro: "RisingSites no necesita registro. Solo contamos visitas con Google Analytics si pulsas «Aceptar». Esta página explica qué información vemos, dónde se guarda y cómo borrarla."
+    intro: "RisingSites funciona sin cuenta; con un acceso gratis ves todos los datos. Solo usamos Google Analytics para contar visitas si pulsas «Aceptar». Esta página explica qué información vemos, dónde se guarda y cómo borrarla."
     updated: "Última actualización: %{date}"
     toc:
       short: En resumen
@@ -496,10 +496,11 @@ es:
       changes: Cambios
       contact: Contacto
       analytics: "Estadísticas de visitas"
+      account: "Cuenta y acceso"
     short:
       - ok: true
-        t: "Sin registro"
-        d: "No hay cuentas, así que no sabemos quién eres."
+        t: "Cuenta opcional"
+        d: "Casi todo funciona sin entrar; una cuenta solo guarda tu correo (y nombre y foto si entras con Google)."
       - ok: true
         t: "Estadísticas solo si aceptas"
         d: "Google Analytics se carga y pone sus cookies solo después de que pulses «Aceptar». Si no aceptas, todo funciona igual."
@@ -515,12 +516,12 @@ es:
       - ok: false
         t: "Consultas de dominios"
         d: "Los nombres que compruebas se envían a los registros, sin ninguno de tus datos."
-    collect_intro: "Nada en RisingSites requiere iniciar sesión. No recopilamos:"
+    collect_intro: "Casi todo RisingSites funciona sin iniciar sesión. No recopilamos:"
     collect_no:
       - "Tu nombre, teléfono ni nada más que te identifique directamente; tu correo solo se guarda si te suscribes al informe mensual (ver «Informe mensual por correo» más abajo)"
-      - Una cuenta o contraseña (RisingSites no tiene cuentas)
-      - Tu historial de navegación en otros sitios ni identificadores publicitarios
-      - Tu ubicación exacta
+      - "Tu contraseña (RisingSites no usa contraseñas y, si entras con Google, nunca vemos la de Google)"
+      - "Tu historial de navegación en otros sitios ni identificadores publicitarios"
+      - "Tu ubicación exacta"
     local_intro: Para que el sitio sea más fácil de usar, estos registros se guardan en tu navegador (localStorage). Se quedan en tu dispositivo y nunca se envían a nuestro servidor.
     col_name: Nombre
     col_what: Qué guarda
@@ -549,7 +550,7 @@ es:
     clear_none: Este navegador no guarda registros de RisingSites.
     clear_btn: Borrar todo
     cleared: Borrado
-    no_cookies: "RisingSites no pone cookies propias. Solo si aceptas las estadísticas, Google Analytics pone sus cookies (cuyo nombre empieza por _ga). El botón «Borrar» de arriba también borra tu elección, así que te volveremos a preguntar."
+    no_cookies: "RisingSites pone una sola cookie propia: rs_user, que mantiene tu sesión (ver «Cuenta y acceso» abajo); si no entras, no hay ninguna. Solo si aceptas las estadísticas, Google Analytics pone sus cookies (cuyo nombre empieza por _ga). El botón «Borrar» de arriba también borra tu elección, así que te volveremos a preguntar."
     server_intro: "Como casi todos los sitios web, nuestro servidor guarda automáticamente registros técnicos cuando cargas una página. Incluyen:"
     server_items:
       - Tu dirección IP
@@ -596,6 +597,12 @@ es:
       denied: "Ahora: estadísticas rechazadas"
       none: "Ahora: sin elegir"
     consent_btn: "Elegir de nuevo"
+    account_items:
+      - "Entrar es opcional: casi todo RisingSites funciona sin cuenta. Con una cuenta tienes rankings completos, todo el historial y descargas CSV."
+      - "Solo guardamos tu correo. Si entras con Google, también el nombre, la dirección de la foto y un número de cuenta que nos da Google. Nunca vemos tu contraseña de Google."
+      - "Mientras tienes la sesión abierta, tu navegador guarda una cookie llamada rs_user que te recuerda hasta un año; al salir se borra. Durante el acceso se usan dos cookies temporales (rs_google, rs_return) que caducan en minutos."
+      - "Los enlaces de acceso por correo se envían con Resend, sirven una vez y caducan a los 30 minutos."
+      - "En la página «Mi cuenta» puedes cerrar la sesión en todos los dispositivos o borrar tu cuenta. Al borrarla, sus datos se eliminan de nuestra base de datos al momento."
   ads:
     label: Anuncio
     go: Más información
@@ -807,7 +814,7 @@ es:
             link: about
           - id: free
             q: "¿Hay que pagar o registrarse?"
-            a: "No. Todos los rankings, informes y herramientas son gratis. No hay cuentas: abres la web y la usas. El sitio se mantiene con anuncios que vendemos directamente."
+            a: "No. Los rankings, los informes de sitios y las herramientas funcionan sin iniciar sesión. Con un acceso gratis con Google o tu correo puedes ver los rankings completos, todo el historial de cada sitio y descargar CSV. El sitio se financia con anuncios que vendemos directamente."
           - id: update
             q: "¿Cada cuánto se actualizan los datos?"
             a: "Una vez al mes. Arriba de la página de inicio se indica de qué mes son los datos, y los gráficos de los informes también van por meses."
@@ -1622,3 +1629,55 @@ es:
     short_history: "Además, solo tenemos %{n} mes(es) de datos de este sitio y la tendencia aún no es estable."
     how: "Las visitas se calculan a partir del ranking público de Tranco; no son cifras publicadas por el propio sitio. Sirven para ver tendencias y comparar sitios parecidos."
     more: "Cómo estimamos"
+  login:
+    header: "Entrar"
+    title: "Entrar o registrarse"
+    lead: "¿Sin cuenta? Se crea sola. No necesitas contraseña."
+    pitch_title: "Entra y ve más"
+    pitch_lead: "Una cuenta gratis abre todos los datos. Solo guardamos tu correo y nunca enviamos publicidad."
+    perks: {"boards":{"t":"Rankings completos","d":"Recorre cada ranking hasta el final, no solo los 50 primeros."},"history":{"t":"Historial completo","d":"Todos los meses registrados de cada sitio, no solo los últimos 12."},"csv":{"t":"Descargas CSV","d":"Descarga rankings, informes mensuales e historial de sitios como hojas de cálculo."},"free":{"t":"Gratis","d":"Sin pagos ni tarjeta, y puedes borrar tu cuenta cuando quieras."}}
+    google: "Continuar con Google"
+    or: "o usa tu correo"
+    email_label: "Correo electrónico"
+    email_button: "Enviarme un enlace de acceso"
+    email_hint: "Te enviaremos un correo con un enlace para entrar. Vale durante 30 minutos."
+    terms_html: "Al entrar aceptas que guardemos tu correo como se explica en la %{privacy}."
+    google_failed: "El acceso con Google no se completó. Vuelve a intentarlo o entra con tu correo."
+    error_email: "Esa dirección de correo no parece correcta. Revísala."
+    error_busy: "Demasiadas solicitudes. Vuelve a intentarlo en un rato."
+    sent_title: "Revisa tu correo"
+    sent_body: "Te enviamos un enlace de acceso. Vale durante %{minutes} minutos: solo pulsa el botón del correo."
+    sent_spam: "¿No llega? Mira en la carpeta de spam o envía otro en un minuto."
+    sent_again: "Enviar de nuevo"
+    link_title: "Confirma el acceso"
+    link_body: "Vas a entrar en RisingSites como %{email}."
+    link_button: "Entrar"
+    link_expired_title: "El enlace ha caducado"
+    link_expired_body: "Un enlace de acceso solo sirve una vez y durante 30 minutos. Pide uno nuevo."
+    mail_subject: "Tu enlace de acceso a RisingSites"
+    mail_title: "Entra en RisingSites"
+    mail_body: "Pulsa el botón para entrar. El enlace vale durante %{minutes} minutos y solo una vez."
+    mail_button: "Entrar en RisingSites"
+    mail_ignore: "Si no lo has pedido tú, ignora este correo. No pasará nada."
+  account:
+    title: "Mi cuenta"
+    welcome: "¡Has entrado! Ya tienes los rankings y el historial completos."
+    via_google: "acceso con Google"
+    since: "Desde el %{date}"
+    sign_out: "Salir"
+    unlocked: "Lo que abre tu cuenta"
+    try: "Ver"
+    manage: "Gestionar la cuenta"
+    everywhere_t: "Salir en todos los dispositivos"
+    everywhere_d: "¿Entraste en el ordenador de otra persona? Aquí puedes cerrar la sesión en todos a la vez."
+    everywhere_button: "Salir en todos"
+    delete_t: "Borrar la cuenta"
+    delete_d: "Borra para siempre tu correo, nombre y foto. La suscripción al informe mensual es aparte: date de baja por separado."
+    delete_button: "Borrar la cuenta"
+    delete_confirm: "¿Borrar tu cuenta? No se puede deshacer."
+  wall:
+    title: "Entra para ver más"
+    body: "Cuenta gratis: entra con Google o tu correo en un paso."
+    button: "Entrar gratis"
+    board: "Entra para ver el ranking completo (%{n} sitios)"
+    history: "Entra para ver los %{n} meses"

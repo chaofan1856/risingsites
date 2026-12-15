@@ -196,6 +196,44 @@ function SeoTab() {
   );
 }
 
+function LoginTab() {
+  const { form, data, loading, saving, save } = useSettings('login');
+  const { navigate } = useRouter();
+  if (loading && !data) return <Skeleton active />;
+  const secret = data?.['login.google_client_secret'];
+  const callback = `${window.location.origin}/auth/google/callback`;
+  return (
+    <Row gutter={24}>
+      <Col xs={24} lg={14}>
+        <Form form={form} layout="vertical">
+          <Typography.Paragraph type="secondary" style={{ marginTop: 0 }}>
+            访客登录后能看完整榜单、全部历史数据和下载 CSV。邮箱登录不用配置（登录链接通过上面的 Resend 发送）；填好下面两项后，登录页会出现“用 Google 账号登录”。
+          </Typography.Paragraph>
+          <Form.Item name="google_client_id" label="Google OAuth 客户端 ID" rules={[{ pattern: /^$|\.apps\.googleusercontent\.com$/, message: '应以 .apps.googleusercontent.com 结尾' }]}>
+            <Input placeholder="1234567890-xxxx.apps.googleusercontent.com" />
+          </Form.Item>
+          <Form.Item name="google_client_secret" label={<Space>客户端密钥 <SecretStatus info={secret} /></Space>} extra="加密保存，保存后不再显示；留空表示不修改">
+            <Input.Password placeholder={secret?.set ? '已设置（留空保持不变）' : 'GOCSPX-...'} autoComplete="new-password" />
+          </Form.Item>
+          <Space>
+            <Button type="primary" loading={saving} onClick={() => save()}>保存</Button>
+            {secret?.set && <Popconfirm title="删除已保存的客户端密钥？" description="删除后 Google 登录会关闭。" onConfirm={() => save(['login.google_client_secret'])}><Button danger>删除密钥</Button></Popconfirm>}
+            <Button onClick={() => navigate('/admin/users')}>查看注册用户</Button>
+          </Space>
+        </Form>
+      </Col>
+      <Col xs={24} lg={10}>
+        <Alert type="info" showIcon message="开启 Google 登录（一次性）" description={<Steps items={[
+          'Google Cloud 控制台 → API 和服务 → OAuth 同意屏幕：用户类型选“外部”，填应用名称和支持邮箱，发布为“正式版”',
+          '凭据 → 创建凭据 → OAuth 客户端 ID → 应用类型选“Web 应用”',
+          <>“已获授权的重定向 URI”添加：<Typography.Text code copyable>{callback}</Typography.Text></>,
+          '把生成的客户端 ID 和客户端密钥填到左侧，保存',
+        ]} />} />
+      </Col>
+    </Row>
+  );
+}
+
 function AnalyticsTab() {
   const { form, data, loading, saving, save } = useSettings('analytics');
   const { navigate } = useRouter();
@@ -255,6 +293,7 @@ export default function Settings() {
         { key: 'mail', label: '邮件（Resend）', children: <MailTab /> },
         { key: 'seo', label: 'SEO', children: <SeoTab /> },
         { key: 'analytics', label: '访问统计（Google Analytics）', children: <AnalyticsTab /> },
+        { key: 'login', label: '用户登录', children: <LoginTab /> },
       ]} />
     </Card>
   );

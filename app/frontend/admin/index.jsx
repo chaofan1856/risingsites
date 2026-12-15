@@ -6,7 +6,7 @@ import zhCN from 'antd/locale/zh_CN';
 import dayjs from 'dayjs';
 import 'dayjs/locale/zh-cn';
 import {
-  AppstoreOutlined, BarChartOutlined, DashboardOutlined, ExportOutlined, LogoutOutlined, MailOutlined, MoonOutlined, NotificationOutlined, SafetyCertificateOutlined, SettingOutlined, SunOutlined, TeamOutlined, SendOutlined, ReadOutlined,
+  AppstoreOutlined, BarChartOutlined, DashboardOutlined, ExportOutlined, LogoutOutlined, MailOutlined, MoonOutlined, NotificationOutlined, SafetyCertificateOutlined, SettingOutlined, SunOutlined, TeamOutlined, SendOutlined, ReadOutlined, UserOutlined,
 } from '@ant-design/icons';
 import { api, setCsrf, setUnauthorizedHandler } from './api';
 import { MetaContext, RouterContext } from './shared';
@@ -17,6 +17,7 @@ import Analytics from './pages/Analytics';
 import Sites from './pages/Sites';
 import Claims from './pages/Claims';
 import Subscribers from './pages/Subscribers';
+import Users from './pages/Users';
 import Ads from './pages/Ads';
 import Emails from './pages/Emails';
 import Social from './pages/Social';
@@ -31,6 +32,7 @@ const ROUTES = [
   { key: '/admin/analytics', label: '访问统计', icon: <BarChartOutlined />, page: Analytics },
   { key: '/admin/sites', label: '网站数据', icon: <AppstoreOutlined />, page: Sites },
   { key: '/admin/claims', label: '站长认领', icon: <SafetyCertificateOutlined />, page: Claims, badge: 'feedback_open' },
+  { key: '/admin/users', label: '注册用户', icon: <UserOutlined />, page: Users },
   { key: '/admin/subscribers', label: '月报订阅', icon: <TeamOutlined />, page: Subscribers },
   { key: '/admin/ads', label: '广告位', icon: <NotificationOutlined />, page: Ads },
   { key: '/admin/articles', label: '文章', icon: <ReadOutlined />, page: Articles },

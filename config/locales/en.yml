@@ -57,7 +57,7 @@ en:
       - q: How often is it updated?
         a: Once a month. The current data month is shown at the top of the page.
       - q: Do I need an account?
-        a: No. Every board, site report and tool is free to use.
+        a: No payment needed. Boards, site reports and tools work without logging in; a free login adds full boards, the whole history and CSV downloads.
     data_month: "Data month: %{month}"
   board2:
     count: "%{n} sites"
@@ -481,7 +481,7 @@ en:
   privacy:
     title: Privacy policy
     badge: Your privacy
-    intro: "RisingSites needs no account. We use Google Analytics to count visits only if you click “Accept”. This page explains what information we see, where it is kept and how to delete it."
+    intro: "RisingSites works without an account; a free login shows the full data. We use Google Analytics to count visits only if you click “Accept”. This page explains what information we see, where it is kept and how to delete it."
     updated: "Last updated: %{date}"
     toc:
       short: In short
@@ -496,10 +496,11 @@ en:
       changes: Changes
       contact: Contact
       analytics: "Visit statistics"
+      account: "Account and login"
     short:
       - ok: true
-        t: "No sign-up"
-        d: "There are no accounts, so we don't know who you are."
+        t: "Account is optional"
+        d: "Most features work without logging in; an account keeps only your email (plus name and picture with Google login)."
       - ok: true
         t: "Analytics only with your OK"
         d: "Google Analytics loads and sets its cookies only after you click “Accept”. Everything works the same if you don’t."
@@ -515,12 +516,12 @@ en:
       - ok: false
         t: "Domain lookups"
         d: "Names you check are sent to the registries, without any of your details."
-    collect_intro: Nothing on RisingSites needs a login. We don't collect
+    collect_intro: "Most of RisingSites works without logging in. We don't collect"
     collect_no:
       - "Your name, phone number or anything else that directly identifies you; your email is kept only if you subscribe to the monthly report (see “Monthly report emails” below)"
-      - An account or password (RisingSites has no accounts)
-      - Browsing history across other sites, or advertising IDs
-      - Your precise location
+      - "Your password (RisingSites has no passwords, and with Google login we never see your Google password)"
+      - "Browsing history across other sites, or advertising IDs"
+      - "Your precise location"
     local_intro: To make the site easier to use, these records are saved in your browser (localStorage). They stay on your device and are never sent to our server.
     col_name: Name
     col_what: What it holds
@@ -549,7 +550,7 @@ en:
     clear_none: This browser holds no RisingSites records.
     clear_btn: Clear all
     cleared: Cleared
-    no_cookies: "RisingSites itself sets no cookies. Only after you accept analytics does Google Analytics set its cookies (named _ga…). The “Clear” button above also clears your choice, so we ask again next time."
+    no_cookies: "RisingSites sets one cookie of its own: rs_user, which keeps you logged in (see “Account and login” below); without logging in there is none. Only after you accept analytics does Google Analytics set its cookies (named _ga…). The “Clear” button above also clears your choice, so we ask again next time."
     server_intro: Like almost every website, our server automatically keeps technical logs when you load a page. They include
     server_items:
       - Your IP address
@@ -596,6 +597,12 @@ en:
       denied: "Now: analytics declined"
       none: "Now: no choice yet"
     consent_btn: "Choose again"
+    account_items:
+      - "Logging in is optional: most of RisingSites works without it. With an account you get full boards, the whole history and CSV downloads."
+      - "We keep only your email. If you log in with Google, we also keep the name and picture address Google gives us and an account number. We never see your Google password."
+      - "When you're logged in, your browser keeps a cookie called rs_user that remembers you for up to a year; logging out deletes it. During login, two short-lived cookies (rs_google, rs_return) are used and expire within minutes."
+      - "Email login links are sent through Resend, work once and expire after 30 minutes."
+      - "On the “My account” page you can log out of every device or delete your account. Deleting removes your account data from our database right away."
   ads:
     label: Ad
     go: Learn more
@@ -807,7 +814,7 @@ en:
             link: about
           - id: free
             q: "Do I need to pay or sign up?"
-            a: "No. All boards, site reports and tools are free. There are no accounts, so just open the site and use it. The site pays its way with ads we sell directly."
+            a: "No. Boards, site reports and tools work without logging in. A free login with Google or your email lets you page through full boards, see each site's whole history and download CSV files. The site is funded by ads we sell directly."
           - id: update
             q: "How often is the data updated?"
             a: "Once a month. The top of the home page shows which month the data is for, and the charts in site reports are monthly too."
@@ -1622,3 +1629,55 @@ en:
     short_history: "We also only have %{n} month(s) of data for this site, so the trend is still settling."
     how: "Visits are converted from the public Tranco ranking, not reported by the site itself. They are good for trends and for comparing similar sites."
     more: "How we estimate"
+  login:
+    header: "Log in"
+    title: "Log in or sign up"
+    lead: "No account yet? One is made for you. No password needed."
+    pitch_title: "Log in to see more"
+    pitch_lead: "A free account unlocks the full data. We keep only your email and never send ads."
+    perks: {"boards":{"t":"Full boards","d":"Page through every board to the end, not just the top 50."},"history":{"t":"Full history","d":"Every month on record for each site, not just the last 12."},"csv":{"t":"CSV downloads","d":"Download boards, monthly reports and site history as spreadsheets."},"free":{"t":"Free","d":"No fees, no card, and you can delete your account any time."}}
+    google: "Continue with Google"
+    or: "or use your email"
+    email_label: "Email address"
+    email_button: "Email me a login link"
+    email_hint: "We'll email you a link that logs you in. It works for 30 minutes."
+    terms_html: "By logging in you agree that we keep your email as described in our %{privacy}."
+    google_failed: "Google login didn't finish. Please try again, or log in with your email."
+    error_email: "That email address doesn't look right. Please check it."
+    error_busy: "Too many requests. Please try again in a little while."
+    sent_title: "Check your email"
+    sent_body: "We've sent a login link to your email. It works for %{minutes} minutes: just click the button in it."
+    sent_spam: "Nothing yet? Look in your spam folder, or send another in a minute."
+    sent_again: "Send again"
+    link_title: "Confirm login"
+    link_body: "You're logging in to RisingSites as %{email}."
+    link_button: "Log in"
+    link_expired_title: "This link has expired"
+    link_expired_body: "A login link works once and only for 30 minutes. Please ask for a new one."
+    mail_subject: "Your RisingSites login link"
+    mail_title: "Log in to RisingSites"
+    mail_body: "Click the button below to log in. The link works for %{minutes} minutes and only once."
+    mail_button: "Log in to RisingSites"
+    mail_ignore: "If you didn't ask for this, just ignore this email. Nothing will change."
+  account:
+    title: "My account"
+    welcome: "You're logged in! Full boards and history are now open to you."
+    via_google: "Google login"
+    since: "Joined %{date}"
+    sign_out: "Log out"
+    unlocked: "Unlocked with your account"
+    try: "Open"
+    manage: "Manage account"
+    everywhere_t: "Log out everywhere"
+    everywhere_d: "Logged in on someone else's computer? Log out of every device at once here."
+    everywhere_button: "Log out everywhere"
+    delete_t: "Delete account"
+    delete_d: "Deletes your email, name and picture for good. Monthly report emails are separate: unsubscribe from those on their own."
+    delete_button: "Delete account"
+    delete_confirm: "Delete your account? This can't be undone."
+  wall:
+    title: "Log in to see more"
+    body: "Free account: log in with Google or your email in one step."
+    button: "Log in free"
+    board: "Log in to see the full board (%{n} sites)"
+    history: "Log in to see all %{n} months"

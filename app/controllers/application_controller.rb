@@ -1,6 +1,7 @@
 class ApplicationController < ActionController::Base
   include PageCache
-  # The site has no accounts and sets no cookies.
+  include UserLogin
+  # No Rails session: a signed-in visitor is known by the rs_user cookie alone (UserLogin).
   before_action { request.session_options[:skip] = true }
   # Rails' CSRF tokens live in the session, which never reaches the browser here, so every
   # form post would fail. Instead, a POST must come from one of our own pages: browsers say
@@ -18,10 +19,11 @@ class ApplicationController < ActionController::Base
   # Sends a CSV download (see SitesCsv). The data is the same as on the page, but a script
   # could pull every board in every combination, so downloads are capped per visitor.
   def send_csv(data_or_scope, name)
+    return unless require_login!
     key = "csv:#{request.remote_ip}:#{Time.current.strftime("%Y%m%d%H")}"
     return too_many_requests if (Rails.cache.increment(key, 1, expires_in: 1.hour) || 1) > CSV_PER_HOUR
     data = data_or_scope.is_a?(String) ? data_or_scope : SitesCsv.sites(data_or_scope)
-    expires_in 1.hour, public: true
+    expires_in 1.hour, private: true
     send_data data, type: "text/csv; charset=utf-8", filename: "#{name}.csv", disposition: "attachment"
   end
 

@@ -1,5 +1,5 @@
 <% content_for :title, t("privacy.title") %>
-<% toc = %i[short collect local analytics server lookups subscribe ads third rights changes contact] %>
+<% toc = %i[short collect local analytics server lookups account subscribe ads third rights changes contact] %>
 <div class="page method privacypage">
   <header class="method-hero card">
     <span class="hero-badge"><%= icon("🔒") %> <%= t("privacy.badge") %></span>
@@ -83,6 +83,11 @@
       <section id="lookups" class="m-section card">
         <h2><%= t("privacy.toc.lookups") %></h2>
         <ul class="plain-list"><% t("privacy.lookups").each do |x| %><li><%= x %></li><% end %></ul>
+      </section>
+
+      <section id="account" class="m-section card">
+        <h2><%= t("privacy.toc.account") %></h2>
+        <ul class="plain-list"><% t("privacy.account_items").each do |x| %><li><%= x %></li><% end %></ul>
       </section>
 
       <section id="subscribe" class="m-section card">
