@@ -3,6 +3,8 @@
 class LoginsController < ApplicationController
   GOOGLE_STATE = :rs_google # short-lived encrypted cookie: state, nonce, locale, return_to
 
+  before_action :side_panel, only: %i[new email]
+
   def new
     return redirect_to(safe_return_to(params[:return_to]) || account_path, status: :see_other) if signed_in?
     @return_to = safe_return_to(params[:return_to])
@@ -76,5 +78,13 @@ class LoginsController < ApplicationController
   def destroy
     sign_out!
     redirect_to root_path, status: :see_other
+  end
+
+  private
+
+  # Left panel of the login page: this month's three fastest risers and two site-wide numbers.
+  def side_panel
+    @risers = Site.trending.limit(3).to_a
+    @panel_stats = { sites: Site.ranked_count, rising: Site.trending.where("growth_3m >= 1").count }
   end
 end

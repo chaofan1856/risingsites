@@ -1,21 +1,37 @@
 <% content_for :title, t("login.title") %>
 <% content_for :description, t("login.lead") %>
 <% content_for(:head) { tag.meta(name: "robots", content: "noindex") } %>
+<%# Split screen like webhunter.io: what an account gets you (wide screens), then the form. %>
 <div class="page login-page">
-  <div class="login-shell card">
-    <aside class="login-pitch">
-      <span class="login-logo"><%= render "shared/logo", size: 36 %><b><%= t("brand_full") %></b></span>
-      <h1><%= t("login.pitch_title") %></h1>
-      <p><%= t("login.pitch_lead") %></p>
-      <ul class="login-perks">
-        <% [[:grid, :boards], [:calendar, :history], [:download, :csv], [:shield, :free]].each do |ic, key| %>
-          <li><span class="perk-icon" aria-hidden="true"><%= icon(ic) %></span><span><b><%= t("login.perks.#{key}.t") %></b><small><%= t("login.perks.#{key}.d") %></small></span></li>
+  <aside class="login-pitch">
+    <p class="login-eyebrow"><%= t("login.eyebrow") %></p>
+    <h1><%= t("login.pitch_title") %></h1>
+    <ul class="login-points">
+      <% %i[boards history csv].each do |key| %>
+        <li><span class="login-check" aria-hidden="true"><%= icon(:check) %></span><span><%= t("login.perks.#{key}.d") %></span></li>
+      <% end %>
+    </ul>
+    <% if @risers.any? %>
+      <p class="login-latest-label"><%= t("login.latest") %></p>
+      <ul class="login-latest">
+        <% @risers.each do |s| %>
+          <li><%= link_to site_path(id: s.domain) do %>
+            <%= site_avatar(s, size: 24) %>
+            <span class="ll-name"><%= s.domain %></span>
+            <span class="ll-badge"><%= growth_badge(s.growth_3m) %></span>
+          <% end %></li>
         <% end %>
       </ul>
-    </aside>
+    <% end %>
+    <dl class="login-stats">
+      <div><dt><%= t("home3.stat_sites") %></dt><dd><%= number_with_delimiter(@panel_stats[:sites]) %></dd></div>
+      <div><dt><%= t("home3.stat_rising") %></dt><dd><%= number_with_delimiter(@panel_stats[:rising]) %></dd></div>
+    </dl>
+  </aside>
 
+  <div class="login-form-col">
     <section class="login-form-side">
-      <h2><%= t("login.title") %></h2>
+      <h2><%= t("login.form_title", brand: t("brand")) %></h2>
       <p class="muted"><%= t("login.lead") %></p>
       <% if params[:failed] %><p class="claim-msg bad"><%= t("login.google_failed") %></p><% end %>
       <% if @error %><p class="claim-msg bad"><%= t("login.error_#{@error}") %></p><% end %>
@@ -28,12 +44,13 @@
       <%= form_with url: login_email_path, method: :post, class: "login-email", data: { turbo: false } do |f| %>
         <%= hidden_field_tag :return_to, @return_to if @return_to %>
         <label for="login-email-input"><%= t("login.email_label") %></label>
-        <%= f.email_field :email, id: "login-email-input", value: @email, required: true, maxlength: 254, autocomplete: "email", placeholder: t("sub.placeholder") %>
+        <%= f.email_field :email, id: "login-email-input", value: @email, required: true, maxlength: 254, autocomplete: "email", placeholder: "you@example.com" %>
         <input type="text" name="website" value="" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
         <%= f.button with_icon(:mail, t("login.email_button")), class: "btn block" %>
       <% end %>
       <p class="login-hint"><%= t("login.email_hint") %></p>
       <p class="login-terms"><%= t("login.terms_html", privacy: link_to(t("privacy.title"), privacy_path(anchor: "account"))) %></p>
     </section>
+    <p class="login-privacy"><%= icon(:lock) %><%= t("login.privacy_note") %></p>
   </div>
 </div>
