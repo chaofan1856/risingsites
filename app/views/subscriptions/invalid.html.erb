@@ -1,0 +1,10 @@
+<% content_for :title, t("sub.invalid_title") %>
+<% content_for :head do %><meta name="robots" content="noindex, nofollow"><% end %>
+<div class="page sub-page">
+  <section class="card sub-msg">
+    <span class="sub-msg-icon warn" aria-hidden="true"><%= icon(:alert) %></span>
+    <h1><%= t("sub.invalid_title") %></h1>
+    <p class="lead"><%= t("sub.invalid_body") %></p>
+    <p><%= link_to t("sub.try_again"), subscribe_path, class: "btn" %></p>
+  </section>
+</div>

@@ -1,0 +1,9 @@
+<% content_for :title, t("claim.missing_title") %>
+<% content_for :head do %><meta name="robots" content="noindex, nofollow"><% end %>
+<div class="page claim-page">
+  <section class="card claim-card">
+    <h1><%= t("claim.missing_title") %></h1>
+    <p class="lead"><%= t("claim.missing_body") %></p>
+    <p><%= link_to t("claim.missing_home"), root_path, class: "btn" %></p>
+  </section>
+</div>

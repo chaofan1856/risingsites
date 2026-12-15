@@ -1,0 +1,85 @@
+<% s = @site %>
+<% content_for :title, "#{s.domain} – #{t("site.visits")}" %>
+<% content_for :description, t("lookup.meta", domain: s.domain) %>
+<% content_for :head do %><meta name="robots" content="noindex, follow"><% end %>
+
+<div class="page report" data-recent="<%= s.domain %>">
+  <nav class="crumbs">
+    <%= link_to t("site.home"), root_path %><span>/</span>
+    <b><%= s.domain %></b>
+  </nav>
+
+  <header class="report-head">
+    <%= site_avatar(s, size: 64) %>
+    <div class="report-title">
+      <h1><%= s.domain %></h1>
+      <% if s.name.present? && s.name.downcase != s.domain %><p class="lead"><b><%= s.name %></b></p><% end %>
+      <% if s.description.present? %><p class="lead"><%= s.description %></p><% end %>
+      <p class="chips">
+        <span class="status-tag st-flat"><%= t("lookup.badge") %></span>
+        <% if s.claimed_at %><span class="chip owner-chip" title="<%= t("claim.owner_chip_title") %>"><%= icon(:check_circle) %> <%= t("claim.owner_chip") %></span><% end %>
+        <%= flag_tag(s, full: true) %>
+        <% unless s.category.in?([nil, "other"]) %><%= link_to category_label(s.category), category_path(id: s.category), class: "chip" %><% end %>
+        <span class="chip">.<%= s.tld %></span>
+        <% if s.registered_on %><span class="chip"><%= t("site.age") %> <%= age_label(s.age_months) %></span><% end %>
+        <%= link_to new_claim_path(id: s.domain), class: "chip claim-chip", rel: "nofollow" do %><%= icon(:pen) %> <%= t("claim.link") %><% end %>
+      </p>
+    </div>
+    <div class="site-actions">
+      <a class="btn" href="https://<%= s.domain %>" rel="nofollow noopener" target="_blank"><%= t("site.visit_site") %> ↗</a>
+      <button type="button" class="btn ghost" data-copy="<%= site_url(id: s.domain) %>" data-done="<%= t("site.copied") %>"><%= t("site2.share") %></button>
+    </div>
+  </header>
+
+  <section class="card floor-card">
+    <span class="floor-icon" aria-hidden="true"><%= icon(:chart) %></span>
+    <div>
+      <h2><%= t("lookup.floor_title") %></h2>
+      <p><%= t("lookup.floor_body", month: month_label(@month)) %></p>
+      <p class="muted small"><%= t("lookup.floor_next") %></p>
+    </div>
+  </section>
+
+  <section class="card recheck-card">
+    <div>
+      <b><%= t("lookup.recheck_title") %></b>
+      <p class="muted small">
+        <% if params[:checked] == "done" %><%= t("lookup.recheck_done") %>
+        <% elsif params[:checked] == "wait" %><%= t("lookup.recheck_wait") %>
+        <% else %><%= t("lookup.recheck_body", date: s.crawled_at&.to_date&.iso8601 || "—") %>
+        <% end %>
+      </p>
+    </div>
+    <%= button_to t("lookup.recheck_button"), recheck_site_path(id: s.domain), method: :post, class: "btn ghost", form_class: "recheck-form", disabled: s.crawled_at && s.crawled_at > SiteLookup::RECHECK_AFTER.ago %>
+  </section>
+
+  <section class="card lookup-card">
+    <header class="card-head"><h2><%= icon(:compass) %> <%= t("lookup.facts_title") %></h2></header>
+    <dl class="facts lookup-facts">
+      <div><dt><%= t("lookup.homepage") %></dt><dd><%= t(s.listed? ? "lookup.home_ok" : "lookup.home_bad") %></dd></div>
+      <div><dt><%= t("site.age") %></dt><dd><%= s.registered_on ? "#{age_label(s.age_months)} · #{s.registered_on.iso8601}" : t("site.unavailable") %></dd></div>
+      <div><dt><%= t("lookup.country") %></dt><dd><%= s.country.present? ? flag_tag(s, full: true) : t("site.unavailable") %></dd></div>
+      <div><dt><%= t("lookup.lang") %></dt><dd><%= s.html_lang.presence || t("site.unavailable") %></dd></div>
+      <div><dt><%= t("lookup.payments") %></dt><dd><%= s.payment_providers.any? ? s.payment_providers.join(" · ") : t("lookup.payments_none") %></dd></div>
+      <div><dt><%= t("lookup.checked") %></dt><dd><%= s.crawled_at ? s.crawled_at.to_date.iso8601 : t("site.unavailable") %></dd></div>
+    </dl>
+    <p class="muted small"><%= t("lookup.typo") %> <%= link_to "#{t("lookup.tld_link")} ›", tld_check_path(name: s.domain.split(".").first) %></p>
+  </section>
+
+  <% if @similar.any? %>
+    <section class="card">
+      <header class="card-head"><h2><%= t("lookup.similar_title", cat: category_label(s.category)) %></h2></header>
+      <ol class="rank-list">
+        <% @similar.each_with_index do |n, i| %>
+          <li><%= link_to site_path(id: n.domain) do %>
+            <span class="rank-badge"><%= i + 1 %></span><%= site_avatar(n, size: 34) %>
+            <span class="rank-name"><b><%= n.domain %> <%= flag_tag(n) %></b><small><%= n.description %></small></span>
+            <span class="rank-value"><b><%= compact_number(n.latest_visits) %></b><small><%= growth_badge(n.growth_3m) %></small></span>
+            <span class="chev" aria-hidden="true">›</span>
+          <% end %></li>
+        <% end %>
+      </ol>
+    </section>
+  <% end %>
+
+</div>

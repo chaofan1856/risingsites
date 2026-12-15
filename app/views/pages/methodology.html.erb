@@ -1,0 +1,110 @@
+<% content_for :title, t("methodology.title") %>
+<% toc = %i[quick steps calc sources boards trust glossary] %>
+<% sample_rank = 5_000 %>
+<div class="page method">
+  <header class="method-hero card">
+    <span class="hero-badge"><%= icon(:book) %> <%= t("method2.badge") %></span>
+    <h1><%= t("method2.title") %></h1>
+    <p class="lead"><%= t("method2.intro") %></p>
+  </header>
+
+  <div class="method-layout">
+    <nav class="method-toc" aria-label="<%= t("site2.on_this_page") %>">
+      <span class="toc-title"><%= t("site2.on_this_page") %></span>
+      <% toc.each do |k| %><a href="#<%= k %>"><%= t("method2.toc.#{k}") %></a><% end %>
+    </nav>
+
+    <div class="method-main">
+      <section id="quick" class="m-section">
+        <h2><%= t("method2.toc.quick") %></h2>
+        <div class="quick3">
+          <% t("method2.quick").each do |q| %>
+            <div class="q-card"><span class="q-icon" aria-hidden="true"><%= icon(q[:icon]) %></span><b><%= q[:t] %></b><p><%= q[:d] %></p></div>
+          <% end %>
+        </div>
+      </section>
+
+      <section id="steps" class="m-section">
+        <h2><%= t("method2.toc.steps") %></h2>
+        <ol class="pipeline">
+          <% t("method2.steps").each_with_index do |st, i| %>
+            <li><span class="pipe-no"><%= i + 1 %></span><div><b><%= st[:t] %></b><p><%= st[:d] %></p></div></li>
+          <% end %>
+        </ol>
+      </section>
+
+      <section id="calc" class="m-section card calc-card" data-anchors="<%= TrafficEstimate::ANCHORS.to_json %>" data-units="<%= number_units.to_json %>">
+        <h2><%= t("method2.toc.calc") %></h2>
+        <p class="m-text"><%= t("method2.calc_intro") %></p>
+        <div class="calc-row">
+          <label class="calc-input"><span>#</span><input type="number" id="calc-rank" min="1" max="1000000" step="1" value="<%= sample_rank %>" inputmode="numeric" aria-label="<%= t("methodology.anchor_rank") %>"></label>
+          <span class="calc-arrow" aria-hidden="true">→</span>
+          <div class="calc-out"><small><%= t("methodology.anchor_visits") %></small><b id="calc-visits"><%= compact_number(TrafficEstimate.visits(sample_rank)) %></b></div>
+        </div>
+        <div class="calc-presets">
+          <% [10, 100, 1_000, 10_000, 100_000].each do |r| %><button type="button" class="chip" data-rank="<%= r %>">#<%= number_with_delimiter(r) %></button><% end %>
+        </div>
+        <details class="anchors-box">
+          <summary><%= t("method2.anchors_toggle") %></summary>
+          <p class="m-text small"><%= t("methodology.estimate_body") %></p>
+          <% max_log = Math.log10(TrafficEstimate::ANCHORS.first[1]) %>
+          <div class="anchor-bars">
+            <% TrafficEstimate::ANCHORS.each do |r, v| %>
+              <div class="anchor-bar"><span>#<%= number_with_delimiter(r) %></span><span class="hbar-track"><i style="width: <%= (Math.log10(v) / max_log * 100).round(1) %>%"></i></span><b><%= compact_number(v) %></b></div>
+            <% end %>
+          </div>
+          <p class="note"><%= t("method2.log_bars") %></p>
+        </details>
+      </section>
+
+      <section id="sources" class="m-section">
+        <h2><%= t("method2.toc.sources") %></h2>
+        <div class="source-cards">
+          <% t("method2.sources").each do |s| %>
+            <div class="src-card">
+              <header><b><%= s[:name] %></b><span class="chip"><%= s[:freq] %></span></header>
+              <p><%= s[:use] %></p>
+            </div>
+          <% end %>
+        </div>
+      </section>
+
+      <section id="boards" class="m-section">
+        <h2><%= t("method2.toc.boards") %></h2>
+        <div class="board-rules">
+          <% { trending: trending_path, newly_listed: newly_listed_path, top: top_path, monetized: monetized_path }.each do |key, path| %>
+            <div class="rule-card">
+              <header><b><%= t("boards.#{key}.title") %></b><%= link_to "#{t("method2.view_board")} ›", path, class: "more" %></header>
+              <ul><% t("board2.rules.#{key}").each do |r| %><li><%= r %></li><% end %></ul>
+            </div>
+          <% end %>
+        </div>
+        <p class="note"><%= t("method2.adult") %></p>
+      </section>
+
+      <section id="trust" class="m-section">
+        <h2><%= t("method2.toc.trust") %></h2>
+        <div class="trust-grid">
+          <div class="trust-card good"><b>✓ <%= t("method2.good_title") %></b><ul><% t("method2.good").each do |x| %><li><%= x %></li><% end %></ul></div>
+          <div class="trust-card bad"><b>✗ <%= t("method2.bad_title") %></b><ul><% t("method2.bad").each do |x| %><li><%= x %></li><% end %></ul></div>
+        </div>
+        <div class="card limits-card">
+          <h3><%= t("methodology.limits_title") %></h3>
+          <ul><% t("methodology.limits").each do |r| %><li><%= r %></li><% end %></ul>
+        </div>
+      </section>
+
+      <section id="glossary" class="m-section card">
+        <h2><%= t("method2.toc.glossary") %></h2>
+        <dl class="glossary">
+          <% t("method2.glossary").each do |g| %><div><dt><%= g[:t] %></dt><dd><%= g[:d] %></dd></div><% end %>
+        </dl>
+      </section>
+
+      <section class="m-cta card">
+        <div><b><%= t("method2.cta_title") %></b><p><%= t("method2.cta_text") %></p></div>
+        <div class="cta-btns"><%= link_to t("nav.trending"), trending_path, class: "btn" %><%= link_to t("about.title"), about_path, class: "btn ghost" %></div>
+      </section>
+    </div>
+  </div>
+</div>

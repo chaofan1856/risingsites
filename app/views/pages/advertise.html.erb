@@ -1,0 +1,96 @@
+<% content_for :title, t("adv.title") %>
+<% content_for :description, t("adv.intro") %>
+<div class="page advpage">
+  <header class="method-hero card adv-hero">
+    <span class="hero-badge"><%= icon("📣") %> <%= t("adv.badge") %></span>
+    <h1><%= t("adv.h1") %></h1>
+    <p class="lead"><%= t("adv.intro") %></p>
+    <div class="adv-facts">
+      <div><b><%= number_with_delimiter(@facts[:sites]) %></b><span><%= t("adv.stat_sites") %></span></div>
+      <div><b><%= @facts[:pages] %></b><span><%= t("adv.stat_pages") %></span></div>
+      <div><b><%= @facts[:langs] %></b><span><%= t("adv.stat_langs") %></span></div>
+      <div><b><%= @facts[:tracking] %></b><span><%= t("adv.stat_tracking") %></span></div>
+    </div>
+    <div class="cta-btns"><%= link_to t("adv.cta_btn"), contact_path, class: "btn" %><a href="#slots" class="btn ghost"><%= t("adv.slots_title") %> ↓</a></div>
+  </header>
+
+  <section class="m-section">
+    <h2><%= t("adv.who_title") %></h2>
+    <div class="adv-who">
+      <% t("adv.who").each do |w| %>
+        <div class="card adv-who-card"><span class="q-icon" aria-hidden="true"><%= icon(w[:icon]) %></span><b><%= w[:t] %></b><small><%= w[:d] %></small></div>
+      <% end %>
+    </div>
+    <p class="adv-fit"><b><%= t("adv.fit_title") %>：</b><%= t("adv.fit") %></p>
+  </section>
+
+  <section class="m-section" id="slots">
+    <h2><%= t("adv.slots_title") %></h2>
+    <p class="m-text"><%= t("adv.slots_intro") %></p>
+    <div class="adv-slots">
+      <% @slots.each do |s| %>
+        <div class="card adv-slot">
+          <div class="adv-wire wire-<%= s[:format] %>" aria-hidden="true">
+            <span class="w-top"></span>
+            <span class="w-main"><i></i><i></i><i class="w-ad"></i><i></i></span>
+            <span class="w-side"><i></i><i class="w-ad"></i></span>
+          </div>
+          <div class="adv-slot-text">
+            <b><%= t("adv.slots.#{s[:key]}.t") %></b>
+            <small><%= t("adv.slots.#{s[:key]}.d") %></small>
+            <span class="adv-tags">
+              <span class="chip"><%= t("adv.format_#{s[:format]}") %></span>
+              <span class="adv-state <%= s[:booked] ? "booked" : "open" %>"><%= s[:booked] ? t("adv.booked") : t("adv.available") %></span>
+            </span>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="m-section">
+    <h2><%= t("adv.preview_label") %></h2>
+    <div class="adv-previews">
+      <% %w[card banner].each do |fmt| %>
+        <div>
+          <span class="muted small"><%= t("adv.format_#{fmt}") %></span>
+          <aside class="ad ad-<%= fmt %>">
+            <span class="ad-tag"><%= t("ads.label") %></span>
+            <span class="ad-link">
+              <span class="ad-logo" aria-hidden="true">A</span>
+              <span class="ad-text"><b><%= t("adv.preview_title") %></b><small><%= t("adv.preview_body") %></small></span>
+              <span class="ad-go"><%= t("ads.go") %> ↗</span>
+            </span>
+          </aside>
+        </div>
+      <% end %>
+    </div>
+  </section>
+
+  <div class="adv-two">
+    <section class="m-section card">
+      <h2><%= t("adv.rules_title") %></h2>
+      <ul class="plain-list"><% t("about.ads_rules").each do |x| %><li><%= x %></li><% end %></ul>
+    </section>
+    <section class="m-section card">
+      <h2><%= t("adv.material_title") %></h2>
+      <ul class="plain-list"><% t("adv.material").each do |x| %><li><%= x %></li><% end %></ul>
+      <h2 class="adv-price-h"><%= t("adv.price_title") %></h2>
+      <p class="m-text"><%= t("adv.price") %></p>
+    </section>
+  </div>
+
+  <section class="m-section">
+    <h2><%= t("adv.steps_title") %></h2>
+    <ol class="adv-steps">
+      <% t("adv.steps").each_with_index do |st, i| %>
+        <li class="card"><span class="adv-step-no"><%= i + 1 %></span><b><%= st[:t] %></b><small><%= st[:d] %></small></li>
+      <% end %>
+    </ol>
+  </section>
+
+  <section class="m-cta card">
+    <div><b><%= t("adv.cta_title") %></b><p><%= t("adv.cta_text") %></p></div>
+    <div class="cta-btns"><%= link_to t("adv.cta_btn"), contact_path, class: "btn" %><%= link_to "#{t("faq.title")} ›", faq_path(anchor: "buy_ads"), class: "btn ghost" %></div>
+  </section>
+</div>

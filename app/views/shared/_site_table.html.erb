@@ -1,0 +1,33 @@
+<%# locals: (sites:, cols:, offset: 0, compact: false) %>
+<div class="table-wrap">
+<table class="sites<%= " compact" if compact %>">
+  <thead>
+    <tr>
+      <th class="num"><%= t("table.rank") %></th>
+      <th><%= t("table.site") %></th>
+      <% unless compact %><th class="hide-sm"><%= t("table.category") %></th><% end %>
+      <th class="num"><%= t("table.visits") %></th>
+      <% cols.each do |c| %>
+        <th class="<%= c == :trend || c == :payments ? "hide-sm" : "num" %>"><%= t("table.#{c}") %></th>
+      <% end %>
+    </tr>
+  </thead>
+  <tbody>
+    <% sites.each_with_index do |s, i| %>
+      <tr>
+        <td class="no"><span class="rank-badge r<%= offset + i + 1 %>"><%= offset + i + 1 %></span></td>
+        <td>
+          <%= link_to site_path(id: s.domain), class: "site-cell" do %>
+            <%= site_avatar(s) %>
+            <span><span class="domain"><%= s.domain %> <%= flag_tag(s) %></span><% if s.new_site? %> <span class="tag-new"><%= t("table.new") %></span><% end %>
+            <% unless compact %><small><%= s.description.to_s.truncate(60) %></small><% end %></span>
+          <% end %>
+        </td>
+        <% unless compact %><td class="hide-sm"><%= link_to category_label(s.category), (@board ? url_for(category: s.category, page: nil) : trending_path(category: s.category)), class: "chip" %></td><% end %>
+        <td class="num strong"><%= compact_number(s.latest_visits) %></td>
+        <% cols.each do |c| %><%= site_cell(s, c) %><% end %>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+</div>

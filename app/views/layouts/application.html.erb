@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="<%= html_lang %>">
+  <head>
+    <title><%= [content_for(:title), t("brand_full")].compact.join(" · ") %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="description" content="<%= content_for(:description) || t("tagline") %>">
+    <meta name="robots" content="noindex">
+    <%= csp_meta_tag %>
+    <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <% I18n.available_locales.each do |l| %><link rel="alternate" hreflang="<%= html_lang(l) %>" href="<%= locale_switch_path(l) %>">
+    <% end %><link rel="alternate" hreflang="x-default" href="<%= locale_switch_path(:en) %>">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    <%= yield :head %>
+  </head>
+  <body>
+    <div class="demo-bar"><%= t("demo_notice") %></div>
+    <header class="header">
+      <div class="wrap header-row">
+        <%= link_to root_path, class: "logo" do %>
+          <%= render "shared/logo", size: 30 %>
+          <span><%= t("brand") %></span>
+        <% end %>
+        <nav class="nav">
+          <%= link_to t("nav2.home"), root_path, class: ("active" if current_page?(root_path)) %>
+          <% board_links = { trending: trending_path, newly_listed: newly_listed_path, top: top_path, monetized: monetized_path } %>
+          <details class="nav-menu">
+            <summary class="<%= "active" if %w[boards reports].include?(controller_name) %>"><%= t("nav2.boards") %> <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="nav-panel">
+              <% board_links.each do |key, path| %>
+                <%= link_to path, class: ("on" if current_page?(path)) do %>
+                  <span class="np-icon" aria-hidden="true"><%= icon(BoardsController::BOARD_ICONS[key]) %></span>
+                  <span class="np-text"><b><%= t("boards.#{key}.title") %></b><small><%= t("boardsx.short.#{key}") %></small></span>
+                <% end %>
+              <% end %>
+              <%= link_to reports_path, class: ("on" if controller_name == "reports") do %>
+                <span class="np-icon" aria-hidden="true"><%= icon(:calendar) %></span>
+                <span class="np-text"><b><%= t("monthly.title") %></b><small><%= t("monthly.short") %></small></span>
+              <% end %>
+              <%= link_to "#{t("boardsx.all")} ›", boards_path, class: "np-all" %>
+            </div>
+          </details>
+          <%= link_to t("boardsx.nav_categories"), categories_path, class: ("active" if controller_name == "categories") %>
+          <%= nav_link :compare, compare_path %>
+          <%= nav_link :tld_check, tld_check_path %>
+        </nav>
+        <% unless current_page?(root_path) || (controller_name == "sites" && action_name == "search") || @site.nil? && controller_name == "sites" %>
+          <%= form_with url: search_path, method: :get, class: "header-search", local: true do %>
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.5 13.5 L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input type="search" name="q" id="top-q" value="<%= params[:q] %>" placeholder="<%= t("nav2.search_short") %>" aria-label="<%= t("nav.search") %>">
+          <% end %>
+        <% end %>
+        <div class="header-tools">
+          <button type="button" class="icon-btn" id="theme-btn" aria-label="<%= t("ui.theme") %>" title="<%= t("ui.theme") %>">
+            <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M15.5 12.5A6.5 6.5 0 0 1 7.5 4.5a6.5 6.5 0 1 0 8 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </button>
+          <details class="lang-menu">
+            <summary class="lang-btn" aria-label="Language">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7.2"/><path d="M2.8 10h14.4M10 2.8c2.4 2.3 2.4 12.1 0 14.4M10 2.8c-2.4 2.3-2.4 12.1 0 14.4"/></svg>
+              <span><%= ApplicationHelper::LANGUAGE_NAMES[I18n.locale][:short] %></span>
+            </summary>
+            <div class="lang-list">
+              <% ApplicationHelper::LANGUAGE_NAMES.each do |l, n| %>
+                <%= link_to locale_switch_path(l), hreflang: html_lang(l), lang: html_lang(l), class: ("on" if l == I18n.locale), data: { turbo: false } do %><span><%= n[:name] %></span><% if l == I18n.locale %><span aria-hidden="true">✓</span><% end %><% end %>
+              <% end %>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap content"><%= yield %></main>
+
+    <footer class="footer">
+      <div class="wrap footer-row">
+        <div class="footer-brand">
+          <strong><%= t("brand_full") %></strong>
+          <p><%= t("footer.about") %></p>
+        </div>
+        <nav class="footer-links">
+          <%= link_to t("about.title"), about_path %>
+          <%= link_to t("contact.title"), contact_path %>
+          <%= link_to t("faq.title"), faq_path %>
+          <%= link_to t("monthly.title"), reports_path %>
+          <%= link_to t("sub.page_title"), subscribe_path %>
+          <%= link_to t("adv.title"), advertise_path %>
+          <%= link_to t("badgepage.title"), badges_path %>
+          <%= link_to t("privacy.title"), privacy_path %>
+          <%= link_to t("terms.title"), terms_path %>
+          <%= link_to t("nav.methodology"), methodology_path %>
+          <%= link_to t("cat2.index_title"), categories_path %>
+          <%= link_to t("nav.trending"), trending_path %>
+          <%= link_to t("nav.compare"), compare_path %>
+          <%= link_to t("nav.tld_check"), tld_check_path %>
+          <span><%= t("footer.data") %></span>
+        </nav>
+      </div>
+    </footer>
+
+    <nav class="tabbar" aria-label="<%= t("ui.menu") %>">
+      <% [[t("nav2.home"), root_path, '<path d="M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1z"/>'],
+          [t("nav2.boards"), boards_path, '<path d="M4 16V9M10 16V4M16 16v-5"/>'],
+          [t("nav.compare"), compare_path, '<path d="M4 7h11l-3-3M16 13H5l3 3"/>'],
+          [t("nav2.domain"), tld_check_path, '<circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2.5 2.5 2.5 11.5 0 14M10 3c-2.5 2.5-2.5 11.5 0 14"/>']].each do |label, path, icon| %>
+        <% on = current_page?(path) || (path == boards_path && controller_name == "boards") %>
+        <%= link_to path, class: ("on" if on) do %>
+          <svg viewBox="0 0 20 20" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><%= raw icon %></svg>
+          <span><%= label %></span>
+        <% end %>
+      <% end %>
+    </nav>
+
+    <script>
+      document.getElementById("theme-btn").addEventListener("click", function () {
+        var root = document.documentElement;
+        var dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        root.dataset.theme = dark ? "light" : "dark";
+        try { localStorage.setItem("theme", root.dataset.theme) } catch (e) {}
+      });
+      if (!window.rsKeys) {
+        window.rsKeys = true;
+        document.addEventListener("click", function (e) {
+          var b = e.target.closest("[data-copy]");
+          if (!b || !navigator.clipboard) return;
+          navigator.clipboard.writeText(b.dataset.copy).then(function () {
+            var old = b.textContent; b.textContent = b.dataset.done;
+            setTimeout(function () { b.textContent = old; }, 1500);
+          });
+        });
+        document.addEventListener("change", function (e) {
+          if (!e.target.matches || !e.target.matches('.board-form input[name="d[]"]')) return;
+          var form = e.target.form, boxes = form.querySelectorAll('input[name="d[]"]:checked');
+          if (boxes.length > 5) { e.target.checked = false; boxes = form.querySelectorAll('input[name="d[]"]:checked'); }
+          var bar = form.querySelector(".compare-bar");
+          bar.querySelector(".cnt").textContent = boxes.length + " / 5";
+          bar.classList.toggle("show", boxes.length > 0);
+          bar.querySelector("button").disabled = boxes.length < 2;
+        });
+        var recent = function () {
+          var page = document.querySelector("[data-recent]"), box = document.getElementById("recent");
+          if (!page || !box) return;
+          var me = page.dataset.recent, list = [];
+          try { list = JSON.parse(localStorage.getItem("rs_recent") || "[]"); } catch (e) {}
+          var others = list.filter(function (d) { return d !== me; });
+          try { localStorage.setItem("rs_recent", JSON.stringify([me].concat(others).slice(0, 10))); } catch (e) {}
+          if (!others.length) return;
+          var wrap = box.querySelector(".recent-list"); wrap.textContent = "";
+          others.slice(0, 8).forEach(function (d) {
+            var a = document.createElement("a");
+            a.href = box.dataset.base.replace("__D__", encodeURIComponent(d)); a.className = "chip"; a.textContent = d;
+            wrap.appendChild(a);
+          });
+          box.hidden = false;
+          document.getElementById("recent-clear").onclick = function () {
+            try { localStorage.setItem("rs_recent", JSON.stringify([me])); } catch (e) {}
+            box.hidden = true;
+          };
+        };
+        var recentCmp = function () {
+          var page = document.querySelector("[data-compare]"), list = [];
+          try { list = JSON.parse(localStorage.getItem("rs_cmp") || "[]"); } catch (e) {}
+          if (page) {
+            var me = page.dataset.compare;
+            try { localStorage.setItem("rs_cmp", JSON.stringify([me].concat(list.filter(function (d) { return d !== me; })).slice(0, 6))); } catch (e) {}
+            return;
+          }
+          var box = document.getElementById("recent-cmp");
+          if (!box || !list.length) return;
+          var wrap = box.querySelector(".recent-list"); wrap.textContent = "";
+          list.forEach(function (d) {
+            var a = document.createElement("a");
+            a.href = box.dataset.base + "?d=" + encodeURIComponent(d); a.className = "chip"; a.textContent = d.split(",").join(" vs ");
+            wrap.appendChild(a);
+          });
+          box.hidden = false;
+          document.getElementById("recent-cmp-clear").onclick = function () {
+            try { localStorage.removeItem("rs_cmp"); } catch (e) {}
+            box.hidden = true;
+          };
+        };
+        document.addEventListener("submit", function (e) {
+          var f = e.target;
+          if (!f.classList || !f.classList.contains("tld-search") || !f.name.value.trim()) return;
+          var b = f.querySelector("button"); b.dataset.label = b.textContent; b.textContent = b.dataset.busy; b.disabled = true;
+          document.querySelector(".tldpage").classList.add("busy");
+        });
+        var unbusy = function () {
+          var page = document.querySelector(".tldpage.busy");
+          if (!page) return;
+          page.classList.remove("busy");
+          var b = page.querySelector(".tld-search button"); b.disabled = false; b.textContent = b.dataset.label || b.textContent;
+        };
+        document.addEventListener("turbo:before-cache", unbusy);
+        document.addEventListener("turbo:before-cache", function () { document.querySelectorAll("details[open].nav-menu, details[open].lang-menu").forEach(function (d) { d.removeAttribute("open"); }); });
+        window.addEventListener("pageshow", unbusy);
+        var recentTld = function () {
+          var box = document.getElementById("recent-tld");
+          if (!box) return;
+          var page = document.querySelector("[data-tld-name]"), list = [];
+          try { list = JSON.parse(localStorage.getItem("rs_tld") || "[]"); } catch (e) {}
+          var me = page && page.dataset.tldName;
+          var others = list.filter(function (n) { return n !== me; });
+          if (me) { try { localStorage.setItem("rs_tld", JSON.stringify([me].concat(others).slice(0, 8))); } catch (e) {} }
+          box.querySelectorAll("a").forEach(function (a) { a.remove(); });
+          if (!others.length) return;
+          others.slice(0, 6).forEach(function (n) {
+            var a = document.createElement("a");
+            a.href = box.dataset.base + "?name=" + encodeURIComponent(n); a.textContent = n;
+            box.appendChild(a);
+          });
+          box.hidden = false;
+        };
+        var homeRecent = function () {
+          var box = document.getElementById("home-recent"), list = [];
+          if (!box) return;
+          try { list = JSON.parse(localStorage.getItem("rs_recent") || "[]"); } catch (e) {}
+          box.querySelectorAll("a").forEach(function (a) { a.remove(); });
+          if (!list.length) return;
+          list.slice(0, 6).forEach(function (d) {
+            var a = document.createElement("a");
+            a.href = box.dataset.base.replace("__D__", encodeURIComponent(d)); a.textContent = d;
+            box.appendChild(a);
+          });
+          box.hidden = false;
+        };
+        var calc = function () {
+          var box = document.querySelector(".calc-card"), input = document.getElementById("calc-rank");
+          if (!box || !input) return;
+          var A = JSON.parse(box.dataset.anchors), U = JSON.parse(box.dataset.units);
+          var trim = function (x) { return x >= 100 ? String(Math.round(x)) : x.toFixed(1).replace(/\.0$/, ""); };
+          var fmt = function (n) {
+            for (var i = 0; i < U.length; i++) if (n >= U[i][0]) return trim(n / U[i][0]) + U[i][1];
+            return Math.round(n).toLocaleString();
+          };
+          var est = function (r) {
+            var lo = A[A.length - 2], hi = A[A.length - 1];
+            for (var i = 0; i < A.length - 1; i++) if (r >= A[i][0] && r <= A[i + 1][0]) { lo = A[i]; hi = A[i + 1]; break; }
+            var t = (Math.log10(r) - Math.log10(lo[0])) / (Math.log10(hi[0]) - Math.log10(lo[0]));
+            return Math.round(Math.pow(10, Math.log10(lo[1]) + t * (Math.log10(hi[1]) - Math.log10(lo[1]))));
+          };
+          var out = document.getElementById("calc-visits");
+          var run = function () { var r = Math.min(1e6, Math.max(1, parseInt(input.value, 10) || 1)); out.textContent = fmt(est(r)); };
+          input.addEventListener("input", run);
+          box.querySelectorAll("[data-rank]").forEach(function (b) { b.addEventListener("click", function () { input.value = b.dataset.rank; run(); }); });
+        };
+        var privacyBox = function () {
+          var btn = document.getElementById("clear-local"), status = document.getElementById("local-status");
+          if (!btn) return;
+          var keys = ["theme", "rs_recent", "rs_cmp", "rs_tld"];
+          var show = function () {
+            var has = false;
+            try { has = keys.some(function (k) { return localStorage.getItem(k) !== null; }); } catch (e) {}
+            status.textContent = has ? status.dataset.has : status.dataset.none;
+            btn.disabled = !has;
+          };
+          show();
+          btn.onclick = function () {
+            try { keys.forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+            delete document.documentElement.dataset.theme;
+            show(); btn.textContent = btn.dataset.done;
+          };
+        };
+        document.addEventListener("click", function (e) {
+          document.querySelectorAll("details.lang-menu[open], details.nav-menu[open]").forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute("open"); });
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") document.querySelectorAll("details.lang-menu[open], details.nav-menu[open]").forEach(function (d) { d.removeAttribute("open"); });
+        });
+        var faqApply = function (page) {
+          var input = page.querySelector("[data-faq-q]"), q = input.value.trim().toLowerCase();
+          var on = page.querySelector(".faq-chip.on"), grp = on ? on.dataset.faqGroup : "", shown = 0;
+          page.querySelectorAll(".faq-group").forEach(function (g) {
+            var n = 0, inGroup = !grp || g.dataset.group === grp;
+            g.querySelectorAll(".faq-item").forEach(function (it) {
+              var hit = inGroup && (!q || it.textContent.toLowerCase().indexOf(q) > -1);
+              it.hidden = !hit;
+              if (q) it.open = hit;
+              if (hit) n++;
+            });
+            g.hidden = n === 0; shown += n;
+          });
+          page.querySelector("[data-faq-clear]").hidden = !q;
+          page.querySelector("[data-faq-empty]").hidden = shown > 0;
+          var c = page.querySelector("[data-faq-count]"); c.textContent = c.dataset.tpl.replace("%n", shown);
+        };
+        document.addEventListener("input", function (e) {
+          if (!e.target.matches || !e.target.matches("[data-faq-q]")) return;
+          faqApply(e.target.closest("[data-faq]"));
+        });
+        document.addEventListener("click", function (e) {
+          var page = e.target.closest && e.target.closest("[data-faq]");
+          if (!page) return;
+          var chip = e.target.closest("[data-faq-group]");
+          if (chip) {
+            page.querySelectorAll(".faq-chip").forEach(function (c) { c.classList.toggle("on", c === chip); c.setAttribute("aria-pressed", c === chip); });
+            faqApply(page);
+          } else if (e.target.closest("[data-faq-clear]")) {
+            var i = page.querySelector("[data-faq-q]"); i.value = ""; faqApply(page);
+            page.querySelectorAll(".faq-item[open]").forEach(function (d) { d.open = false; });
+            i.focus();
+          }
+        });
+        var faqHash = function () {
+          var page = document.querySelector("[data-faq]");
+          if (!page || !location.hash) return;
+          var id = location.hash.slice(1).replace(/[^\w-]/g, ""), el = id && document.getElementById(id);
+          if (el && el.matches(".faq-item")) { el.open = true; el.classList.add("flash"); setTimeout(function () { el.classList.remove("flash"); }, 1600); el.scrollIntoView({ block: "center" }); }
+        };
+        document.addEventListener("turbo:load", faqHash);
+        window.addEventListener("hashchange", faqHash);
+        document.addEventListener("turbo:load", privacyBox);
+        if (!window.Turbo) document.addEventListener("DOMContentLoaded", privacyBox);
+        document.addEventListener("turbo:load", calc);
+        if (!window.Turbo) document.addEventListener("DOMContentLoaded", calc);
+        document.addEventListener("turbo:load", homeRecent);
+        if (!window.Turbo) document.addEventListener("DOMContentLoaded", homeRecent);
+        document.addEventListener("turbo:load", recentTld);
+        if (!window.Turbo) document.addEventListener("DOMContentLoaded", recentTld);
+        document.addEventListener("turbo:load", recentCmp);
+        if (!window.Turbo) document.addEventListener("DOMContentLoaded", recentCmp);
+        document.addEventListener("turbo:load", recent);
+        if (!window.Turbo) document.addEventListener("DOMContentLoaded", recent);
+        document.addEventListener("keydown", function (e) {
+          var q = document.getElementById("top-q") || document.getElementById("home-q");
+          if (q && e.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
+        });
+      }
+    </script>
+  </body>
+</html>

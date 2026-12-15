@@ -1,0 +1,34 @@
+<% s = @site %>
+<% content_for :title, t("claim.new_title", domain: s.domain) %>
+<% content_for :head do %><meta name="robots" content="noindex, nofollow"><% end %>
+
+<div class="page claim-page">
+  <nav class="crumbs">
+    <%= link_to t("site.home"), root_path %><span>/</span>
+    <%= link_to s.domain, site_path(id: s.domain) %><span>/</span>
+    <b><%= t("claim.crumb") %></b>
+  </nav>
+
+  <section class="card claim-card">
+    <header class="claim-hero">
+      <%= site_avatar(s, size: 56) %>
+      <div>
+        <h1><%= t("claim.new_title", domain: s.domain) %></h1>
+        <p class="lead"><%= t("claim.new_lead") %></p>
+      </div>
+    </header>
+
+    <ul class="claim-perks">
+      <li><%= icon(:pen) %><span><b><%= t("claim.perk_profile") %></b><small><%= t("claim.perk_profile_note") %></small></span></li>
+      <li><%= icon(:folder) %><span><b><%= t("claim.perk_category") %></b><small><%= t("claim.perk_category_note") %></small></span></li>
+      <li><%= icon(:message) %><span><b><%= t("claim.perk_feedback") %></b><small><%= t("claim.perk_feedback_note") %></small></span></li>
+      <li><%= icon(:check_circle) %><span><b><%= t("claim.perk_badge") %></b><small><%= t("claim.perk_badge_note") %></small></span></li>
+    </ul>
+
+    <p class="note"><%= icon(:lock) %> <%= t("claim.no_account") %></p>
+    <p class="note"><%= icon(:help) %> <%= t("claim.figures_note") %></p>
+
+    <% if params[:busy] %><p class="claim-msg bad"><%= t("claim.busy") %></p><% end %>
+    <%= button_to t("claim.start"), claims_path(id: s.domain), class: "btn", form_class: "claim-start" %>
+  </section>
+</div>

@@ -1,0 +1,6002 @@
+{
+ "google.com": {
+  "name": "Google",
+  "category": "productivity",
+  "description": "Web search engine",
+  "country": "US"
+ },
+ "cloudflare.com": {
+  "name": "Cloudflare",
+  "category": "dev",
+  "description": "Web security and CDN services",
+  "country": "US"
+ },
+ "facebook.com": {
+  "name": "Facebook",
+  "category": "social",
+  "description": "Social networking platform",
+  "country": "US"
+ },
+ "microsoft.com": {
+  "name": "Microsoft",
+  "category": "productivity",
+  "description": "Software and technology company website",
+  "country": "US"
+ },
+ "youtube.com": {
+  "name": "YouTube",
+  "category": "media",
+  "description": "Video sharing and streaming platform",
+  "country": "US"
+ },
+ "apple.com": {
+  "name": "Apple",
+  "category": "",
+  "description": "Consumer electronics and software company",
+  "country": "US"
+ },
+ "instagram.com": {
+  "name": "Instagram",
+  "category": "social",
+  "description": "Photo and video sharing social network",
+  "country": "US"
+ },
+ "linkedin.com": {
+  "name": "LinkedIn",
+  "category": "social",
+  "description": "Professional networking platform",
+  "country": "US"
+ },
+ "azure.com": {
+  "name": "Microsoft Azure",
+  "category": "dev",
+  "description": "Cloud computing platform",
+  "country": "US"
+ },
+ "mail.ru": {
+  "name": "Mail.ru",
+  "category": "productivity",
+  "description": "Russian email and web portal",
+  "country": "RU"
+ },
+ "office.com": {
+  "name": "Microsoft 365",
+  "category": "productivity",
+  "description": "Online Microsoft Office apps",
+  "country": "US"
+ },
+ "amazon.com": {
+  "name": "Amazon",
+  "category": "ecommerce",
+  "description": "Online shopping marketplace",
+  "country": "US"
+ },
+ "github.com": {
+  "name": "GitHub",
+  "category": "dev",
+  "description": "Code hosting and collaboration platform",
+  "country": "US"
+ },
+ "dzen.ru": {
+  "name": "Dzen",
+  "category": "media",
+  "description": "Russian content and news platform",
+  "country": "RU"
+ },
+ "wikipedia.org": {
+  "name": "Wikipedia",
+  "category": "education",
+  "description": "Free online encyclopedia",
+  "country": "US"
+ },
+ "netflix.com": {
+  "name": "Netflix",
+  "category": "media",
+  "description": "Movie and TV streaming service",
+  "country": "US"
+ },
+ "bing.com": {
+  "name": "Bing",
+  "category": "productivity",
+  "description": "Web search engine",
+  "country": "US"
+ },
+ "x.com": {
+  "name": "X",
+  "category": "social",
+  "description": "Social media and microblogging platform",
+  "country": "US"
+ },
+ "pinterest.com": {
+  "name": "Pinterest",
+  "category": "social",
+  "description": "Visual discovery and image bookmarking",
+  "country": "US"
+ },
+ "icloud.com": {
+  "name": "iCloud",
+  "category": "productivity",
+  "description": "Apple cloud storage and services",
+  "country": "US"
+ },
+ "zoom.us": {
+  "name": "Zoom",
+  "category": "productivity",
+  "description": "Video conferencing platform",
+  "country": "US"
+ },
+ "wordpress.org": {
+  "name": "WordPress.org",
+  "category": "dev",
+  "description": "Open-source website publishing software",
+  "country": "US"
+ },
+ "adobe.com": {
+  "name": "Adobe",
+  "category": "design",
+  "description": "Creative and document software company",
+  "country": "US"
+ },
+ "tiktok.com": {
+  "name": "TikTok",
+  "category": "media",
+  "description": "Short-form video platform",
+  "country": "CN"
+ },
+ "whatsapp.com": {
+  "name": "WhatsApp",
+  "category": "social",
+  "description": "Messaging and calling app",
+  "country": "US"
+ },
+ "yahoo.com": {
+  "name": "Yahoo",
+  "category": "media",
+  "description": "Web portal with news and email",
+  "country": "US"
+ },
+ "spotify.com": {
+  "name": "Spotify",
+  "category": "media",
+  "description": "Music and podcast streaming service",
+  "country": "SE"
+ },
+ "epicgames.com": {
+  "name": "Epic Games",
+  "category": "games",
+  "description": "Video game developer and store",
+  "country": "US"
+ },
+ "opera.com": {
+  "name": "Opera",
+  "category": "productivity",
+  "description": "Web browser developer",
+  "country": "NO"
+ },
+ "roblox.com": {
+  "name": "Roblox",
+  "category": "games",
+  "description": "Online game creation platform",
+  "country": "US"
+ },
+ "vimeo.com": {
+  "name": "Vimeo",
+  "category": "media",
+  "description": "Video hosting platform",
+  "country": "US"
+ },
+ "baidu.com": {
+  "name": "Baidu",
+  "category": "productivity",
+  "description": "Chinese web search engine",
+  "country": "CN"
+ },
+ "qq.com": {
+  "name": "QQ",
+  "category": "social",
+  "description": "Chinese web portal and messaging",
+  "country": "CN"
+ },
+ "nginx.org": {
+  "name": "nginx",
+  "category": "dev",
+  "description": "Open-source web server software",
+  "country": "RU"
+ },
+ "mozilla.org": {
+  "name": "Mozilla",
+  "category": "productivity",
+  "description": "Firefox web browser maker",
+  "country": "US"
+ },
+ "intuit.com": {
+  "name": "Intuit",
+  "category": "finance",
+  "description": "Tax and accounting software",
+  "country": "US"
+ },
+ "blogspot.com": {
+  "name": "Blogger",
+  "category": "media",
+  "description": "Blog hosting platform",
+  "country": "US"
+ },
+ "msn.com": {
+  "name": "MSN",
+  "category": "media",
+  "description": "News and web portal",
+  "country": "US"
+ },
+ "wordpress.com": {
+  "name": "WordPress.com",
+  "category": "media",
+  "description": "Website and blog hosting service",
+  "country": "US"
+ },
+ "sentry.io": {
+  "name": "Sentry",
+  "category": "dev",
+  "description": "Application error monitoring",
+  "country": "US"
+ },
+ "t-online.de": {
+  "name": "t-online",
+  "category": "media",
+  "description": "German news portal",
+  "country": "DE"
+ },
+ "yandex.ru": {
+  "name": "Yandex",
+  "category": "productivity",
+  "description": "Russian search engine and portal",
+  "country": "RU"
+ },
+ "europa.eu": {
+  "name": "European Union",
+  "category": "",
+  "description": "European Union official portal",
+  "country": "INT"
+ },
+ "chatgpt.com": {
+  "name": "ChatGPT",
+  "category": "ai",
+  "description": "AI chatbot assistant",
+  "country": "US"
+ },
+ "reddit.com": {
+  "name": "Reddit",
+  "category": "social",
+  "description": "Online discussion forum communities",
+  "country": "US"
+ },
+ "webex.com": {
+  "name": "Webex",
+  "category": "productivity",
+  "description": "Video conferencing platform",
+  "country": "US"
+ },
+ "samsung.com": {
+  "name": "Samsung",
+  "category": "",
+  "description": "Electronics manufacturer website",
+  "country": "KR"
+ },
+ "openai.com": {
+  "name": "OpenAI",
+  "category": "ai",
+  "description": "AI research and products company",
+  "country": "US"
+ },
+ "nih.gov": {
+  "name": "NIH",
+  "category": "health",
+  "description": "US national health research agency",
+  "country": "US"
+ },
+ "dropbox.com": {
+  "name": "Dropbox",
+  "category": "productivity",
+  "description": "Cloud file storage and sharing",
+  "country": "US"
+ },
+ "outlook.com": {
+  "name": "Outlook",
+  "category": "productivity",
+  "description": "Email and calendar service",
+  "country": "US"
+ },
+ "android.com": {
+  "name": "Android",
+  "category": "",
+  "description": "Android operating system website",
+  "country": "US"
+ },
+ "apache.org": {
+  "name": "Apache",
+  "category": "dev",
+  "description": "Open-source software foundation",
+  "country": "US"
+ },
+ "archive.org": {
+  "name": "Internet Archive",
+  "category": "education",
+  "description": "Digital library and Wayback Machine",
+  "country": "US"
+ },
+ "shopify.com": {
+  "name": "Shopify",
+  "category": "ecommerce",
+  "description": "E-commerce store building platform",
+  "country": "CA"
+ },
+ "tumblr.com": {
+  "name": "Tumblr",
+  "category": "social",
+  "description": "Microblogging and blogging platform",
+  "country": "US"
+ },
+ "nytimes.com": {
+  "name": "The New York Times",
+  "category": "media",
+  "description": "American daily newspaper",
+  "country": "US"
+ },
+ "cnn.com": {
+  "name": "CNN",
+  "category": "media",
+  "description": "News network website",
+  "country": "US"
+ },
+ "ubuntu.com": {
+  "name": "Ubuntu",
+  "category": "dev",
+  "description": "Linux operating system distribution",
+  "country": "GB"
+ },
+ "telegram.org": {
+  "name": "Telegram",
+  "category": "social",
+  "description": "Cloud-based messaging app",
+  "country": "AE"
+ },
+ "vk.com": {
+  "name": "VK",
+  "category": "social",
+  "description": "Russian social network",
+  "country": "RU"
+ },
+ "creativecommons.org": {
+  "name": "Creative Commons",
+  "category": "education",
+  "description": "Open content licensing nonprofit",
+  "country": "US"
+ },
+ "paypal.com": {
+  "name": "PayPal",
+  "category": "finance",
+  "description": "Online payments service",
+  "country": "US"
+ },
+ "w3.org": {
+  "name": "W3C",
+  "category": "dev",
+  "description": "Web standards organization",
+  "country": "US"
+ },
+ "snapchat.com": {
+  "name": "Snapchat",
+  "category": "social",
+  "description": "Multimedia messaging app",
+  "country": "US"
+ },
+ "discord.com": {
+  "name": "Discord",
+  "category": "social",
+  "description": "Voice and text chat communities",
+  "country": "US"
+ },
+ "flickr.com": {
+  "name": "Flickr",
+  "category": "media",
+  "description": "Photo sharing platform",
+  "country": "US"
+ },
+ "theguardian.com": {
+  "name": "The Guardian",
+  "category": "media",
+  "description": "British news website",
+  "country": "GB"
+ },
+ "soundcloud.com": {
+  "name": "SoundCloud",
+  "category": "media",
+  "description": "Audio sharing and streaming platform",
+  "country": "US"
+ },
+ "kaspersky.com": {
+  "name": "Kaspersky",
+  "category": "",
+  "description": "Cybersecurity software company",
+  "country": "RU"
+ },
+ "brave.com": {
+  "name": "Brave",
+  "category": "productivity",
+  "description": "Privacy-focused web browser",
+  "country": "US"
+ },
+ "ebay.com": {
+  "name": "eBay",
+  "category": "ecommerce",
+  "description": "Online auction and shopping marketplace",
+  "country": "US"
+ },
+ "mts.ru": {
+  "name": "MTS",
+  "category": "",
+  "description": "Russian mobile operator",
+  "country": "RU"
+ },
+ "medium.com": {
+  "name": "Medium",
+  "category": "media",
+  "description": "Online publishing platform",
+  "country": "US"
+ },
+ "godaddy.com": {
+  "name": "GoDaddy",
+  "category": "dev",
+  "description": "Domain registrar and web hosting",
+  "country": "US"
+ },
+ "wikimedia.org": {
+  "name": "Wikimedia",
+  "category": "education",
+  "description": "Wikimedia Foundation projects",
+  "country": "US"
+ },
+ "roku.com": {
+  "name": "Roku",
+  "category": "media",
+  "description": "Streaming devices and platform",
+  "country": "US"
+ },
+ "bbc.com": {
+  "name": "BBC",
+  "category": "media",
+  "description": "British news and broadcasting",
+  "country": "GB"
+ },
+ "namecheap.com": {
+  "name": "Namecheap",
+  "category": "dev",
+  "description": "Domain registrar and web hosting",
+  "country": "US"
+ },
+ "sciencedirect.com": {
+  "name": "ScienceDirect",
+  "category": "education",
+  "description": "Scientific journal articles database",
+  "country": "NL"
+ },
+ "oracle.com": {
+  "name": "Oracle",
+  "category": "dev",
+  "description": "Enterprise software and cloud company",
+  "country": "US"
+ },
+ "forbes.com": {
+  "name": "Forbes",
+  "category": "media",
+  "description": "Business news magazine",
+  "country": "US"
+ },
+ "nist.gov": {
+  "name": "NIST",
+  "category": "",
+  "description": "US standards and technology agency",
+  "country": "US"
+ },
+ "stripe.com": {
+  "name": "Stripe",
+  "category": "finance",
+  "description": "Online payments platform",
+  "country": "US"
+ },
+ "weather.com": {
+  "name": "The Weather Channel",
+  "category": "media",
+  "description": "Weather forecasts and news",
+  "country": "US"
+ },
+ "mit.edu": {
+  "name": "MIT",
+  "category": "education",
+  "description": "Research university in Massachusetts",
+  "country": "US"
+ },
+ "xiaomi.com": {
+  "name": "Xiaomi",
+  "category": "",
+  "description": "Consumer electronics manufacturer",
+  "country": "CN"
+ },
+ "twitch.tv": {
+  "name": "Twitch",
+  "category": "media",
+  "description": "Live streaming platform for gaming",
+  "country": "US"
+ },
+ "cisco.com": {
+  "name": "Cisco",
+  "category": "",
+  "description": "Networking technology company",
+  "country": "US"
+ },
+ "researchgate.net": {
+  "name": "ResearchGate",
+  "category": "education",
+  "description": "Academic research sharing network",
+  "country": "DE"
+ },
+ "sourceforge.net": {
+  "name": "SourceForge",
+  "category": "dev",
+  "description": "Open-source software hosting",
+  "country": "US"
+ },
+ "salesforce.com": {
+  "name": "Salesforce",
+  "category": "productivity",
+  "description": "Customer relationship management software",
+  "country": "US"
+ },
+ "who.int": {
+  "name": "WHO",
+  "category": "health",
+  "description": "World Health Organization website",
+  "country": "INT"
+ },
+ "hubspot.com": {
+  "name": "HubSpot",
+  "category": "productivity",
+  "description": "Marketing and CRM software",
+  "country": "US"
+ },
+ "canva.com": {
+  "name": "Canva",
+  "category": "design",
+  "description": "Online graphic design tool",
+  "country": "AU"
+ },
+ "imdb.com": {
+  "name": "IMDb",
+  "category": "media",
+  "description": "Movie and TV database",
+  "country": "US"
+ },
+ "linktr.ee": {
+  "name": "Linktree",
+  "category": "social",
+  "description": "Link-in-bio page service",
+  "country": "AU"
+ },
+ "slack.com": {
+  "name": "Slack",
+  "category": "productivity",
+  "description": "Team messaging platform",
+  "country": "US"
+ },
+ "ibm.com": {
+  "name": "IBM",
+  "category": "",
+  "description": "Technology and consulting company",
+  "country": "US"
+ },
+ "zendesk.com": {
+  "name": "Zendesk",
+  "category": "productivity",
+  "description": "Customer service software",
+  "country": "US"
+ },
+ "hp.com": {
+  "name": "HP",
+  "category": "",
+  "description": "Computers and printers maker",
+  "country": "US"
+ },
+ "reuters.com": {
+  "name": "Reuters",
+  "category": "media",
+  "description": "International news agency",
+  "country": "GB"
+ },
+ "nature.com": {
+  "name": "Nature",
+  "category": "education",
+  "description": "Scientific journal publisher",
+  "country": "GB"
+ },
+ "www.gov.uk": {
+  "name": "GOV.UK",
+  "category": "",
+  "description": "UK government services portal",
+  "country": "GB"
+ },
+ "archive.ph": {
+  "name": "archive.today",
+  "category": "productivity",
+  "description": "Web page archiving service",
+  "country": "CZ"
+ },
+ "ozon.ru": {
+  "name": "Ozon",
+  "category": "ecommerce",
+  "description": "Russian online marketplace",
+  "country": "RU"
+ },
+ "steampowered.com": {
+  "name": "Steam",
+  "category": "games",
+  "description": "PC game store and platform",
+  "country": "US"
+ },
+ "booking.com": {
+  "name": "Booking.com",
+  "category": "travel",
+  "description": "Hotel and travel booking",
+  "country": "NL"
+ },
+ "grammarly.com": {
+  "name": "Grammarly",
+  "category": "ai",
+  "description": "AI writing assistant",
+  "country": "US"
+ },
+ "springer.com": {
+  "name": "Springer",
+  "category": "education",
+  "description": "Academic and scientific publisher",
+  "country": "DE"
+ },
+ "wiley.com": {
+  "name": "Wiley",
+  "category": "education",
+  "description": "Academic and scientific publisher",
+  "country": "US"
+ },
+ "anthropic.com": {
+  "name": "Anthropic",
+  "category": "ai",
+  "description": "AI research and products company",
+  "country": "US"
+ },
+ "launchpad.net": {
+  "name": "Launchpad",
+  "category": "dev",
+  "description": "Software collaboration platform for Ubuntu",
+  "country": "GB"
+ },
+ "avast.com": {
+  "name": "Avast",
+  "category": "",
+  "description": "Antivirus software company",
+  "country": "CZ"
+ },
+ "debian.org": {
+  "name": "Debian",
+  "category": "dev",
+  "description": "Linux operating system distribution",
+  "country": "US"
+ },
+ "wsj.com": {
+  "name": "The Wall Street Journal",
+  "category": "media",
+  "description": "Business and financial news",
+  "country": "US"
+ },
+ "php.net": {
+  "name": "PHP",
+  "category": "dev",
+  "description": "PHP language documentation",
+  "country": "US"
+ },
+ "trustpilot.com": {
+  "name": "Trustpilot",
+  "category": "",
+  "description": "Consumer business reviews platform",
+  "country": "DK"
+ },
+ "espn.com": {
+  "name": "ESPN",
+  "category": "media",
+  "description": "Sports news and scores",
+  "country": "US"
+ },
+ "weibo.com": {
+  "name": "Weibo",
+  "category": "social",
+  "description": "Chinese microblogging platform",
+  "country": "CN"
+ },
+ "harvard.edu": {
+  "name": "Harvard University",
+  "category": "education",
+  "description": "Research university in Massachusetts",
+  "country": "US"
+ },
+ "autodesk.com": {
+  "name": "Autodesk",
+  "category": "design",
+  "description": "Design and engineering software",
+  "country": "US"
+ },
+ "etsy.com": {
+  "name": "Etsy",
+  "category": "ecommerce",
+  "description": "Handmade and vintage goods marketplace",
+  "country": "US"
+ },
+ "nvidia.com": {
+  "name": "NVIDIA",
+  "category": "",
+  "description": "Graphics and AI chip maker",
+  "country": "US"
+ },
+ "ea.com": {
+  "name": "Electronic Arts",
+  "category": "games",
+  "description": "Video game publisher",
+  "country": "US"
+ },
+ "naver.com": {
+  "name": "Naver",
+  "category": "productivity",
+  "description": "South Korean search portal",
+  "country": "KR"
+ },
+ "tradingview.com": {
+  "name": "TradingView",
+  "category": "finance",
+  "description": "Stock charts and market analysis",
+  "country": "US"
+ },
+ "gnu.org": {
+  "name": "GNU Project",
+  "category": "dev",
+  "description": "Free software project",
+  "country": "US"
+ },
+ "cdc.gov": {
+  "name": "CDC",
+  "category": "health",
+  "description": "US public health agency",
+  "country": "US"
+ },
+ "tp-link.com": {
+  "name": "TP-Link",
+  "category": "",
+  "description": "Networking hardware maker",
+  "country": "CN"
+ },
+ "bilibili.com": {
+  "name": "Bilibili",
+  "category": "media",
+  "description": "Chinese video sharing platform",
+  "country": "CN"
+ },
+ "ok.ru": {
+  "name": "Odnoklassniki",
+  "category": "social",
+  "description": "Russian social network",
+  "country": "RU"
+ },
+ "bsky.app": {
+  "name": "Bluesky",
+  "category": "social",
+  "description": "Decentralized social network",
+  "country": "US"
+ },
+ "dell.com": {
+  "name": "Dell",
+  "category": "",
+  "description": "Computer maker and online store",
+  "country": "US"
+ },
+ "netease.com": {
+  "name": "NetEase",
+  "category": "",
+  "description": "Chinese internet and gaming company",
+  "country": "CN"
+ },
+ "mobile.de": {
+  "name": "mobile.de",
+  "category": "ecommerce",
+  "description": "German vehicle marketplace",
+  "country": "DE"
+ },
+ "un.org": {
+  "name": "United Nations",
+  "category": "",
+  "description": "United Nations official website",
+  "country": "INT"
+ },
+ "aliyun.com": {
+  "name": "Alibaba Cloud",
+  "category": "dev",
+  "description": "Cloud computing services",
+  "country": "CN"
+ },
+ "weebly.com": {
+  "name": "Weebly",
+  "category": "dev",
+  "description": "Website builder",
+  "country": "US"
+ },
+ "alibaba.com": {
+  "name": "Alibaba",
+  "category": "ecommerce",
+  "description": "B2B wholesale marketplace",
+  "country": "CN"
+ },
+ "stanford.edu": {
+  "name": "Stanford University",
+  "category": "education",
+  "description": "Research university in California",
+  "country": "US"
+ },
+ "wps.com": {
+  "name": "WPS Office",
+  "category": "productivity",
+  "description": "Office software suite",
+  "country": "CN"
+ },
+ "globo.com": {
+  "name": "Globo",
+  "category": "media",
+  "description": "Brazilian news and media portal",
+  "country": "BR"
+ },
+ "claude.ai": {
+  "name": "Claude",
+  "category": "ai",
+  "description": "AI assistant",
+  "country": "US"
+ },
+ "issuu.com": {
+  "name": "Issuu",
+  "category": "media",
+  "description": "Digital publishing platform",
+  "country": "US"
+ },
+ "nasa.gov": {
+  "name": "NASA",
+  "category": "education",
+  "description": "US space agency",
+  "country": "US"
+ },
+ "taobao.com": {
+  "name": "Taobao",
+  "category": "ecommerce",
+  "description": "Chinese online marketplace",
+  "country": "CN"
+ },
+ "bloomberg.com": {
+  "name": "Bloomberg",
+  "category": "media",
+  "description": "Business and financial news",
+  "country": "US"
+ },
+ "gitlab.com": {
+  "name": "GitLab",
+  "category": "dev",
+  "description": "Code hosting and DevOps platform",
+  "country": "US"
+ },
+ "visualstudio.com": {
+  "name": "Visual Studio",
+  "category": "dev",
+  "description": "Microsoft developer tools and IDE",
+  "country": "US"
+ },
+ "washingtonpost.com": {
+  "name": "The Washington Post",
+  "category": "media",
+  "description": "American daily newspaper",
+  "country": "US"
+ },
+ "aliexpress.com": {
+  "name": "AliExpress",
+  "category": "ecommerce",
+  "description": "Online retail marketplace",
+  "country": "CN"
+ },
+ "calendly.com": {
+  "name": "Calendly",
+  "category": "productivity",
+  "description": "Online meeting scheduling tool",
+  "country": "US"
+ },
+ "miit.gov.cn": {
+  "name": "MIIT",
+  "category": "",
+  "description": "Chinese Ministry of Industry and IT",
+  "country": "CN"
+ },
+ "163.com": {
+  "name": "NetEase",
+  "category": "media",
+  "description": "Chinese web portal and email",
+  "country": "CN"
+ },
+ "unsplash.com": {
+  "name": "Unsplash",
+  "category": "design",
+  "description": "Free stock photography site",
+  "country": "US"
+ },
+ "duckduckgo.com": {
+  "name": "DuckDuckGo",
+  "category": "productivity",
+  "description": "Privacy-focused search engine",
+  "country": "US"
+ },
+ "temu.com": {
+  "name": "Temu",
+  "category": "ecommerce",
+  "description": "Online discount marketplace",
+  "country": "CN"
+ },
+ "steamcommunity.com": {
+  "name": "Steam Community",
+  "category": "games",
+  "description": "Steam gaming community platform",
+  "country": "US"
+ },
+ "line.me": {
+  "name": "LINE",
+  "category": "social",
+  "description": "Messaging app",
+  "country": "JP"
+ },
+ "substack.com": {
+  "name": "Substack",
+  "category": "media",
+  "description": "Newsletter publishing platform",
+  "country": "US"
+ },
+ "bluehost.com": {
+  "name": "Bluehost",
+  "category": "dev",
+  "description": "Web hosting provider",
+  "country": "US"
+ },
+ "name.com": {
+  "name": "Name.com",
+  "category": "dev",
+  "description": "Domain name registrar",
+  "country": "US"
+ },
+ "arxiv.org": {
+  "name": "arXiv",
+  "category": "education",
+  "description": "Open-access scientific preprint repository",
+  "country": "US"
+ },
+ "aol.com": {
+  "name": "AOL",
+  "category": "media",
+  "description": "Web portal, news and email",
+  "country": "US"
+ },
+ "mcafee.com": {
+  "name": "McAfee",
+  "category": "",
+  "description": "Antivirus and security software",
+  "country": "US"
+ },
+ "openstreetmap.org": {
+  "name": "OpenStreetMap",
+  "category": "productivity",
+  "description": "Collaborative open world map",
+  "country": "GB"
+ },
+ "dailymotion.com": {
+  "name": "Dailymotion",
+  "category": "media",
+  "description": "Video sharing platform",
+  "country": "FR"
+ },
+ "duolingo.com": {
+  "name": "Duolingo",
+  "category": "education",
+  "description": "Language learning app",
+  "country": "US"
+ },
+ "indeed.com": {
+  "name": "Indeed",
+  "category": "",
+  "description": "Job search website",
+  "country": "US"
+ },
+ "intel.com": {
+  "name": "Intel",
+  "category": "",
+  "description": "Semiconductor company website",
+  "country": "US"
+ },
+ "drom.ru": {
+  "name": "Drom",
+  "category": "ecommerce",
+  "description": "Russian car marketplace and auto portal",
+  "country": "RU"
+ },
+ "teamviewer.com": {
+  "name": "TeamViewer",
+  "category": "productivity",
+  "description": "Remote desktop access software",
+  "country": "DE"
+ },
+ "yahoo.co.jp": {
+  "name": "Yahoo! JAPAN",
+  "category": "media",
+  "description": "Japanese web portal and search",
+  "country": "JP"
+ },
+ "trendmicro.com": {
+  "name": "Trend Micro",
+  "category": "",
+  "description": "Cybersecurity software company",
+  "country": "JP"
+ },
+ "hostgator.com": {
+  "name": "HostGator",
+  "category": "dev",
+  "description": "Web hosting provider",
+  "country": "US"
+ },
+ "pixabay.com": {
+  "name": "Pixabay",
+  "category": "design",
+  "description": "Free stock images and media",
+  "country": "DE"
+ },
+ "speedtest.net": {
+  "name": "Speedtest",
+  "category": "productivity",
+  "description": "Internet speed test",
+  "country": "US"
+ },
+ "huawei.com": {
+  "name": "Huawei",
+  "category": "",
+  "description": "Huawei corporate and product site",
+  "country": "CN"
+ },
+ "shein.com": {
+  "name": "SHEIN",
+  "category": "ecommerce",
+  "description": "Online fashion retailer",
+  "country": "SG"
+ },
+ "walmart.com": {
+  "name": "Walmart",
+  "category": "ecommerce",
+  "description": "American retail chain store",
+  "country": "US"
+ },
+ "ietf.org": {
+  "name": "IETF",
+  "category": "dev",
+  "description": "Internet standards organization",
+  "country": "US"
+ },
+ "goodreads.com": {
+  "name": "Goodreads",
+  "category": "social",
+  "description": "Book reviews and reading community",
+  "country": "US"
+ },
+ "sina.com.cn": {
+  "name": "Sina",
+  "category": "media",
+  "description": "Chinese news portal",
+  "country": "CN"
+ },
+ "cnbc.com": {
+  "name": "CNBC",
+  "category": "media",
+  "description": "Business news network",
+  "country": "US"
+ },
+ "businessinsider.com": {
+  "name": "Business Insider",
+  "category": "media",
+  "description": "Business and tech news site",
+  "country": "US"
+ },
+ "scribd.com": {
+  "name": "Scribd",
+  "category": "education",
+  "description": "Digital document and ebook library",
+  "country": "US"
+ },
+ "foxnews.com": {
+  "name": "Fox News",
+  "category": "media",
+  "description": "American cable news network",
+  "country": "US"
+ },
+ "quora.com": {
+  "name": "Quora",
+  "category": "social",
+  "description": "Question and answer platform",
+  "country": "US"
+ },
+ "eventbrite.com": {
+  "name": "Eventbrite",
+  "category": "",
+  "description": "Event ticketing and discovery platform",
+  "country": "US"
+ },
+ "indiatimes.com": {
+  "name": "Indiatimes",
+  "category": "media",
+  "description": "Indian news portal",
+  "country": "IN"
+ },
+ "shop.app": {
+  "name": "Shop",
+  "category": "ecommerce",
+  "description": "Shopify shopping app",
+  "country": "CA"
+ },
+ "npr.org": {
+  "name": "NPR",
+  "category": "media",
+  "description": "American public radio news",
+  "country": "US"
+ },
+ "statista.com": {
+  "name": "Statista",
+  "category": "education",
+  "description": "Statistics and market data portal",
+  "country": "DE"
+ },
+ "docker.com": {
+  "name": "Docker",
+  "category": "dev",
+  "description": "Container platform and tools",
+  "country": "US"
+ },
+ "gmail.com": {
+  "name": "Gmail",
+  "category": "productivity",
+  "description": "Google email service",
+  "country": "US"
+ },
+ "capcut.com": {
+  "name": "CapCut",
+  "category": "design",
+  "description": "Online video editing tool",
+  "country": "CN"
+ },
+ "mysql.com": {
+  "name": "MySQL",
+  "category": "dev",
+  "description": "Open-source database website",
+  "country": "US"
+ },
+ "cornell.edu": {
+  "name": "Cornell University",
+  "category": "education",
+  "description": "Ivy League university in New York",
+  "country": "US"
+ },
+ "tandfonline.com": {
+  "name": "Taylor & Francis Online",
+  "category": "education",
+  "description": "Academic journal publisher",
+  "country": "GB"
+ },
+ "fast.com": {
+  "name": "Fast.com",
+  "category": "productivity",
+  "description": "Netflix internet speed test",
+  "country": "US"
+ },
+ "stackoverflow.com": {
+  "name": "Stack Overflow",
+  "category": "dev",
+  "description": "Programming Q&A community",
+  "country": "US"
+ },
+ "eset.com": {
+  "name": "ESET",
+  "category": "",
+  "description": "Antivirus and security software",
+  "country": "SK"
+ },
+ "threads.com": {
+  "name": "Threads",
+  "category": "social",
+  "description": "Meta's text-based social network",
+  "country": "US"
+ },
+ "oup.com": {
+  "name": "Oxford University Press",
+  "category": "education",
+  "description": "Academic book and journal publisher",
+  "country": "GB"
+ },
+ "maricopa.gov": {
+  "name": "Maricopa County",
+  "category": "",
+  "description": "Maricopa County government portal",
+  "country": "US"
+ },
+ "sohu.com": {
+  "name": "Sohu",
+  "category": "media",
+  "description": "Chinese web portal and news",
+  "country": "CN"
+ },
+ "atlassian.com": {
+  "name": "Atlassian",
+  "category": "dev",
+  "description": "Jira and Confluence software maker",
+  "country": "AU"
+ },
+ "fandom.com": {
+  "name": "Fandom",
+  "category": "media",
+  "description": "Fan wiki hosting platform",
+  "country": "US"
+ },
+ "ca.gov": {
+  "name": "California Government",
+  "category": "",
+  "description": "California state government portal",
+  "country": "US"
+ },
+ "behance.net": {
+  "name": "Behance",
+  "category": "design",
+  "description": "Creative portfolio showcase platform",
+  "country": "US"
+ },
+ "ft.com": {
+  "name": "Financial Times",
+  "category": "media",
+  "description": "Business and financial newspaper",
+  "country": "GB"
+ },
+ "wired.com": {
+  "name": "WIRED",
+  "category": "media",
+  "description": "Technology news magazine",
+  "country": "US"
+ },
+ "mediatek.com": {
+  "name": "MediaTek",
+  "category": "",
+  "description": "Semiconductor chip company",
+  "country": "TW"
+ },
+ "deviantart.com": {
+  "name": "DeviantArt",
+  "category": "design",
+  "description": "Online art community",
+  "country": "US"
+ },
+ "comcast.com": {
+  "name": "Comcast",
+  "category": "",
+  "description": "Telecom and cable provider",
+  "country": "US"
+ },
+ "chinamobile.com": {
+  "name": "China Mobile",
+  "category": "",
+  "description": "Chinese mobile telecom operator",
+  "country": "CN"
+ },
+ "slideshare.net": {
+  "name": "SlideShare",
+  "category": "education",
+  "description": "Presentation sharing platform",
+  "country": "US"
+ },
+ "uol.com.br": {
+  "name": "UOL",
+  "category": "media",
+  "description": "Brazilian web portal and news",
+  "country": "BR"
+ },
+ "noaa.gov": {
+  "name": "NOAA",
+  "category": "",
+  "description": "US weather and ocean agency",
+  "country": "US"
+ },
+ "rakuten.co.jp": {
+  "name": "Rakuten",
+  "category": "ecommerce",
+  "description": "Japanese online marketplace",
+  "country": "JP"
+ },
+ "playstation.com": {
+  "name": "PlayStation",
+  "category": "games",
+  "description": "Sony PlayStation gaming site",
+  "country": "JP"
+ },
+ "time.com": {
+  "name": "TIME",
+  "category": "media",
+  "description": "News magazine",
+  "country": "US"
+ },
+ "supercell.com": {
+  "name": "Supercell",
+  "category": "games",
+  "description": "Mobile game developer",
+  "country": "FI"
+ },
+ "ieee.org": {
+  "name": "IEEE",
+  "category": "education",
+  "description": "Engineering professional association",
+  "country": "US"
+ },
+ "max.com": {
+  "name": "Max",
+  "category": "media",
+  "description": "HBO Max streaming service",
+  "country": "US"
+ },
+ "wix.com": {
+  "name": "Wix",
+  "category": "design",
+  "description": "Website builder platform",
+  "country": "US"
+ },
+ "tripadvisor.com": {
+  "name": "Tripadvisor",
+  "category": "travel",
+  "description": "Travel reviews and booking",
+  "country": "US"
+ },
+ "mdpi.com": {
+  "name": "MDPI",
+  "category": "education",
+  "description": "Open-access academic publisher",
+  "country": "CH"
+ },
+ "squarespace.com": {
+  "name": "Squarespace",
+  "category": "design",
+  "description": "Website builder platform",
+  "country": "US"
+ },
+ "unesco.org": {
+  "name": "UNESCO",
+  "category": "education",
+  "description": "UN educational and cultural agency",
+  "country": "INT"
+ },
+ "techcrunch.com": {
+  "name": "TechCrunch",
+  "category": "media",
+  "description": "Technology startup news",
+  "country": "US"
+ },
+ "jquery.com": {
+  "name": "jQuery",
+  "category": "dev",
+  "description": "JavaScript library website",
+  "country": "US"
+ },
+ "target.com": {
+  "name": "Target",
+  "category": "ecommerce",
+  "description": "American retail chain store",
+  "country": "US"
+ },
+ "ring.com": {
+  "name": "Ring",
+  "category": "",
+  "description": "Home security cameras and doorbells",
+  "country": "US"
+ },
+ "sagepub.com": {
+  "name": "SAGE Publishing",
+  "category": "education",
+  "description": "Academic journal publisher",
+  "country": "US"
+ },
+ "iso.org": {
+  "name": "ISO",
+  "category": "education",
+  "description": "International standards organization",
+  "country": "INT"
+ },
+ "digitalocean.com": {
+  "name": "DigitalOcean",
+  "category": "dev",
+  "description": "Cloud hosting provider",
+  "country": "US"
+ },
+ "dreamhost.com": {
+  "name": "DreamHost",
+  "category": "dev",
+  "description": "Web hosting provider",
+  "country": "US"
+ },
+ "accuweather.com": {
+  "name": "AccuWeather",
+  "category": "",
+  "description": "Weather forecasts",
+  "country": "US"
+ },
+ "ikea.com": {
+  "name": "IKEA",
+  "category": "ecommerce",
+  "description": "Furniture and home goods retailer",
+  "country": "SE"
+ },
+ "avito.ru": {
+  "name": "Avito",
+  "category": "ecommerce",
+  "description": "Russian classifieds marketplace",
+  "country": "RU"
+ },
+ "box.com": {
+  "name": "Box",
+  "category": "productivity",
+  "description": "Cloud file storage and sharing",
+  "country": "US"
+ },
+ "meta.com": {
+  "name": "Meta",
+  "category": "",
+  "description": "Meta company and products site",
+  "country": "US"
+ },
+ "ups.com": {
+  "name": "UPS",
+  "category": "",
+  "description": "Package delivery and tracking",
+  "country": "US"
+ },
+ "telegraph.co.uk": {
+  "name": "The Telegraph",
+  "category": "media",
+  "description": "British daily newspaper",
+  "country": "GB"
+ },
+ "merriam-webster.com": {
+  "name": "Merriam-Webster",
+  "category": "education",
+  "description": "American English dictionary",
+  "country": "US"
+ },
+ "loc.gov": {
+  "name": "Library of Congress",
+  "category": "education",
+  "description": "US national library",
+  "country": "US"
+ },
+ "usatoday.com": {
+  "name": "USA Today",
+  "category": "media",
+  "description": "American national newspaper",
+  "country": "US"
+ },
+ "nike.com": {
+  "name": "Nike",
+  "category": "ecommerce",
+  "description": "Athletic apparel and footwear",
+  "country": "US"
+ },
+ "berkeley.edu": {
+  "name": "UC Berkeley",
+  "category": "education",
+  "description": "University of California, Berkeley",
+  "country": "US"
+ },
+ "tencent.com": {
+  "name": "Tencent",
+  "category": "",
+  "description": "Tencent corporate website",
+  "country": "CN"
+ },
+ "fontawesome.com": {
+  "name": "Font Awesome",
+  "category": "design",
+  "description": "Icon library and toolkit",
+  "country": "US"
+ },
+ "jotform.com": {
+  "name": "Jotform",
+  "category": "productivity",
+  "description": "Online form builder",
+  "country": "US"
+ },
+ "spectrum.com": {
+  "name": "Spectrum",
+  "category": "",
+  "description": "Internet and cable provider",
+  "country": "US"
+ },
+ "rfc-editor.org": {
+  "name": "RFC Editor",
+  "category": "dev",
+  "description": "Internet RFC document publisher",
+  "country": "US"
+ },
+ "binance.com": {
+  "name": "Binance",
+  "category": "finance",
+  "description": "Cryptocurrency exchange",
+  "country": "MT"
+ },
+ "elpais.com": {
+  "name": "El País",
+  "category": "media",
+  "description": "Spanish daily newspaper",
+  "country": "ES"
+ },
+ "fda.gov": {
+  "name": "FDA",
+  "category": "health",
+  "description": "US Food and Drug Administration",
+  "country": "US"
+ },
+ "primevideo.com": {
+  "name": "Prime Video",
+  "category": "media",
+  "description": "Amazon video streaming service",
+  "country": "US"
+ },
+ "cambridge.org": {
+  "name": "Cambridge University Press",
+  "category": "education",
+  "description": "Academic publisher and dictionary",
+  "country": "GB"
+ },
+ "britannica.com": {
+  "name": "Britannica",
+  "category": "education",
+  "description": "Online encyclopedia",
+  "country": "US"
+ },
+ "cbsnews.com": {
+  "name": "CBS News",
+  "category": "media",
+  "description": "American TV news network",
+  "country": "US"
+ },
+ "free.fr": {
+  "name": "Free",
+  "category": "",
+  "description": "French internet service provider",
+  "country": "FR"
+ },
+ "kick.com": {
+  "name": "Kick",
+  "category": "media",
+  "description": "Live streaming platform",
+  "country": "AU"
+ },
+ "spiegel.de": {
+  "name": "Der Spiegel",
+  "category": "media",
+  "description": "German news magazine",
+  "country": "DE"
+ },
+ "redhat.com": {
+  "name": "Red Hat",
+  "category": "dev",
+  "description": "Enterprise open-source software company",
+  "country": "US"
+ },
+ "surveymonkey.com": {
+  "name": "SurveyMonkey",
+  "category": "productivity",
+  "description": "Online survey tool",
+  "country": "US"
+ },
+ "itch.io": {
+  "name": "itch.io",
+  "category": "games",
+  "description": "Indie game marketplace",
+  "country": "US"
+ },
+ "lemonde.fr": {
+  "name": "Le Monde",
+  "category": "media",
+  "description": "French daily newspaper",
+  "country": "FR"
+ },
+ "life360.com": {
+  "name": "Life360",
+  "category": "",
+  "description": "Family location sharing app",
+  "country": "US"
+ },
+ "deepseek.com": {
+  "name": "DeepSeek",
+  "category": "ai",
+  "description": "AI chatbot and models",
+  "country": "CN"
+ },
+ "deepl.com": {
+  "name": "DeepL",
+  "category": "productivity",
+  "description": "AI translation service",
+  "country": "DE"
+ },
+ "gosuslugi.ru": {
+  "name": "Gosuslugi",
+  "category": "",
+  "description": "Russian government services portal",
+  "country": "RU"
+ },
+ "bandcamp.com": {
+  "name": "Bandcamp",
+  "category": "media",
+  "description": "Independent music platform",
+  "country": "US"
+ },
+ "uber.com": {
+  "name": "Uber",
+  "category": "travel",
+  "description": "Ride-hailing and delivery",
+  "country": "US"
+ },
+ "asus.com": {
+  "name": "ASUS",
+  "category": "",
+  "description": "Computer hardware maker",
+  "country": "TW"
+ },
+ "sberbank.ru": {
+  "name": "Sberbank",
+  "category": "finance",
+  "description": "Russian state-owned bank",
+  "country": "RU"
+ },
+ "zoho.com": {
+  "name": "Zoho",
+  "category": "productivity",
+  "description": "Business and office software suite",
+  "country": "IN"
+ },
+ "python.org": {
+  "name": "Python",
+  "category": "dev",
+  "description": "Python programming language",
+  "country": "US"
+ },
+ "airbnb.com": {
+  "name": "Airbnb",
+  "category": "travel",
+  "description": "Vacation rental marketplace",
+  "country": "US"
+ },
+ "wildberries.ru": {
+  "name": "Wildberries",
+  "category": "ecommerce",
+  "description": "Russian online marketplace",
+  "country": "RU"
+ },
+ "craigslist.org": {
+  "name": "Craigslist",
+  "category": "ecommerce",
+  "description": "Classified ads website",
+  "country": "US"
+ },
+ "ivi.ru": {
+  "name": "ivi",
+  "category": "media",
+  "description": "Russian video streaming service",
+  "country": "RU"
+ },
+ "yelp.com": {
+  "name": "Yelp",
+  "category": "",
+  "description": "Local business reviews",
+  "country": "US"
+ },
+ "anydesk.com": {
+  "name": "AnyDesk",
+  "category": "productivity",
+  "description": "Remote desktop software",
+  "country": "DE"
+ },
+ "360.cn": {
+  "name": "360",
+  "category": "",
+  "description": "Qihoo 360 security and portal",
+  "country": "CN"
+ },
+ "bild.de": {
+  "name": "Bild",
+  "category": "media",
+  "description": "German tabloid newspaper",
+  "country": "DE"
+ },
+ "mediafire.com": {
+  "name": "MediaFire",
+  "category": "productivity",
+  "description": "File hosting and sharing",
+  "country": "US"
+ },
+ "wattpad.com": {
+  "name": "Wattpad",
+  "category": "media",
+  "description": "Online story reading platform",
+  "country": "CA"
+ },
+ "homedepot.com": {
+  "name": "The Home Depot",
+  "category": "ecommerce",
+  "description": "Home improvement retailer",
+  "country": "US"
+ },
+ "viber.com": {
+  "name": "Viber",
+  "category": "social",
+  "description": "Messaging and calling app",
+  "country": "LU"
+ },
+ "apnews.com": {
+  "name": "AP News",
+  "category": "media",
+  "description": "Associated Press news",
+  "country": "US"
+ },
+ "independent.co.uk": {
+  "name": "The Independent",
+  "category": "media",
+  "description": "British online newspaper",
+  "country": "GB"
+ },
+ "marriott.com": {
+  "name": "Marriott",
+  "category": "travel",
+  "description": "Hotel chain and booking",
+  "country": "US"
+ },
+ "dailymail.co.uk": {
+  "name": "Daily Mail",
+  "category": "media",
+  "description": "British tabloid newspaper",
+  "country": "GB"
+ },
+ "lenovo.com": {
+  "name": "Lenovo",
+  "category": "",
+  "description": "Computer and electronics maker",
+  "country": "CN"
+ },
+ "nikkei.com": {
+  "name": "Nikkei",
+  "category": "media",
+  "description": "Japanese business newspaper",
+  "country": "JP"
+ },
+ "mailchimp.com": {
+  "name": "Mailchimp",
+  "category": "productivity",
+  "description": "Email marketing platform",
+  "country": "US"
+ },
+ "cnet.com": {
+  "name": "CNET",
+  "category": "media",
+  "description": "Technology news and reviews",
+  "country": "US"
+ },
+ "wp.pl": {
+  "name": "WP",
+  "category": "media",
+  "description": "Polish web portal",
+  "country": "PL"
+ },
+ "arcgis.com": {
+  "name": "ArcGIS",
+  "category": "productivity",
+  "description": "GIS mapping platform",
+  "country": "US"
+ },
+ "welt.de": {
+  "name": "Die Welt",
+  "category": "media",
+  "description": "German daily newspaper",
+  "country": "DE"
+ },
+ "zillow.com": {
+  "name": "Zillow",
+  "category": "",
+  "description": "Real estate listings",
+  "country": "US"
+ },
+ "mckinsey.com": {
+  "name": "McKinsey",
+  "category": "",
+  "description": "Management consulting firm",
+  "country": "US"
+ },
+ "prnewswire.com": {
+  "name": "PR Newswire",
+  "category": "media",
+  "description": "Press release distribution",
+  "country": "US"
+ },
+ "bestbuy.com": {
+  "name": "Best Buy",
+  "category": "ecommerce",
+  "description": "Electronics retailer",
+  "country": "US"
+ },
+ "linode.com": {
+  "name": "Linode",
+  "category": "dev",
+  "description": "Cloud hosting provider",
+  "country": "US"
+ },
+ "rakuten.com": {
+  "name": "Rakuten",
+  "category": "ecommerce",
+  "description": "Online shopping and cashback marketplace",
+  "country": "JP"
+ },
+ "kleinanzeigen.de": {
+  "name": "Kleinanzeigen",
+  "category": "ecommerce",
+  "description": "German online classifieds marketplace",
+  "country": "DE"
+ },
+ "chess.com": {
+  "name": "Chess.com",
+  "category": "games",
+  "description": "Online chess games and lessons",
+  "country": "US"
+ },
+ "imgur.com": {
+  "name": "Imgur",
+  "category": "media",
+  "description": "Image sharing and hosting community",
+  "country": "US"
+ },
+ "disneyplus.com": {
+  "name": "Disney+",
+  "category": "media",
+  "description": "Disney video streaming service",
+  "country": "US"
+ },
+ "instructure.com": {
+  "name": "Canvas",
+  "category": "education",
+  "description": "Canvas learning management system",
+  "country": "US"
+ },
+ "ameblo.jp": {
+  "name": "Ameba Blog",
+  "category": "media",
+  "description": "Japanese blogging platform",
+  "country": "JP"
+ },
+ "www.gov.br": {
+  "name": "Gov.br",
+  "category": "",
+  "description": "Brazilian federal government portal",
+  "country": "BR"
+ },
+ "people.com": {
+  "name": "People",
+  "category": "media",
+  "description": "Celebrity and entertainment news magazine",
+  "country": "US"
+ },
+ "frontiersin.org": {
+  "name": "Frontiers",
+  "category": "education",
+  "description": "Open-access scientific journal publisher",
+  "country": "CH"
+ },
+ "fiverr.com": {
+  "name": "Fiverr",
+  "category": "ecommerce",
+  "description": "Freelance services marketplace",
+  "country": "IL"
+ },
+ "livejournal.com": {
+  "name": "LiveJournal",
+  "category": "social",
+  "description": "Blogging and online journal platform",
+  "country": "RU"
+ },
+ "focus.de": {
+  "name": "Focus",
+  "category": "media",
+  "description": "German news magazine",
+  "country": "DE"
+ },
+ "usps.com": {
+  "name": "USPS",
+  "category": "",
+  "description": "United States Postal Service website",
+  "country": "US"
+ },
+ "theverge.com": {
+  "name": "The Verge",
+  "category": "media",
+  "description": "Technology news and reviews",
+  "country": "US"
+ },
+ "allegro.pl": {
+  "name": "Allegro",
+  "category": "ecommerce",
+  "description": "Polish online marketplace",
+  "country": "PL"
+ },
+ "seznam.cz": {
+  "name": "Seznam",
+  "category": "productivity",
+  "description": "Czech search engine and web portal",
+  "country": "CZ"
+ },
+ "usda.gov": {
+  "name": "USDA",
+  "category": "",
+  "description": "US Department of Agriculture",
+  "country": "US"
+ },
+ "discogs.com": {
+  "name": "Discogs",
+  "category": "media",
+  "description": "Music database and record marketplace",
+  "country": "US"
+ },
+ "ted.com": {
+  "name": "TED",
+  "category": "media",
+  "description": "Talks on ideas and education",
+  "country": "US"
+ },
+ "deloitte.com": {
+  "name": "Deloitte",
+  "category": "",
+  "description": "Professional services and consulting firm",
+  "country": "GB"
+ },
+ "pexels.com": {
+  "name": "Pexels",
+  "category": "design",
+  "description": "Free stock photos and videos",
+  "country": "DE"
+ },
+ "flipkart.com": {
+  "name": "Flipkart",
+  "category": "ecommerce",
+  "description": "Indian online shopping marketplace",
+  "country": "IN"
+ },
+ "worldbank.org": {
+  "name": "World Bank",
+  "category": "",
+  "description": "International development finance institution",
+  "country": "INT"
+ },
+ "2gis.com": {
+  "name": "2GIS",
+  "category": "productivity",
+  "description": "City maps and business directory",
+  "country": "RU"
+ },
+ "nbcnews.com": {
+  "name": "NBC News",
+  "category": "media",
+  "description": "US news website",
+  "country": "US"
+ },
+ "poki.com": {
+  "name": "Poki",
+  "category": "games",
+  "description": "Free online browser games",
+  "country": "NL"
+ },
+ "agoda.com": {
+  "name": "Agoda",
+  "category": "travel",
+  "description": "Hotel and travel booking site",
+  "country": "SG"
+ },
+ "figma.com": {
+  "name": "Figma",
+  "category": "design",
+  "description": "Collaborative interface design tool",
+  "country": "US"
+ },
+ "bankofamerica.com": {
+  "name": "Bank of America",
+  "category": "finance",
+  "description": "US bank and financial services",
+  "country": "US"
+ },
+ "myspace.com": {
+  "name": "Myspace",
+  "category": "social",
+  "description": "Social networking and music site",
+  "country": "US"
+ },
+ "academia.edu": {
+  "name": "Academia.edu",
+  "category": "education",
+  "description": "Platform for sharing research papers",
+  "country": "US"
+ },
+ "epa.gov": {
+  "name": "EPA",
+  "category": "",
+  "description": "US Environmental Protection Agency",
+  "country": "US"
+ },
+ "biblegateway.com": {
+  "name": "Bible Gateway",
+  "category": "education",
+  "description": "Online Bible in many translations",
+  "country": "US"
+ },
+ "themoviedb.org": {
+  "name": "TMDB",
+  "category": "media",
+  "description": "Community movie and TV database",
+  "country": "US"
+ },
+ "lg.com": {
+  "name": "LG",
+  "category": "",
+  "description": "Consumer electronics manufacturer",
+  "country": "KR"
+ },
+ "nintendo.com": {
+  "name": "Nintendo",
+  "category": "games",
+  "description": "Video game company and store",
+  "country": "JP"
+ },
+ "otto.de": {
+  "name": "Otto",
+  "category": "ecommerce",
+  "description": "German online retailer",
+  "country": "DE"
+ },
+ "paramountplus.com": {
+  "name": "Paramount+",
+  "category": "media",
+  "description": "Video streaming service",
+  "country": "US"
+ },
+ "blizzard.com": {
+  "name": "Blizzard",
+  "category": "games",
+  "description": "Video game developer and publisher",
+  "country": "US"
+ },
+ "jetbrains.com": {
+  "name": "JetBrains",
+  "category": "dev",
+  "description": "Developer tools and IDEs",
+  "country": "CZ"
+ },
+ "qualtrics.com": {
+  "name": "Qualtrics",
+  "category": "productivity",
+  "description": "Online survey and experience platform",
+  "country": "US"
+ },
+ "coupang.com": {
+  "name": "Coupang",
+  "category": "ecommerce",
+  "description": "South Korean online retailer",
+  "country": "KR"
+ },
+ "nexusmods.com": {
+  "name": "Nexus Mods",
+  "category": "games",
+  "description": "Video game mods hosting site",
+  "country": "GB"
+ },
+ "princeton.edu": {
+  "name": "Princeton University",
+  "category": "education",
+  "description": "Private research university",
+  "country": "US"
+ },
+ "classlink.com": {
+  "name": "ClassLink",
+  "category": "education",
+  "description": "School single sign-on portal",
+  "country": "US"
+ },
+ "latimes.com": {
+  "name": "Los Angeles Times",
+  "category": "media",
+  "description": "US daily newspaper",
+  "country": "US"
+ },
+ "hbr.org": {
+  "name": "Harvard Business Review",
+  "category": "media",
+  "description": "Business management magazine",
+  "country": "US"
+ },
+ "note.com": {
+  "name": "note",
+  "category": "media",
+  "description": "Japanese blogging and publishing platform",
+  "country": "JP"
+ },
+ "corriere.it": {
+  "name": "Corriere della Sera",
+  "category": "media",
+  "description": "Italian daily newspaper",
+  "country": "IT"
+ },
+ "character.ai": {
+  "name": "Character.AI",
+  "category": "ai",
+  "description": "AI character chatbot platform",
+  "country": "US"
+ },
+ "state.gov": {
+  "name": "US State Department",
+  "category": "",
+  "description": "US Department of State",
+  "country": "US"
+ },
+ "patreon.com": {
+  "name": "Patreon",
+  "category": "social",
+  "description": "Membership platform for creators",
+  "country": "US"
+ },
+ "bund.de": {
+  "name": "Bund.de",
+  "category": "",
+  "description": "German federal government portal",
+  "country": "DE"
+ },
+ "repubblica.it": {
+  "name": "la Repubblica",
+  "category": "media",
+  "description": "Italian daily newspaper",
+  "country": "IT"
+ },
+ "pbs.org": {
+  "name": "PBS",
+  "category": "media",
+  "description": "US public broadcasting service",
+  "country": "US"
+ },
+ "pikabu.ru": {
+  "name": "Pikabu",
+  "category": "social",
+  "description": "Russian entertainment community",
+  "country": "RU"
+ },
+ "genius.com": {
+  "name": "Genius",
+  "category": "media",
+  "description": "Song lyrics and music knowledge",
+  "country": "US"
+ },
+ "mayoclinic.org": {
+  "name": "Mayo Clinic",
+  "category": "health",
+  "description": "Medical center and health information",
+  "country": "US"
+ },
+ "onet.pl": {
+  "name": "Onet",
+  "category": "media",
+  "description": "Polish news portal",
+  "country": "PL"
+ },
+ "curseforge.com": {
+  "name": "CurseForge",
+  "category": "games",
+  "description": "Video game mods hosting site",
+  "country": "US"
+ },
+ "huffpost.com": {
+  "name": "HuffPost",
+  "category": "media",
+  "description": "News and opinion website",
+  "country": "US"
+ },
+ "youku.com": {
+  "name": "Youku",
+  "category": "media",
+  "description": "Chinese video streaming platform",
+  "country": "CN"
+ },
+ "hilton.com": {
+  "name": "Hilton",
+  "category": "travel",
+  "description": "Hotel chain and booking",
+  "country": "US"
+ },
+ "hm.com": {
+  "name": "H&M",
+  "category": "ecommerce",
+  "description": "Fashion clothing retailer",
+  "country": "SE"
+ },
+ "odoo.com": {
+  "name": "Odoo",
+  "category": "productivity",
+  "description": "Open-source business management software",
+  "country": "BE"
+ },
+ "lowes.com": {
+  "name": "Lowe's",
+  "category": "ecommerce",
+  "description": "Home improvement retailer",
+  "country": "US"
+ },
+ "caixa.gov.br": {
+  "name": "Caixa",
+  "category": "finance",
+  "description": "Brazilian state-owned bank",
+  "country": "BR"
+ },
+ "perplexity.ai": {
+  "name": "Perplexity",
+  "category": "ai",
+  "description": "AI-powered answer engine",
+  "country": "US"
+ },
+ "change.org": {
+  "name": "Change.org",
+  "category": "social",
+  "description": "Online petition platform",
+  "country": "US"
+ },
+ "washington.edu": {
+  "name": "University of Washington",
+  "category": "education",
+  "description": "Public research university",
+  "country": "US"
+ },
+ "huggingface.co": {
+  "name": "Hugging Face",
+  "category": "ai",
+  "description": "AI models and datasets hub",
+  "country": "US"
+ },
+ "jd.com": {
+  "name": "JD.com",
+  "category": "ecommerce",
+  "description": "Chinese online retailer",
+  "country": "CN"
+ },
+ "sofascore.com": {
+  "name": "Sofascore",
+  "category": "media",
+  "description": "Live sports scores and statistics",
+  "country": "HR"
+ },
+ "ssa.gov": {
+  "name": "Social Security",
+  "category": "",
+  "description": "US Social Security Administration",
+  "country": "US"
+ },
+ "flightradar24.com": {
+  "name": "Flightradar24",
+  "category": "travel",
+  "description": "Live flight tracking map",
+  "country": "SE"
+ },
+ "ancestry.com": {
+  "name": "Ancestry",
+  "category": "",
+  "description": "Genealogy and family history records",
+  "country": "US"
+ },
+ "costco.com": {
+  "name": "Costco",
+  "category": "ecommerce",
+  "description": "Membership warehouse retailer",
+  "country": "US"
+ },
+ "porkbun.com": {
+  "name": "Porkbun",
+  "category": "dev",
+  "description": "Domain name registrar",
+  "country": "US"
+ },
+ "n-tv.de": {
+  "name": "n-tv",
+  "category": "media",
+  "description": "German news channel website",
+  "country": "DE"
+ },
+ "docomo.ne.jp": {
+  "name": "NTT Docomo",
+  "category": "",
+  "description": "Japanese mobile carrier",
+  "country": "JP"
+ },
+ "threema.ch": {
+  "name": "Threema",
+  "category": "social",
+  "description": "Private encrypted messaging app",
+  "country": "CH"
+ },
+ "clever.com": {
+  "name": "Clever",
+  "category": "education",
+  "description": "School single sign-on portal",
+  "country": "US"
+ },
+ "ecosia.org": {
+  "name": "Ecosia",
+  "category": "productivity",
+  "description": "Search engine that plants trees",
+  "country": "DE"
+ },
+ "oecd.org": {
+  "name": "OECD",
+  "category": "",
+  "description": "International economic policy organization",
+  "country": "INT"
+ },
+ "twilio.com": {
+  "name": "Twilio",
+  "category": "dev",
+  "description": "Cloud communications API platform",
+  "country": "US"
+ },
+ "xing.com": {
+  "name": "XING",
+  "category": "social",
+  "description": "Professional networking platform",
+  "country": "DE"
+ },
+ "kwai.com": {
+  "name": "Kwai",
+  "category": "media",
+  "description": "Short video sharing app",
+  "country": "CN"
+ },
+ "pandora.com": {
+  "name": "Pandora",
+  "category": "media",
+  "description": "Music streaming service",
+  "country": "US"
+ },
+ "xiaohongshu.com": {
+  "name": "Xiaohongshu",
+  "category": "social",
+  "description": "Chinese lifestyle social platform",
+  "country": "CN"
+ },
+ "t-mobile.com": {
+  "name": "T-Mobile",
+  "category": "",
+  "description": "Mobile network operator",
+  "country": "US"
+ },
+ "pixiv.net": {
+  "name": "pixiv",
+  "category": "media",
+  "description": "Illustration and art sharing community",
+  "country": "JP"
+ },
+ "quizlet.com": {
+  "name": "Quizlet",
+  "category": "education",
+  "description": "Flashcards and study tools",
+  "country": "US"
+ },
+ "infobae.com": {
+  "name": "Infobae",
+  "category": "media",
+  "description": "Argentine news website",
+  "country": "AR"
+ },
+ "ouest-france.fr": {
+  "name": "Ouest-France",
+  "category": "media",
+  "description": "French regional daily newspaper",
+  "country": "FR"
+ },
+ "nextcloud.com": {
+  "name": "Nextcloud",
+  "category": "productivity",
+  "description": "Self-hosted file sync and collaboration",
+  "country": "DE"
+ },
+ "bol.com": {
+  "name": "bol.com",
+  "category": "ecommerce",
+  "description": "Dutch online retailer",
+  "country": "NL"
+ },
+ "nationalgeographic.com": {
+  "name": "National Geographic",
+  "category": "media",
+  "description": "Science, nature and travel magazine",
+  "country": "US"
+ },
+ "wise.com": {
+  "name": "Wise",
+  "category": "finance",
+  "description": "International money transfer service",
+  "country": "GB"
+ },
+ "whitehouse.gov": {
+  "name": "The White House",
+  "category": "",
+  "description": "Official White House website",
+  "country": "US"
+ },
+ "umich.edu": {
+  "name": "University of Michigan",
+  "category": "education",
+  "description": "Public research university",
+  "country": "US"
+ },
+ "consultant.ru": {
+  "name": "КонсультантПлюс",
+  "category": "",
+  "description": "Russian legal reference database",
+  "country": "RU"
+ },
+ "columbia.edu": {
+  "name": "Columbia University",
+  "category": "education",
+  "description": "Private research university",
+  "country": "US"
+ },
+ "crazygames.com": {
+  "name": "CrazyGames",
+  "category": "games",
+  "description": "Free online browser games",
+  "country": "BE"
+ },
+ "ox.ac.uk": {
+  "name": "University of Oxford",
+  "category": "education",
+  "description": "Public research university",
+  "country": "GB"
+ },
+ "letterboxd.com": {
+  "name": "Letterboxd",
+  "category": "media",
+  "description": "Social film diary and reviews",
+  "country": "NZ"
+ },
+ "trendyol.com": {
+  "name": "Trendyol",
+  "category": "ecommerce",
+  "description": "Turkish online marketplace",
+  "country": "TR"
+ },
+ "bfmtv.com": {
+  "name": "BFMTV",
+  "category": "media",
+  "description": "French news channel website",
+  "country": "FR"
+ },
+ "moneycontrol.com": {
+  "name": "Moneycontrol",
+  "category": "finance",
+  "description": "Indian financial news and markets",
+  "country": "IN"
+ },
+ "ovhcloud.com": {
+  "name": "OVHcloud",
+  "category": "dev",
+  "description": "Cloud hosting provider",
+  "country": "FR"
+ },
+ "weforum.org": {
+  "name": "World Economic Forum",
+  "category": "",
+  "description": "International economic organization",
+  "country": "INT"
+ },
+ "kohls.com": {
+  "name": "Kohl's",
+  "category": "ecommerce",
+  "description": "US department store retailer",
+  "country": "US"
+ },
+ "netgear.com": {
+  "name": "Netgear",
+  "category": "",
+  "description": "Networking hardware manufacturer",
+  "country": "US"
+ },
+ "alipay.com": {
+  "name": "Alipay",
+  "category": "finance",
+  "description": "Chinese online payment platform",
+  "country": "CN"
+ },
+ "rackspace.com": {
+  "name": "Rackspace",
+  "category": "dev",
+  "description": "Managed cloud services provider",
+  "country": "US"
+ },
+ "as.com": {
+  "name": "AS",
+  "category": "media",
+  "description": "Spanish sports newspaper",
+  "country": "ES"
+ },
+ "redfin.com": {
+  "name": "Redfin",
+  "category": "",
+  "description": "Real estate listings and brokerage",
+  "country": "US"
+ },
+ "ipinfo.io": {
+  "name": "IPinfo",
+  "category": "dev",
+  "description": "IP address geolocation data",
+  "country": "US"
+ },
+ "douyin.com": {
+  "name": "Douyin",
+  "category": "media",
+  "description": "Chinese short video platform",
+  "country": "CN"
+ },
+ "theatlantic.com": {
+  "name": "The Atlantic",
+  "category": "media",
+  "description": "US news and culture magazine",
+  "country": "US"
+ },
+ "max.ru": {
+  "name": "MAX",
+  "category": "social",
+  "description": "Russian messaging app",
+  "country": "RU"
+ },
+ "flashscore.com": {
+  "name": "Flashscore",
+  "category": "media",
+  "description": "Live sports scores and results",
+  "country": "CZ"
+ },
+ "marca.com": {
+  "name": "Marca",
+  "category": "media",
+  "description": "Spanish sports newspaper",
+  "country": "ES"
+ },
+ "healthline.com": {
+  "name": "Healthline",
+  "category": "health",
+  "description": "Health and medical information",
+  "country": "US"
+ },
+ "garmin.com": {
+  "name": "Garmin",
+  "category": "health",
+  "description": "GPS and fitness device maker",
+  "country": "CH"
+ },
+ "adblockplus.org": {
+  "name": "Adblock Plus",
+  "category": "productivity",
+  "description": "Ad-blocking browser extension",
+  "country": "DE"
+ },
+ "ilovepdf.com": {
+  "name": "iLovePDF",
+  "category": "productivity",
+  "description": "Online PDF editing tools",
+  "country": "ES"
+ },
+ "battle.net": {
+  "name": "Battle.net",
+  "category": "games",
+  "description": "Blizzard game launcher and store",
+  "country": "US"
+ },
+ "apkpure.com": {
+  "name": "APKPure",
+  "category": "",
+  "description": "Android app download site",
+  "country": "HK"
+ },
+ "nypost.com": {
+  "name": "New York Post",
+  "category": "media",
+  "description": "US daily newspaper",
+  "country": "US"
+ },
+ "canada.ca": {
+  "name": "Government of Canada",
+  "category": "",
+  "description": "Canadian federal government portal",
+  "country": "CA"
+ },
+ "rt.ru": {
+  "name": "Rostelecom",
+  "category": "",
+  "description": "Russian telecom provider",
+  "country": "RU"
+ },
+ "terra.com.br": {
+  "name": "Terra",
+  "category": "media",
+  "description": "Brazilian news portal",
+  "country": "BR"
+ },
+ "warnerbros.com": {
+  "name": "Warner Bros.",
+  "category": "media",
+  "description": "Film and television studio",
+  "country": "US"
+ },
+ "gofundme.com": {
+  "name": "GoFundMe",
+  "category": "finance",
+  "description": "Online crowdfunding platform",
+  "country": "US"
+ },
+ "amd.com": {
+  "name": "AMD",
+  "category": "",
+  "description": "Semiconductor and processor maker",
+  "country": "US"
+ },
+ "investopedia.com": {
+  "name": "Investopedia",
+  "category": "finance",
+  "description": "Financial education and definitions",
+  "country": "US"
+ },
+ "cbc.ca": {
+  "name": "CBC",
+  "category": "media",
+  "description": "Canadian public broadcaster",
+  "country": "CA"
+ },
+ "rustore.ru": {
+  "name": "RuStore",
+  "category": "",
+  "description": "Russian Android app store",
+  "country": "RU"
+ },
+ "tabelog.com": {
+  "name": "Tabelog",
+  "category": "",
+  "description": "Japanese restaurant reviews and ratings",
+  "country": "JP"
+ },
+ "lichess.org": {
+  "name": "Lichess",
+  "category": "games",
+  "description": "Free open-source online chess",
+  "country": "US"
+ },
+ "finn.no": {
+  "name": "FINN",
+  "category": "ecommerce",
+  "description": "Norwegian online classifieds marketplace",
+  "country": "NO"
+ },
+ "webmd.com": {
+  "name": "WebMD",
+  "category": "health",
+  "description": "Health and medical information",
+  "country": "US"
+ },
+ "aparat.com": {
+  "name": "Aparat",
+  "category": "media",
+  "description": "Iranian video sharing platform",
+  "country": "IR"
+ },
+ "cookpad.com": {
+  "name": "Cookpad",
+  "category": "",
+  "description": "Recipe sharing community",
+  "country": "JP"
+ },
+ "hltv.org": {
+  "name": "HLTV",
+  "category": "games",
+  "description": "Counter-Strike esports news",
+  "country": "DK"
+ },
+ "olx.pl": {
+  "name": "OLX",
+  "category": "ecommerce",
+  "description": "Polish online classifieds marketplace",
+  "country": "PL"
+ },
+ "yale.edu": {
+  "name": "Yale University",
+  "category": "education",
+  "description": "Private research university",
+  "country": "US"
+ },
+ "kicker.de": {
+  "name": "kicker",
+  "category": "media",
+  "description": "German sports magazine",
+  "country": "DE"
+ },
+ "skroutz.gr": {
+  "name": "Skroutz",
+  "category": "ecommerce",
+  "description": "Greek price comparison marketplace",
+  "country": "GR"
+ },
+ "gsmarena.com": {
+  "name": "GSMArena",
+  "category": "media",
+  "description": "Mobile phone specs and reviews",
+  "country": "BG"
+ },
+ "postgresql.org": {
+  "name": "PostgreSQL",
+  "category": "dev",
+  "description": "Open-source relational database",
+  "country": "US"
+ },
+ "jw.org": {
+  "name": "JW.org",
+  "category": "",
+  "description": "Jehovah's Witnesses official website",
+  "country": "US"
+ },
+ "letsencrypt.org": {
+  "name": "Let's Encrypt",
+  "category": "dev",
+  "description": "Free TLS certificate authority",
+  "country": "US"
+ },
+ "lanacion.com.ar": {
+  "name": "La Nación",
+  "category": "media",
+  "description": "Argentine daily newspaper",
+  "country": "AR"
+ },
+ "xerox.com": {
+  "name": "Xerox",
+  "category": "",
+  "description": "Printing and document technology company",
+  "country": "US"
+ },
+ "plos.org": {
+  "name": "PLOS",
+  "category": "education",
+  "description": "Open-access scientific journal publisher",
+  "country": "US"
+ },
+ "typeform.com": {
+  "name": "Typeform",
+  "category": "productivity",
+  "description": "Online forms and surveys builder",
+  "country": "ES"
+ },
+ "apa.org": {
+  "name": "APA",
+  "category": "education",
+  "description": "American Psychological Association",
+  "country": "US"
+ },
+ "freepik.com": {
+  "name": "Freepik",
+  "category": "design",
+  "description": "Stock images and design resources",
+  "country": "ES"
+ },
+ "fortune.com": {
+  "name": "Fortune",
+  "category": "media",
+  "description": "Business news magazine",
+  "country": "US"
+ },
+ "vivo.com": {
+  "name": "vivo",
+  "category": "",
+  "description": "Smartphone manufacturer",
+  "country": "CN"
+ },
+ "wordwall.net": {
+  "name": "Wordwall",
+  "category": "education",
+  "description": "Interactive classroom activity maker",
+  "country": "GB"
+ },
+ "clarin.com": {
+  "name": "Clarín",
+  "category": "media",
+  "description": "Argentine daily newspaper",
+  "country": "AR"
+ },
+ "ultimate-guitar.com": {
+  "name": "Ultimate Guitar",
+  "category": "media",
+  "description": "Guitar tabs and chords",
+  "country": "US"
+ },
+ "mikrotik.com": {
+  "name": "MikroTik",
+  "category": "",
+  "description": "Networking equipment manufacturer",
+  "country": "LV"
+ },
+ "archiveofourown.org": {
+  "name": "Archive of Our Own",
+  "category": "media",
+  "description": "Fan fiction archive",
+  "country": "US"
+ },
+ "ndtv.com": {
+  "name": "NDTV",
+  "category": "media",
+  "description": "Indian news website",
+  "country": "IN"
+ },
+ "pluto.tv": {
+  "name": "Pluto TV",
+  "category": "media",
+  "description": "Free ad-supported streaming TV",
+  "country": "US"
+ },
+ "siemens.com": {
+  "name": "Siemens",
+  "category": "",
+  "description": "Industrial technology company",
+  "country": "DE"
+ },
+ "tesla.com": {
+  "name": "Tesla",
+  "category": "",
+  "description": "Electric vehicle and energy company",
+  "country": "US"
+ },
+ "tailscale.com": {
+  "name": "Tailscale",
+  "category": "dev",
+  "description": "Mesh VPN networking service",
+  "country": "CA"
+ },
+ "hotpepper.jp": {
+  "name": "Hot Pepper",
+  "category": "",
+  "description": "Japanese restaurant and salon booking",
+  "country": "JP"
+ },
+ "mercadolibre.com": {
+  "name": "Mercado Libre",
+  "category": "ecommerce",
+  "description": "Latin American online marketplace",
+  "country": "AR"
+ },
+ "kickstarter.com": {
+  "name": "Kickstarter",
+  "category": "finance",
+  "description": "Crowdfunding platform for creative projects",
+  "country": "US"
+ },
+ "tbs.co.jp": {
+  "name": "TBS",
+  "category": "media",
+  "description": "Japanese television broadcaster",
+  "country": "JP"
+ },
+ "leboncoin.fr": {
+  "name": "leboncoin",
+  "category": "ecommerce",
+  "description": "French online classifieds marketplace",
+  "country": "FR"
+ },
+ "elconfidencial.com": {
+  "name": "El Confidencial",
+  "category": "media",
+  "description": "Spanish online newspaper",
+  "country": "ES"
+ },
+ "dafont.com": {
+  "name": "DaFont",
+  "category": "design",
+  "description": "Free downloadable fonts archive",
+  "country": "FR"
+ },
+ "nu.nl": {
+  "name": "NU.nl",
+  "category": "media",
+  "description": "Dutch news website",
+  "country": "NL"
+ },
+ "aftonbladet.se": {
+  "name": "Aftonbladet",
+  "category": "media",
+  "description": "Swedish daily newspaper",
+  "country": "SE"
+ },
+ "myntra.com": {
+  "name": "Myntra",
+  "category": "ecommerce",
+  "description": "Indian fashion e-commerce site",
+  "country": "IN"
+ },
+ "vg.no": {
+  "name": "VG",
+  "category": "media",
+  "description": "Norwegian daily newspaper",
+  "country": "NO"
+ },
+ "kernel.org": {
+  "name": "Kernel.org",
+  "category": "dev",
+  "description": "Linux kernel source archives",
+  "country": "US"
+ },
+ "ad.nl": {
+  "name": "AD",
+  "category": "media",
+  "description": "Dutch daily newspaper",
+  "country": "NL"
+ },
+ "vnexpress.net": {
+  "name": "VnExpress",
+  "category": "media",
+  "description": "Vietnamese news website",
+  "country": "VN"
+ },
+ "inven.co.kr": {
+  "name": "Inven",
+  "category": "games",
+  "description": "Korean gaming news community",
+  "country": "KR"
+ },
+ "amap.com": {
+  "name": "Amap",
+  "category": "productivity",
+  "description": "Chinese maps and navigation",
+  "country": "CN"
+ },
+ "admin.ch": {
+  "name": "admin.ch",
+  "category": "",
+  "description": "Swiss federal government portal",
+  "country": "CH"
+ },
+ "lequipe.fr": {
+  "name": "L'Équipe",
+  "category": "media",
+  "description": "French sports newspaper",
+  "country": "FR"
+ },
+ "gazzetta.it": {
+  "name": "La Gazzetta dello Sport",
+  "category": "media",
+  "description": "Italian sports newspaper",
+  "country": "IT"
+ },
+ "indiamart.com": {
+  "name": "IndiaMART",
+  "category": "ecommerce",
+  "description": "Indian B2B marketplace",
+  "country": "IN"
+ },
+ "olx.com.br": {
+  "name": "OLX",
+  "category": "ecommerce",
+  "description": "Brazilian online classifieds marketplace",
+  "country": "BR"
+ },
+ "marktplaats.nl": {
+  "name": "Marktplaats",
+  "category": "ecommerce",
+  "description": "Dutch online classifieds marketplace",
+  "country": "NL"
+ },
+ "ftc.gov": {
+  "name": "FTC",
+  "category": "",
+  "description": "US Federal Trade Commission website",
+  "country": "US"
+ },
+ "giphy.com": {
+  "name": "GIPHY",
+  "category": "media",
+  "description": "Animated GIF search engine",
+  "country": "US"
+ },
+ "fmkorea.com": {
+  "name": "FM Korea",
+  "category": "social",
+  "description": "Korean online community forum",
+  "country": "KR"
+ },
+ "gismeteo.ru": {
+  "name": "Gismeteo",
+  "category": "",
+  "description": "Weather forecast website",
+  "country": "RU"
+ },
+ "jimdo.com": {
+  "name": "Jimdo",
+  "category": "design",
+  "description": "Website builder",
+  "country": "DE"
+ },
+ "theconversation.com": {
+  "name": "The Conversation",
+  "category": "media",
+  "description": "News analysis written by academics",
+  "country": "AU"
+ },
+ "wayground.com": {
+  "name": "Wayground",
+  "category": "education",
+  "description": "Quiz and learning platform for classrooms",
+  "country": "US"
+ },
+ "rutube.ru": {
+  "name": "Rutube",
+  "category": "media",
+  "description": "Russian video hosting platform",
+  "country": "RU"
+ },
+ "rightmove.co.uk": {
+  "name": "Rightmove",
+  "category": "",
+  "description": "UK property listings portal",
+  "country": "GB"
+ },
+ "namu.wiki": {
+  "name": "Namuwiki",
+  "category": "education",
+  "description": "Korean wiki encyclopedia",
+  "country": "KR"
+ },
+ "makemytrip.com": {
+  "name": "MakeMyTrip",
+  "category": "travel",
+  "description": "Indian online travel booking site",
+  "country": "IN"
+ },
+ "meesho.com": {
+  "name": "Meesho",
+  "category": "ecommerce",
+  "description": "Indian online marketplace",
+  "country": "IN"
+ },
+ "dcinside.com": {
+  "name": "DC Inside",
+  "category": "social",
+  "description": "Korean online community forum",
+  "country": "KR"
+ },
+ "idealista.com": {
+  "name": "Idealista",
+  "category": "",
+  "description": "Real estate listings portal",
+  "country": "ES"
+ },
+ "ico.org.uk": {
+  "name": "ICO",
+  "category": "",
+  "description": "UK data protection regulator website",
+  "country": "GB"
+ },
+ "ruliweb.com": {
+  "name": "Ruliweb",
+  "category": "games",
+  "description": "Korean gaming news and community",
+  "country": "KR"
+ },
+ "cricbuzz.com": {
+  "name": "Cricbuzz",
+  "category": "media",
+  "description": "Cricket scores and news",
+  "country": "IN"
+ },
+ "themeforest.net": {
+  "name": "ThemeForest",
+  "category": "design",
+  "description": "Marketplace for website themes",
+  "country": "AU"
+ },
+ "cnnbrasil.com.br": {
+  "name": "CNN Brasil",
+  "category": "media",
+  "description": "Brazilian news network",
+  "country": "BR"
+ },
+ "fanfiction.net": {
+  "name": "FanFiction.Net",
+  "category": "media",
+  "description": "Fan fiction archive and community",
+  "country": "US"
+ },
+ "divar.ir": {
+  "name": "Divar",
+  "category": "ecommerce",
+  "description": "Iranian online classifieds",
+  "country": "IR"
+ },
+ "blooket.com": {
+  "name": "Blooket",
+  "category": "education",
+  "description": "Classroom quiz game platform",
+  "country": "US"
+ },
+ "sahibinden.com": {
+  "name": "Sahibinden",
+  "category": "ecommerce",
+  "description": "Turkish classifieds marketplace",
+  "country": "TR"
+ },
+ "hln.be": {
+  "name": "HLN",
+  "category": "media",
+  "description": "Belgian news website",
+  "country": "BE"
+ },
+ "poste.it": {
+  "name": "Poste Italiane",
+  "category": "",
+  "description": "Italian postal and banking services",
+  "country": "IT"
+ },
+ "att.com": {
+  "name": "AT&T",
+  "category": "",
+  "description": "US telecommunications provider",
+  "country": "US"
+ },
+ "jstor.org": {
+  "name": "JSTOR",
+  "category": "education",
+  "description": "Digital library of academic journals",
+  "country": "US"
+ },
+ "kakao.com": {
+  "name": "Kakao",
+  "category": "social",
+  "description": "Korean messaging and internet company",
+  "country": "KR"
+ },
+ "ixl.com": {
+  "name": "IXL",
+  "category": "education",
+  "description": "Online learning and practice platform",
+  "country": "US"
+ },
+ "abc.net.au": {
+  "name": "ABC",
+  "category": "media",
+  "description": "Australian public broadcaster",
+  "country": "AU"
+ },
+ "futbin.com": {
+  "name": "FUTBIN",
+  "category": "games",
+  "description": "EA FC Ultimate Team database",
+  "country": "GB"
+ },
+ "jusbrasil.com.br": {
+  "name": "Jusbrasil",
+  "category": "",
+  "description": "Brazilian legal information portal",
+  "country": "BR"
+ },
+ "coursera.org": {
+  "name": "Coursera",
+  "category": "education",
+  "description": "Online courses from universities",
+  "country": "US"
+ },
+ "livescore.com": {
+  "name": "LiveScore",
+  "category": "media",
+  "description": "Live sports scores",
+  "country": "GB"
+ },
+ "wiktionary.org": {
+  "name": "Wiktionary",
+  "category": "education",
+  "description": "Free collaborative dictionary",
+  "country": "US"
+ },
+ "argos.co.uk": {
+  "name": "Argos",
+  "category": "ecommerce",
+  "description": "UK general merchandise retailer",
+  "country": "GB"
+ },
+ "polybuzz.ai": {
+  "name": "PolyBuzz",
+  "category": "ai",
+  "description": "AI character chat app",
+  "country": "CN"
+ },
+ "digikala.com": {
+  "name": "Digikala",
+  "category": "ecommerce",
+  "description": "Iranian online retailer",
+  "country": "IR"
+ },
+ "actu.fr": {
+  "name": "Actu.fr",
+  "category": "media",
+  "description": "French local news website",
+  "country": "FR"
+ },
+ "ilfattoquotidiano.it": {
+  "name": "Il Fatto Quotidiano",
+  "category": "media",
+  "description": "Italian daily newspaper",
+  "country": "IT"
+ },
+ "cdiscount.com": {
+  "name": "Cdiscount",
+  "category": "ecommerce",
+  "description": "French online retailer",
+  "country": "FR"
+ },
+ "mundodeportivo.com": {
+  "name": "Mundo Deportivo",
+  "category": "media",
+  "description": "Spanish sports newspaper",
+  "country": "ES"
+ },
+ "litnet.com": {
+  "name": "Litnet",
+  "category": "media",
+  "description": "Online platform for serialized fiction",
+  "country": "UA"
+ },
+ "aljazeera.com": {
+  "name": "Al Jazeera",
+  "category": "media",
+  "description": "International news network",
+  "country": "QA"
+ },
+ "stackexchange.com": {
+  "name": "Stack Exchange",
+  "category": "dev",
+  "description": "Network of Q&A sites",
+  "country": "US"
+ },
+ "subito.it": {
+  "name": "Subito",
+  "category": "ecommerce",
+  "description": "Italian classifieds marketplace",
+  "country": "IT"
+ },
+ "notion.com": {
+  "name": "Notion",
+  "category": "productivity",
+  "description": "Notes and workspace app",
+  "country": "US"
+ },
+ "naukri.com": {
+  "name": "Naukri",
+  "category": "",
+  "description": "Indian job search portal",
+  "country": "IN"
+ },
+ "irs.gov": {
+  "name": "IRS",
+  "category": "",
+  "description": "US tax agency website",
+  "country": "US"
+ },
+ "funpay.com": {
+  "name": "FunPay",
+  "category": "games",
+  "description": "Marketplace for gaming goods",
+  "country": "RU"
+ },
+ "suumo.jp": {
+  "name": "SUUMO",
+  "category": "",
+  "description": "Japanese real estate listings",
+  "country": "JP"
+ },
+ "elmundo.es": {
+  "name": "El Mundo",
+  "category": "media",
+  "description": "Spanish daily newspaper",
+  "country": "ES"
+ },
+ "id.me": {
+  "name": "ID.me",
+  "category": "",
+  "description": "Digital identity verification service",
+  "country": "US"
+ },
+ "haberler.com": {
+  "name": "Haberler",
+  "category": "media",
+  "description": "Turkish news website",
+  "country": "TR"
+ },
+ "wisc.edu": {
+  "name": "UW–Madison",
+  "category": "education",
+  "description": "University of Wisconsin–Madison",
+  "country": "US"
+ },
+ "zhihu.com": {
+  "name": "Zhihu",
+  "category": "social",
+  "description": "Chinese Q&A community",
+  "country": "CN"
+ },
+ "rajasthan.gov.in": {
+  "name": "Rajasthan Government",
+  "category": "",
+  "description": "Rajasthan state government portal",
+  "country": "IN"
+ },
+ "businesswire.com": {
+  "name": "Business Wire",
+  "category": "media",
+  "description": "Press release distribution service",
+  "country": "US"
+ },
+ "jalan.net": {
+  "name": "Jalan",
+  "category": "travel",
+  "description": "Japanese hotel booking site",
+  "country": "JP"
+ },
+ "bmj.com": {
+  "name": "BMJ",
+  "category": "health",
+  "description": "Medical journal publisher",
+  "country": "GB"
+ },
+ "cardgames.io": {
+  "name": "CardGames.io",
+  "category": "games",
+  "description": "Free online card games",
+  "country": "US"
+ },
+ "riotgames.com": {
+  "name": "Riot Games",
+  "category": "games",
+  "description": "Video game developer and publisher",
+  "country": "US"
+ },
+ "umn.edu": {
+  "name": "University of Minnesota",
+  "category": "education",
+  "description": "University of Minnesota",
+  "country": "US"
+ },
+ "weathernews.jp": {
+  "name": "Weathernews",
+  "category": "",
+  "description": "Japanese weather forecast service",
+  "country": "JP"
+ },
+ "calculator.net": {
+  "name": "Calculator.net",
+  "category": "productivity",
+  "description": "Free online calculators",
+  "country": "US"
+ },
+ "mediaexpert.pl": {
+  "name": "Media Expert",
+  "category": "ecommerce",
+  "description": "Polish electronics retailer",
+  "country": "PL"
+ },
+ "psu.edu": {
+  "name": "Penn State",
+  "category": "education",
+  "description": "Pennsylvania State University",
+  "country": "US"
+ },
+ "nikkansports.com": {
+  "name": "Nikkan Sports",
+  "category": "media",
+  "description": "Japanese sports newspaper",
+  "country": "JP"
+ },
+ "gst.gov.in": {
+  "name": "GST Portal",
+  "category": "",
+  "description": "Indian GST tax portal",
+  "country": "IN"
+ },
+ "upenn.edu": {
+  "name": "UPenn",
+  "category": "education",
+  "description": "University of Pennsylvania",
+  "country": "US"
+ },
+ "economist.com": {
+  "name": "The Economist",
+  "category": "media",
+  "description": "International news and business magazine",
+  "country": "GB"
+ },
+ "dagbladet.no": {
+  "name": "Dagbladet",
+  "category": "media",
+  "description": "Norwegian daily newspaper",
+  "country": "NO"
+ },
+ "novinky.cz": {
+  "name": "Novinky",
+  "category": "media",
+  "description": "Czech news website",
+  "country": "CZ"
+ },
+ "leroymerlin.fr": {
+  "name": "Leroy Merlin",
+  "category": "ecommerce",
+  "description": "Home improvement retailer",
+  "country": "FR"
+ },
+ "arca.live": {
+  "name": "Arcalive",
+  "category": "social",
+  "description": "Korean online community",
+  "country": "KR"
+ },
+ "justdial.com": {
+  "name": "Justdial",
+  "category": "",
+  "description": "Indian local business search",
+  "country": "IN"
+ },
+ "dw.com": {
+  "name": "DW",
+  "category": "media",
+  "description": "German international broadcaster",
+  "country": "DE"
+ },
+ "tgju.org": {
+  "name": "TGJU",
+  "category": "finance",
+  "description": "Iranian gold and currency prices",
+  "country": "IR"
+ },
+ "mbga.jp": {
+  "name": "Mobage",
+  "category": "games",
+  "description": "Japanese mobile gaming platform",
+  "country": "JP"
+ },
+ "bookmyshow.com": {
+  "name": "BookMyShow",
+  "category": "media",
+  "description": "Movie and event ticket booking",
+  "country": "IN"
+ },
+ "iltalehti.fi": {
+  "name": "Iltalehti",
+  "category": "media",
+  "description": "Finnish news website",
+  "country": "FI"
+ },
+ "aternos.org": {
+  "name": "Aternos",
+  "category": "games",
+  "description": "Free Minecraft server hosting",
+  "country": "DE"
+ },
+ "okdiario.com": {
+  "name": "OKDiario",
+  "category": "media",
+  "description": "Spanish online newspaper",
+  "country": "ES"
+ },
+ "bbb.org": {
+  "name": "BBB",
+  "category": "",
+  "description": "Business ratings and consumer reviews",
+  "country": "US"
+ },
+ "jagran.com": {
+  "name": "Dainik Jagran",
+  "category": "media",
+  "description": "Hindi news website",
+  "country": "IN"
+ },
+ "torob.com": {
+  "name": "Torob",
+  "category": "ecommerce",
+  "description": "Iranian price comparison site",
+  "country": "IR"
+ },
+ "navitime.co.jp": {
+  "name": "NAVITIME",
+  "category": "travel",
+  "description": "Japanese navigation and route search",
+  "country": "JP"
+ },
+ "ilmeteo.it": {
+  "name": "ilMeteo",
+  "category": "",
+  "description": "Italian weather forecast website",
+  "country": "IT"
+ },
+ "kahoot.it": {
+  "name": "Kahoot!",
+  "category": "education",
+  "description": "Game-based learning platform",
+  "country": "NO"
+ },
+ "protothema.gr": {
+  "name": "Proto Thema",
+  "category": "media",
+  "description": "Greek news website",
+  "country": "GR"
+ },
+ "turkiye.gov.tr": {
+  "name": "e-Devlet",
+  "category": "",
+  "description": "Turkish e-government portal",
+  "country": "TR"
+ },
+ "tenki.jp": {
+  "name": "tenki.jp",
+  "category": "",
+  "description": "Japanese weather forecast website",
+  "country": "JP"
+ },
+ "elsevier.com": {
+  "name": "Elsevier",
+  "category": "education",
+  "description": "Academic publisher",
+  "country": "NL"
+ },
+ "inps.it": {
+  "name": "INPS",
+  "category": "",
+  "description": "Italian social security institute",
+  "country": "IT"
+ },
+ "fedoraproject.org": {
+  "name": "Fedora",
+  "category": "dev",
+  "description": "Fedora Linux distribution project",
+  "country": "US"
+ },
+ "action.com": {
+  "name": "Action",
+  "category": "ecommerce",
+  "description": "European discount retailer",
+  "country": "NL"
+ },
+ "uci.edu": {
+  "name": "UC Irvine",
+  "category": "education",
+  "description": "University of California, Irvine",
+  "country": "US"
+ },
+ "toyhou.se": {
+  "name": "Toyhouse",
+  "category": "social",
+  "description": "Character art hosting community",
+  "country": "US"
+ },
+ "rambler.ru": {
+  "name": "Rambler",
+  "category": "media",
+  "description": "Russian web portal and news",
+  "country": "RU"
+ },
+ "meb.gov.tr": {
+  "name": "MEB",
+  "category": "education",
+  "description": "Turkish Ministry of National Education",
+  "country": "TR"
+ },
+ "zozo.jp": {
+  "name": "ZOZOTOWN",
+  "category": "ecommerce",
+  "description": "Japanese online fashion retailer",
+  "country": "JP"
+ },
+ "ficbook.net": {
+  "name": "Ficbook",
+  "category": "media",
+  "description": "Russian fan fiction site",
+  "country": "RU"
+ },
+ "zedge.net": {
+  "name": "Zedge",
+  "category": "media",
+  "description": "Ringtones and wallpapers",
+  "country": "NO"
+ },
+ "syosetu.com": {
+  "name": "Shōsetsuka ni Narō",
+  "category": "media",
+  "description": "Japanese web novel platform",
+  "country": "JP"
+ },
+ "jutarnji.hr": {
+  "name": "Jutarnji list",
+  "category": "media",
+  "description": "Croatian daily newspaper",
+  "country": "HR"
+ },
+ "property24.com": {
+  "name": "Property24",
+  "category": "",
+  "description": "South African property listings",
+  "country": "ZA"
+ },
+ "eenadu.net": {
+  "name": "Eenadu",
+  "category": "media",
+  "description": "Telugu news website",
+  "country": "IN"
+ },
+ "filmweb.pl": {
+  "name": "Filmweb",
+  "category": "media",
+  "description": "Polish film database",
+  "country": "PL"
+ },
+ "otomoto.pl": {
+  "name": "Otomoto",
+  "category": "ecommerce",
+  "description": "Polish car marketplace",
+  "country": "PL"
+ },
+ "carsensor.net": {
+  "name": "Carsensor",
+  "category": "ecommerce",
+  "description": "Japanese used car listings",
+  "country": "JP"
+ },
+ "bihar.gov.in": {
+  "name": "Bihar Government",
+  "category": "",
+  "description": "Bihar state government portal",
+  "country": "IN"
+ },
+ "ekstrabladet.dk": {
+  "name": "Ekstra Bladet",
+  "category": "media",
+  "description": "Danish tabloid newspaper",
+  "country": "DK"
+ },
+ "ucla.edu": {
+  "name": "UCLA",
+  "category": "education",
+  "description": "University of California, Los Angeles",
+  "country": "US"
+ },
+ "24h.com.vn": {
+  "name": "24h",
+  "category": "media",
+  "description": "Vietnamese news website",
+  "country": "VN"
+ },
+ "cardmarket.com": {
+  "name": "Cardmarket",
+  "category": "ecommerce",
+  "description": "Trading card marketplace",
+  "country": "DE"
+ },
+ "ptt.cc": {
+  "name": "PTT",
+  "category": "social",
+  "description": "Taiwanese bulletin board forum",
+  "country": "TW"
+ },
+ "eltiempo.es": {
+  "name": "El Tiempo",
+  "category": "",
+  "description": "Spanish weather forecast website",
+  "country": "ES"
+ },
+ "gamewith.jp": {
+  "name": "GameWith",
+  "category": "games",
+  "description": "Japanese game guides and wikis",
+  "country": "JP"
+ },
+ "gcash.com": {
+  "name": "GCash",
+  "category": "finance",
+  "description": "Philippine mobile wallet",
+  "country": "PH"
+ },
+ "myinstants.com": {
+  "name": "Myinstants",
+  "category": "media",
+  "description": "Sound button soundboard site",
+  "country": "BR"
+ },
+ "starfall.com": {
+  "name": "Starfall",
+  "category": "education",
+  "description": "Children's reading and math lessons",
+  "country": "US"
+ },
+ "suruga-ya.jp": {
+  "name": "Suruga-ya",
+  "category": "ecommerce",
+  "description": "Japanese secondhand goods retailer",
+  "country": "JP"
+ },
+ "cardekho.com": {
+  "name": "CarDekho",
+  "category": "ecommerce",
+  "description": "Indian car research and marketplace",
+  "country": "IN"
+ },
+ "uidai.gov.in": {
+  "name": "UIDAI",
+  "category": "",
+  "description": "Indian Aadhaar identity authority",
+  "country": "IN"
+ },
+ "nfse.gov.br": {
+  "name": "NFS-e",
+  "category": "",
+  "description": "Brazilian electronic invoice portal",
+  "country": "BR"
+ },
+ "eff.org": {
+  "name": "EFF",
+  "category": "",
+  "description": "Digital rights nonprofit organization",
+  "country": "US"
+ },
+ "wb.gov.in": {
+  "name": "West Bengal Government",
+  "category": "",
+  "description": "West Bengal government portal",
+  "country": "IN"
+ },
+ "typing.com": {
+  "name": "Typing.com",
+  "category": "education",
+  "description": "Free typing lessons",
+  "country": "US"
+ },
+ "sondakika.com": {
+  "name": "Son Dakika",
+  "category": "media",
+  "description": "Turkish breaking news site",
+  "country": "TR"
+ },
+ "bt.dk": {
+  "name": "B.T.",
+  "category": "media",
+  "description": "Danish tabloid newspaper",
+  "country": "DK"
+ },
+ "ninisite.com": {
+  "name": "Ninisite",
+  "category": "social",
+  "description": "Iranian parenting forum",
+  "country": "IR"
+ },
+ "mp.gov.in": {
+  "name": "Madhya Pradesh Government",
+  "category": "",
+  "description": "Madhya Pradesh government portal",
+  "country": "IN"
+ },
+ "3bmeteo.com": {
+  "name": "3B Meteo",
+  "category": "",
+  "description": "Italian weather forecast website",
+  "country": "IT"
+ },
+ "immobiliare.it": {
+  "name": "Immobiliare.it",
+  "category": "",
+  "description": "Italian real estate listings",
+  "country": "IT"
+ },
+ "capitalone.com": {
+  "name": "Capital One",
+  "category": "finance",
+  "description": "US bank and credit cards",
+  "country": "US"
+ },
+ "gdz.ru": {
+  "name": "GDZ",
+  "category": "education",
+  "description": "Russian homework answers site",
+  "country": "RU"
+ },
+ "epfindia.gov.in": {
+  "name": "EPFO",
+  "category": "finance",
+  "description": "Indian employee provident fund portal",
+  "country": "IN"
+ },
+ "granbluefantasy.jp": {
+  "name": "Granblue Fantasy",
+  "category": "games",
+  "description": "Japanese browser RPG game",
+  "country": "JP"
+ },
+ "testbook.com": {
+  "name": "Testbook",
+  "category": "education",
+  "description": "Indian exam preparation platform",
+  "country": "IN"
+ },
+ "cam.ac.uk": {
+  "name": "University of Cambridge",
+  "category": "education",
+  "description": "University of Cambridge",
+  "country": "GB"
+ },
+ "programme-tv.net": {
+  "name": "Programme TV",
+  "category": "media",
+  "description": "French TV listings",
+  "country": "FR"
+ },
+ "1mg.com": {
+  "name": "Tata 1mg",
+  "category": "health",
+  "description": "Indian online pharmacy",
+  "country": "IN"
+ },
+ "varzesh3.com": {
+  "name": "Varzesh3",
+  "category": "media",
+  "description": "Iranian sports news",
+  "country": "IR"
+ },
+ "goodreturns.in": {
+  "name": "GoodReturns",
+  "category": "finance",
+  "description": "Indian personal finance news",
+  "country": "IN"
+ },
+ "aajtak.in": {
+  "name": "Aaj Tak",
+  "category": "media",
+  "description": "Hindi news channel",
+  "country": "IN"
+ },
+ "kooora.com": {
+  "name": "Kooora",
+  "category": "media",
+  "description": "Arabic sports news",
+  "country": "EG"
+ },
+ "kakuyomu.jp": {
+  "name": "Kakuyomu",
+  "category": "media",
+  "description": "Japanese web novel platform",
+  "country": "JP"
+ },
+ "rakuten-sec.co.jp": {
+  "name": "Rakuten Securities",
+  "category": "finance",
+  "description": "Japanese online brokerage",
+  "country": "JP"
+ },
+ "tabletki.ua": {
+  "name": "Tabletki.ua",
+  "category": "health",
+  "description": "Ukrainian pharmacy search",
+  "country": "UA"
+ },
+ "parivahan.gov.in": {
+  "name": "Parivahan",
+  "category": "",
+  "description": "Indian transport services portal",
+  "country": "IN"
+ },
+ "up.gov.in": {
+  "name": "Uttar Pradesh Government",
+  "category": "",
+  "description": "Uttar Pradesh government portal",
+  "country": "IN"
+ },
+ "indianrail.gov.in": {
+  "name": "Indian Railways",
+  "category": "travel",
+  "description": "Indian Railways information",
+  "country": "IN"
+ },
+ "redbus.in": {
+  "name": "redBus",
+  "category": "travel",
+  "description": "Bus ticket booking",
+  "country": "IN"
+ },
+ "fedex.com": {
+  "name": "FedEx",
+  "category": "",
+  "description": "Shipping and delivery services",
+  "country": "US"
+ },
+ "xfinity.com": {
+  "name": "Xfinity",
+  "category": "",
+  "description": "Comcast internet and TV services",
+  "country": "US"
+ },
+ "lausd.net": {
+  "name": "LAUSD",
+  "category": "education",
+  "description": "Los Angeles school district",
+  "country": "US"
+ },
+ "mechacomic.jp": {
+  "name": "Mecha Comic",
+  "category": "media",
+  "description": "Japanese digital manga store",
+  "country": "JP"
+ },
+ "trilltrill.jp": {
+  "name": "TRILLTRILL",
+  "category": "media",
+  "description": "Japanese lifestyle news",
+  "country": "JP"
+ },
+ "absher.sa": {
+  "name": "Absher",
+  "category": "",
+  "description": "Saudi government e-services portal",
+  "country": "SA"
+ },
+ "gartner.com": {
+  "name": "Gartner",
+  "category": "",
+  "description": "Research and advisory company",
+  "country": "US"
+ },
+ "theqoo.net": {
+  "name": "theqoo",
+  "category": "social",
+  "description": "Korean online community",
+  "country": "KR"
+ },
+ "bikewale.com": {
+  "name": "BikeWale",
+  "category": "",
+  "description": "Indian motorcycle research site",
+  "country": "IN"
+ },
+ "sinoptik.ua": {
+  "name": "Sinoptik",
+  "category": "",
+  "description": "Ukrainian weather forecast",
+  "country": "UA"
+ },
+ "librus.pl": {
+  "name": "Librus",
+  "category": "education",
+  "description": "Polish school e-gradebook",
+  "country": "PL"
+ },
+ "afip.gob.ar": {
+  "name": "AFIP",
+  "category": "",
+  "description": "Argentine tax agency",
+  "country": "AR"
+ },
+ "dogdrip.net": {
+  "name": "Dogdrip",
+  "category": "social",
+  "description": "Korean humor community",
+  "country": "KR"
+ },
+ "biomedcentral.com": {
+  "name": "BioMed Central",
+  "category": "health",
+  "description": "Open access scientific publisher",
+  "country": "GB"
+ },
+ "cmoa.jp": {
+  "name": "Comic Cmoa",
+  "category": "media",
+  "description": "Japanese digital comics store",
+  "country": "JP"
+ },
+ "zearn.org": {
+  "name": "Zearn",
+  "category": "education",
+  "description": "Elementary math learning platform",
+  "country": "US"
+ },
+ "spaggiari.eu": {
+  "name": "Spaggiari",
+  "category": "education",
+  "description": "Italian school electronic register",
+  "country": "IT"
+ },
+ "osym.gov.tr": {
+  "name": "ÖSYM",
+  "category": "education",
+  "description": "Turkish exam administration agency",
+  "country": "TR"
+ },
+ "acm.org": {
+  "name": "ACM",
+  "category": "dev",
+  "description": "Computing professional association",
+  "country": "US"
+ },
+ "screener.in": {
+  "name": "Screener",
+  "category": "finance",
+  "description": "Indian stock screening tool",
+  "country": "IN"
+ },
+ "abc.es": {
+  "name": "ABC",
+  "category": "media",
+  "description": "Spanish daily newspaper",
+  "country": "ES"
+ },
+ "chordtela.com": {
+  "name": "Chordtela",
+  "category": "media",
+  "description": "Guitar chords website",
+  "country": "ID"
+ },
+ "bakusai.com": {
+  "name": "Bakusai",
+  "category": "social",
+  "description": "Japanese anonymous local message board",
+  "country": "JP"
+ },
+ "piccoma.com": {
+  "name": "Piccoma",
+  "category": "media",
+  "description": "Japanese digital manga and comics platform",
+  "country": "JP"
+ },
+ "va.gov": {
+  "name": "VA.gov",
+  "category": "",
+  "description": "US Department of Veterans Affairs portal",
+  "country": "US"
+ },
+ "autoplius.lt": {
+  "name": "Autoplius",
+  "category": "ecommerce",
+  "description": "Lithuanian car classifieds marketplace",
+  "country": "LT"
+ },
+ "shopsy.in": {
+  "name": "Shopsy",
+  "category": "ecommerce",
+  "description": "Indian online shopping app by Flipkart",
+  "country": "IN"
+ },
+ "vietjack.com": {
+  "name": "VietJack",
+  "category": "education",
+  "description": "Vietnamese study and homework help site",
+  "country": "VN"
+ },
+ "animanch.com": {
+  "name": "Animanch",
+  "category": "social",
+  "description": "Japanese anime discussion bulletin board",
+  "country": "JP"
+ },
+ "ewaybillgst.gov.in": {
+  "name": "e-Way Bill System",
+  "category": "",
+  "description": "Indian GST e-way bill portal",
+  "country": "IN"
+ },
+ "psychologytoday.com": {
+  "name": "Psychology Today",
+  "category": "health",
+  "description": "Psychology articles and therapist directory",
+  "country": "US"
+ },
+ "illuminateed.com": {
+  "name": "Illuminate Education",
+  "category": "education",
+  "description": "K-12 student data and assessment platform",
+  "country": "US"
+ },
+ "skelbiu.lt": {
+  "name": "Skelbiu.lt",
+  "category": "ecommerce",
+  "description": "Lithuanian classified ads site",
+  "country": "LT"
+ },
+ "publi24.ro": {
+  "name": "Publi24",
+  "category": "ecommerce",
+  "description": "Romanian classified ads site",
+  "country": "RO"
+ },
+ "letras.mus.br": {
+  "name": "Letras",
+  "category": "media",
+  "description": "Song lyrics and translations site",
+  "country": "BR"
+ },
+ "emaktab.uz": {
+  "name": "eMaktab",
+  "category": "education",
+  "description": "Uzbek electronic school diary platform",
+  "country": "UZ"
+ },
+ "patria.org.ve": {
+  "name": "Patria",
+  "category": "",
+  "description": "Venezuelan government services platform",
+  "country": "VE"
+ },
+ "fao.org": {
+  "name": "FAO",
+  "category": "",
+  "description": "UN Food and Agriculture Organization",
+  "country": "INT"
+ },
+ "administracionelectronica.gob.es": {
+  "name": "Administración Electrónica",
+  "category": "",
+  "description": "Spanish government e-administration portal",
+  "country": "ES"
+ },
+ "promiedos.com.ar": {
+  "name": "Promiedos",
+  "category": "media",
+  "description": "Argentine football scores and results",
+  "country": "AR"
+ },
+ "pmkisan.gov.in": {
+  "name": "PM-KISAN",
+  "category": "",
+  "description": "Indian farmer income support scheme portal",
+  "country": "IN"
+ },
+ "turbo.az": {
+  "name": "Turbo.az",
+  "category": "ecommerce",
+  "description": "Azerbaijani car classifieds marketplace",
+  "country": "AZ"
+ },
+ "ecnavi.jp": {
+  "name": "ECナビ",
+  "category": "ecommerce",
+  "description": "Japanese shopping points rewards site",
+  "country": "JP"
+ },
+ "tjsp.jus.br": {
+  "name": "TJSP",
+  "category": "",
+  "description": "São Paulo State Court of Justice",
+  "country": "BR"
+ },
+ "kemkes.go.id": {
+  "name": "Kemenkes",
+  "category": "health",
+  "description": "Indonesian Ministry of Health",
+  "country": "ID"
+ },
+ "jamb.gov.ng": {
+  "name": "JAMB",
+  "category": "education",
+  "description": "Nigerian university admissions examination board",
+  "country": "NG"
+ },
+ "nz.ua": {
+  "name": "NZ.UA",
+  "category": "education",
+  "description": "Ukrainian electronic school diary",
+  "country": "UA"
+ },
+ "mobiledokan.com": {
+  "name": "MobileDokan",
+  "category": "ecommerce",
+  "description": "Mobile phone prices in Bangladesh",
+  "country": "BD"
+ },
+ "kemensos.go.id": {
+  "name": "Kemensos",
+  "category": "",
+  "description": "Indonesian Ministry of Social Affairs",
+  "country": "ID"
+ },
+ "bpcl.in": {
+  "name": "BPCL",
+  "category": "",
+  "description": "Bharat Petroleum Corporation website",
+  "country": "IN"
+ },
+ "staseraintv.com": {
+  "name": "Stasera in TV",
+  "category": "media",
+  "description": "Italian TV programme guide",
+  "country": "IT"
+ },
+ "madrasati.sa": {
+  "name": "Madrasati",
+  "category": "education",
+  "description": "Saudi online school learning platform",
+  "country": "SA"
+ },
+ "overwolf.com": {
+  "name": "Overwolf",
+  "category": "games",
+  "description": "Platform for in-game apps and mods",
+  "country": "IL"
+ },
+ "dribbble.com": {
+  "name": "Dribbble",
+  "category": "design",
+  "description": "Design portfolio and inspiration community",
+  "country": "US"
+ },
+ "surfshark.com": {
+  "name": "Surfshark",
+  "category": "",
+  "description": "VPN and online privacy service",
+  "country": "NL"
+ },
+ "avira.com": {
+  "name": "Avira",
+  "category": "",
+  "description": "Antivirus and security software",
+  "country": "DE"
+ },
+ "snowflake.com": {
+  "name": "Snowflake",
+  "category": "dev",
+  "description": "Cloud data warehouse platform",
+  "country": "US"
+ },
+ "megafon.ru": {
+  "name": "MegaFon",
+  "category": "",
+  "description": "Russian mobile telecom operator",
+  "country": "RU"
+ },
+ "kontur.ru": {
+  "name": "Kontur",
+  "category": "productivity",
+  "description": "Russian business accounting and reporting software",
+  "country": "RU"
+ },
+ "bitdefender.com": {
+  "name": "Bitdefender",
+  "category": "",
+  "description": "Antivirus and cybersecurity software",
+  "country": "RO"
+ },
+ "one.com": {
+  "name": "one.com",
+  "category": "dev",
+  "description": "Web hosting and domain provider",
+  "country": "DK"
+ },
+ "deezer.com": {
+  "name": "Deezer",
+  "category": "media",
+  "description": "Music streaming service",
+  "country": "FR"
+ },
+ "coinbase.com": {
+  "name": "Coinbase",
+  "category": "finance",
+  "description": "Cryptocurrency exchange",
+  "country": "US"
+ },
+ "www.nhs.uk": {
+  "name": "NHS",
+  "category": "health",
+  "description": "UK National Health Service information",
+  "country": "GB"
+ },
+ "usnews.com": {
+  "name": "U.S. News",
+  "category": "media",
+  "description": "News and college rankings",
+  "country": "US"
+ },
+ "trello.com": {
+  "name": "Trello",
+  "category": "productivity",
+  "description": "Kanban project management boards",
+  "country": "US"
+ },
+ "mlb.com": {
+  "name": "MLB",
+  "category": "media",
+  "description": "Major League Baseball official site",
+  "country": "US"
+ },
+ "tbank.ru": {
+  "name": "T-Bank",
+  "category": "finance",
+  "description": "Russian online bank",
+  "country": "RU"
+ },
+ "acs.org": {
+  "name": "ACS",
+  "category": "education",
+  "description": "American Chemical Society",
+  "country": "US"
+ },
+ "buzzfeed.com": {
+  "name": "BuzzFeed",
+  "category": "media",
+  "description": "Entertainment news and quizzes",
+  "country": "US"
+ },
+ "synology.com": {
+  "name": "Synology",
+  "category": "",
+  "description": "NAS storage hardware and software",
+  "country": "TW"
+ },
+ "blackberry.com": {
+  "name": "BlackBerry",
+  "category": "",
+  "description": "Cybersecurity and software company",
+  "country": "CA"
+ },
+ "amocrm.ru": {
+  "name": "amoCRM",
+  "category": "productivity",
+  "description": "Sales CRM software",
+  "country": "RU"
+ },
+ "vmware.com": {
+  "name": "VMware",
+  "category": "dev",
+  "description": "Virtualization and cloud software",
+  "country": "US"
+ },
+ "elespanol.com": {
+  "name": "El Español",
+  "category": "media",
+  "description": "Spanish online newspaper",
+  "country": "ES"
+ },
+ "newsweek.com": {
+  "name": "Newsweek",
+  "category": "media",
+  "description": "News magazine",
+  "country": "US"
+ },
+ "pewresearch.org": {
+  "name": "Pew Research Center",
+  "category": "education",
+  "description": "Nonpartisan research and polling center",
+  "country": "US"
+ },
+ "investing.com": {
+  "name": "Investing.com",
+  "category": "finance",
+  "description": "Financial markets news and quotes",
+  "country": "CY"
+ },
+ "elastic.co": {
+  "name": "Elastic",
+  "category": "dev",
+  "description": "Elasticsearch search and analytics software",
+  "country": "US"
+ },
+ "usgs.gov": {
+  "name": "USGS",
+  "category": "",
+  "description": "US Geological Survey",
+  "country": "US"
+ },
+ "sciencedaily.com": {
+  "name": "ScienceDaily",
+  "category": "media",
+  "description": "Science research news",
+  "country": "US"
+ },
+ "moodle.org": {
+  "name": "Moodle",
+  "category": "education",
+  "description": "Open-source learning management system",
+  "country": "AU"
+ },
+ "arstechnica.com": {
+  "name": "Ars Technica",
+  "category": "media",
+  "description": "Technology news and analysis",
+  "country": "US"
+ },
+ "idnes.cz": {
+  "name": "iDNES.cz",
+  "category": "media",
+  "description": "Czech news portal",
+  "country": "CZ"
+ },
+ "sec.gov": {
+  "name": "SEC",
+  "category": "finance",
+  "description": "US Securities and Exchange Commission",
+  "country": "US"
+ },
+ "ucsd.edu": {
+  "name": "UC San Diego",
+  "category": "education",
+  "description": "University of California San Diego",
+  "country": "US"
+ },
+ "hulu.com": {
+  "name": "Hulu",
+  "category": "media",
+  "description": "TV and movie streaming service",
+  "country": "US"
+ },
+ "w3schools.com": {
+  "name": "W3Schools",
+  "category": "dev",
+  "description": "Web development tutorials",
+  "country": "NO"
+ },
+ "cmu.edu": {
+  "name": "Carnegie Mellon University",
+  "category": "education",
+  "description": "Private research university in Pittsburgh",
+  "country": "US"
+ },
+ "hostinger.com": {
+  "name": "Hostinger",
+  "category": "dev",
+  "description": "Web hosting provider",
+  "country": "LT"
+ },
+ "newyorker.com": {
+  "name": "The New Yorker",
+  "category": "media",
+  "description": "Magazine of news and culture",
+  "country": "US"
+ },
+ "abril.com.br": {
+  "name": "Abril",
+  "category": "media",
+  "description": "Brazilian magazine publisher",
+  "country": "BR"
+ },
+ "utorrent.com": {
+  "name": "µTorrent",
+  "category": "",
+  "description": "BitTorrent client software",
+  "country": "US"
+ },
+ "ticketmaster.com": {
+  "name": "Ticketmaster",
+  "category": "ecommerce",
+  "description": "Event ticket sales",
+  "country": "US"
+ },
+ "beeline.ru": {
+  "name": "Beeline",
+  "category": "",
+  "description": "Russian mobile telecom operator",
+  "country": "RU"
+ },
+ "nps.gov": {
+  "name": "National Park Service",
+  "category": "travel",
+  "description": "US national parks information",
+  "country": "US"
+ },
+ "orcid.org": {
+  "name": "ORCID",
+  "category": "education",
+  "description": "Persistent researcher identifier registry",
+  "country": "US"
+ },
+ "plex.tv": {
+  "name": "Plex",
+  "category": "media",
+  "description": "Media server and streaming",
+  "country": "US"
+ },
+ "si.edu": {
+  "name": "Smithsonian",
+  "category": "education",
+  "description": "Smithsonian Institution museums",
+  "country": "US"
+ },
+ "zdnet.com": {
+  "name": "ZDNET",
+  "category": "media",
+  "description": "Technology news",
+  "country": "US"
+ },
+ "kraken.com": {
+  "name": "Kraken",
+  "category": "finance",
+  "description": "Cryptocurrency exchange",
+  "country": "US"
+ },
+ "peacocktv.com": {
+  "name": "Peacock",
+  "category": "media",
+  "description": "NBCUniversal streaming service",
+  "country": "US"
+ },
+ "blog.google": {
+  "name": "Google Blog",
+  "category": "media",
+  "description": "Google's official company blog",
+  "country": "US"
+ },
+ "euronews.com": {
+  "name": "Euronews",
+  "category": "media",
+  "description": "European news channel",
+  "country": "FR"
+ },
+ "bigcommerce.com": {
+  "name": "BigCommerce",
+  "category": "ecommerce",
+  "description": "E-commerce store platform",
+  "country": "US"
+ },
+ "dhl.com": {
+  "name": "DHL",
+  "category": "",
+  "description": "Package delivery and logistics",
+  "country": "DE"
+ },
+ "uchicago.edu": {
+  "name": "University of Chicago",
+  "category": "education",
+  "description": "Private research university in Chicago",
+  "country": "US"
+ },
+ "marketwatch.com": {
+  "name": "MarketWatch",
+  "category": "finance",
+  "description": "Financial news and stock data",
+  "country": "US"
+ },
+ "uchi.ru": {
+  "name": "Uchi.ru",
+  "category": "education",
+  "description": "Russian online learning platform for kids",
+  "country": "RU"
+ },
+ "kaspi.kz": {
+  "name": "Kaspi.kz",
+  "category": "finance",
+  "description": "Kazakh banking and shopping super app",
+  "country": "KZ"
+ },
+ "rbc.ru": {
+  "name": "RBC",
+  "category": "media",
+  "description": "Russian business news",
+  "country": "RU"
+ },
+ "waze.com": {
+  "name": "Waze",
+  "category": "travel",
+  "description": "Community-driven navigation app",
+  "country": "IL"
+ },
+ "grok.com": {
+  "name": "Grok",
+  "category": "ai",
+  "description": "xAI's AI assistant",
+  "country": "US"
+ },
+ "git-scm.com": {
+  "name": "Git",
+  "category": "dev",
+  "description": "Official Git version control site",
+  "country": "US"
+ },
+ "norton.com": {
+  "name": "Norton",
+  "category": "",
+  "description": "Antivirus and security software",
+  "country": "US"
+ },
+ "shutterstock.com": {
+  "name": "Shutterstock",
+  "category": "design",
+  "description": "Stock photos, video and music",
+  "country": "US"
+ },
+ "hover.com": {
+  "name": "Hover",
+  "category": "dev",
+  "description": "Domain name registrar",
+  "country": "CA"
+ },
+ "emag.ro": {
+  "name": "eMAG",
+  "category": "ecommerce",
+  "description": "Romanian online retailer",
+  "country": "RO"
+ },
+ "hetzner.com": {
+  "name": "Hetzner",
+  "category": "dev",
+  "description": "Servers and cloud hosting",
+  "country": "DE"
+ },
+ "daum.net": {
+  "name": "Daum",
+  "category": "media",
+  "description": "South Korean web portal",
+  "country": "KR"
+ },
+ "meetup.com": {
+  "name": "Meetup",
+  "category": "social",
+  "description": "Local groups and events",
+  "country": "US"
+ },
+ "utexas.edu": {
+  "name": "UT Austin",
+  "category": "education",
+  "description": "University of Texas at Austin",
+  "country": "US"
+ },
+ "vinted.com": {
+  "name": "Vinted",
+  "category": "ecommerce",
+  "description": "Second-hand clothing marketplace",
+  "country": "LT"
+ },
+ "prom.ua": {
+  "name": "Prom.ua",
+  "category": "ecommerce",
+  "description": "Ukrainian online marketplace",
+  "country": "UA"
+ },
+ "starlink.com": {
+  "name": "Starlink",
+  "category": "",
+  "description": "Satellite internet service",
+  "country": "US"
+ },
+ "zalando.de": {
+  "name": "Zalando",
+  "category": "ecommerce",
+  "description": "Online fashion retailer",
+  "country": "DE"
+ },
+ "clevelandclinic.org": {
+  "name": "Cleveland Clinic",
+  "category": "health",
+  "description": "Academic medical center and health info",
+  "country": "US"
+ },
+ "scientificamerican.com": {
+  "name": "Scientific American",
+  "category": "media",
+  "description": "Popular science magazine",
+  "country": "US"
+ },
+ "ynet.co.il": {
+  "name": "Ynet",
+  "category": "media",
+  "description": "Israeli news site",
+  "country": "IL"
+ },
+ "sky.com": {
+  "name": "Sky",
+  "category": "media",
+  "description": "UK TV, broadband and mobile",
+  "country": "GB"
+ },
+ "eleconomista.es": {
+  "name": "El Economista",
+  "category": "media",
+  "description": "Spanish economic newspaper",
+  "country": "ES"
+ },
+ "xinhuanet.com": {
+  "name": "Xinhua",
+  "category": "media",
+  "description": "Chinese state news agency",
+  "country": "CN"
+ },
+ "sapo.pt": {
+  "name": "SAPO",
+  "category": "media",
+  "description": "Portuguese web portal",
+  "country": "PT"
+ },
+ "mongodb.com": {
+  "name": "MongoDB",
+  "category": "dev",
+  "description": "Document database and cloud service",
+  "country": "US"
+ },
+ "strava.com": {
+  "name": "Strava",
+  "category": "health",
+  "description": "Running and cycling tracking app",
+  "country": "US"
+ },
+ "vice.com": {
+  "name": "VICE",
+  "category": "media",
+  "description": "Digital media and news",
+  "country": "US"
+ },
+ "iqiyi.com": {
+  "name": "iQIYI",
+  "category": "media",
+  "description": "Chinese video streaming platform",
+  "country": "CN"
+ },
+ "mega.nz": {
+  "name": "MEGA",
+  "category": "productivity",
+  "description": "Encrypted cloud storage",
+  "country": "NZ"
+ },
+ "semanticscholar.org": {
+  "name": "Semantic Scholar",
+  "category": "education",
+  "description": "AI-powered academic search engine",
+  "country": "US"
+ },
+ "oreilly.com": {
+  "name": "O'Reilly",
+  "category": "education",
+  "description": "Technical books and online learning",
+  "country": "US"
+ },
+ "freenet.de": {
+  "name": "freenet",
+  "category": "productivity",
+  "description": "German telecom and email portal",
+  "country": "DE"
+ },
+ "excite.co.jp": {
+  "name": "Excite Japan",
+  "category": "media",
+  "description": "Japanese web portal",
+  "country": "JP"
+ },
+ "udemy.com": {
+  "name": "Udemy",
+  "category": "education",
+  "description": "Online course marketplace",
+  "country": "US"
+ },
+ "fox.com": {
+  "name": "FOX",
+  "category": "media",
+  "description": "US television network",
+  "country": "US"
+ },
+ "larazon.es": {
+  "name": "La Razón",
+  "category": "media",
+  "description": "Spanish daily newspaper",
+  "country": "ES"
+ },
+ "jamanetwork.com": {
+  "name": "JAMA Network",
+  "category": "health",
+  "description": "Medical research journals",
+  "country": "US"
+ },
+ "ladepeche.fr": {
+  "name": "La Dépêche",
+  "category": "media",
+  "description": "French regional newspaper",
+  "country": "FR"
+ },
+ "sony.com": {
+  "name": "Sony",
+  "category": "",
+  "description": "Electronics and entertainment company",
+  "country": "JP"
+ },
+ "thelancet.com": {
+  "name": "The Lancet",
+  "category": "health",
+  "description": "Medical journal",
+  "country": "GB"
+ },
+ "dns-shop.ru": {
+  "name": "DNS",
+  "category": "ecommerce",
+  "description": "Russian electronics retailer",
+  "country": "RU"
+ },
+ "trip.com": {
+  "name": "Trip.com",
+  "category": "travel",
+  "description": "Flight and hotel booking",
+  "country": "CN"
+ },
+ "mitre.org": {
+  "name": "MITRE",
+  "category": "",
+  "description": "Nonprofit federally funded research organization",
+  "country": "US"
+ },
+ "broadcom.com": {
+  "name": "Broadcom",
+  "category": "",
+  "description": "Semiconductor and software company",
+  "country": "US"
+ },
+ "wechat.com": {
+  "name": "WeChat",
+  "category": "social",
+  "description": "Messaging and social app",
+  "country": "CN"
+ },
+ "npmjs.com": {
+  "name": "npm",
+  "category": "dev",
+  "description": "JavaScript package registry",
+  "country": "US"
+ },
+ "freebsd.org": {
+  "name": "FreeBSD",
+  "category": "dev",
+  "description": "Open-source Unix-like operating system",
+  "country": "US"
+ },
+ "logitech.com": {
+  "name": "Logitech",
+  "category": "",
+  "description": "Computer peripherals manufacturer",
+  "country": "CH"
+ },
+ "bls.gov": {
+  "name": "Bureau of Labor Statistics",
+  "category": "",
+  "description": "US government labor statistics agency",
+  "country": "US"
+ },
+ "lenta.com": {
+  "name": "Lenta",
+  "category": "ecommerce",
+  "description": "Russian hypermarket retail chain",
+  "country": "RU"
+ },
+ "elegantthemes.com": {
+  "name": "Elegant Themes",
+  "category": "design",
+  "description": "WordPress themes and Divi builder",
+  "country": "US"
+ },
+ "ilmessaggero.it": {
+  "name": "Il Messaggero",
+  "category": "media",
+  "description": "Italian daily newspaper",
+  "country": "IT"
+ },
+ "groww.in": {
+  "name": "Groww",
+  "category": "finance",
+  "description": "Indian investment and trading platform",
+  "country": "IN"
+ },
+ "fastcompany.com": {
+  "name": "Fast Company",
+  "category": "media",
+  "description": "Business and technology magazine",
+  "country": "US"
+ },
+ "utoronto.ca": {
+  "name": "University of Toronto",
+  "category": "education",
+  "description": "Public research university in Canada",
+  "country": "CA"
+ },
+ "pnas.org": {
+  "name": "PNAS",
+  "category": "education",
+  "description": "Peer-reviewed scientific journal",
+  "country": "US"
+ },
+ "wunderground.com": {
+  "name": "Weather Underground",
+  "category": "",
+  "description": "Weather forecasts and conditions",
+  "country": "US"
+ },
+ "people.com.cn": {
+  "name": "People's Daily",
+  "category": "media",
+  "description": "Chinese state newspaper website",
+  "country": "CN"
+ },
+ "globenewswire.com": {
+  "name": "GlobeNewswire",
+  "category": "media",
+  "description": "Press release distribution service",
+  "country": "US"
+ },
+ "gizmodo.com": {
+  "name": "Gizmodo",
+  "category": "media",
+  "description": "Technology and science news site",
+  "country": "US"
+ },
+ "jhu.edu": {
+  "name": "Johns Hopkins University",
+  "category": "education",
+  "description": "Private research university in Baltimore",
+  "country": "US"
+ },
+ "bitbucket.org": {
+  "name": "Bitbucket",
+  "category": "dev",
+  "description": "Git code hosting and collaboration",
+  "country": "AU"
+ },
+ "asu.edu": {
+  "name": "Arizona State University",
+  "category": "education",
+  "description": "Public research university in Arizona",
+  "country": "US"
+ },
+ "feishu.cn": {
+  "name": "Feishu",
+  "category": "productivity",
+  "description": "Workplace collaboration suite by ByteDance",
+  "country": "CN"
+ },
+ "login.gov": {
+  "name": "Login.gov",
+  "category": "",
+  "description": "US government sign-in service",
+  "country": "US"
+ },
+ "wikihow.com": {
+  "name": "wikiHow",
+  "category": "education",
+  "description": "How-to guides and tutorials",
+  "country": "US"
+ },
+ "medal.tv": {
+  "name": "Medal",
+  "category": "games",
+  "description": "Gaming clip sharing platform",
+  "country": "US"
+ },
+ "allstate.com": {
+  "name": "Allstate",
+  "category": "finance",
+  "description": "US insurance company",
+  "country": "US"
+ },
+ "variety.com": {
+  "name": "Variety",
+  "category": "media",
+  "description": "Entertainment industry news",
+  "country": "US"
+ },
+ "msu.edu": {
+  "name": "Michigan State University",
+  "category": "education",
+  "description": "Public research university in Michigan",
+  "country": "US"
+ },
+ "techtarget.com": {
+  "name": "TechTarget",
+  "category": "media",
+  "description": "Enterprise technology news and resources",
+  "country": "US"
+ },
+ "1password.com": {
+  "name": "1Password",
+  "category": "productivity",
+  "description": "Password manager",
+  "country": "CA"
+ },
+ "ed.gov": {
+  "name": "U.S. Department of Education",
+  "category": "education",
+  "description": "US federal education department",
+  "country": "US"
+ },
+ "ign.com": {
+  "name": "IGN",
+  "category": "games",
+  "description": "Video game news and reviews",
+  "country": "US"
+ },
+ "acronis.com": {
+  "name": "Acronis",
+  "category": "",
+  "description": "Backup and cybersecurity software",
+  "country": "CH"
+ },
+ "lego.com": {
+  "name": "LEGO",
+  "category": "ecommerce",
+  "description": "Official LEGO toys and shop",
+  "country": "DK"
+ },
+ "themeisle.com": {
+  "name": "Themeisle",
+  "category": "design",
+  "description": "WordPress themes and plugins",
+  "country": "RO"
+ },
+ "hhs.gov": {
+  "name": "HHS",
+  "category": "health",
+  "description": "US Department of Health and Human Services",
+  "country": "US"
+ },
+ "sap.com": {
+  "name": "SAP",
+  "category": "",
+  "description": "Enterprise software company",
+  "country": "DE"
+ },
+ "ufl.edu": {
+  "name": "University of Florida",
+  "category": "education",
+  "description": "Public research university in Florida",
+  "country": "US"
+ },
+ "didiglobal.com": {
+  "name": "DiDi",
+  "category": "travel",
+  "description": "Ride-hailing and mobility company",
+  "country": "CN"
+ },
+ "egnyte.com": {
+  "name": "Egnyte",
+  "category": "productivity",
+  "description": "Cloud file sharing and storage",
+  "country": "US"
+ },
+ "squareup.com": {
+  "name": "Square",
+  "category": "finance",
+  "description": "Payments and point-of-sale services",
+  "country": "US"
+ },
+ "house.gov": {
+  "name": "U.S. House of Representatives",
+  "category": "",
+  "description": "US House of Representatives website",
+  "country": "US"
+ },
+ "matterport.com": {
+  "name": "Matterport",
+  "category": "",
+  "description": "3D virtual tours platform",
+  "country": "US"
+ },
+ "unicef.org": {
+  "name": "UNICEF",
+  "category": "",
+  "description": "United Nations children's agency",
+  "country": "INT"
+ },
+ "videotron.ca": {
+  "name": "Vidéotron",
+  "category": "",
+  "description": "Quebec telecom and internet provider",
+  "country": "CA"
+ },
+ "semrush.com": {
+  "name": "Semrush",
+  "category": "productivity",
+  "description": "SEO and marketing analytics platform",
+  "country": "US"
+ },
+ "ubc.ca": {
+  "name": "University of British Columbia",
+  "category": "education",
+  "description": "Public research university in Canada",
+  "country": "CA"
+ },
+ "timeanddate.com": {
+  "name": "timeanddate.com",
+  "category": "productivity",
+  "description": "World clock and time zone tools",
+  "country": "NO"
+ },
+ "science.org": {
+  "name": "Science",
+  "category": "education",
+  "description": "AAAS scientific journal",
+  "country": "US"
+ },
+ "engadget.com": {
+  "name": "Engadget",
+  "category": "media",
+  "description": "Consumer technology news and reviews",
+  "country": "US"
+ },
+ "collegeboard.org": {
+  "name": "College Board",
+  "category": "education",
+  "description": "SAT and AP exam organization",
+  "country": "US"
+ },
+ "livehindustan.com": {
+  "name": "Live Hindustan",
+  "category": "media",
+  "description": "Hindi news website",
+  "country": "IN"
+ },
+ "justice.gov": {
+  "name": "U.S. Department of Justice",
+  "category": "",
+  "description": "US federal justice department",
+  "country": "US"
+ },
+ "ahrefs.com": {
+  "name": "Ahrefs",
+  "category": "productivity",
+  "description": "SEO tools and backlink analysis",
+  "country": "SG"
+ },
+ "census.gov": {
+  "name": "U.S. Census Bureau",
+  "category": "",
+  "description": "US government census and statistics",
+  "country": "US"
+ },
+ "nodejs.org": {
+  "name": "Node.js",
+  "category": "dev",
+  "description": "JavaScript runtime environment",
+  "country": "US"
+ },
+ "ssrn.com": {
+  "name": "SSRN",
+  "category": "education",
+  "description": "Research paper preprint repository",
+  "country": "US"
+ },
+ "truecaller.com": {
+  "name": "Truecaller",
+  "category": "productivity",
+  "description": "Caller ID and number lookup",
+  "country": "SE"
+ },
+ "nba.com": {
+  "name": "NBA",
+  "category": "media",
+  "description": "Official National Basketball Association site",
+  "country": "US"
+ },
+ "itu.int": {
+  "name": "ITU",
+  "category": "",
+  "description": "UN telecommunications agency",
+  "country": "INT"
+ },
+ "getbootstrap.com": {
+  "name": "Bootstrap",
+  "category": "dev",
+  "description": "Front-end CSS framework",
+  "country": "US"
+ },
+ "brightspace.com": {
+  "name": "Brightspace",
+  "category": "education",
+  "description": "D2L learning management system",
+  "country": "CA"
+ },
+ "verizon.com": {
+  "name": "Verizon",
+  "category": "",
+  "description": "US telecom and wireless carrier",
+  "country": "US"
+ },
+ "kemenag.go.id": {
+  "name": "Kemenag",
+  "category": "",
+  "description": "Indonesian Ministry of Religious Affairs",
+  "country": "ID"
+ },
+ "barnesandnoble.com": {
+  "name": "Barnes & Noble",
+  "category": "ecommerce",
+  "description": "US bookstore chain and shop",
+  "country": "US"
+ },
+ "pw.live": {
+  "name": "Physics Wallah",
+  "category": "education",
+  "description": "Indian online exam prep platform",
+  "country": "IN"
+ },
+ "roche.com": {
+  "name": "Roche",
+  "category": "health",
+  "description": "Swiss pharmaceutical company",
+  "country": "CH"
+ },
+ "sport24.gr": {
+  "name": "Sport24",
+  "category": "media",
+  "description": "Greek sports news site",
+  "country": "GR"
+ },
+ "ycombinator.com": {
+  "name": "Y Combinator",
+  "category": "dev",
+  "description": "Startup accelerator and Hacker News",
+  "country": "US"
+ },
+ "vkvideo.ru": {
+  "name": "VK Video",
+  "category": "media",
+  "description": "Russian video streaming platform",
+  "country": "RU"
+ },
+ "gallup.com": {
+  "name": "Gallup",
+  "category": "",
+  "description": "Polling and analytics company",
+  "country": "US"
+ },
+ "thesun.co.uk": {
+  "name": "The Sun",
+  "category": "media",
+  "description": "British tabloid newspaper",
+  "country": "GB"
+ },
+ "bazos.sk": {
+  "name": "Bazoš",
+  "category": "ecommerce",
+  "description": "Slovak classified ads marketplace",
+  "country": "SK"
+ },
+ "shaalaa.com": {
+  "name": "Shaalaa",
+  "category": "education",
+  "description": "Indian study materials and solutions",
+  "country": "IN"
+ },
+ "web.dev": {
+  "name": "web.dev",
+  "category": "dev",
+  "description": "Google web development guides",
+  "country": "US"
+ },
+ "photobucket.com": {
+  "name": "Photobucket",
+  "category": "media",
+  "description": "Image hosting service",
+  "country": "US"
+ },
+ "rustdesk.com": {
+  "name": "RustDesk",
+  "category": "productivity",
+  "description": "Open-source remote desktop software",
+  "country": "SG"
+ },
+ "mogujie.com": {
+  "name": "Mogujie",
+  "category": "ecommerce",
+  "description": "Chinese fashion e-commerce platform",
+  "country": "CN"
+ },
+ "tagesschau.de": {
+  "name": "Tagesschau",
+  "category": "media",
+  "description": "German public news broadcaster",
+  "country": "DE"
+ },
+ "abcnews.com": {
+  "name": "ABC News",
+  "category": "media",
+  "description": "US broadcast news network",
+  "country": "US"
+ },
+ "tse.jus.br": {
+  "name": "TSE",
+  "category": "",
+  "description": "Brazil's Superior Electoral Court",
+  "country": "BR"
+ },
+ "mashable.com": {
+  "name": "Mashable",
+  "category": "media",
+  "description": "Technology and culture news site",
+  "country": "US"
+ },
+ "anses.gob.ar": {
+  "name": "ANSES",
+  "category": "",
+  "description": "Argentine social security agency",
+  "country": "AR"
+ },
+ "badoo.com": {
+  "name": "Badoo",
+  "category": "social",
+  "description": "Dating and social network",
+  "country": "GB"
+ },
+ "moe.gov.om": {
+  "name": "Oman Ministry of Education",
+  "category": "education",
+  "description": "Oman Ministry of Education portal",
+  "country": "OM"
+ },
+ "adp.com": {
+  "name": "ADP",
+  "category": "finance",
+  "description": "Payroll and HR services",
+  "country": "US"
+ },
+ "americanexpress.com": {
+  "name": "American Express",
+  "category": "finance",
+  "description": "Credit cards and financial services",
+  "country": "US"
+ },
+ "rentalcars.com": {
+  "name": "Rentalcars.com",
+  "category": "travel",
+  "description": "Car rental booking site",
+  "country": "GB"
+ },
+ "messenger.com": {
+  "name": "Messenger",
+  "category": "social",
+  "description": "Facebook messaging app",
+  "country": "US"
+ },
+ "automattic.com": {
+  "name": "Automattic",
+  "category": "",
+  "description": "Company behind WordPress.com",
+  "country": "US"
+ },
+ "asana.com": {
+  "name": "Asana",
+  "category": "productivity",
+  "description": "Work and project management tool",
+  "country": "US"
+ },
+ "tsc.go.ke": {
+  "name": "TSC Kenya",
+  "category": "",
+  "description": "Kenya Teachers Service Commission",
+  "country": "KE"
+ },
+ "unity.com": {
+  "name": "Unity",
+  "category": "dev",
+  "description": "Game development engine",
+  "country": "US"
+ },
+ "hbomax.com": {
+  "name": "HBO Max",
+  "category": "media",
+  "description": "Streaming video service",
+  "country": "US"
+ },
+ "ihg.com": {
+  "name": "IHG",
+  "category": "travel",
+  "description": "Hotel group and booking site",
+  "country": "GB"
+ },
+ "wikisource.org": {
+  "name": "Wikisource",
+  "category": "education",
+  "description": "Free library of source texts",
+  "country": "US"
+ },
+ "cursor.com": {
+  "name": "Cursor",
+  "category": "ai",
+  "description": "AI-powered code editor",
+  "country": "US"
+ },
+ "openssl.org": {
+  "name": "OpenSSL",
+  "category": "dev",
+  "description": "Open-source cryptography library",
+  "country": "US"
+ },
+ "mastercard.com": {
+  "name": "Mastercard",
+  "category": "finance",
+  "description": "Global payment card network",
+  "country": "US"
+ },
+ "ringcentral.com": {
+  "name": "RingCentral",
+  "category": "productivity",
+  "description": "Cloud phone and video communications",
+  "country": "US"
+ },
+ "gmx.net": {
+  "name": "GMX",
+  "category": "productivity",
+  "description": "Email service provider",
+  "country": "DE"
+ },
+ "browserleaks.org": {
+  "name": "BrowserLeaks",
+  "category": "dev",
+  "description": "Browser privacy and fingerprint tests",
+  "country": "US"
+ },
+ "earthlink.net": {
+  "name": "EarthLink",
+  "category": "",
+  "description": "Internet service provider",
+  "country": "US"
+ },
+ "cafe24.com": {
+  "name": "Cafe24",
+  "category": "ecommerce",
+  "description": "Korean online store builder",
+  "country": "KR"
+ },
+ "shodan.io": {
+  "name": "Shodan",
+  "category": "dev",
+  "description": "Search engine for internet-connected devices",
+  "country": "US"
+ },
+ "check24.de": {
+  "name": "CHECK24",
+  "category": "ecommerce",
+  "description": "German price comparison portal",
+  "country": "DE"
+ },
+ "wpengine.com": {
+  "name": "WP Engine",
+  "category": "dev",
+  "description": "Managed WordPress hosting",
+  "country": "US"
+ },
+ "strato.de": {
+  "name": "STRATO",
+  "category": "dev",
+  "description": "German web hosting provider",
+  "country": "DE"
+ },
+ "bytedance.com": {
+  "name": "ByteDance",
+  "category": "",
+  "description": "Technology company behind TikTok",
+  "country": "CN"
+ },
+ "signal.org": {
+  "name": "Signal",
+  "category": "social",
+  "description": "Encrypted messaging app",
+  "country": "US"
+ },
+ "www.gov.cn": {
+  "name": "Chinese Government Portal",
+  "category": "",
+  "description": "Central government of China website",
+  "country": "CN"
+ },
+ "pwc.com": {
+  "name": "PwC",
+  "category": "",
+  "description": "Professional services and accounting firm",
+  "country": "GB"
+ },
+ "mos.ru": {
+  "name": "Mos.ru",
+  "category": "",
+  "description": "Moscow city government portal",
+  "country": "RU"
+ },
+ "purdue.edu": {
+  "name": "Purdue University",
+  "category": "education",
+  "description": "Public research university in Indiana",
+  "country": "US"
+ },
+ "uhc.com": {
+  "name": "UnitedHealthcare",
+  "category": "health",
+  "description": "US health insurance company",
+  "country": "US"
+ },
+ "doordash.com": {
+  "name": "DoorDash",
+  "category": "ecommerce",
+  "description": "Food delivery service",
+  "country": "US"
+ },
+ "mirror.co.uk": {
+  "name": "Mirror",
+  "category": "media",
+  "description": "British tabloid newspaper",
+  "country": "GB"
+ },
+ "hpe.com": {
+  "name": "HPE",
+  "category": "",
+  "description": "Enterprise IT and servers",
+  "country": "US"
+ },
+ "constantcontact.com": {
+  "name": "Constant Contact",
+  "category": "productivity",
+  "description": "Email marketing platform",
+  "country": "US"
+ },
+ "axios.com": {
+  "name": "Axios",
+  "category": "media",
+  "description": "News and analysis site",
+  "country": "US"
+ },
+ "nyu.edu": {
+  "name": "New York University",
+  "category": "education",
+  "description": "Private research university in New York",
+  "country": "US"
+ },
+ "ny.gov": {
+  "name": "New York State",
+  "category": "",
+  "description": "New York State government portal",
+  "country": "US"
+ },
+ "duke.edu": {
+  "name": "Duke University",
+  "category": "education",
+  "description": "Private research university in North Carolina",
+  "country": "US"
+ },
+ "grafana.com": {
+  "name": "Grafana",
+  "category": "dev",
+  "description": "Observability and dashboards platform",
+  "country": "US"
+ },
+ "pypi.org": {
+  "name": "PyPI",
+  "category": "dev",
+  "description": "Python package index",
+  "country": "US"
+ },
+ "web.de": {
+  "name": "WEB.DE",
+  "category": "productivity",
+  "description": "German email and web portal",
+  "country": "DE"
+ },
+ "mpg.de": {
+  "name": "Max Planck Society",
+  "category": "education",
+  "description": "German scientific research organization",
+  "country": "DE"
+ },
+ "icann.org": {
+  "name": "ICANN",
+  "category": "",
+  "description": "Internet domain name governance body",
+  "country": "US"
+ },
+ "xbox.com": {
+  "name": "Xbox",
+  "category": "games",
+  "description": "Microsoft gaming console and services",
+  "country": "US"
+ },
+ "kde.org": {
+  "name": "KDE",
+  "category": "dev",
+  "description": "Open-source desktop software community",
+  "country": "DE"
+ },
+ "so.com": {
+  "name": "360 Search",
+  "category": "productivity",
+  "description": "Chinese search engine",
+  "country": "CN"
+ },
+ "medicalnewstoday.com": {
+  "name": "Medical News Today",
+  "category": "health",
+  "description": "Health and medical news",
+  "country": "GB"
+ },
+ "lefigaro.fr": {
+  "name": "Le Figaro",
+  "category": "media",
+  "description": "French daily newspaper",
+  "country": "FR"
+ },
+ "metamask.io": {
+  "name": "MetaMask",
+  "category": "finance",
+  "description": "Crypto wallet browser extension",
+  "country": "US"
+ },
+ "weather.gov": {
+  "name": "National Weather Service",
+  "category": "",
+  "description": "US government weather forecasts",
+  "country": "US"
+ },
+ "windy.com": {
+  "name": "Windy",
+  "category": "",
+  "description": "Interactive weather forecast maps",
+  "country": "CZ"
+ },
+ "hh.ru": {
+  "name": "HeadHunter",
+  "category": "",
+  "description": "Russian job search site",
+  "country": "RU"
+ },
+ "illinois.edu": {
+  "name": "University of Illinois",
+  "category": "education",
+  "description": "Public research university in Illinois",
+  "country": "US"
+ },
+ "fliphtml5.com": {
+  "name": "FlipHTML5",
+  "category": "design",
+  "description": "Online digital flipbook creation platform",
+  "country": "CN"
+ },
+ "energy.gov": {
+  "name": "U.S. Department of Energy",
+  "category": "",
+  "description": "US federal energy department website",
+  "country": "US"
+ },
+ "1688.com": {
+  "name": "1688",
+  "category": "ecommerce",
+  "description": "Alibaba's Chinese wholesale marketplace",
+  "country": "CN"
+ },
+ "klarna.com": {
+  "name": "Klarna",
+  "category": "finance",
+  "description": "Buy now, pay later payment service",
+  "country": "SE"
+ },
+ "telegra.ph": {
+  "name": "Telegraph",
+  "category": "media",
+  "description": "Telegram's minimalist publishing platform",
+  "country": "AE"
+ },
+ "ucdavis.edu": {
+  "name": "UC Davis",
+  "category": "education",
+  "description": "University of California, Davis",
+  "country": "US"
+ },
+ "freefiremobile.com": {
+  "name": "Free Fire",
+  "category": "games",
+  "description": "Official site of Free Fire mobile game",
+  "country": "SG"
+ },
+ "namepros.com": {
+  "name": "NamePros",
+  "category": "social",
+  "description": "Domain name investor community forum",
+  "country": "US"
+ },
+ "powerapps.com": {
+  "name": "Power Apps",
+  "category": "dev",
+  "description": "Microsoft low-code app builder",
+  "country": "US"
+ },
+ "iheart.com": {
+  "name": "iHeartRadio",
+  "category": "media",
+  "description": "Radio and podcast streaming service",
+  "country": "US"
+ },
+ "politico.com": {
+  "name": "Politico",
+  "category": "media",
+  "description": "Political news and analysis",
+  "country": "US"
+ },
+ "khanacademy.org": {
+  "name": "Khan Academy",
+  "category": "education",
+  "description": "Free online learning platform",
+  "country": "US"
+ },
+ "coinmarketcap.com": {
+  "name": "CoinMarketCap",
+  "category": "finance",
+  "description": "Cryptocurrency prices and market data",
+  "country": "US"
+ },
+ "cctv.com": {
+  "name": "CCTV",
+  "category": "media",
+  "description": "Chinese state television broadcaster",
+  "country": "CN"
+ },
+ "imf.org": {
+  "name": "IMF",
+  "category": "finance",
+  "description": "International Monetary Fund website",
+  "country": "INT"
+ },
+ "nubank.com.br": {
+  "name": "Nubank",
+  "category": "finance",
+  "description": "Brazilian digital bank",
+  "country": "BR"
+ },
+ "register.com": {
+  "name": "Register.com",
+  "category": "dev",
+  "description": "Domain registration and web hosting",
+  "country": "US"
+ },
+ "splashtop.com": {
+  "name": "Splashtop",
+  "category": "productivity",
+  "description": "Remote desktop access software",
+  "country": "US"
+ },
+ "hoyoverse.com": {
+  "name": "HoYoverse",
+  "category": "games",
+  "description": "Game developer behind Genshin Impact",
+  "country": "CN"
+ },
+ "nextdoor.com": {
+  "name": "Nextdoor",
+  "category": "social",
+  "description": "Neighborhood social network",
+  "country": "US"
+ },
+ "lastpass.com": {
+  "name": "LastPass",
+  "category": "productivity",
+  "description": "Password manager service",
+  "country": "US"
+ },
+ "xserver.jp": {
+  "name": "Xserver",
+  "category": "dev",
+  "description": "Japanese web hosting provider",
+  "country": "JP"
+ },
+ "locaweb.com.br": {
+  "name": "Locaweb",
+  "category": "dev",
+  "description": "Brazilian web hosting provider",
+  "country": "BR"
+ },
+ "meituan.com": {
+  "name": "Meituan",
+  "category": "ecommerce",
+  "description": "Chinese food delivery and services platform",
+  "country": "CN"
+ },
+ "unc.edu": {
+  "name": "UNC Chapel Hill",
+  "category": "education",
+  "description": "University of North Carolina at Chapel Hill",
+  "country": "US"
+ },
+ "congress.gov": {
+  "name": "Congress.gov",
+  "category": "",
+  "description": "US legislative information portal",
+  "country": "US"
+ },
+ "schwab.com": {
+  "name": "Charles Schwab",
+  "category": "finance",
+  "description": "Brokerage and banking services",
+  "country": "US"
+ },
+ "java.com": {
+  "name": "Java",
+  "category": "dev",
+  "description": "Java runtime download site",
+  "country": "US"
+ },
+ "cnil.fr": {
+  "name": "CNIL",
+  "category": "",
+  "description": "French data protection authority",
+  "country": "FR"
+ },
+ "garena.com": {
+  "name": "Garena",
+  "category": "games",
+  "description": "Online game developer and publisher",
+  "country": "SG"
+ },
+ "gutenberg.org": {
+  "name": "Project Gutenberg",
+  "category": "education",
+  "description": "Free public domain ebook library",
+  "country": "US"
+ },
+ "grindr.com": {
+  "name": "Grindr",
+  "category": "social",
+  "description": "Dating app for LGBTQ people",
+  "country": "US"
+ },
+ "getyourguide.com": {
+  "name": "GetYourGuide",
+  "category": "travel",
+  "description": "Tours and activities booking platform",
+  "country": "DE"
+ },
+ "home-assistant.io": {
+  "name": "Home Assistant",
+  "category": "dev",
+  "description": "Open-source home automation platform",
+  "country": "US"
+ },
+ "orange.fr": {
+  "name": "Orange",
+  "category": "",
+  "description": "French telecom operator and web portal",
+  "country": "FR"
+ },
+ "hihonor.com": {
+  "name": "Honor",
+  "category": "",
+  "description": "Honor smartphone and device maker",
+  "country": "CN"
+ },
+ "expedia.com": {
+  "name": "Expedia",
+  "category": "travel",
+  "description": "Online travel booking site",
+  "country": "US"
+ },
+ "vox.com": {
+  "name": "Vox",
+  "category": "media",
+  "description": "News and explainer journalism site",
+  "country": "US"
+ },
+ "sweb.ru": {
+  "name": "SpaceWeb",
+  "category": "dev",
+  "description": "Russian web hosting provider",
+  "country": "RU"
+ },
+ "mixcloud.com": {
+  "name": "Mixcloud",
+  "category": "media",
+  "description": "DJ mixes and radio streaming platform",
+  "country": "GB"
+ },
+ "crunchyroll.com": {
+  "name": "Crunchyroll",
+  "category": "media",
+  "description": "Anime streaming service",
+  "country": "US"
+ },
+ "zeit.de": {
+  "name": "Die Zeit",
+  "category": "media",
+  "description": "German weekly newspaper",
+  "country": "DE"
+ },
+ "techradar.com": {
+  "name": "TechRadar",
+  "category": "media",
+  "description": "Technology news and reviews",
+  "country": "GB"
+ },
+ "last.fm": {
+  "name": "Last.fm",
+  "category": "media",
+  "description": "Music tracking and discovery service",
+  "country": "GB"
+ },
+ "laravel.com": {
+  "name": "Laravel",
+  "category": "dev",
+  "description": "PHP web application framework",
+  "country": "US"
+ },
+ "inmotionhosting.com": {
+  "name": "InMotion Hosting",
+  "category": "dev",
+  "description": "Web hosting provider",
+  "country": "US"
+ },
+ "arizona.edu": {
+  "name": "University of Arizona",
+  "category": "education",
+  "description": "Public research university in Arizona",
+  "country": "US"
+ },
+ "nejm.org": {
+  "name": "NEJM",
+  "category": "health",
+  "description": "New England Journal of Medicine",
+  "country": "US"
+ },
+ "senate.gov": {
+  "name": "U.S. Senate",
+  "category": "",
+  "description": "Official United States Senate website",
+  "country": "US"
+ },
+ "bigcartel.com": {
+  "name": "Big Cartel",
+  "category": "ecommerce",
+  "description": "Online store builder for artists",
+  "country": "US"
+ },
+ "umd.edu": {
+  "name": "University of Maryland",
+  "category": "education",
+  "description": "Public research university in Maryland",
+  "country": "US"
+ },
+ "goal.com": {
+  "name": "Goal",
+  "category": "media",
+  "description": "Football news and scores",
+  "country": "GB"
+ },
+ "istockphoto.com": {
+  "name": "iStock",
+  "category": "design",
+  "description": "Stock photo and image marketplace",
+  "country": "US"
+ },
+ "rollingstone.com": {
+  "name": "Rolling Stone",
+  "category": "media",
+  "description": "Music and pop culture magazine",
+  "country": "US"
+ },
+ "opensource.org": {
+  "name": "Open Source Initiative",
+  "category": "dev",
+  "description": "Open source licensing organization",
+  "country": "US"
+ },
+ "usc.edu": {
+  "name": "USC",
+  "category": "education",
+  "description": "University of Southern California",
+  "country": "US"
+ }
+}

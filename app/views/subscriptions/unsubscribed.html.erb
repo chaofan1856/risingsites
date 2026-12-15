@@ -1,0 +1,10 @@
+<% content_for :title, t("sub.unsubscribed_title") %>
+<% content_for :head do %><meta name="robots" content="noindex, nofollow"><% end %>
+<div class="page sub-page">
+  <section class="card sub-msg">
+    <span class="sub-msg-icon ok" aria-hidden="true"><%= icon(:check_circle) %></span>
+    <h1><%= t("sub.unsubscribed_title") %></h1>
+    <p class="lead"><%= t("sub.unsubscribed_body") %></p>
+    <p><%= link_to t("sub.back_home"), root_path, class: "btn ghost" %></p>
+  </section>
+</div>

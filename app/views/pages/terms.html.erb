@@ -1,0 +1,43 @@
+<% content_for :title, t("terms.title") %>
+<% toc = %i[short accept service data use cite badge ads links ip liability changes contact] %>
+<% date = long_date(@updated_on) %>
+<div class="page method privacypage">
+  <header class="method-hero card">
+    <span class="hero-badge"><%= icon("📄") %> <%= t("terms.hero_badge") %></span>
+    <h1><%= t("terms.title") %></h1>
+    <p class="lead"><%= t("terms.intro") %></p>
+    <p class="muted small"><%= t("privacy.updated", date: date) %></p>
+  </header>
+
+  <div class="method-layout">
+    <nav class="method-toc" aria-label="<%= t("site2.on_this_page") %>">
+      <span class="toc-title"><%= t("site2.on_this_page") %></span>
+      <% toc.each do |k| %><a href="#<%= k %>"><%= t("terms.toc.#{k}") %></a><% end %>
+    </nav>
+
+    <div class="method-main">
+      <section id="short" class="m-section">
+        <h2><%= t("terms.toc.short") %></h2>
+        <div class="short-grid">
+          <% t("terms.short").each do |x| %>
+            <div class="short-item <%= x[:ok] ? "ok" : "info" %>"><span class="short-mark" aria-hidden="true"><%= x[:ok] ? "✓" : "!" %></span><span><b><%= x[:t] %></b><small><%= x[:d] %></small></span></div>
+          <% end %>
+        </div>
+      </section>
+
+      <% (toc - %i[short contact]).each do |k| %>
+        <section id="<%= k %>" class="m-section card">
+          <h2><%= t("terms.toc.#{k}") %></h2>
+          <ul class="plain-list"><% t("terms.#{k}").each do |x| %><li><%= x %></li><% end %></ul>
+          <% if k == :cite %><div class="cite-box"><span class="muted small"><%= t("terms.cite_example_label") %></span><code><%= t("terms.cite_example", month: DataMonth.current.strftime("%Y-%m")) %></code></div><% end %>
+        </section>
+      <% end %>
+
+      <section id="contact" class="m-section card">
+        <h2><%= t("terms.toc.contact") %></h2>
+        <p class="m-text"><%= t("terms.contact") %> <%= link_to "#{t("about.title")} ›", contact_path %></p>
+        <p class="note"><%= t("terms.disclaimer_note") %></p>
+      </section>
+    </div>
+  </div>
+</div>

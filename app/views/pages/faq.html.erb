@@ -1,0 +1,81 @@
+<% content_for :title, t("faq.title") %>
+<% content_for :description, t("faq.intro") %>
+<% groups = t("faq.groups") %>
+<% links = {
+  about: [t("about.title"), about_path],
+  methodology: [t("nav.methodology"), methodology_path],
+  contact: [t("contact.title"), contact_path],
+  boards: [t("boardsx.all"), boards_path],
+  trending: [t("boards.trending.title"), trending_path],
+  newly_listed: [t("boards.newly_listed.title"), newly_listed_path],
+  monetized: [t("boards.monetized.title"), monetized_path],
+  search: [t("nav.search"), search_path],
+  compare: [t("nav.compare"), compare_path],
+  tld_check: [t("nav.tld_check"), tld_check_path],
+  privacy: [t("privacy.title"), privacy_path],
+  about_ads: [t("adv.title"), advertise_path]
+} %>
+<% total = groups.sum { |g| g[:items].size } %>
+<% content_for :head do %>
+  <script type="application/ld+json"><%= raw({
+    "@context" => "https://schema.org", "@type" => "FAQPage",
+    "mainEntity" => groups.flat_map { |g| g[:items].map { |i| { "@type" => "Question", "name" => i[:q], "acceptedAnswer" => { "@type" => "Answer", "text" => i[:a] } } } }
+  }.to_json.gsub("</", "<\\/")) %></script>
+<% end %>
+<div class="page faqpage" data-faq>
+  <header class="method-hero card faq-hero">
+    <span class="hero-badge"><%= icon("❓") %> <%= t("faq.badge") %></span>
+    <h1><%= t("faq.h1") %></h1>
+    <p class="lead"><%= t("faq.intro") %></p>
+    <label class="faq-search">
+      <span class="sr-only"><%= t("faq.search_label") %></span>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="search" data-faq-q placeholder="<%= t("faq.search_placeholder") %>" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="faq-clear" data-faq-clear hidden><%= t("faq.clear") %></button>
+    </label>
+    <div class="faq-chips" role="group" aria-label="<%= t("faq.title") %>">
+      <button type="button" class="faq-chip on" data-faq-group=""><%= t("faq.all") %> <small><%= total %></small></button>
+      <% groups.each do |g| %>
+        <button type="button" class="faq-chip" data-faq-group="<%= g[:key] %>"><span aria-hidden="true"><%= icon(g[:icon]) %></span> <%= g[:t] %></button>
+      <% end %>
+    </div>
+    <p class="muted small faq-count" data-faq-count data-tpl="<%= t("faq.count", n: "%n") %>" aria-live="polite"><%= t("faq.count", n: total) %></p>
+  </header>
+
+  <% groups.each do |g| %>
+    <section class="faq-group" id="<%= g[:key] %>" data-group="<%= g[:key] %>">
+      <h2><span class="faq-gicon" aria-hidden="true"><%= icon(g[:icon]) %></span><%= g[:t] %></h2>
+      <div class="faq-list card">
+        <% g[:items].each do |i| %>
+          <details class="faq-item" id="<%= i[:id] %>">
+            <summary><span class="faq-q"><%= i[:q] %></span><svg class="faq-chev" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="faq-a">
+              <p><%= i[:a] %></p>
+              <div class="faq-foot">
+                <% if (l = links[i[:link]&.to_sym]) %><%= link_to "#{l[0]} ›", l[1] %><% end %>
+                <button type="button" class="link-btn" data-copy="<%= faq_url(anchor: i[:id]) %>" data-done="<%= t("site.copied") %>"><%= t("faq.copy_link") %></button>
+              </div>
+            </div>
+          </details>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+
+  <div class="faq-empty card" data-faq-empty hidden>
+    <%= icon(:search) %>
+    <p><%= t("faq.no_match") %></p>
+    <%= link_to "#{t("contact.title")} ›", contact_path, class: "btn" %>
+  </div>
+
+  <section class="board-more card faq-more">
+    <div>
+      <h2><%= t("faq.more_title") %></h2>
+      <p class="muted"><%= t("faq.more_text") %></p>
+    </div>
+    <div class="faq-more-btns">
+      <%= link_to t("contact.title"), contact_path, class: "btn" %>
+      <%= link_to t("nav.methodology"), methodology_path, class: "btn ghost" %>
+    </div>
+  </section>
+</div>

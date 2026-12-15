@@ -1,0 +1,117 @@
+class Site < ApplicationRecord
+  CATEGORIES = %w[ai dev design productivity finance ecommerce education media social games travel health gov other].freeze
+
+  has_many :monthly_ranks, -> { order(:month) }, dependent: :delete_all
+
+  validates :domain, presence: true, uniqueness: true
+
+  # What boards, categories, search and reports may show: a ranked, real website with a
+  # name, that isn't adult or gambling. Any site's own page still opens.
+  VISIBLE_SQL = "sites.adult = FALSE AND sites.spam = FALSE AND sites.hidden = FALSE AND sites.listed = TRUE AND sites.name IS NOT NULL AND sites.latest_rank IS NOT NULL".freeze
+  scope :visible, -> { where(VISIBLE_SQL) }
+  scope :in_category, ->(c) { c.present? && CATEGORIES.include?(c) ? where(category: c) : all }
+
+  # Biggest 3-month gain, leaving out head sites whose percentages barely move.
+  scope :trending, -> { visible.where("latest_rank > ?", 1_000).where.not(growth_3m: nil).order(growth_3m: :desc) }
+  # First seen in the list within 3 months and registered within a year.
+  scope :newly_listed, lambda {
+    m = DataMonth.current
+    visible.where("first_seen_on >= ?", m << 2).where("registered_on >= ?", m << 12).order(:latest_rank)
+  }
+  scope :top, -> { visible.order(:latest_rank) }
+  scope :monetized, -> { visible.where("cardinality(payment_providers) > 0").order(:latest_rank) }
+
+  # Every domain in the latest ranked list (the top million), cached until the data changes.
+  def self.ranked_count = Rails.cache.fetch(["ranked-count", DataMonth.current], expires_in: 6.hours) { where.not(latest_rank: nil).count }
+
+  def to_param = domain
+
+  # Stores a HomepageCrawl::Result. Names, descriptions, countries and categories are only
+  # filled in when empty, so hand-checked details are never overwritten.
+  # keep_listed: hand-checked sites stay listed even when their homepage turns bots away.
+  def apply_crawl!(r, keep_listed: false)
+    attrs = { crawled_at: Time.current, payment_providers: r.providers || [] }
+    # An owner's own profile (claimed_at) and hand-checked sites keep what they say.
+    keep_listed ||= claimed_at.present? || reviewed_at.present?
+    attrs[:listed] = r.listed || (keep_listed && listed)
+    attrs[:adult] = true if r.adult && !keep_listed
+    attrs[:spam] = r.spam.present? && !keep_listed unless claimed_at || reviewed_at
+    attrs[:html_lang] = r.lang if r.lang
+    attrs[:name] = r.name if name.blank? && r.name.present?
+    attrs[:description] = r.description if description.blank? && r.description.present?
+    attrs[:country] = r.country if country.blank? && r.country.present?
+    attrs[:category] = r.category if category.in?([nil, "other"]) && r.category.present? && !claimed_at && !reviewed_at
+    update_columns(attrs)
+  end
+
+  def display_name = name.presence || domain
+
+  def new_site?
+    first_seen_on && registered_on && first_seen_on >= (DataMonth.current << 2) && registered_on >= (DataMonth.current << 12)
+  end
+
+  def age_months
+    return unless registered_on
+    (DataMonth.current.year * 12 + DataMonth.current.month) - (registered_on.year * 12 + registered_on.month)
+  end
+
+  def rank_change_3m
+    ranks = monthly_ranks.last(4)
+    return if ranks.size < 4
+    ranks.first.rank - ranks.last.rank
+  end
+
+  def visits_change_3m
+    rows = monthly_ranks.to_a
+    return if rows.empty?
+    # A site that entered the list within 3 months gained all of its visits.
+    rows.size < 4 ? rows.last.visits : rows.last.visits - rows[-4].visits
+  end
+
+  def similar(limit = 6)
+    Site.visible.where(category: category).where.not(id: id).order(:latest_rank).limit(limit)
+  end
+
+  # Percentage change in estimated visits over the last n months.
+  def change_over(months)
+    rows = monthly_ranks.to_a
+    return if rows.size <= months
+    (rows.last.visits.to_f / rows[-1 - months].visits - 1)
+  end
+
+  def category_rank
+    return unless latest_rank && category
+    Site.visible.where(category: category).where("latest_rank < ?", latest_rank).count + 1
+  end
+
+  def category_total
+    Site.visible.where(category: category).count
+  end
+
+  # Share of tracked sites ranked below this one, 0..100.
+  def percentile
+    total = Site.visible.count
+    return if total.zero? || latest_rank.nil?
+    ((Site.visible.where("latest_rank > ?", latest_rank).count.to_f / total) * 100).round
+  end
+
+  def peak_row = monthly_ranks.min_by(&:rank)
+
+  def months_listed = monthly_ranks.size
+
+  # Where the site sits on each board this month, nil when it isn't on one.
+  def board_positions
+    {
+      trending: (Site.trending.where("growth_3m > ?", growth_3m).count + 1 if latest_rank.to_i > 1_000 && growth_3m),
+      newly_listed: (Site.newly_listed.where("latest_rank < ?", latest_rank).count + 1 if new_site?),
+      top: (pos = Site.top.where("latest_rank < ?", latest_rank).count + 1) <= 100 ? pos : nil,
+      monetized: (Site.monetized.where("latest_rank < ?", latest_rank).count + 1 if payment_providers.any?)
+    }
+  end
+
+  def neighbors(each_side = 2)
+    above = Site.visible.where("latest_rank < ?", latest_rank).order(latest_rank: :desc).limit(each_side).to_a.reverse
+    below = Site.visible.where("latest_rank > ?", latest_rank).order(:latest_rank).limit(each_side).to_a
+    above + [self] + below
+  end
+end

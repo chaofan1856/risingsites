@@ -1,0 +1,21 @@
+<%# locals: (title:, meta:, sites:, path:, total: nil, value: :visits) %>
+<section class="board-card">
+  <header class="board-head"><span class="label"><%= title %></span><span class="label muted"><%= meta %></span></header>
+  <ol class="mini-board">
+    <% sites.each_with_index do |s, i| %>
+      <li>
+        <%= link_to site_path(id: s.domain) do %>
+          <span class="no"><%= rank_no(i + 1) %></span>
+          <%= site_avatar(s, size: 20) %>
+          <span class="domain"><%= s.domain %> <%= flag_tag(s) %></span>
+          <% if value == :payments %>
+            <span class="pays"><% s.payment_providers.first(1).each do |p| %><span class="pay"><%= p %></span><% end %></span>
+          <% end %>
+          <span class="v"><%= compact_number(s.latest_visits) %></span>
+          <%= visits_delta(s.visits_change_3m) %>
+        <% end %>
+      </li>
+    <% end %>
+  </ol>
+  <footer class="board-foot"><span><%= total ? "#{rank_no(sites.size + 1)} +" : "" %></span><%= link_to "#{t("ui.full_board")} ↗", path %></footer>
+</section>

@@ -1,0 +1,174 @@
+<% content_for :title, @name.present? ? "#{@name} – #{t("tld.title")}" : t("tld.title") %>
+<% reg_links = ->(domain) { [["Namecheap", "https://www.namecheap.com/domains/registration/results/?domain=#{domain}"], ["Porkbun", "https://porkbun.com/checkout/search?q=#{domain}"]] } %>
+<div class="page tldpage" <% if @name.present? %>data-tld-name="<%= @name %>"<% end %>>
+  <section class="tld-hero">
+    <h1><%= t("tld2.title") %></h1>
+    <p class="home-sub"><%= t("tld2.sub", n: TldCheck::TLDS.size) %></p>
+    <%= form_with url: tld_check_path, method: :get, class: "big-search tld-search", local: true do %>
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h14M10 3c2.5 2.5 2.5 11.5 0 14M10 3c-2.5 2.5-2.5 11.5 0 14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <input type="text" name="name" value="<%= @name %>" placeholder="<%= t("tld2.placeholder") %>" maxlength="63" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="<%= t("tld.title") %>" <%= "autofocus" if @name.blank? %>>
+      <button data-busy="<%= t("tld2.busy_btn") %>"><%= t("tld2.go") %></button>
+    <% end %>
+    <p class="hot"><span><%= t("tld.examples") %>：</span><% @examples.each do |n| %><%= link_to n, tld_check_path(name: n) %><% end %></p>
+    <p class="hot recent-tld" id="recent-tld" hidden data-base="<%= tld_check_path %>"><span><%= t("tld2.recent") %>：</span></p>
+  </section>
+
+  <section class="card tld-loading" aria-live="polite">
+    <span class="spinner" aria-hidden="true"></span>
+    <div><b><%= t("tld2.busy_title") %></b><small><%= t("tld2.busy_body", n: TldCheck::TLDS.size) %></small></div>
+  </section>
+
+  <% if @results.present? %>
+    <% total = @results.size %>
+    <% com = @results["com"] %>
+    <% free_list = TldCheck::TLDS.filter_map { |tl| @results[tl] if @results[tl]&.free? } %>
+    <% checks = [
+         [@name.size <= 12, @name.size <= 8 ? t("tld2.len_short", n: @name.size) : (@name.size <= 12 ? t("tld2.len_ok", n: @name.size) : t("tld2.len_long", n: @name.size))],
+         [!@name.match?(/\d/), @name.match?(/\d/) ? t("tld2.digits_yes") : t("tld2.digits_no")],
+         [!@name.include?("-"), @name.include?("-") ? t("tld2.hyphen_yes") : t("tld2.hyphen_no")]
+       ] %>
+    <% score = checks.count(&:first) %>
+
+    <% if com %>
+      <section class="com-hero com-<%= com.status %>">
+        <div class="com-main">
+          <span class="com-icon" aria-hidden="true"><%= icon({ free: :check_circle, taken: :lock, unknown: :alert }[com.status]) %></span>
+          <div>
+            <h2><%= t("tld2.com_#{com.status}", domain: com.domain) %></h2>
+            <p>
+              <% if com.taken? %>
+                <%= t("tld2.com_taken_body") %>
+                <% if com.registered_on %><%= t("tld2.com_since", date: com.registered_on.iso8601) %><% end %>
+                <% if com.expires_on %><%= t("tld2.com_until", date: com.expires_on.iso8601) %><% end %>
+              <% else %>
+                <%= t("tld2.com_#{com.status}_body") %>
+              <% end %>
+            </p>
+            <% if com.taken? && (site = @listed[com.domain]) %>
+              <%= link_to t("tld.rank_in_list", rank: number_with_delimiter(site.latest_rank), visits: compact_number(site.latest_visits)) + " ›", site_path(id: site.domain), class: "tld-listed" %>
+            <% end %>
+          </div>
+        </div>
+        <div class="com-actions">
+          <% if com.free? %>
+            <% reg_links.(com.domain).each_with_index do |(label, url), i| %>
+              <a class="btn <%= "ghost" if i.positive? %>" href="<%= url %>" rel="nofollow noopener" target="_blank"><%= t("tld2.register_on", site: label) %> ↗</a>
+            <% end %>
+            <button type="button" class="btn ghost" data-copy="<%= com.domain %>" data-done="<%= t("site.copied") %>"><%= t("tld2.copy") %></button>
+          <% elsif com.taken? %>
+            <a class="btn ghost" href="https://<%= com.domain %>" rel="nofollow noopener" target="_blank"><%= t("tld2.open_site") %> ↗</a>
+            <a class="btn" href="#variants"><%= t("tld2.see_variants") %> ↓</a>
+          <% else %>
+            <%= link_to "#{t("tld.retry")} ↻", tld_check_path(name: @name), class: "btn" %>
+          <% end %>
+        </div>
+      </section>
+    <% end %>
+
+    <section class="card tld-summary2">
+      <div class="sum-block">
+        <span class="label muted"><%= t("tld2.free_count") %></span>
+        <div class="tld-score <%= "zero" if @counts[:free].to_i.zero? %>"><strong><%= @counts[:free].to_i %><small> / <%= total %></small></strong></div>
+        <div class="tld-bar" aria-hidden="true">
+          <% %i[free taken unknown].each do |st| %>
+            <% if @counts[st].to_i.positive? %><span class="seg-<%= st %>" style="flex: <%= @counts[st] %>"></span><% end %>
+          <% end %>
+        </div>
+        <span class="legend-mini"><i class="seg-free"></i><%= t("tld.free") %> <%= @counts[:free].to_i %> <i class="seg-taken"></i><%= t("tld.taken") %> <%= @counts[:taken].to_i %><% if @counts[:unknown].to_i.positive? %> <i class="seg-unknown"></i><%= t("tld.unknown") %> <%= @counts[:unknown] %><% end %></span>
+      </div>
+      <div class="sum-block">
+        <span class="label muted"><%= t("tld2.recommend") %></span>
+        <% if free_list.any? %>
+          <div class="rec-list">
+            <% free_list.first(3).each do |r| %>
+              <a class="rec" href="<%= reg_links.(r.domain).first.last %>" rel="nofollow noopener" target="_blank"><b><%= r.domain %></b><span><%= t("tld2.register") %> ↗</span></a>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="muted small"><%= t("tld2.none_free") %></p>
+        <% end %>
+      </div>
+      <div class="sum-block">
+        <span class="label muted"><%= t("tld2.name_check") %> · <b class="score-<%= score %>"><%= t("tld2.score_#{score}") %></b></span>
+        <ul class="name-checks">
+          <% checks.each do |ok, text| %><li class="<%= ok ? "ok" : "bad" %>"><%= text %></li><% end %>
+        </ul>
+      </div>
+    </section>
+
+    <div class="tld-results">
+      <%= render "shared/ad", slot: :tld_inline, layout: "banner" %>
+      <input type="radio" name="tf" id="tf-all" checked hidden><input type="radio" name="tf" id="tf-free" hidden><input type="radio" name="tf" id="tf-taken" hidden>
+      <div class="tab-bar tld-filter">
+        <label for="tf-all"><%= t("tld2.f_all") %> <span><%= total %></span></label>
+        <label for="tf-free"><%= t("tld2.f_free") %> <span><%= @counts[:free].to_i %></span></label>
+        <label for="tf-taken"><%= t("tld2.f_taken") %> <span><%= @counts[:taken].to_i %></span></label>
+      </div>
+      <div class="tld-groups">
+        <% TldCheck::GROUPS.each do |group, tlds| %>
+          <section class="tld-group">
+            <h3><%= t("tld.group_#{group}") %></h3>
+            <div class="tld-grid">
+              <% tlds.each do |tld| %>
+                <% r = @results[tld] %>
+                <% next unless r %>
+                <article class="tld-card tld-<%= r.status %>">
+                  <header>
+                    <span class="tld-name">.<%= tld %></span>
+                    <span class="status"><%= r.free? ? "✓ " : "" %><%= t("tld.#{r.status}") %></span>
+                  </header>
+                  <p class="tld-domain"><%= r.domain %></p>
+                  <% if r.taken? %>
+                    <% if (site = @listed[r.domain]) %>
+                      <%= link_to t("tld.rank_in_list", rank: number_with_delimiter(site.latest_rank), visits: compact_number(site.latest_visits)), site_path(id: site.domain), class: "tld-listed" %>
+                    <% end %>
+                    <dl class="tld-facts">
+                      <% if r.registered_on %><div><dt><%= t("site.registered") %></dt><dd><%= r.registered_on.iso8601 %></dd></div><% end %>
+                      <% if r.expires_on %><div><dt><%= t("tld.expires_on", date: "").strip %></dt><dd class="<%= "soon" if r.expires_on < Date.current + 60 %>"><%= r.expires_on.iso8601 %><% if r.expires_on < Date.current + 60 %> · <%= t("tld2.soon") %><% end %></dd></div><% end %>
+                      <% if r.registrar %><div><dt><%= t("tld.registrar") %></dt><dd title="<%= r.registrar %>"><%= r.registrar %></dd></div><% end %>
+                    </dl>
+                  <% elsif r.free? %>
+                    <p class="tld-actions">
+                      <% reg_links.(r.domain).each do |label, url| %><a href="<%= url %>" rel="nofollow noopener" target="_blank"><%= label %> ↗</a><% end %>
+                      <button type="button" class="linkish copy-mini" data-copy="<%= r.domain %>" data-done="<%= t("site.copied") %>"><%= t("tld2.copy") %></button>
+                    </p>
+                  <% else %>
+                    <p class="tld-actions"><%= link_to "#{t("tld.retry")} ↻", tld_check_path(name: @name) %></p>
+                  <% end %>
+                </article>
+              <% end %>
+            </div>
+          </section>
+        <% end %>
+        <p class="empty tld-empty"><%= t("tld2.filter_empty") %></p>
+      </div>
+    </div>
+
+    <% if @variants.present? %>
+      <section class="board-card" id="variants">
+        <header class="board-head"><h2><%= t("tld.variants_title") %></h2><span class="label muted"><%= t("tld2.variants_meta") %></span></header>
+        <ul class="variant-list">
+          <% @variants.each do |r| %>
+            <li class="tld-<%= r.status %>">
+              <span class="status"><%= r.free? ? "✓ " : "" %><%= t("tld.#{r.status}") %></span>
+              <span class="domain"><%= r.domain %></span>
+              <% if (site = @listed[r.domain]) %><%= link_to t("tld.in_list"), site_path(id: site.domain), class: "chip" %><% end %>
+              <% if r.free? %><a class="label link" href="<%= reg_links.(r.domain).first.last %>" rel="nofollow noopener" target="_blank"><%= t("tld2.register") %> ↗</a><% end %>
+              <%= link_to "#{t("tld2.check_all")} ›", tld_check_path(name: r.domain.delete_suffix(".com")), class: "label link" %>
+            </li>
+          <% end %>
+        </ul>
+      </section>
+    <% end %>
+    <p class="note"><%= t("tld.disclaimer") %></p>
+  <% end %>
+
+  <section class="board-card">
+    <header class="board-head"><h2><%= t("site.faq_title") %></h2></header>
+    <div class="faq">
+      <% t("tld2.faq").each_with_index do |h, i| %>
+        <details<%= " open" if i.zero? && @results.blank? %>><summary><%= h[:q] %></summary><p><%= h[:a] %></p></details>
+      <% end %>
+    </div>
+  </section>
+</div>

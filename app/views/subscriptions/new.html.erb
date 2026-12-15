@@ -1,0 +1,14 @@
+<% content_for :title, t("sub.page_title") %>
+<% content_for :description, t("sub.card_body") %>
+<div class="page sub-page">
+  <header class="sub-hero">
+    <h1><%= t("sub.page_title") %></h1>
+    <p class="lead"><%= t("sub.page_lead") %></p>
+  </header>
+  <% if @error %><p class="claim-msg bad"><%= t("sub.error_#{@error}") %></p><% end %>
+  <%= render "shared/subscribe", email: @email %>
+  <ul class="sub-points">
+    <% t("sub.points").each do |p| %><li><%= icon(:check_circle) %> <%= p %></li><% end %>
+  </ul>
+  <p class="muted small"><%= link_to t("sub.sample_link"), reports_path %></p>
+</div>

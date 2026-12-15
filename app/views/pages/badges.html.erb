@@ -1,0 +1,72 @@
+<% content_for :title, t("badgepage.title") %>
+<% content_for :description, t("badgepage.intro") %>
+<% snippet = lambda do |domain|
+  img = badge_url(id: domain, locale: nil)
+  link = site_url(id: domain)
+  {
+    html: %(<a href="#{link}"><img src="#{img}" alt="#{domain} on RisingSites"></a>),
+    markdown: "[![#{domain} on RisingSites](#{img})](#{link})"
+  }
+end %>
+<div class="page badgespage">
+  <header class="method-hero card">
+    <span class="hero-badge"><%= icon("🏅") %> <%= t("badgepage.badge") %></span>
+    <h1><%= t("badgepage.h1") %></h1>
+    <p class="lead"><%= t("badgepage.intro") %></p>
+    <%= form_with url: badges_path, method: :get, class: "badge-form", local: true do %>
+      <label class="sr-only" for="badge-d"><%= t("badgepage.input_label") %></label>
+      <input type="text" name="d" id="badge-d" value="<%= @q %>" placeholder="<%= t("badgepage.placeholder") %>" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url">
+      <button class="btn"><%= t("badgepage.go") %></button>
+    <% end %>
+  </header>
+
+  <% if @site %>
+    <% code = snippet.(@site.domain) %>
+    <section class="card badge-result">
+      <header class="card-head"><h2><%= t("badgepage.found", domain: @site.domain) %></h2><%= link_to "#{t("badgepage.view_report")} ›", site_path(id: @site.domain), class: "small" %></header>
+      <div class="badge-body">
+        <div class="badge-preview">
+          <span class="muted small"><%= t("badgepage.preview") %></span>
+          <div class="badge-stage light"><img src="<%= badge_path(id: @site.domain, locale: nil) %>" alt="<%= @site.domain %> on RisingSites"></div>
+          <div class="badge-stage dark"><img src="<%= badge_path(id: @site.domain, locale: nil) %>" alt=""></div>
+        </div>
+        <% { html: t("badgepage.html"), markdown: t("badgepage.markdown") }.each do |k, label| %>
+          <div class="badge-code">
+            <div class="badge-code-head"><span class="muted small"><%= label %></span><button type="button" class="link-btn" data-copy="<%= code[k] %>" data-done="<%= t("site.copied") %>"><%= t("badgepage.copy") %></button></div>
+            <pre><%= code[k] %></pre>
+          </div>
+        <% end %>
+      </div>
+    </section>
+  <% elsif @q.present? %>
+    <section class="card badge-miss">
+      <p><b><%= t("badgepage.not_found", domain: @q) %></b> <%= t("badgepage.not_found_hint") %></p>
+      <% if @suggestions.any? %>
+        <p class="muted small"><%= t("badgepage.maybe") %></p>
+        <div class="chips"><% @suggestions.each do |s| %><%= link_to s, badges_path(d: s), class: "chip" %><% end %></div>
+      <% end %>
+    </section>
+  <% end %>
+
+  <section class="m-section">
+    <h2><%= t("badgepage.how_title") %></h2>
+    <div class="badge-how">
+      <% t("badgepage.how").each do |h| %>
+        <div class="card"><b><%= h[:t] %></b><p><%= h[:d] %></p></div>
+      <% end %>
+    </div>
+  </section>
+
+  <% if @examples.any? %>
+    <section class="m-section card">
+      <h2><%= t("badgepage.examples_title") %></h2>
+      <div class="badge-examples">
+        <% @examples.each do |d| %>
+          <%= link_to badges_path(d: d), class: "badge-example" do %><img src="<%= badge_path(id: d, locale: nil) %>" alt="<%= d %> on RisingSites"><small><%= d %></small><% end %>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+
+  <p class="note"><%= icon(:lock) %> <%= t("badgepage.privacy_note") %> <%= link_to "#{t("terms.title")} ›", terms_path(anchor: "badge") %></p>
+</div>

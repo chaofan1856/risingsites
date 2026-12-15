@@ -1,0 +1,101 @@
+<% r = @report %>
+<% month = month_label(r.month) %>
+<% stats = r.stats %>
+<% top_riser = @risers.first %>
+<% content_for :title, "#{t("monthly.issue_title", month: month)} · #{t("monthly.issue", n: r.issue)}" %>
+<% content_for :description, r.first_issue? ? t("monthly.lead_first", sites: number_with_delimiter(stats[:sites])) : t("monthly.lead", month: month, sites: number_with_delimiter(stats[:sites]), up: number_with_delimiter(stats[:up]), down: number_with_delimiter(stats[:down])) %>
+<% row = lambda do |e, i, value| %>
+  <li><%= link_to site_path(id: e.site.domain) do %>
+    <span class="rank-badge r<%= i + 1 %>"><%= i + 1 %></span>
+    <%= site_avatar(e.site, size: 32) %>
+    <span class="rank-name"><b><%= e.site.domain %> <%= flag_tag(e.site) %></b><small><%= e.site.description.presence || t("monthly.rank_n", n: number_with_delimiter(e.rank)) %></small></span>
+    <span class="mr-spark"><%= sparkline(@trail[e.site.id] || [], width: 72, height: 26) %></span>
+    <span class="rank-value"><b><%= compact_number(e.visits) %></b><small><%= value %></small></span>
+  <% end %></li>
+<% end %>
+
+<div class="page monthpage">
+  <header class="card mr-hero">
+    <div class="mr-hero-top">
+      <span class="hero-badge"><%= icon("📅") %> <%= t("monthly.issue", n: r.issue) %><% if r.first_issue? %> · <%= t("monthly.first_issue") %><% end %></span>
+      <%= link_to "#{t("monthly.all_issues")} ›", reports_path, class: "muted small" %>
+    </div>
+    <h1><%= t("monthly.issue_title", month: month) %></h1>
+    <p class="lead"><%= content_for(:description) %></p>
+    <% if top_riser %>
+      <p class="mr-headline"><%= icon(:rocket) %> <%= t("monthly.headline", domain: top_riser.site.domain, pct: pct_text(top_riser.growth)) %></p>
+    <% end %>
+    <div class="mr-stats">
+      <div><b><%= number_with_delimiter(stats[:sites]) %></b><span><%= t("monthly.stat_sites") %></span></div>
+      <% unless r.first_issue? %>
+        <div><b><%= number_with_delimiter(stats[:newcomers]) %></b><span><%= t("monthly.stat_new") %></span></div>
+        <div class="up"><b><%= number_with_delimiter(stats[:up]) %></b><span><%= t("monthly.stat_up") %></span></div>
+        <div class="down"><b><%= number_with_delimiter(stats[:down]) %></b><span><%= t("monthly.stat_down") %></span></div>
+      <% end %>
+      <div><b><%= compact_number(stats[:visits]) %></b><span><%= t("monthly.stat_visits") %></span></div>
+    </div>
+    <nav class="mr-pager" aria-label="<%= t("monthly.all_issues") %>">
+      <% if (pm = r.previous_month) %><%= link_to "‹ #{t("monthly.prev")} · #{month_label(pm)}", report_path(month: pm.strftime("%Y-%m")), class: "btn ghost" %><% else %><span></span><% end %>
+      <button type="button" class="btn ghost" data-copy="<%= report_url(month: r.to_param) %>" data-done="<%= t("site.copied") %>"><%= t("monthly.share") %></button>
+      <% if (nm = r.next_month) %><%= link_to "#{t("monthly.next")} · #{month_label(nm)} ›", report_path(month: nm.strftime("%Y-%m")), class: "btn ghost" %><% else %><span></span><% end %>
+    </nav>
+  </header>
+
+  <% unless r.first_issue? %>
+    <div class="mr-grid">
+      <section class="card">
+        <header class="card-head"><div><h2><%= icon(:rocket) %> <%= t("monthly.risers_title") %></h2><p class="muted small"><%= t("monthly.risers_desc") %></p></div></header>
+        <% if @risers.any? %>
+          <ol class="rank-list mr-list"><% @risers.each_with_index { |e, i| row.(e, i, growth_badge(e.growth)) } %></ol>
+        <% else %><p class="mr-none muted"><%= t("monthly.none") %></p><% end %>
+      </section>
+      <section class="card">
+        <header class="card-head"><div><h2><%= icon(:sprout) %> <%= t("monthly.new_title") %></h2><p class="muted small"><%= t("monthly.new_desc") %></p></div></header>
+        <% if (news = r.newcomers).any? %>
+          <ol class="rank-list mr-list"><% news.each_with_index { |e, i| row.(e, i, t("monthly.rank_n", n: number_with_delimiter(e.rank))) } %></ol>
+        <% else %><p class="mr-none muted"><%= t("monthly.none") %></p><% end %>
+      </section>
+    </div>
+  <% end %>
+
+  <%= render "shared/ad", slot: :board_inline, layout: "banner" %>
+
+  <div class="mr-grid">
+    <section class="card">
+      <header class="card-head"><div><h2><%= icon(:trophy) %> <%= t("monthly.top_title") %></h2><p class="muted small"><%= t("monthly.top_desc") %><% unless r.first_issue? %> <%= t("monthly.top_arrows") %><% end %></p></div></header>
+      <ol class="rank-list mr-list"><% r.top.each_with_index { |e, i| row.(e, i, r.first_issue? ? t("monthly.rank_n", n: e.rank) : rank_delta(e.rank_delta)) } %></ol>
+    </section>
+    <% unless r.first_issue? %>
+      <section class="card">
+        <header class="card-head"><div><h2><%= icon(:folder) %> <%= t("monthly.cats_title") %></h2><p class="muted small"><%= t("monthly.cats_desc") %></p></div></header>
+        <ul class="mr-cats">
+          <% cats = r.categories; max = cats.map { |c| c[:growth].to_f.abs }.max.to_f.nonzero? || 1 %>
+          <% cats.each do |c| %>
+            <li><%= link_to category_path(id: c[:key]) do %>
+              <span class="mr-cat-name"><b><span aria-hidden="true"><%= category_icon(c[:key]) %></span> <%= category_label(c[:key]) %></b>
+                <% if c[:leader] %><small><%= t("monthly.cat_leader", domain: c[:leader].site.domain) %></small><% end %></span>
+              <span class="mr-bar <%= c[:growth].to_f.negative? ? "neg" : "pos" %>"><i style="width: <%= (c[:growth].to_f.abs / max * 100).round(1) %>%"></i></span>
+              <%= growth_badge(c[:growth]) %>
+            <% end %></li>
+          <% end %>
+        </ul>
+      </section>
+    <% end %>
+  </div>
+
+  <% if !r.first_issue? && (falls = r.fallers).any? %>
+    <section class="card">
+      <header class="card-head"><div><h2><%= icon(:trending_down) %> <%= t("monthly.fallers_title") %></h2><p class="muted small"><%= t("monthly.fallers_desc") %></p></div></header>
+      <ol class="rank-list mr-list mr-falls"><% falls.each_with_index { |e, i| row.(e, i, growth_badge(e.growth)) } %></ol>
+    </section>
+  <% end %>
+
+  <p class="note">ⓘ <%= t("monthly.estimate_note") %> <%= link_to "#{t("nav.methodology")} ›", methodology_path %></p>
+
+  <%= render "shared/subscribe" %>
+
+  <section class="card board-more">
+    <div><b><%= t("monthly.current_title") %></b><p class="muted"><%= t("monthly.current_text") %></p></div>
+    <div class="cta-btns"><%= link_to "#{t("boardsx.all")} ›", boards_path, class: "btn" %><%= link_to "#{t("monthly.all_issues")} ›", reports_path, class: "btn ghost" %></div>
+  </section>
+</div>

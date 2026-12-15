@@ -1,0 +1,21 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  host: <%= ENV.fetch("DB_HOST", "127.0.0.1") %>
+  port: <%= ENV.fetch("DB_PORT", 5445) %>
+  username: <%= ENV.fetch("DB_USER", "siteradar") %>
+  password: <%= ENV.fetch("DB_PASSWORD", "siteradar_dev") %>
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 }.to_i + 2 %>
+
+development:
+  <<: *default
+  database: siteradar_development
+
+test:
+  <<: *default
+  database: siteradar_test
+
+production:
+  <<: *default
+  url: <%= ENV["DATABASE_URL"] %>
+  database: siteradar_production

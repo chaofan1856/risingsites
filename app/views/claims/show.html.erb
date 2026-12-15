@@ -1,0 +1,91 @@
+<% s = @site; c = @claim %>
+<% content_for :title, t("claim.manage_title", domain: s.domain) %>
+<%# The address of this page is the owner's key: keep it out of search engines and Referer headers. %>
+<% content_for :head do %><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><% end %>
+
+<div class="page claim-page">
+  <nav class="crumbs">
+    <%= link_to t("site.home"), root_path %><span>/</span>
+    <%= link_to s.domain, site_path(id: s.domain) %><span>/</span>
+    <b><%= t("claim.crumb") %></b>
+  </nav>
+
+  <header class="claim-hero">
+    <%= site_avatar(s, size: 56) %>
+    <div>
+      <h1><%= t("claim.manage_title", domain: s.domain) %></h1>
+      <p class="lead"><%= c.verified? ? t("claim.verified_lead") : t("claim.verify_lead") %></p>
+    </div>
+  </header>
+
+  <section class="card claim-key<%= " fresh" if params[:fresh] %>">
+    <span class="claim-key-icon"><%= icon(:lock) %></span>
+    <div>
+      <b><%= t("claim.key_title") %></b>
+      <p><%= t("claim.key_body") %></p>
+    </div>
+    <button type="button" class="btn ghost" data-copy="<%= claim_url(key: params[:key]) %>" data-done="<%= t("site.copied") %>"><%= t("claim.key_copy") %></button>
+  </section>
+
+  <% unless c.verified? %>
+    <section class="card claim-card">
+      <h2><span class="step-no">1</span><%= t("claim.step_prove") %></h2>
+      <p class="muted"><%= t("claim.pick_one") %></p>
+
+      <div class="claim-ways">
+        <div class="claim-way">
+          <h3><%= icon(:file) %> <%= t("claim.way_file") %> <span class="tag-easy"><%= t("claim.easiest") %></span></h3>
+          <ol>
+            <li><%= t("claim.file_1") %> <code><%= c.file_name %></code></li>
+            <li><%= t("claim.file_2") %> <code><%= c.code %></code></li>
+            <li><%= t("claim.file_3") %><br><code class="wrap">https://<%= s.domain %>/<%= c.file_name %></code></li>
+          </ol>
+        </div>
+        <div class="claim-way">
+          <h3><%= icon(:code) %> <%= t("claim.way_meta") %></h3>
+          <p><%= t("claim.meta_1") %></p>
+          <code class="wrap block"><%= c.meta_tag %></code>
+          <button type="button" class="btn ghost sm" data-copy="<%= c.meta_tag %>" data-done="<%= t("site.copied") %>"><%= t("claim.copy") %></button>
+        </div>
+        <div class="claim-way">
+          <h3><%= icon(:globe) %> <%= t("claim.way_dns") %></h3>
+          <p><%= t("claim.dns_1", domain: s.domain) %></p>
+          <code class="wrap block"><%= c.dns_record %></code>
+          <button type="button" class="btn ghost sm" data-copy="<%= c.dns_record %>" data-done="<%= t("site.copied") %>"><%= t("claim.copy") %></button>
+          <p class="muted small"><%= t("claim.dns_note") %></p>
+        </div>
+      </div>
+
+      <h2><span class="step-no">2</span><%= t("claim.step_check") %></h2>
+      <% if params[:checked] == "fail" %><p class="claim-msg bad"><%= t("claim.check_fail") %></p><% end %>
+      <%= button_to t("claim.check"), verify_claim_path(key: params[:key]), class: "btn", form_class: "claim-start", data: { turbo_submits_with: t("claim.checking") } %>
+    </section>
+  <% else %>
+    <% if params[:checked] == "ok" %><p class="claim-msg good"><%= icon(:check_circle) %> <%= t("claim.check_ok", method: t("claim.by_#{c.verified_by}")) %></p><% end %>
+    <% if params[:saved] %><p class="claim-msg good"><%= icon(:check_circle) %> <%= t("claim.saved") %> <%= link_to t("claim.see_page"), site_path(id: s.domain) %></p><% end %>
+
+    <section class="card claim-card">
+      <h2><%= t("claim.edit_title") %></h2>
+      <%= form_with model: s, scope: :site, url: update_claim_path(key: params[:key]), method: :patch, class: "claim-form" do |f| %>
+        <label><span><%= t("claim.f_name") %></span><%= f.text_field :name, maxlength: 60, placeholder: s.domain %><small><%= t("claim.f_name_note") %></small></label>
+        <label><span><%= t("claim.f_desc") %></span><%= f.text_area :description, maxlength: 200, rows: 3 %><small><%= t("claim.f_desc_note") %></small></label>
+        <div class="claim-row">
+          <label><span><%= t("claim.f_category") %></span><%= f.select :category, Site::CATEGORIES.map { |k| [category_label(k), k] } %></label>
+          <label><span><%= t("claim.f_country") %></span><%= f.select :country, @countries, include_blank: "—" %></label>
+        </div>
+        <p class="muted small"><%= t("claim.f_rules") %></p>
+        <%= f.submit t("claim.save"), class: "btn" %>
+      <% end %>
+    </section>
+
+    <section class="card claim-card" id="feedback">
+      <h2><%= t("claim.fb_title") %></h2>
+      <p class="muted"><%= t("claim.fb_body") %></p>
+      <% if params[:sent] %><p class="claim-msg good"><%= icon(:check_circle) %> <%= t("claim.fb_sent") %></p><% end %>
+      <%= form_with url: claim_feedback_path(key: params[:key]), method: :post, class: "claim-form" do |f| %>
+        <%= f.text_area :feedback, rows: 4, maxlength: 2000, value: c.feedback, placeholder: t("claim.fb_placeholder") %>
+        <%= f.submit t("claim.fb_send"), class: "btn ghost" %>
+      <% end %>
+    </section>
+  <% end %>
+</div>

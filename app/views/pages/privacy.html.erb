@@ -1,0 +1,98 @@
+<% content_for :title, t("privacy.title") %>
+<% toc = %i[short collect local server lookups subscribe ads third rights changes contact] %>
+<div class="page method privacypage">
+  <header class="method-hero card">
+    <span class="hero-badge"><%= icon("🔒") %> <%= t("privacy.badge") %></span>
+    <h1><%= t("privacy.title") %></h1>
+    <p class="lead"><%= t("privacy.intro") %></p>
+    <p class="muted small"><%= t("privacy.updated", date: long_date(@updated_on)) %></p>
+  </header>
+
+  <div class="method-layout">
+    <nav class="method-toc" aria-label="<%= t("site2.on_this_page") %>">
+      <span class="toc-title"><%= t("site2.on_this_page") %></span>
+      <% toc.each do |k| %><a href="#<%= k %>"><%= t("privacy.toc.#{k}") %></a><% end %>
+    </nav>
+
+    <div class="method-main">
+      <section id="short" class="m-section">
+        <h2><%= t("privacy.toc.short") %></h2>
+        <div class="short-grid">
+          <% t("privacy.short").each do |x| %>
+            <div class="short-item <%= x[:ok] ? "ok" : "info" %>"><span class="short-mark" aria-hidden="true"><%= x[:ok] ? "✓" : "i" %></span><span><b><%= x[:t] %></b><small><%= x[:d] %></small></span></div>
+          <% end %>
+        </div>
+      </section>
+
+      <section id="collect" class="m-section card">
+        <h2><%= t("privacy.toc.collect") %></h2>
+        <p class="m-text"><%= t("privacy.collect_intro") %></p>
+        <ul class="plain-list"><% t("privacy.collect_no").each do |x| %><li><%= x %></li><% end %></ul>
+      </section>
+
+      <section id="local" class="m-section card">
+        <h2><%= t("privacy.toc.local") %></h2>
+        <p class="m-text"><%= t("privacy.local_intro") %></p>
+        <div class="table-wrap">
+          <table class="sites storage-table">
+            <thead><tr><th><%= t("privacy.col_name") %></th><th><%= t("privacy.col_what") %></th><th><%= t("privacy.col_where") %></th></tr></thead>
+            <tbody>
+              <% t("privacy.local_items").each do |x| %>
+                <tr><td><code><%= x[:key] %></code></td><td><%= x[:what] %></td><td class="muted"><%= x[:where] %></td></tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+        <div class="clear-box">
+          <div><b><%= t("privacy.clear_title") %></b><small id="local-status" data-has="<%= t("privacy.clear_has") %>" data-none="<%= t("privacy.clear_none") %>"><%= t("privacy.clear_none") %></small></div>
+          <button type="button" class="btn ghost" id="clear-local" data-done="<%= t("privacy.cleared") %>"><%= t("privacy.clear_btn") %></button>
+        </div>
+        <p class="note"><%= t("privacy.no_cookies") %></p>
+      </section>
+
+      <section id="server" class="m-section card">
+        <h2><%= t("privacy.toc.server") %></h2>
+        <p class="m-text"><%= t("privacy.server_intro") %></p>
+        <ul class="plain-list"><% t("privacy.server_items").each do |x| %><li><%= x %></li><% end %></ul>
+        <p class="m-text"><%= t("privacy.server_use") %></p>
+      </section>
+
+      <section id="lookups" class="m-section card">
+        <h2><%= t("privacy.toc.lookups") %></h2>
+        <ul class="plain-list"><% t("privacy.lookups").each do |x| %><li><%= x %></li><% end %></ul>
+      </section>
+
+      <section id="subscribe" class="m-section card">
+        <h2><%= t("privacy.toc.subscribe") %></h2>
+        <ul class="plain-list"><% t("privacy.subscribe_items").each do |x| %><li><%= x %></li><% end %></ul>
+      </section>
+
+      <section id="ads" class="m-section card">
+        <h2><%= t("privacy.toc.ads") %></h2>
+        <ul class="plain-list"><% t("privacy.ads").each do |x| %><li><%= x %></li><% end %></ul>
+      </section>
+
+      <section id="third" class="m-section card">
+        <h2><%= t("privacy.toc.third") %></h2>
+        <ul class="plain-list"><% t("privacy.third").each do |x| %><li><%= x %></li><% end %></ul>
+      </section>
+
+      <section id="rights" class="m-section card">
+        <h2><%= t("privacy.toc.rights") %></h2>
+        <ul class="plain-list"><% t("privacy.rights").each do |x| %><li><%= x %></li><% end %></ul>
+      </section>
+
+      <section id="changes" class="m-section card">
+        <h2><%= t("privacy.toc.changes") %></h2>
+        <p class="m-text"><%= t("privacy.changes") %></p>
+        <p class="m-text"><%= t("privacy.children") %></p>
+      </section>
+
+      <section id="contact" class="m-section card">
+        <h2><%= t("privacy.toc.contact") %></h2>
+        <p class="m-text"><%= t("privacy.contact") %> <%= link_to "#{t("about.title")} ›", contact_path %></p>
+        <p class="note"><%= link_to "#{t("terms.title")} ›", terms_path %></p>
+      </section>
+    </div>
+  </div>
+</div>

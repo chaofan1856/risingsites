@@ -1,0 +1,42 @@
+<% if suggestions.present? %>
+  <section class="card dym">
+    <span class="summary-icon" aria-hidden="true"><%= icon(:help) %></span>
+    <div><b><%= t("search2.did_you_mean") %></b>
+      <p class="dym-list"><% suggestions.each do |d| %><%= link_to d, site_path(id: d), class: "chip" %><% end %></p>
+    </div>
+  </section>
+<% end %>
+
+<%# Any address can be fetched on the spot: searching a domain opens its report. %>
+<% guess = q.to_s.match?(/\A[a-z0-9-]+\z/) ? "#{q}.com" : (looks_like_domain ? q : "") %>
+<% if q.present? %>
+  <section class="card add-site">
+    <span class="floor-icon" aria-hidden="true"><%= icon(:search) %></span>
+    <div>
+      <h2><%= t("addsite.title") %></h2>
+      <p><%= t("addsite.body") %></p>
+      <%= form_with url: search_path, method: :get, class: "add-site-form", local: true do %>
+        <input type="text" name="q" value="<%= guess %>" placeholder="<%= t("addsite.placeholder") %>" aria-label="<%= t("addsite.placeholder") %>" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url" required>
+        <button class="btn"><%= t("addsite.button") %></button>
+      <% end %>
+      <p class="muted small"><%= t("addsite.note") %></p>
+    </div>
+  </section>
+<% end %>
+
+<section class="card tips-card">
+  <header class="card-head"><h2><%= t("search2.tips_title") %></h2></header>
+  <ul class="tips"><% t("search2.tips").each do |tip| %><li><%= tip %></li><% end %></ul>
+</section>
+
+<section class="home-section">
+  <header class="section-bar"><h2><%= t("search2.popular") %></h2></header>
+  <p class="try"><% popular.uniq.each do |d| %><%= link_to d, site_path(id: d) %><% end %></p>
+</section>
+
+<section class="home-section">
+  <header class="section-bar"><h2><%= t("home3.cats_title") %></h2></header>
+  <div class="chips">
+    <% Site::CATEGORIES.each do |c| %><%= link_to with_icon(ApplicationHelper::CATEGORY_ICONS[c], category_label(c)), category_path(id: c), class: "chip big-chip", style: category_style(c) %><% end %>
+  </div>
+</section>

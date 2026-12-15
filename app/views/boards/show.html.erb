@@ -1,0 +1,166 @@
+<% content_for :title, t("boards.#{@board}.title") %>
+<% boards = { trending: trending_path, newly_listed: newly_listed_path, top: top_path, monetized: monetized_path } %>
+<% current = { category: @category, tld: @tld, sort: (@sort unless @sort == BoardsController::SORTS[@board].first), provider: @provider } %>
+<% furl = ->(changes) { url_for(current.merge(changes).merge(page: nil).compact) } %>
+<% extra = ->(s) do
+     case @board
+     when :newly_listed then tag.span(age_label(s.age_months), class: "muted")
+     when :monetized then safe_join(s.payment_providers.map { |p| tag.span(p, class: "pay") })
+     else growth_badge(s.growth_3m)
+     end
+   end %>
+<% extra_head = { newly_listed: t("table.age"), monetized: t("table.payments") }[@board] || t("table.growth") %>
+<% move = ->(s) do
+     rows = s.monthly_ranks.to_a
+     rows.size < 2 ? tag.span(t("table.new"), class: "tag-new") : rank_delta(rows[-2].rank - rows[-1].rank)
+   end %>
+
+<div class="page boardpage">
+  <nav class="board-tabs" aria-label="<%= t("nav2.boards") %>">
+    <% boards.each do |key, path| %>
+      <%= link_to t("boards.#{key}.title"), path, class: ("on" if key == @board) %>
+    <% end %>
+  </nav>
+
+  <header class="board-hero card">
+    <div>
+      <h1><%= t("boards.#{@board}.title") %></h1>
+      <p class="lead"><%= t("boards.#{@board}.desc") %></p>
+    </div>
+    <div class="board-meta">
+      <span class="chip"><%= t("board2.updated", month: month_label(@month)) %></span>
+      <span class="chip"><%= t("board2.count", n: number_with_delimiter(@total)) %></span>
+      <a href="#rules" class="chip link-chip"><%= t("board2.rules_title") %> ›</a>
+    </div>
+  </header>
+
+  <section class="card filters">
+    <div class="filter-row">
+      <span class="filter-label"><%= t("board2.filter_category") %></span>
+      <div class="filter-opts">
+        <%= link_to t("board2.all"), furl.(category: nil), class: ["opt", ("on" unless @category)] %>
+        <% Site::CATEGORIES.each do |c| %><%= link_to category_label(c), furl.(category: c), class: ["opt", ("on" if @category == c)] %><% end %>
+      </div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label"><%= t("board2.filter_tld") %></span>
+      <div class="filter-opts">
+        <%= link_to t("board2.all"), furl.(tld: nil), class: ["opt", ("on" unless @tld)] %>
+        <% @tlds.each do |tl| %><%= link_to ".#{tl}", furl.(tld: tl), class: ["opt", ("on" if @tld == tl)] %><% end %>
+      </div>
+    </div>
+    <% if @board == :monetized %>
+      <div class="filter-row">
+        <span class="filter-label"><%= t("board2.filter_provider") %></span>
+        <div class="filter-opts">
+          <%= link_to t("board2.all"), furl.(provider: nil), class: ["opt", ("on" unless @provider)] %>
+          <% BoardsController::PROVIDERS.each do |p| %><%= link_to p, furl.(provider: p), class: ["opt", ("on" if @provider == p)] %><% end %>
+        </div>
+      </div>
+    <% end %>
+    <% if BoardsController::SORTS[@board].size > 1 %>
+      <div class="filter-row">
+        <span class="filter-label"><%= t("board2.filter_sort") %></span>
+        <div class="filter-opts">
+          <% BoardsController::SORTS[@board].each_with_index do |so, i| %>
+            <%= link_to t("board2.sort_#{so}"), furl.(sort: i.zero? ? nil : so), class: ["opt", ("on" if @sort == so)] %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+    <% if @filtered %><div class="filter-reset"><%= link_to "× #{t("board2.reset")}", url_for(page: nil) %></div><% end %>
+  </section>
+
+  <%= form_with url: compare_path, method: :get, local: true, class: "board-form" do %>
+    <% if @podium.empty? && @sites.empty? %>
+      <div class="card"><p class="empty"><%= t("board2.no_results") %></p></div>
+    <% end %>
+
+    <% if @podium.any? %>
+      <section class="podium" aria-label="<%= t("board2.podium_title") %>">
+        <% @podium.each_with_index do |s, i| %>
+          <article class="podium-card p<%= i + 1 %>">
+            <label class="pick-box" title="<%= t("board2.select_hint") %>"><input type="checkbox" name="d[]" value="<%= s.domain %>"><span></span></label>
+            <span class="rank-badge r<%= i + 1 %>"><%= i + 1 %></span>
+            <%= link_to site_path(id: s.domain), class: "podium-site" do %>
+              <%= site_avatar(s, size: 44) %>
+              <span><b><%= s.domain %> <%= flag_tag(s) %></b><small><%= s.description %></small></span>
+            <% end %>
+            <div class="podium-stats">
+              <div><small><%= t("table.visits") %></small><b><%= compact_number(s.latest_visits) %></b></div>
+              <div><small><%= extra_head %></small><b><%= extra.(s) %></b></div>
+            </div>
+            <%= sparkline(s.monthly_ranks.last(12).map(&:visits), width: 260, height: 46) %>
+          </article>
+        <% end %>
+      </section>
+    <% end %>
+
+    <% if @sites.any? %>
+      <section class="card">
+        <div class="table-wrap">
+          <table class="sites board-table">
+            <thead>
+              <tr>
+                <th class="sel" aria-label="<%= t("board2.selected") %>"></th>
+                <th><%= t("table.rank") %></th>
+                <th><%= t("table.site") %></th>
+                <th class="hide-sm"><%= t("table.category") %></th>
+                <th class="num"><%= t("table.visits") %></th>
+                <th class="<%= @board == :monetized ? "hide-sm" : "num" %>"><%= extra_head %></th>
+                <th class="num hide-sm"><%= t("board2.rank_move") %></th>
+                <th class="hide-sm"><%= t("table.trend") %></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @sites.each_with_index do |s, i| %>
+                <% n = @offset + i + 1 %>
+                <tr>
+                  <td class="sel"><label class="pick-box"><input type="checkbox" name="d[]" value="<%= s.domain %>" aria-label="<%= s.domain %>"><span></span></label></td>
+                  <td class="no"><span class="rank-badge r<%= n %>"><%= n %></span></td>
+                  <td>
+                    <%= link_to site_path(id: s.domain), class: "site-cell" do %>
+                      <%= site_avatar(s) %>
+                      <span><span class="domain"><%= s.domain %> <%= flag_tag(s) %></span><% if s.new_site? && @board != :newly_listed %> <span class="tag-new"><%= t("table.new") %></span><% end %><small><%= s.description %></small></span>
+                    <% end %>
+                  </td>
+                  <td class="hide-sm"><%= link_to category_label(s.category), furl.(category: s.category), class: "chip" %></td>
+                  <td class="num strong"><%= compact_number(s.latest_visits) %></td>
+                  <td class="<%= @board == :monetized ? "hide-sm" : "num" %>"><%= extra.(s) %></td>
+                  <td class="num hide-sm"><%= move.(s) %></td>
+                  <td class="hide-sm"><%= sparkline(s.monthly_ranks.map(&:visits)) %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    <% end %>
+
+    <div class="compare-bar">
+      <span><%= t("board2.selected") %> <b class="cnt"></b></span>
+      <span class="muted small hide-sm"><%= t("board2.select_hint") %></span>
+      <button class="btn"><%= t("board2.compare_selected") %> ›</button>
+    </div>
+  <% end %>
+
+  <%= render "shared/ad", slot: :board_inline, layout: "banner" %>
+
+  <% if @pages > 1 %>
+    <nav class="pager">
+      <%= link_to "‹ #{t("boards.prev")}", url_for(current.merge(page: @page - 1).compact), class: ("disabled" if @page <= 1) %>
+      <% pages = ([1, @pages] + ((@page - 2)..(@page + 2)).to_a).select { |p| p.between?(1, @pages) }.uniq.sort %>
+      <% pages.each_with_index do |p, i| %>
+        <% if i.positive? && p - pages[i - 1] > 1 %><span class="gap">…</span><% end %>
+        <%= link_to p, url_for(current.merge(page: p).compact), class: ["pg", ("on" if p == @page)] %>
+      <% end %>
+      <%= link_to "#{t("boards.next")} ›", url_for(current.merge(page: @page + 1).compact), class: ("disabled" if @page >= @pages) %>
+    </nav>
+  <% end %>
+
+  <section class="card rules" id="rules">
+    <header class="card-head"><h2><%= t("board2.rules_title") %></h2><%= link_to "#{t("nav.methodology")} ›", methodology_path, class: "more" %></header>
+    <ul><% t("board2.rules.#{@board}").each do |r| %><li><%= r %></li><% end %></ul>
+    <p class="note"><%= t("estimate_note") %></p>
+  </section>
+</div>

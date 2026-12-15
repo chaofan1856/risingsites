@@ -1,0 +1,146 @@
+<% content_for :title, t("tagline") %>
+<% board_paths = { trending: trending_path, newly_listed: newly_listed_path, top: top_path, monetized: monetized_path } %>
+
+<section class="home-hero">
+  <%= link_to with_icon(:calendar, "#{t("home3.badge", month: month_label(@month))} ›"), report_path(month: @month.strftime("%Y-%m")), class: "hero-badge" %>
+  <h1><%= t("home2.title") %></h1>
+  <p class="home-sub"><%= t("home2.sub", count: number_with_delimiter(@site_count)) %></p>
+  <%= form_with url: search_path, method: :get, class: "big-search", local: true do %>
+    <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13.5 13.5 L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input type="search" name="q" id="home-q" list="home-sites" placeholder="<%= t("home2.placeholder") %>" aria-label="<%= t("nav.search") %>" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <datalist id="home-sites"><% @suggestions.each do |d| %><option value="<%= d %>"><% end %></datalist>
+    <button><%= t("home2.go") %></button>
+  <% end %>
+  <p class="hot"><span><%= t("home2.hot") %>：</span><% @hot.each do |d| %><%= link_to d, site_path(id: d) %><% end %></p>
+  <p class="hot" id="home-recent" hidden data-base="<%= site_path(id: "__D__") %>"><span><%= t("site2.recent") %>：</span></p>
+</section>
+
+<section class="stats-strip">
+  <% [[:sites, nil], [:rising, trending_path], [:fresh, newly_listed_path], [:paying, monetized_path]].each do |key, path| %>
+    <%= link_to (path || methodology_path), class: "stat-item" do %>
+      <b><%= number_with_delimiter(@stats[key]) %></b>
+      <span><%= t("home3.stat_#{key}") %></span>
+    <% end %>
+  <% end %>
+</section>
+
+<section class="quick-grid" aria-label="<%= t("home2.tools_title") %>">
+  <% [[:trending, trending_path, "#f5222d", '<path d="M3 14l5-5 3 3 6-6M12 6h5v5"/>'],
+      [:newly_listed, newly_listed_path, "#fa8c16", '<path d="M10 3v14M3 10h14"/>'],
+      [:top, top_path, "#faad14", '<path d="M4 16V9M10 16V4M16 16v-5"/>'],
+      [:monetized, monetized_path, "#13a8a8", '<rect x="3" y="5" width="14" height="10" rx="2"/><path d="M3 9h14"/>'],
+      [:compare, compare_path, "#1677ff", '<path d="M4 7h11l-3-3M16 13H5l3 3"/>'],
+      [:tld, tld_check_path, "#722ed1", '<circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2.5 2.5 2.5 11.5 0 14M10 3c-2.5 2.5-2.5 11.5 0 14"/>']].each do |key, path, color, icon| %>
+    <%= link_to path, class: "quick", style: "--c: #{color}" do %>
+      <span class="quick-icon"><svg viewBox="0 0 20 20" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><%= raw icon %></svg></span>
+      <span class="quick-text"><b><%= key == :tld ? t("nav.tld_check") : t("nav.#{key}") %></b><small><%= t("home2.tool_#{key}") %></small></span>
+    <% end %>
+  <% end %>
+</section>
+
+<div class="home-main">
+  <section class="card rank-card">
+    <% @boards.keys.each_with_index do |key, i| %><input type="radio" name="board" id="tab-<%= key %>" <%= "checked" if i.zero? %> hidden><% end %>
+    <header class="card-head">
+      <h2><%= t("home2.ranks_title") %></h2>
+      <span class="muted small"><%= t("home2.data_month", month: month_label(@month)) %></span>
+    </header>
+    <div class="tab-bar">
+      <% @boards.keys.each do |key| %><label for="tab-<%= key %>"><%= t("boards.#{key}.title") %></label><% end %>
+    </div>
+    <% @boards.each do |key, sites| %>
+      <div class="tab-pane pane-<%= key %>">
+        <ol class="rank-list">
+          <% sites.each_with_index do |s, i| %>
+            <li><%= link_to site_path(id: s.domain) do %>
+              <span class="rank-badge r<%= i + 1 %>"><%= i + 1 %></span>
+              <%= site_avatar(s, size: 34) %>
+              <span class="rank-name"><b><%= s.domain %> <%= flag_tag(s) %><% if s.new_site? %> <span class="tag-new"><%= t("table.new") %></span><% end %></b><small><%= s.description %></small></span>
+              <span class="rank-value"><b><%= compact_number(s.latest_visits) %></b>
+                <small><% if key == :monetized %><%= s.payment_providers.join(" · ") %><% elsif key == :newly_listed %><%= t("site.age") %> <%= age_label(s.age_months) %><% else %><%= growth_badge(s.growth_3m) %><% end %></small>
+              </span>
+              <span class="chev" aria-hidden="true">›</span>
+            <% end %></li>
+          <% end %>
+        </ol>
+        <%= link_to "#{t("home2.view_all")} ›", board_paths[key], class: "card-more" %>
+      </div>
+    <% end %>
+  </section>
+
+  <aside class="home-side">
+    <%= render "shared/ad", slot: :home_side %>
+    <% if (s = @spotlight) %>
+      <section class="card spotlight">
+        <header class="card-head"><h2><%= icon(:rocket) %> <%= t("home2.spotlight") %></h2></header>
+        <%= link_to site_path(id: s.domain), class: "spot-site" do %>
+          <%= site_avatar(s, size: 44) %>
+          <span><b><%= s.domain %> <%= flag_tag(s) %></b><small><%= category_label(s.category) %></small></span>
+        <% end %>
+        <p class="spot-text"><%= t("home2.spotlight_body", domain: s.domain, growth: pct_text(s.growth_3m), visits: compact_number(s.latest_visits)) %></p>
+        <%= sparkline(s.monthly_ranks.last(6).map(&:visits), width: 300, height: 64) %>
+        <%= link_to "#{t("home2.view_report")} ›", site_path(id: s.domain), class: "btn block" %>
+      </section>
+    <% end %>
+
+    <section class="card mini-tool">
+      <header class="card-head"><h2><%= icon(:globe) %> <%= t("home3.tld_title") %></h2></header>
+      <p class="mini-tool-text"><%= t("home3.tld_text") %></p>
+      <%= form_with url: tld_check_path, method: :get, class: "tool-form mini-form", local: true do %>
+        <input type="text" name="name" placeholder="<%= t("tld.placeholder") %>" maxlength="63" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="<%= t("tld.title") %>">
+        <button><%= t("tld.submit") %></button>
+      <% end %>
+    </section>
+
+    <section class="card mini-tool">
+      <header class="card-head"><h2><%= icon(:scale) %> <%= t("home3.compare_title") %></h2></header>
+      <p class="mini-tool-text"><%= t("home3.compare_text") %></p>
+      <%= form_with url: compare_path, method: :get, class: "mini-compare", local: true do %>
+        <input type="text" name="d[]" list="home-sites" placeholder="<%= t("home3.site_a") %>" autocomplete="off" aria-label="<%= t("home3.site_a") %>">
+        <span class="vs">VS</span>
+        <input type="text" name="d[]" list="home-sites" placeholder="<%= t("home3.site_b") %>" autocomplete="off" aria-label="<%= t("home3.site_b") %>">
+        <button class="btn block"><%= t("compare.submit") %></button>
+      <% end %>
+    </section>
+  </aside>
+</div>
+
+<section class="home-section">
+  <header class="section-bar"><h2><%= t("home3.cats_title") %></h2><%= link_to "#{t("cat2.index_title")} ›", categories_path, class: "more" %></header>
+  <div class="cat-grid">
+    <% @categories.each do |c| %>
+      <%= link_to category_path(id: c[:key]), class: "cat-card" do %>
+        <span class="cat-icon" style="<%= category_style(c[:key]) %>" aria-hidden="true"><%= category_icon(c[:key]) %></span>
+        <span class="cat-text">
+          <b><%= category_label(c[:key]) %></b>
+          <small><%= t("home3.cat_count", n: c[:count]) %><% if c[:leader] %> · <%= t("home3.cat_leader", domain: c[:leader].domain) %><% end %></small>
+        </span>
+      <% end %>
+    <% end %>
+  </div>
+</section>
+
+<% if @fresh.any? %>
+  <section class="home-section">
+    <header class="section-bar"><h2><%= icon(:sprout) %> <%= t("home3.fresh_title") %></h2><%= link_to "#{t("home2.view_all")} ›", newly_listed_path, class: "more" %></header>
+    <div class="fresh-row">
+      <% @fresh.each do |s| %>
+        <%= link_to site_path(id: s.domain), class: "fresh-card" do %>
+          <span class="fresh-top"><%= site_avatar(s, size: 36) %><span class="tag-new"><%= t("table.new") %></span></span>
+          <b><%= s.domain %> <%= flag_tag(s) %></b>
+          <small><%= s.description %></small>
+          <span class="fresh-meta"><span><%= compact_number(s.latest_visits) %><%= t("home3.per_month_short") %></span><span><%= t("home3.listed_in", month: month_label(s.first_seen_on)) %></span></span>
+        <% end %>
+      <% end %>
+    </div>
+  </section>
+<% end %>
+
+<%= render "shared/subscribe" %>
+
+<section class="card help help-wide">
+  <header class="card-head"><h2><%= t("home2.help_title") %></h2><%= link_to "#{t("nav.methodology")} ›", methodology_path, class: "more" %></header>
+  <dl class="help-grid">
+    <% t("home2.help").each do |h| %><div><dt><%= h[:q] %></dt><dd><%= h[:a] %></dd></div><% end %>
+  </dl>
+</section>

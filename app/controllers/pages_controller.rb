@@ -1,0 +1,47 @@
+class PagesController < ApplicationController
+  def about
+    @month = DataMonth.current
+    @facts = {
+      sites: Site.ranked_count,
+      categories: Site::CATEGORIES.size,
+      months: DataMonth.issue_number,
+      tlds: TldCheck::TLDS.size
+    }
+  end
+
+  UPDATED_ON = Date.new(2026, 12, 14)
+
+  def privacy
+    @updated_on = UPDATED_ON
+  end
+
+  def terms
+    @updated_on = UPDATED_ON
+  end
+
+  def contact
+    @channels = ContactInfo.channels
+  end
+
+def faq
+end
+
+def advertise
+  @slots = AdSlot::FORMATS.map { |k, fmt| { key: k, format: fmt, booked: AdSlot.booked?(k) } }
+  @facts = { sites: Site.ranked_count, pages: 8, langs: I18n.available_locales.size, tracking: 0 }
+end
+
+def badges
+  @q = SiteSearch.normalize(params[:d].to_s)
+  if @q.present?
+    search = SiteSearch.new(@q)
+    @site = search.exact
+    @suggestions = @site ? [] : search.suggestions(4)
+  end
+  @examples = Site.trending.limit(3).pluck(:domain)
+end
+
+  def methodology
+    @anchors = TrafficEstimate::ANCHORS
+  end
+end

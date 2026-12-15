@@ -1,0 +1,43 @@
+<% content_for :title, t("boardsx.all") %>
+<div class="page boardspage">
+  <header class="board-hero card">
+    <div>
+      <h1><%= t("boardsx.all") %></h1>
+      <p class="lead"><%= t("boardsx.lead") %></p>
+    </div>
+    <span class="label muted"><%= t("home2.data_month", month: month_label(@month)) %></span>
+  </header>
+
+  <div class="boards-grid">
+    <% @boards.each do |key, b| %>
+      <section class="card board-summary">
+        <header class="bs-head">
+          <span class="bs-icon" aria-hidden="true"><%= icon(BoardsController::BOARD_ICONS[key]) %></span>
+          <div class="bs-title">
+            <h2><%= link_to t("boards.#{key}.title"), b[:path] %></h2>
+            <p><%= t("boards.#{key}.desc") %></p>
+          </div>
+          <span class="bs-count"><%= t("boardsx.count", n: number_with_delimiter(b[:total])) %></span>
+        </header>
+        <ol class="rank-list">
+          <% b[:sites].each_with_index do |s, i| %>
+            <li><%= link_to site_path(id: s.domain) do %>
+              <span class="rank-badge r<%= i + 1 %>"><%= i + 1 %></span>
+              <%= site_avatar(s, size: 32) %>
+              <span class="rank-name"><b><%= s.domain %> <%= flag_tag(s) %></b><small><%= s.description %></small></span>
+              <span class="rank-value"><b><%= compact_number(s.latest_visits) %></b>
+                <small><% if key == :monetized %><%= s.payment_providers.first(2).join(" · ") %><% elsif key == :newly_listed %><%= t("site.age") %> <%= age_label(s.age_months) %><% else %><%= growth_badge(s.growth_3m) %><% end %></small>
+              </span>
+            <% end %></li>
+          <% end %>
+        </ol>
+        <%= link_to "#{t("home2.view_all")} ›", b[:path], class: "card-more" %>
+      </section>
+    <% end %>
+  </div>
+
+  <section class="card board-more">
+    <div><b><%= t("boardsx.more_title") %></b><p class="muted"><%= t("boardsx.more_text") %></p></div>
+    <div class="cta-btns"><%= link_to with_icon(:calendar, "#{t("monthly.title")} ›"), reports_path, class: "btn ghost" %><%= link_to "#{t("cat2.index_title")} ›", categories_path, class: "btn ghost" %><%= link_to "#{t("nav.methodology")} ›", methodology_path(anchor: "boards"), class: "btn ghost" %></div>
+  </section>
+</div>

@@ -1,0 +1,11 @@
+<% content_for :title, t("sub.unsub_title") %>
+<% content_for :head do %><meta name="robots" content="noindex, nofollow"><% end %>
+<div class="page sub-page">
+  <section class="card sub-msg">
+    <span class="sub-msg-icon warn" aria-hidden="true"><%= icon(:mail) %></span>
+    <h1><%= t("sub.unsub_title") %></h1>
+    <p class="lead"><%= t("sub.unsub_body") %></p>
+    <p class="muted"><%= @sub.email %></p>
+    <%= button_to t("sub.unsub_button"), unsubscribe_path(token: params[:token]), class: "btn ghost" %>
+  </section>
+</div>

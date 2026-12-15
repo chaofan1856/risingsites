@@ -1,0 +1,15 @@
+<% month = month_label(@report.month) %><%= t("mail.issue", n: @report.issue, month: month) %>
+<%= t("mail.monthly_title", month: month) %>
+
+<%= t("mail.stat_sites") %>: <%= number_with_delimiter(@stats[:sites]) %> · <%= t("mail.stat_up") %>: <%= number_with_delimiter(@stats[:up]) %><% if @stats[:newcomers] %> · <%= t("mail.stat_new") %>: <%= number_with_delimiter(@stats[:newcomers]) %><% end %>
+
+<%= t("mail.risers_title") %>
+<% @risers.each_with_index do |e, i| %><%= i + 1 %>. <%= e.site.domain %><% if e.growth %>  +<%= number_with_delimiter((e.growth * 100).round) %>%<% end %>  <%= t("mail.per_month", n: compact_number(e.visits)) %>
+<% end %>
+<% if @newcomers.any? %><%= t("mail.new_title") %>
+<% @newcomers.each_with_index do |e, i| %><%= i + 1 %>. <%= e.site.domain %>  <%= t("mail.per_month", n: compact_number(e.visits)) %>
+<% end %><% end %>
+<%= t("mail.read_full") %>: <%= @report_url %>
+
+<% content_for :footer do %><%= t("mail.why", email: @sub.email) %>
+<%= t("mail.unsubscribe") %>: <%= @unsubscribe_url %><% end %>

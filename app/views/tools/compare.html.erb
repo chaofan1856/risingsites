@@ -1,0 +1,220 @@
+<% content_for :title, @sites.any? ? @sites.map(&:domain).join(" vs ") : t("compare.title") %>
+<% colors = ChartHelper::SERIES_COLORS %>
+<% domains = @sites.map(&:domain) %>
+<% color_of = ->(s) { colors[@sites.index(s)] } %>
+<div class="page compare" <% if @sites.size >= 2 %>data-compare="<%= domains.join(",") %>"<% end %>>
+  <header class="page-head">
+    <h1 class="display-2 headline"><%= t("compare.headline_html") %></h1>
+    <p class="lead"><%= t("compare2.desc") %></p>
+  </header>
+
+  <section class="card picker-card">
+    <%= form_with url: compare_path, method: :get, class: "picker", local: true do %>
+      <input type="hidden" name="d" value="<%= domains.join(",") %>">
+      <% @sites.each_with_index do |s, i| %>
+        <span class="pick" style="--c: <%= colors[i] %>">
+          <i></i><%= s.domain %>
+          <%= link_to "×", compare_path(d: (domains - [s.domain]).join(",").presence), class: "x", title: t("compare.remove"), aria: { label: "#{t("compare.remove")} #{s.domain}" } %>
+        </span>
+      <% end %>
+      <% if @full %>
+        <span class="pick-full"><%= t("compare.full") %></span>
+      <% else %>
+        <input type="text" name="add" list="site-list" placeholder="<%= @sites.empty? ? t("compare2.first_placeholder") : t("compare.add_placeholder") %>" autocomplete="off" <%= "autofocus" if @sites.size < 2 %>>
+        <datalist id="site-list"><% @suggestions.each do |d| %><option value="<%= d %>"><% end %></datalist>
+        <button><%= t("compare.add") %></button>
+      <% end %>
+    <% end %>
+    <div class="picker-foot">
+      <span class="muted small"><%= t("compare2.count", n: @sites.size, max: ToolsController::MAX_COMPARE) %></span>
+      <% if @quick_add.any? %>
+        <span class="quick-add">
+          <span class="muted small"><%= t("compare2.quick_add", site: @sites.first.domain) %></span>
+          <% @quick_add.each do |d| %><%= link_to "+ #{d}", compare_path(d: (domains + [d]).join(",")), class: "chip" %><% end %>
+        </span>
+      <% end %>
+    </div>
+  </section>
+  <% if @missing.any? %><p class="warn"><%= t("compare.missing", list: @missing.join(", ")) %></p><% end %>
+
+  <% if @sites.size >= 2 %>
+    <% by_visits = @sites.sort_by { |s| -s.latest_visits } %>
+    <% leader, second = by_visits.first(2) %>
+    <% ratio = leader.latest_visits.to_f / second.latest_visits %>
+    <% grower = @sites.select(&:growth_3m).max_by(&:growth_3m) %>
+    <% faller = @sites.select { |s| s.growth_3m && s.growth_3m <= -0.1 }.min_by(&:growth_3m) %>
+    <% youngest = @sites.select(&:registered_on).max_by(&:registered_on) %>
+
+    <section class="verdict">
+      <span class="summary-icon" aria-hidden="true"><%= icon(:trophy) %></span>
+      <div>
+        <b><%= t("compare2.verdict_label") %></b>
+        <% if ratio < 1.1 %>
+          <%= t("compare2.v_close", a: leader.domain, b: second.domain, visits: compact_number(leader.latest_visits)) %>
+        <% else %>
+          <%= t("compare2.v_leader", a: leader.domain, visits: compact_number(leader.latest_visits), b: second.domain, x: number_with_precision(ratio, precision: ratio >= 10 ? 0 : 1, strip_insignificant_zeros: true)) %>
+        <% end %>
+        <% if grower && grower.growth_3m.positive? %>
+          <%= t(grower == leader ? "compare2.v_grower_same" : "compare2.v_grower", a: grower.domain, growth: pct_text(grower.growth_3m).delete("+")) %>
+        <% end %>
+        <% if faller %><%= t("compare2.v_faller", a: faller.domain, growth: pct_text(faller.growth_3m.abs).delete("+")) %><% end %>
+      </div>
+    </section>
+
+    <section class="contenders" style="--n: <%= @sites.size %>">
+      <% @sites.each_with_index do |s, i| %>
+        <article class="contender" style="--c: <%= colors[i] %>">
+          <header>
+            <%= site_avatar(s, size: 26) %>
+            <%= link_to s.domain, site_path(id: s.domain), class: "domain" %> <%= flag_tag(s, full: true) %>
+            <%= link_to "×", compare_path(d: (domains - [s.domain]).join(",").presence), class: "x", title: t("compare.remove") %>
+          </header>
+          <div class="medals">
+            <% if s == leader %><span class="medal"><%= with_icon(:trophy, t("compare2.medal_visits")) %></span><% end %>
+            <% if s == grower %><span class="medal"><%= with_icon(:rocket, t("compare2.medal_growth")) %></span><% end %>
+            <% if s == youngest %><span class="medal soft"><%= with_icon(:sprout, t("compare2.medal_young")) %></span><% end %>
+          </div>
+          <strong class="big-v"><%= compact_number(s.latest_visits) %></strong>
+          <span class="label muted"><%= t("ui.per_month") %></span>
+          <div class="contender-meta">
+            <span><%= growth_badge(s.growth_3m) %></span>
+            <span>#<%= number_with_delimiter(s.latest_rank) %></span>
+          </div>
+          <%= sparkline(s.monthly_ranks.last(12).map(&:visits), width: 200, height: 40) %>
+          <%= link_to "#{t("compare.report")} ›", site_path(id: s.domain), class: "label link" %>
+        </article>
+      <% end %>
+    </section>
+
+    <section class="board-card">
+      <header class="board-head"><h2><%= t("compare2.bars_title") %></h2><span class="label muted"><%= t("estimate") %></span></header>
+      <div class="bar-groups">
+        <div class="bar-group">
+          <h3><%= t("compare.row_visits") %></h3>
+          <% max_v = by_visits.first.latest_visits.to_f %>
+          <% by_visits.each do |s| %>
+            <div class="hbar" style="--c: <%= color_of.(s) %>">
+              <span class="hbar-name"><%= s.domain %></span>
+              <span class="hbar-track"><i style="width: <%= [(s.latest_visits / max_v * 100).round(1), 1.5].max %>%"></i></span>
+              <b><%= compact_number(s.latest_visits) %></b>
+            </div>
+          <% end %>
+        </div>
+        <div class="bar-group">
+          <h3><%= t("compare.row_change_3") %></h3>
+          <% with_g = @sites.sort_by { |s| -(s.growth_3m || -Float::INFINITY) } %>
+          <% max_g = [@sites.filter_map(&:growth_3m).map(&:abs).max.to_f, 0.01].max %>
+          <% with_g.each do |s| %>
+            <div class="hbar <%= "neg" if s.growth_3m.to_f.negative? %>" style="--c: <%= color_of.(s) %>">
+              <span class="hbar-name"><%= s.domain %></span>
+              <span class="hbar-track"><i style="width: <%= s.growth_3m ? [(s.growth_3m.abs / max_g * 100).round(1), 1.5].max : 0 %>%"></i></span>
+              <b><%= growth_badge(s.growth_3m) %></b>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </section>
+
+    <section class="board-card trend-card">
+      <input type="radio" name="metric" id="m-visits" checked hidden><input type="radio" name="metric" id="m-index" hidden><input type="radio" name="metric" id="m-rank" hidden>
+      <input type="radio" name="range" id="r6" hidden><input type="radio" name="range" id="r12" checked hidden><input type="radio" name="range" id="r18" hidden>
+      <header class="board-head">
+        <h2><%= t("compare2.trend_title") %></h2>
+        <div class="tabs">
+          <span class="seg"><label for="m-visits"><%= t("site.metric_visits") %></label><label for="m-index"><%= t("compare.metric_index") %></label><label for="m-rank"><%= t("site.metric_rank") %></label></span>
+          <span class="seg"><% [6, 12, 18].each do |n| %><label for="r<%= n %>"><%= t("site.range", n: n) %></label><% end %></span>
+        </div>
+      </header>
+      <div class="legend legend-row">
+        <% @sites.each_with_index do |s, i| %><span><i style="background: <%= colors[i] %>"></i><%= s.domain %></span><% end %>
+      </div>
+      <div class="panes">
+        <% [6, 12, 18].each do |n| %>
+          <% window = @sites.map { |s| [s, s.monthly_ranks.select { |r| r.month > (@month << n) }] } %>
+          <div class="pane p-visits-<%= n %>">
+            <%= line_chart(window.map { |s, rows| { label: s.domain, points: rows.map { |r| [r.month, r.visits] } } }, log: true) %>
+            <p class="note"><%= t("compare.log_note") %></p>
+          </div>
+          <div class="pane p-index-<%= n %>">
+            <%= line_chart(window.map { |s, rows| { label: s.domain, points: rows.map { |r| [r.month, r.visits * 100.0 / rows.first.visits] } } }, log: true, fmt: ->(v) { number_with_delimiter(v.round) }) %>
+            <p class="note"><%= t("compare.index_note") %></p>
+          </div>
+          <div class="pane p-rank-<%= n %>">
+            <%= line_chart(window.map { |s, rows| { label: s.domain, points: rows.map { |r| [r.month, r.rank] } } }, log: true, invert: true, fmt: ->(v) { "##{number_with_delimiter(v.round)}" }) %>
+            <p class="note"><%= t("compare.rank_note") %></p>
+          </div>
+        <% end %>
+      </div>
+    </section>
+
+    <% best = ->(vals, dir) { nums = vals.compact; nums.empty? || nums.uniq.size == 1 ? nil : (dir == :max ? nums.max : nums.min) } %>
+    <% rows = [
+         [:row_visits, @sites.map(&:latest_visits), :max, ->(v) { compact_number(v) }],
+         [:row_change_1, @sites.map { |s| s.change_over(1) }, :max, ->(v) { growth_badge(v) }],
+         [:row_change_3, @sites.map(&:growth_3m), :max, ->(v) { growth_badge(v) }],
+         [:row_change_12, @sites.map { |s| s.change_over(12) }, :max, ->(v) { growth_badge(v) }],
+         [:row_rank, @sites.map(&:latest_rank), :min, ->(v) { "##{number_with_delimiter(v)}" }],
+         [:row_peak, @sites.map { |s| s.peak_row&.rank }, :min, ->(v) { "##{number_with_delimiter(v)}" }],
+         [:row_cat_rank, @sites.map(&:category_rank), nil, ->(v) { "##{v}" }],
+         [:row_category, @sites.map(&:category), nil, ->(v) { category_label(v) }],
+         [:row_registered, @sites.map(&:registered_on), nil, ->(v) { v.iso8601 }],
+         [:row_age, @sites.map(&:age_months), nil, ->(v) { age_label(v) }],
+         [:row_listed, @sites.map(&:months_listed), nil, ->(v) { t("site.months_n", n: v) }],
+         [:row_payments, @sites.map(&:payment_providers), nil, ->(v) { v.any? ? safe_join(v.map { |p| tag.span(p, class: "pay") }) : tag.span(t("site.none_detected"), class: "muted") }],
+         [:row_boards, @sites.map { |s| @positions[s.id].compact }, nil, ->(v) { v.any? ? safe_join(v.map { |k, pos| tag.span("#{t("boards.#{k}.title")} #{t("site2.no_n", n: pos)}", class: "chip") }, " ") : tag.span("–", class: "muted") }]
+       ] %>
+    <%= render "shared/ad", slot: :compare_inline, layout: "banner" %>
+    <section class="board-card">
+      <header class="board-head"><h2><%= t("compare.table_title") %></h2><span class="label muted"><span class="best"><%= t("compare.best") %></span> <%= t("compare2.best_hint") %></span></header>
+      <div class="table-wrap">
+        <table class="sites versus">
+          <thead>
+            <tr><th class="stick"></th><% @sites.each_with_index do |s, i| %><th style="--c: <%= colors[i] %>"><i></i><%= link_to s.domain, site_path(id: s.domain) %></th><% end %></tr>
+          </thead>
+          <tbody>
+            <% rows.each do |key, vals, dir, fmt| %>
+              <% top = dir && best.(vals, dir) %>
+              <tr>
+                <th scope="row" class="stick"><%= t("compare.#{key}") %></th>
+                <% vals.each do |v| %>
+                  <td class="<%= "win" if top && v == top %>"><%= v.nil? || v == [] ? tag.span("–", class: "muted") : fmt.(v) %><% if top && v == top %> <span class="best"><%= t("compare.best") %></span><% end %></td>
+                <% end %>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <footer class="board-foot">
+        <%= link_to "× #{t("compare.clear")}", compare_path, class: "muted" %>
+        <button type="button" class="btn" data-copy="<%= request.original_url %>" data-done="<%= t("site.copied") %>"><%= t("compare.share") %></button>
+      </footer>
+    </section>
+    <p class="note"><%= t("estimate_note") %> <%= link_to t("nav.methodology") + " ›", methodology_path %></p>
+  <% else %>
+    <section class="steps">
+      <% t("compare2.steps").each_with_index do |st, i| %>
+        <div class="step <%= "done" if i < @sites.size %>"><span class="step-no"><%= i < @sites.size ? "✓" : i + 1 %></span><span><b><%= st[:t] %></b><small><%= st[:d] %></small></span></div>
+      <% end %>
+    </section>
+
+    <section class="board-card" id="recent-cmp" hidden data-base="<%= compare_path %>">
+      <header class="board-head"><h2><%= t("compare2.recent") %></h2><button type="button" class="linkish small" id="recent-cmp-clear"><%= t("site2.recent_clear") %></button></header>
+      <div class="recent-list"></div>
+    </section>
+
+    <% if @presets.present? %>
+      <h2 class="section-title"><%= t("compare.presets_title") %></h2>
+      <div class="presets">
+        <% @presets.each do |key, sites| %>
+          <%= link_to compare_path(d: sites.map(&:domain).join(",")), class: "preset" do %>
+            <span class="label"><%= key.is_a?(Symbol) ? t("compare.preset_#{key}") : t("compare.preset_category", cat: category_label(key)) %></span>
+            <% sites.each_with_index do |s, i| %>
+              <span class="preset-row" style="--c: <%= colors[i] %>"><i></i><span class="domain"><%= s.domain %></span><span class="v"><%= compact_number(s.latest_visits) %></span></span>
+            <% end %>
+            <span class="preset-go"><%= t("compare.submit") %> ›</span>
+          <% end %>
+        <% end %>
+      </div>
+    <% end %>
+  <% end %>
+</div>

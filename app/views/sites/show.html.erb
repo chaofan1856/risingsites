@@ -1,0 +1,239 @@
+<% s = @site %>
+<% content_for :title, "#{s.domain} – #{t("site.visits")}" %>
+<% content_for :description, t("site.faq_a1", domain: s.domain, month: month_label(@month), visits: compact_number(s.latest_visits), rank: number_with_delimiter(s.latest_rank)) %>
+<% g = s.growth_3m %>
+<% status = growth_status(g) %>
+<% faq = [
+     [t("site.faq_q1", domain: s.domain), t("site.faq_a1", domain: s.domain, month: month_label(@month), visits: compact_number(s.latest_visits), rank: number_with_delimiter(s.latest_rank))],
+     [t("site.faq_q2", domain: s.domain), g.nil? ? t("site.faq_a2_na") : t(g >= 0 ? "site.faq_a2_up" : "site.faq_a2_down", growth: pct_text(g))],
+     [t("site.faq_q3", domain: s.domain), t("site.faq_a3", date: s.registered_on&.iso8601, age: age_label(s.age_months), first: month_label(s.first_seen_on))],
+     [t("site.faq_q4"), t("site.faq_a4")]
+   ] %>
+<% content_for :head do %>
+  <script type="application/ld+json"><%= raw({ "@context" => "https://schema.org", "@type" => "FAQPage", "mainEntity" => faq.map { |q, a| { "@type" => "Question", "name" => q, "acceptedAnswer" => { "@type" => "Answer", "text" => a } } } }.to_json.gsub("</", "<\\/")) %></script>
+<% end %>
+
+<div class="page report" data-recent="<%= s.domain %>">
+  <nav class="crumbs">
+    <%= link_to t("site.home"), root_path %><span>/</span>
+    <%= link_to category_label(s.category), category_path(id: s.category) %><span>/</span>
+    <b><%= s.domain %></b>
+  </nav>
+
+  <header class="report-head" id="overview">
+    <%= site_avatar(s, size: 64) %>
+    <div class="report-title">
+      <h1><%= s.domain %><% if s.new_site? %> <span class="tag-new"><%= t("table.new") %></span><% end %></h1>
+      <p class="lead"><%= s.description %></p>
+      <p class="chips">
+        <span class="status-tag st-<%= status %>"><%= t("site2.status.#{status}") %></span>
+        <% if s.claimed_at %><span class="chip owner-chip" title="<%= t("claim.owner_chip_title") %>"><%= icon(:check_circle) %> <%= t("claim.owner_chip") %></span><% end %>
+        <%= flag_tag(s, full: true) %>
+        <%= link_to category_label(s.category), category_path(id: s.category), class: "chip" %>
+        <span class="chip">.<%= s.tld %></span>
+        <span class="chip"><%= t("site.age") %> <%= age_label(s.age_months) %></span>
+        <%= link_to new_claim_path(id: s.domain), class: "chip claim-chip", rel: "nofollow" do %><%= icon(:pen) %> <%= t("claim.link") %><% end %>
+      </p>
+    </div>
+    <div class="site-actions">
+      <a class="btn" href="https://<%= s.domain %>" rel="nofollow noopener" target="_blank"><%= t("site.visit_site") %> ↗</a>
+      <%= link_to t("site.compare_with"), compare_path(d: s.domain), class: "btn ghost" %>
+      <button type="button" class="btn ghost" data-copy="<%= site_url(id: s.domain) %>" data-done="<%= t("site.copied") %>"><%= t("site2.share") %></button>
+    </div>
+  </header>
+
+  <section class="summary-box">
+    <span class="summary-icon" aria-hidden="true"><%= icon(:bulb) %></span>
+    <p>
+      <b><%= t("site2.summary_label") %></b>
+      <%= t("site2.summary", domain: s.domain, visits: compact_number(s.latest_visits), rank: number_with_delimiter(s.latest_rank), cat: category_label(s.category), cat_rank: s.category_rank) %>
+      <%= t("site2.summary_#{status}", growth: g && pct_text(g.abs).delete("+"), first: month_label(s.first_seen_on)) %>
+    </p>
+  </section>
+
+  <nav class="section-nav" aria-label="<%= t("site2.on_this_page") %>">
+    <% [[:trend, "#trend"], [:boards, "#boards"], [:domain, "#domain"], [:similar, "#similar"], [:history, "#history"], [:faq, "#faq"]].each do |key, href| %>
+      <a href="<%= href %>"><%= t("site2.nav.#{key}") %></a>
+    <% end %>
+  </nav>
+
+  <section class="stat-grid">
+    <div class="stat">
+      <span><%= t("site.visits") %></span>
+      <strong><%= compact_number(s.latest_visits) %></strong>
+      <small><%= visits_delta(s.visits_change_3m) %> · <%= t("site.change_n", n: 3) %></small>
+    </div>
+    <div class="stat">
+      <span><%= t("site.growth") %></span>
+      <strong><%= growth_badge(g) %></strong>
+      <small><%= t("site.change_1m") %> <%= growth_badge(s.change_over(1)) %></small>
+    </div>
+    <div class="stat">
+      <span><%= t("site.web_rank") %></span>
+      <strong>#<%= number_with_delimiter(s.latest_rank) %></strong>
+      <small><%= rank_delta(s.rank_change_3m) %> · <%= t("site2.beats", p: s.percentile) %></small>
+    </div>
+    <div class="stat">
+      <span><%= t("site.cat_rank") %></span>
+      <strong>#<%= s.category_rank %></strong>
+      <small><%= t("site.cat_rank_of", cat: category_label(s.category), total: s.category_total) %></small>
+      <span class="meter" aria-hidden="true"><i style="width: <%= ((1 - (s.category_rank - 1).to_f / [s.category_total, 1].max) * 100).round %>%"></i></span>
+    </div>
+  </section>
+
+  <div class="report-body">
+    <div class="report-main">
+      <section class="board-card trend-card" id="trend">
+        <input type="radio" name="metric" id="m-visits" checked hidden><input type="radio" name="metric" id="m-rank" hidden>
+        <input type="radio" name="range" id="r6" hidden><input type="radio" name="range" id="r12" hidden><input type="radio" name="range" id="r18" checked hidden>
+        <header class="board-head">
+          <h2><%= t("site.trend_title") %> <span class="badge"><%= t("estimate") %></span></h2>
+          <div class="tabs">
+            <span class="seg"><label for="m-visits"><%= t("site.metric_visits") %></label><label for="m-rank"><%= t("site.metric_rank") %></label></span>
+            <span class="seg"><% [6, 12, 18].each do |n| %><label for="r<%= n %>"><%= t("site.range", n: n) %></label><% end %></span>
+          </div>
+        </header>
+        <div class="panes">
+          <% [6, 12, 18].each do |n| %>
+            <% rows = @ranks.last(n) %>
+            <div class="pane p-visits-<%= n %>"><%= line_chart([{ label: s.domain, points: rows.map { |r| [r.month, r.visits] } }]) %></div>
+            <div class="pane p-rank-<%= n %>">
+              <%= line_chart([{ label: s.domain, points: rows.map { |r| [r.month, r.rank] }, color: "#fa8c16" }], log: true, invert: true, fmt: ->(v) { "##{number_with_delimiter(v.round)}" }) %>
+              <p class="note"><%= t("site.rank_note") %></p>
+            </div>
+          <% end %>
+        </div>
+        <div class="change-grid">
+          <% [1, 3, 6, 12].each do |n| %>
+            <div><span class="label muted"><%= t("site.change_n", n: n) %></span><strong><%= growth_badge(s.change_over(n)) %></strong></div>
+          <% end %>
+        </div>
+      </section>
+
+      <section class="board-card" id="history">
+        <input type="checkbox" id="hist-all" hidden>
+        <header class="board-head"><h2><%= t("site.history") %></h2><span class="label muted"><%= t("site.months_n", n: @ranks.size) %></span></header>
+        <div class="table-wrap">
+          <table class="sites history">
+            <thead><tr><th><%= t("site.month") %></th><th class="num"><%= t("site.web_rank") %></th><th class="num"><%= t("site.mom_rank") %></th><th class="num"><%= t("site.visits") %></th><th class="num"><%= t("site.mom_visits") %></th></tr></thead>
+            <tbody>
+              <% @ranks.each_with_index.to_a.reverse.each_with_index do |(r, i), row| %>
+                <% prev = i.positive? ? @ranks[i - 1] : nil %>
+                <tr class="<%= "more-row" if row >= 6 %>">
+                  <td><%= month_label(r.month) %></td>
+                  <td class="num">#<%= number_with_delimiter(r.rank) %></td>
+                  <td class="num"><%= prev ? rank_delta(prev.rank - r.rank) : tag.span("–", class: "flat") %></td>
+                  <td class="num strong"><%= compact_number(r.visits) %></td>
+                  <td class="num"><%= prev ? growth_badge(r.visits.to_f / prev.visits - 1) : tag.span("–", class: "flat") %></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+        <% if @ranks.size > 6 %>
+          <label for="hist-all" class="card-more hist-toggle"><span class="show-more"><%= t("site2.show_all", n: @ranks.size) %> ⌄</span><span class="show-less"><%= t("site2.show_less") %> ⌃</span></label>
+        <% end %>
+      </section>
+
+      <section class="board-card" id="similar">
+        <header class="board-head"><h2><%= t("site.similar") %></h2><%= link_to "#{t("site.compare_similar")} ›", compare_path(d: ([s] + @similar.first(4)).map(&:domain).join(",")), class: "more" %></header>
+        <div class="similar-grid">
+          <% @similar.each do |n| %>
+            <%= link_to site_path(id: n.domain), class: "similar-card" do %>
+              <span class="similar-top"><%= site_avatar(n, size: 32) %><span><b><%= n.domain %> <%= flag_tag(n) %></b><small><%= n.description %></small></span></span>
+              <span class="similar-num"><b><%= compact_number(n.latest_visits) %></b><%= growth_badge(n.growth_3m) %></span>
+              <%= sparkline(n.monthly_ranks.last(6).map(&:visits), width: 200, height: 32) %>
+            <% end %>
+          <% end %>
+        </div>
+      </section>
+
+      <section class="board-card" id="faq">
+        <header class="board-head"><h2><%= t("site.faq_title") %></h2></header>
+        <div class="faq">
+          <% faq.each_with_index do |(q, a), i| %>
+            <details<%= " open" if i.zero? %>><summary><%= q %></summary><p><%= a %></p></details>
+          <% end %>
+        </div>
+      </section>
+    </div>
+
+    <aside class="report-side">
+      <section class="board-card" id="boards">
+        <header class="board-head"><h2><%= t("site.positions_title") %></h2></header>
+        <ul class="positions">
+          <% { trending: trending_path, newly_listed: newly_listed_path, top: top_path, monetized: monetized_path }.each do |key, path| %>
+            <% pos = @positions[key] %>
+            <li class="<%= "on" if pos %>">
+              <%= link_to path do %>
+                <span><%= t("boards.#{key}.title") %></span>
+                <% if pos %><strong><%= t("site2.no_n", n: pos) %></strong><% else %><em><%= t("site.not_on_board") %></em><% end %>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      </section>
+
+      <section class="board-card" id="domain">
+        <header class="board-head"><h2><%= t("site.domain_title") %></h2></header>
+        <dl class="facts pad">
+          <div><dt><%= t("site.registered") %></dt><dd><%= s.registered_on&.iso8601 || t("site.unavailable") %></dd></div>
+          <div><dt><%= t("site.age") %></dt><dd><%= age_label(s.age_months) %></dd></div>
+          <div><dt><%= t("site.first_seen") %></dt><dd><%= month_label(s.first_seen_on) %></dd></div>
+          <% if (peak = s.peak_row) %>
+            <div><dt><%= t("site.peak") %></dt><dd>#<%= number_with_delimiter(peak.rank) %> <span class="muted">· <%= month_label(peak.month) %></span></dd></div>
+          <% end %>
+          <div><dt><%= t("site2.same_name") %></dt><dd><%= link_to "#{t("nav.tld_check")} ›", tld_check_path(name: s.domain.split(".").first) %></dd></div>
+        </dl>
+      </section>
+
+      <section class="board-card">
+        <header class="board-head"><h2><%= t("site.money_title") %></h2></header>
+        <div class="method-body">
+          <% if s.payment_providers.any? %>
+            <p class="pays"><% s.payment_providers.each do |p| %><span class="pay big"><%= p %></span><% end %></p>
+            <p><%= t("site.money_yes") %></p>
+          <% else %>
+            <p class="muted"><%= t("site.none_detected") %></p>
+            <p><%= t("site.money_no") %></p>
+          <% end %>
+        </div>
+      </section>
+
+      <section class="board-card">
+        <header class="board-head"><h2><%= t("site.neighbors_title") %></h2></header>
+        <ol class="neighbor-list">
+          <% @neighbors.each do |n| %>
+            <li class="<%= "me" if n.id == s.id %>">
+              <%= link_to site_path(id: n.domain) do %>
+                <span class="no">#<%= number_with_delimiter(n.latest_rank) %></span>
+                <span class="domain"><%= n.domain %></span>
+                <span class="v"><%= compact_number(n.latest_visits) %></span>
+              <% end %>
+            </li>
+          <% end %>
+        </ol>
+      </section>
+
+      <section class="board-card">
+        <header class="board-head"><h2><%= t("site.badge_title") %></h2></header>
+        <% badge_url = badge_url(id: s.domain, locale: nil) %>
+        <% code = %(<a href="#{site_url(id: s.domain)}"><img src="#{badge_url}" alt="#{s.domain} on RisingSites"></a>) %>
+        <div class="method-body">
+          <p><%= t("site.badge_body") %></p>
+          <img src="<%= badge_path(id: s.domain, locale: nil) %>" alt="" class="badge-img">
+          <button type="button" class="btn ghost block" data-copy="<%= code %>" data-done="<%= t("site.copied") %>"><%= t("site.copy_code") %></button>
+          <%= link_to "#{t("badgepage.title")} ›", badges_path(d: s.domain), class: "small" %>
+        </div>
+      </section>
+      <%= render "shared/ad", slot: :site_side %>
+    </aside>
+  </div>
+
+  <section class="board-card recent-card" id="recent" hidden data-base="<%= site_path(id: "__D__") %>">
+    <header class="board-head"><h2><%= t("site2.recent") %></h2><button type="button" class="linkish small" id="recent-clear"><%= t("site2.recent_clear") %></button></header>
+    <div class="recent-list"></div>
+  </section>
+
+  <p class="note"><%= t("site.not_measured") %> <%= link_to t("nav.methodology") + " ›", methodology_path %></p>
+</div>

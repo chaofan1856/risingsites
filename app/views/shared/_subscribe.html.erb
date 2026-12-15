@@ -1,0 +1,16 @@
+<%# Monthly report sign-up. compact: one-line version for the sidebar and footer of reports. %>
+<% compact = local_assigns[:compact] %>
+<section class="card subscribe-card<%= " compact" if compact %>" id="subscribe">
+  <span class="subscribe-icon" aria-hidden="true"><%= icon(:mail) %></span>
+  <div class="subscribe-text">
+    <h2><%= t("sub.card_title") %></h2>
+    <p><%= t("sub.card_body") %></p>
+  </div>
+  <%= form_with url: subscribe_path, method: :post, class: "subscribe-form", data: { turbo: false } do |f| %>
+    <%= f.email_field :email, value: local_assigns[:email], required: true, maxlength: 254, autocomplete: "email", placeholder: t("sub.placeholder"), "aria-label": t("sub.placeholder") %>
+    <%# Left empty by people (it is hidden); bots fill it in. %>
+    <input type="text" name="website" value="" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <%= f.submit t("sub.button"), class: "btn" %>
+  <% end %>
+  <p class="subscribe-note"><%= t("sub.note") %> <%= link_to t("sub.privacy_link"), privacy_path(anchor: "subscribe") %></p>
+</section>

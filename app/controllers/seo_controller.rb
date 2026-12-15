@@ -1,0 +1,51 @@
+# robots.txt and XML sitemaps. Every page is listed in each language, with hreflang alternates.
+class SeoController < ActionController::Base
+  SITES_PER_FILE = 5_000 # x 6 languages = 30,000 URLs, under the 50,000 limit
+
+  before_action { expires_in 6.hours, public: true }
+
+  def robots
+    render plain: <<~TXT, content_type: "text/plain"
+      User-agent: *
+      Disallow: /search
+      Disallow: /*/search
+      Disallow: /badge/
+
+      Sitemap: #{sitemap_url}
+    TXT
+  end
+
+  def index
+    @files = [sitemap_pages_url] + (1..site_files).map { |n| sitemap_sites_url(n: n) }
+    render :index, formats: :xml
+  end
+
+  def pages
+    @entries = static_routes.map { |name, args| [->(l) { send("#{name}_url", **args, locale: l) }, nil] }
+    @entries += Site::CATEGORIES.map { |c| [->(l) { category_url(id: c, locale: l) }, nil] }
+    @entries += MonthlyRank.distinct.pluck(:month).map { |m| [->(l) { report_url(month: m.strftime("%Y-%m"), locale: l) }, m.next_month] }
+    render :urls, formats: :xml
+  end
+
+  def sites
+    n = params[:n].to_i
+    return head(:not_found) unless n.between?(1, site_files)
+    rows = Site.visible.order(:latest_rank).offset((n - 1) * SITES_PER_FILE).limit(SITES_PER_FILE).pluck(:domain, :updated_at)
+    @entries = rows.map { |d, at| [->(l) { site_url(id: d, locale: l) }, at.to_date] }
+    render :urls, formats: :xml
+  end
+
+  private
+
+  def site_files = [(Site.visible.count / SITES_PER_FILE.to_f).ceil, 1].max
+
+  def static_routes
+    %i[root boards trending newly_listed top monetized categories reports compare tld_check
+       methodology faq about advertise badges contact privacy terms].map { |r| [r, {}] }
+  end
+
+  # The default language has no prefix.
+  helper_method def locales = I18n.available_locales.map { |l| l == I18n.default_locale ? nil : l }
+
+  helper_method def hreflang(l) = helpers.html_lang(l || I18n.default_locale)
+end

@@ -1,0 +1,21 @@
+<%# locals: (title:, meta:, sites:, path:, show: :growth) %>
+<section class="board-card big">
+  <header class="board-head"><span class="label"><%= title %></span><span class="label muted"><%= meta %></span></header>
+  <ol class="big-board">
+    <% sites.each_with_index do |s, i| %>
+      <li style="--bar: <%= [[(s.growth_3m.to_f.clamp(0, 25) / 25.0 * 100).round, 6].max, 100].min %>%">
+        <%= link_to site_path(id: s.domain) do %>
+          <span class="no"><%= rank_no(i + 1) %></span>
+          <%= site_avatar(s, size: 26) %>
+          <span class="domain"><%= s.domain %> <%= flag_tag(s) %></span>
+          <% if show == :payments %>
+            <span class="pays hide-sm"><% s.payment_providers.each do |p| %><span class="pay"><%= p %></span><% end %></span>
+          <% end %>
+          <span class="chg"><%= show == :payments ? visits_delta(s.visits_change_3m) : growth_badge(s.growth_3m) %></span>
+          <span class="big-v"><%= compact_number(s.latest_visits) %></span>
+        <% end %>
+      </li>
+    <% end %>
+  </ol>
+  <footer class="board-foot"><span></span><%= link_to "#{t("ui.full_board")} ↗", path %></footer>
+</section>

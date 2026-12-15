@@ -1,0 +1,68 @@
+<% content_for :title, @q.present? ? t("search.results_for", q: @q) : t("search.title") %>
+<% base = { q: @q, category: @search.category, sort: (@search.sort unless @search.sort == "relevance") } %>
+<% surl = ->(changes) { search_path(base.merge(changes).merge(page: changes[:page]).compact) } %>
+<div class="page searchpage">
+  <%= render "sites/search_box", q: @q %>
+
+  <% if @q.present? && @total.positive? %>
+    <div class="result-head">
+      <p class="result-count"><%= t("search2.found_html", q: @q, n: number_with_delimiter(@total)) %></p>
+      <div class="seg sort-seg">
+        <% SiteSearch::SORTS.each do |so| %>
+          <%= link_to t("search2.sort_#{so}"), surl.(sort: (so unless so == "relevance"), page: nil), class: ("on" if @search.sort == so) %>
+        <% end %>
+      </div>
+    </div>
+    <nav class="chips result-cats">
+      <%= link_to t("search2.all_n", n: @total), surl.(category: nil, page: nil), class: ["chip", ("on" unless @search.category)] %>
+      <% @counts.sort_by { |_, n| -n }.each do |c, n| %>
+        <%= link_to "#{category_label(c)} #{n}", surl.(category: c, page: nil), class: ["chip", ("on" if @search.category == c)] %>
+      <% end %>
+    </nav>
+
+    <ol class="results">
+      <% @sites.each do |s| %>
+        <li class="result">
+          <%= link_to site_path(id: s.domain), class: "result-main" do %>
+            <%= site_avatar(s, size: 44) %>
+            <span class="result-text">
+              <b><%= highlight(s.domain, @q) %> <%= flag_tag(s) %><% if s.new_site? %> <span class="tag-new"><%= t("table.new") %></span><% end %></b>
+              <span class="result-desc"><%= highlight(s.description.to_s, @q) %></span>
+              <span class="result-meta">
+                <span class="chip"><%= category_label(s.category) %></span>
+                <span><%= t("site.web_rank") %> #<%= number_with_delimiter(s.latest_rank) %></span>
+                <span><%= t("site.age") %> <%= age_label(s.age_months) %></span>
+              </span>
+            </span>
+          <% end %>
+          <div class="result-side">
+            <div class="result-num"><b><%= compact_number(s.latest_visits) %></b><small><%= t("ui.per_month") %></small><%= growth_badge(s.growth_3m) %></div>
+            <%= sparkline(s.monthly_ranks.last(6).map(&:visits), width: 110, height: 34) %>
+            <%= link_to "+ #{t("site.compare_with")}", compare_path(d: s.domain), class: "result-cmp" %>
+          </div>
+        </li>
+      <% end %>
+    </ol>
+    <%= render "shared/ad", slot: :search_inline, layout: "banner" %>
+
+    <% if @pages > 1 %>
+      <nav class="pager">
+        <%= link_to "‹ #{t("boards.prev")}", surl.(page: @page - 1), class: ("disabled" if @page <= 1) %>
+        <span><%= @page %> / <%= @pages %></span>
+        <%= link_to "#{t("boards.next")} ›", surl.(page: @page + 1), class: ("disabled" if @page >= @pages) %>
+      </nav>
+    <% end %>
+    <p class="note"><%= t("search2.footer") %> <%= link_to "#{t("nav.tld_check")} ›", tld_check_path(name: @q.split(".").first) %></p>
+  <% else %>
+    <% if @q.present? %>
+      <header class="no-result">
+        <span class="no-result-icon" aria-hidden="true"><%= icon(:search) %></span>
+        <h1><%= t("search2.none_title", q: @q) %></h1>
+        <p class="muted"><%= t("search2.none_body") %></p>
+      </header>
+    <% else %>
+      <header class="no-result"><h1><%= t("search2.empty_title") %></h1><p class="muted"><%= t("search2.empty_body") %></p></header>
+    <% end %>
+    <%= render "sites/search_empty", q: @q, suggestions: @suggestions, popular: @popular, looks_like_domain: @search.looks_like_domain? %>
+  <% end %>
+</div>

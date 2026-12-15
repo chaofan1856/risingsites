@@ -1,0 +1,76 @@
+<% content_for :title, t("about.title") %>
+<div class="page aboutpage">
+  <header class="about-hero card">
+    <%= render "shared/logo", size: 64 %>
+    <h1><%= t("about.h1") %></h1>
+    <p class="lead"><%= t("about.lead") %></p>
+    <div class="about-facts">
+      <% @facts.each do |k, v| %><div><b><%= number_with_delimiter(v) %></b><span><%= t("about.fact_#{k}") %></span></div><% end %>
+    </div>
+  </header>
+
+  <section class="about-story card">
+    <div class="story-text">
+      <h2><%= t("about.why_title") %></h2>
+      <% t("about.why").each do |p| %><p><%= p %></p><% end %>
+    </div>
+    <div class="name-box">
+      <span class="name-zh"><%= t("about.name_zh") %></span>
+      <span class="name-en">RisingSites</span>
+      <p><%= t("about.name_meaning") %></p>
+    </div>
+  </section>
+
+  <section class="m-section">
+    <h2><%= t("about.who_title") %></h2>
+    <div class="who-grid">
+      <% t("about.who").each do |w| %>
+        <div class="who-card"><span class="q-icon" aria-hidden="true"><%= icon(w[:icon]) %></span><b><%= w[:t] %></b><p><%= w[:d] %></p></div>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="m-section">
+    <h2><%= t("about.principles_title") %></h2>
+    <ol class="principles">
+      <% t("about.principles").each_with_index do |pr, i| %>
+        <li><span class="pipe-no"><%= i + 1 %></span><div><b><%= pr[:t] %></b><p><%= pr[:d] %></p></div></li>
+      <% end %>
+    </ol>
+  </section>
+
+  <section class="m-section">
+    <h2><%= t("about.do_title") %></h2>
+    <div class="trust-grid">
+      <div class="trust-card good"><b>✓ <%= t("about.do_yes_title") %></b><ul><% t("about.do_yes").each do |x| %><li><%= x %></li><% end %></ul></div>
+      <div class="trust-card bad"><b>✗ <%= t("about.do_no_title") %></b><ul><% t("about.do_no").each do |x| %><li><%= x %></li><% end %></ul></div>
+    </div>
+  </section>
+
+  <section class="m-section card roadmap-card">
+    <h2><%= t("about.roadmap_title") %></h2>
+    <p class="m-text"><%= t("about.roadmap_intro") %></p>
+    <ul class="roadmap">
+      <% t("about.roadmap").each do |r| %><li><span class="status-tag st-new"><%= t("about.planned") %></span><span><b><%= r[:t] %></b><small><%= r[:d] %></small></span></li><% end %>
+    </ul>
+  </section>
+
+  <section class="m-section card" id="ads">
+    <h2><%= t("about.ads_title") %></h2>
+    <p class="m-text"><%= t("about.ads_intro") %></p>
+    <ul class="plain-list"><% t("about.ads_rules").each do |x| %><li><%= x %></li><% end %></ul>
+    <p class="m-text"><%= t("about.ads_contact") %></p>
+    <div class="cta-btns"><%= link_to "#{t("adv.title")} ›", advertise_path, class: "btn ghost" %></div>
+  </section>
+
+  <section class="m-section card contact-card" id="contact">
+    <h2><%= t("about.contact_title") %></h2>
+    <p class="m-text"><%= t("about.contact_intro") %></p>
+    <div class="cta-btns"><%= link_to "#{t("contact.title")} ›", contact_path, class: "btn" %></div>
+  </section>
+
+  <section class="m-cta card">
+    <div><b><%= t("about.cta_title") %></b><p><%= t("about.cta_text") %></p></div>
+    <div class="cta-btns"><%= link_to t("nav.trending"), trending_path, class: "btn" %><%= link_to t("nav.methodology"), methodology_path, class: "btn ghost" %></div>
+  </section>
+</div>

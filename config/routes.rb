@@ -1,0 +1,73 @@
+Rails.application.routes.draw do
+  get "up" => "rails/health#show", as: :rails_health_check
+  get "robots.txt" => "seo#robots", format: false
+  get "sitemap.xml" => "seo#index", as: :sitemap, format: false
+  get "sitemaps/pages.xml" => "seo#pages", as: :sitemap_pages, format: false
+  get "sitemaps/sites-:n.xml" => "seo#sites", as: :sitemap_sites, format: false, constraints: { n: /\d+/ }
+  get "badge/:id" => "badges#show", as: :badge, constraints: { id: %r{[^/]+} }, format: false
+
+  namespace :admin do
+    root "dashboard#index"
+    resources :sites, only: %i[index edit update] do
+      post :toggle_hidden, on: :member
+    end
+    resources :claims, only: :index do
+      post :done, on: :member
+    end
+    resources :subscribers, only: %i[index destroy]
+  end
+
+  scope "(:locale)", locale: /en|zh|ko|ja|ru|es/ do
+    root "home#index"
+    get "boards" => "boards#index", as: :boards
+    get "trending" => "boards#trending", as: :trending
+    get "new" => "boards#newly_listed", as: :newly_listed
+    get "top" => "boards#top", as: :top
+    get "monetized" => "boards#monetized", as: :monetized
+    get "sites/:id" => "sites#show", as: :site, constraints: { id: %r{[^/]+} }
+    post "sites/:id/recheck" => "sites#recheck", as: :recheck_site, constraints: { id: %r{[^/]+} }
+    get "sites/:id/claim" => "claims#new", as: :new_claim, constraints: { id: %r{[^/]+} }
+    post "sites/:id/claim" => "claims#create", as: :claims, constraints: { id: %r{[^/]+} }
+    get "claims/:key" => "claims#show", as: :claim
+    post "claims/:key/verify" => "claims#verify", as: :verify_claim
+    patch "claims/:key" => "claims#update", as: :update_claim
+    post "claims/:key/feedback" => "claims#feedback", as: :claim_feedback
+    get "subscribe" => "subscriptions#new", as: :subscribe
+    post "subscribe" => "subscriptions#create"
+    get "subscribe/sent" => "subscriptions#sent", as: :subscribe_sent
+    get "subscribe/confirm/:token" => "subscriptions#confirm_page", as: :confirm_subscription, constraints: { token: %r{[^/]+} }
+    post "subscribe/confirm/:token" => "subscriptions#confirm", constraints: { token: %r{[^/]+} }
+    get "subscribe/done" => "subscriptions#done", as: :subscribe_done
+    get "unsubscribe/:token" => "subscriptions#unsubscribe_page", as: :unsubscribe, constraints: { token: %r{[^/]+} }
+    post "unsubscribe/:token" => "subscriptions#unsubscribe", constraints: { token: %r{[^/]+} }
+    get "unsubscribed" => "subscriptions#unsubscribed", as: :unsubscribe_done
+    get "search" => "sites#search", as: :search
+    get "compare" => "tools#compare", as: :compare
+    get "tld-check" => "tools#tld", as: :tld_check
+    get "categories" => "categories#index", as: :categories
+    get "categories/:id" => "categories#show", as: :category
+    get "methodology" => "pages#methodology", as: :methodology
+    get "about" => "pages#about", as: :about
+    get "privacy" => "pages#privacy", as: :privacy
+    get "terms" => "pages#terms", as: :terms
+    get "contact" => "pages#contact", as: :contact
+    get "faq" => "pages#faq", as: :faq
+    get "advertise" => "pages#advertise", as: :advertise
+    get "badges" => "pages#badges", as: :badges
+    get "monthly" => "reports#index", as: :reports
+    get "monthly/:month" => "reports#show", as: :report, constraints: { month: /\d{4}-\d{2}/ }
+
+    # Short addresses: /github.com (or /en/github.com) opens that site's report.
+    # File names that bots and browsers ask for (favicon.ico, wp-login.php …) are left to the 404.
+    get ":domain", format: false,
+      constraints: { domain: /[a-zA-Z0-9][a-zA-Z0-9.-]*\.(?!(?:ico|png|jpe?g|gif|svg|webp|txt|xml|json|js|css|map|php|html?|aspx?|env|webmanifest|zip|gz)(?![a-zA-Z]))[a-zA-Z]{2,24}/ },
+      to: redirect { |p, _req| "#{"/#{p[:locale]}" if p[:locale]}/sites/#{p[:domain].downcase}" }
+  end
+
+  # Server errors (used by the exceptions app in production).
+  match "/500", to: "errors#internal", via: :all
+  match "/422", to: "errors#internal", via: :all
+  # Anything else is a friendly 404, in the visitor's language.
+  match "*path", to: "errors#not_found", via: :all, format: false,
+    constraints: ->(req) { !req.path.start_with?("/rails/", "/assets/", "/cable") }
+end

@@ -1,0 +1,25 @@
+<% content_for :title, t("site.not_found_title") %>
+<div class="page searchpage">
+  <header class="no-result">
+    <span class="no-result-icon" aria-hidden="true"><%= icon(:compass) %></span>
+    <h1><%= t("search2.nf_title", q: @q.presence || params[:id]) %></h1>
+    <p class="muted"><%= t("site.not_found_body") %></p>
+  </header>
+  <%= render "sites/search_box", q: @q %>
+  <% if @partial.present? %>
+    <section class="card">
+      <header class="card-head"><h2><%= t("search2.partial_title") %></h2></header>
+      <ol class="rank-list">
+        <% @partial.each_with_index do |s, i| %>
+          <li><%= link_to site_path(id: s.domain) do %>
+            <span class="rank-badge"><%= i + 1 %></span><%= site_avatar(s, size: 34) %>
+            <span class="rank-name"><b><%= s.domain %> <%= flag_tag(s) %></b><small><%= s.description %></small></span>
+            <span class="rank-value"><b><%= compact_number(s.latest_visits) %></b><small><%= growth_badge(s.growth_3m) %></small></span>
+            <span class="chev" aria-hidden="true">›</span>
+          <% end %></li>
+        <% end %>
+      </ol>
+    </section>
+  <% end %>
+  <%= render "sites/search_empty", q: @q, suggestions: @suggestions, popular: @popular, looks_like_domain: @search.looks_like_domain? %>
+</div>

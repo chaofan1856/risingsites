@@ -1,0 +1,1477 @@
+en:
+  brand: RisingSites
+  brand_full: RisingSites
+  tagline: Find the websites taking off, every month
+  demo_notice: "Preview: rankings come from public Tranco data, and all visit numbers are estimates."
+  estimate: estimate
+  estimate_note: Visits are estimated from public rankings. They are not the sites' own analytics.
+  mast:
+    issue: "%{month} issue · No. %{n}"
+    theme: Dark / Light
+    sub: The monthly web report
+    boards: Boards
+    data: Data sources
+  cover:
+    kicker: Cover story · No. 1 on Trending
+    deck: "Its estimated visits changed by %{growth} in 3 months, and its web rank climbed from #%{from} to #%{to}."
+    deck_new: "It entered the list for the first time in %{month} and now ranks #%{to} worldwide."
+    read: Read the full profile
+    brief: In this issue
+    brief_tracked: sites in this issue
+    brief_new: new sites on the list for the first time
+    brief_paying: sites taking payments
+    brief_cat: category with the highest average growth
+    lookup: Look up a site
+    columns: This month's boards
+    top: Top 10 by visits
+    editor: Editor's note
+    editor_body: RisingSites uses only free public data. Visits are converted from public rankings and can be off by several times, so read them as trends, not exact counts. We never invent revenue, and we don't show traffic sources or keywords that free data can't provide.
+    more: See all
+  nav2:
+    home: Home
+    boards: Boards
+    domain: Domains
+    search_short: Search sites
+  home2:
+    title: Check any website's traffic and rank
+    sub: Free · Updated monthly · %{count} sites tracked
+    placeholder: Enter a website, e.g. example.com
+    go: Check
+    hot: Popular
+    tools_title: What you can do
+    tool_trending: See which sites are growing fastest
+    tool_newly_listed: Sites that just showed up
+    tool_top: The 100 most visited sites
+    tool_monetized: Sites that take payments
+    tool_compare: Put a few sites side by side
+    tool_tld: See if the domain you want is free
+    ranks_title: This month's rankings
+    view_all: See the full board
+    spotlight: Fastest growing this month
+    spotlight_body: "%{domain}'s estimated visits grew %{growth} in 3 months. It now gets about %{visits} visits a month."
+    view_report: View details
+    help_title: How to read these numbers
+    help:
+      - q: Are the numbers exact?
+        a: Visits are estimated from public rankings. Use them for trends and comparisons, not as the site's own analytics.
+      - q: How often is it updated?
+        a: Once a month. The current data month is shown at the top of the page.
+      - q: Do I need an account?
+        a: No. Every board, site report and tool is free to use.
+    data_month: "Data month: %{month}"
+  board2:
+    count: "%{n} sites"
+    updated: "%{month} data"
+    filter_category: Category
+    filter_tld: Extension
+    filter_sort: Sort
+    filter_provider: Payments
+    all: All
+    sort_growth: Biggest growth
+    sort_visits: Most visits
+    sort_newest: Newest
+    reset: Clear filters
+    podium_title: Top 3 this month
+    rank_move: Rank change
+    vs_last_month: vs last month
+    select_hint: Tick sites to compare them (up to 5)
+    compare_selected: Compare selected
+    selected: Selected
+    rules_title: How this board works
+    rules:
+      trending:
+        - Sites are ranked by how much their estimated visits grew from 3 months ago to this month.
+        - The top 1,000 sites are left out because their growth is usually small.
+        - Sites listed for under 3 months have no growth figure yet and appear on the New board.
+      newly_listed:
+        - Entered the global top 1 million for the first time in the last 3 months.
+        - The domain is less than 12 months old.
+        - Sorted by visits by default; you can sort by newest instead.
+      top:
+        - Sorted by estimated visits this month, top 100 only.
+        - Visits are converted from global rank and are estimates.
+      monetized:
+        - A payment provider such as Stripe, Paddle or Lemon Squeezy was found on the homepage.
+        - It only suggests the site charges money. RisingSites never estimates revenue.
+        - Sorted by visits by default; you can filter by payment provider.
+    page_n: "Page %{n}"
+    no_results: No sites match these filters. Try different ones.
+  site2:
+    share: Share
+    summary_label: "In short:"
+    summary: "%{domain} gets about %{visits} visits a month, ranks #%{rank} worldwide and #%{cat_rank} in %{cat}."
+    summary_fast: "Visits grew %{growth} in the last 3 months — very fast growth."
+    summary_steady: "Visits grew %{growth} in the last 3 months — steady growth."
+    summary_flat: "Visits stayed about the same over the last 3 months."
+    summary_down: "Visits fell %{growth} in the last 3 months."
+    summary_new: "It joined the list in %{first}, so there is no 3-month change yet."
+    status:
+      fast: Growing fast
+      steady: Growing
+      flat: Flat
+      down: Declining
+      new: Newly listed
+    on_this_page: On this page
+    nav:
+      trend: Traffic
+      boards: Boards
+      domain: Domain
+      similar: Similar sites
+      history: Monthly data
+      faq: FAQ
+    beats: "Ahead of %{p}% of sites"
+    no_n: "#%{n}"
+    show_all: "Show all %{n} months"
+    show_less: Show less
+    same_name: Same name
+    recent: Recently viewed
+    recent_clear: Clear
+  compare2:
+    desc: Enter 2 to 5 websites to see which gets more visits and which is growing faster.
+    first_placeholder: Enter a first site, e.g. example.com
+    count: "%{n} of %{max} selected"
+    quick_add: "Sites like %{site}:"
+    verdict_label: "In short:"
+    v_leader: "%{a} gets the most visits, about %{visits} a month — %{x}× as many as %{b} in second place."
+    v_close: "%{a} and %{b} get about the same traffic, around %{visits} a month."
+    v_grower: "%{a} is growing fastest, up %{growth} in 3 months."
+    v_grower_same: "It is also growing fastest, up %{growth} in 3 months."
+    v_faller: "%{a} fell %{growth} in the last 3 months."
+    medal_visits: Most visits
+    medal_growth: Fastest growth
+    medal_young: Youngest
+    bars_title: The gap at a glance
+    trend_title: Trends
+    best_hint: marks the best in each row
+    steps:
+      - t: Enter a first site
+        d: Type a domain in the box above and press Enter
+      - t: Add another site
+        d: You need at least 2, up to 5
+      - t: See the result
+        d: A verdict, gap bars and trend charts appear
+    recent: Recently compared
+  tld2:
+    title: Is the domain you want still free?
+    sub: "Enter a name to check %{n} popular extensions at once. Free, no sign-up."
+    placeholder: Enter a name, e.g. risingsites
+    go: Check
+    busy_btn: Checking…
+    busy_title: Checking…
+    busy_body: "Asking the registries for %{n} extensions. This usually takes 2–5 seconds."
+    recent: Recent
+    com_free: "Good news! %{domain} looks available"
+    com_free_body: .com is the most familiar extension. Register it soon — good names go fast.
+    com_taken: "%{domain} is taken"
+    com_taken_body: Don't worry — look at the other extensions or the alternative names below.
+    com_since: "Registered %{date}, "
+    com_until: "expires %{date}."
+    com_unknown: "No answer for %{domain} yet"
+    com_unknown_body: The registry didn't respond in time. Try again in a moment.
+    register_on: "Register at %{site}"
+    copy: Copy
+    open_site: Open this site
+    see_variants: See alternatives
+    free_count: Extensions available
+    recommend: Recommended
+    register: Register
+    none_free: All the popular extensions are taken. Try the alternatives below.
+    name_check: Name check
+    score_3: Easy to remember
+    score_2: Pretty good
+    score_1: Worth rethinking
+    score_0: Try another name
+    len_short: "%{n} characters — short and memorable"
+    len_ok: "%{n} characters — a good length"
+    len_long: "%{n} characters — a bit long"
+    digits_no: No numbers
+    digits_yes: Has numbers, easy to mishear
+    hyphen_no: No hyphens
+    hyphen_yes: Has a hyphen, easy to leave out
+    f_all: All
+    f_free: Available
+    f_taken: Taken
+    filter_empty: Nothing in this group.
+    soon: expiring soon
+    variants_meta: Common words added, .com only
+    check_all: Check all extensions
+    faq:
+      - q: What does "Possibly free" mean?
+        a: The registry says the domain doesn't exist, which usually means you can register it. A few reserved or premium names look the same, so check with the registrar before you buy.
+      - q: Can checking a name get it snapped up?
+        a: No. We ask the registries' public RDAP services directly, never a registrar, and we don't record who checked what. To keep it fast, results are cached on our server for 6 hours, then deleted.
+      - q: Is there any hope for a taken domain?
+        a: Check its expiry date. If the owner doesn't renew, it goes through deletion and can be registered again. You can also contact the owner about buying it.
+      - q: Which extension should I pick?
+        a: .com is best if you can get it. Tech products often use .io, .ai, .app or .dev; .co and .me are common too. Keep it short and easy to spell.
+  home3:
+    badge: "%{month} data is in"
+    stat_sites: Sites tracked
+    stat_rising: Doubled in 3 months
+    stat_fresh: New this month
+    stat_paying: Taking payments
+    tld_title: Check a domain
+    tld_text: Naming a new project? See which extensions are still free.
+    compare_title: Compare two sites
+    compare_text: Enter two websites to see which gets more visits.
+    site_a: First site
+    site_b: Second site
+    cats_title: Browse by category
+    cats_sub: See the fastest-growing sites in each category
+    cat_count: "%{n} sites"
+    cat_leader: "led by %{domain}"
+    fresh_title: New faces this month
+    per_month_short: /mo
+    listed_in: "Listed %{month}"
+  method2:
+    badge: About the data
+    title: Where does RisingSites' data come from?
+    intro: RisingSites uses only free, public data, and every visit count is an estimate. This page explains in plain words where the data comes from, how it is calculated and how far you can trust it.
+    toc:
+      quick: In 30 seconds
+      steps: How it's calculated
+      calc: Try it yourself
+      sources: Data sources
+      boards: Board rules
+      trust: How far to trust it
+      glossary: Glossary
+    quick:
+      - icon: 📥
+        t: Where it comes from
+        d: Public website rankings such as Tranco, plus public registry data. No paid data and no tracking code.
+      - icon: 🧮
+        t: How visits are estimated
+        d: The higher the rank, the more visits. A fixed conversion table turns a global rank into rough monthly visits.
+      - icon: 🎯
+        t: How far to trust it
+        d: Good for trends and comparisons, like who is growing or who is bigger. Exact numbers can be off several times over.
+    steps:
+      - t: Collect rankings
+        d: Each month we gather public rankings and use 30-day averages to smooth out noise.
+      - t: Convert to visits
+        d: The conversion table turns global rank into estimated monthly visits.
+      - t: Work out changes
+        d: Compare with 1, 3 and 12 months ago to get percentage changes.
+      - t: Add details
+        d: Look up domain registration dates and scan homepages for category and payment providers.
+      - t: Build the boards
+        d: Sort by the rules of each board and publish monthly.
+    calc_intro: Enter a global rank to see how many monthly visits RisingSites would estimate.
+    anchors_toggle: See the full conversion table
+    log_bars: Bars use a log scale; each step is roughly 10× more visits.
+    sources:
+      - name: Tranco ranking
+        freq: Daily
+        use: A ranking widely used in research, averaging several sources over 30 days. It gives us the global rank.
+      - name: RDAP domain data
+        freq: Live
+        use: The registries' official lookup for registration date, expiry date and registrar.
+      - name: Homepage scan
+        freq: Monthly
+        use: Once a month we read each site's public homepage (after checking robots.txt) for its title, description, language, category and payment providers such as Stripe, and to filter out CDN, API and DNS domains that aren't real sites.
+    view_board: View board
+    adult: Adult sites are filtered out of every board.
+    good_title: Good for
+    good:
+      - Seeing whether a site is growing or shrinking
+      - Comparing which of several sites is bigger
+      - Spotting new sites that just appeared
+      - Finding ideas and similar products
+    bad_title: Not good for
+    bad:
+      - Quoting as a site's real traffic
+      - Estimating a site's revenue
+      - Traffic sources, keywords or countries
+      - Being the only basis for investing or buying
+    glossary:
+      - t: Global rank
+        d: A site's position among all ranked sites; #1 gets the most visits. Lower is better.
+      - t: Monthly visits (est.)
+        d: Monthly visits converted from global rank — an estimate, not the site's own analytics.
+      - t: 3-month change
+        d: The percentage change in estimated visits compared with 3 months ago.
+      - t: Growth index
+        d: The first month is set to 100 and later months scale from it, so big and small sites can be compared fairly.
+      - t: Log scale
+        d: Each step on the chart's axis is 10×, not a fixed amount, so big and small sites fit on one chart.
+      - t: Possibly free
+        d: The registry has no record of the domain, which usually means it can be registered. Check with a registrar.
+    cta_title: Ready? See this month's data
+    cta_text: Updated monthly, free, no sign-up.
+  search2:
+    placeholder: Search a site name, domain or keyword
+    found_html: "<b>%{n}</b> sites found for “<b>%{q}</b>”"
+    sort_relevance: Best match
+    sort_visits: Most visits
+    sort_growth: Fastest growth
+    all_n: "All %{n}"
+    footer: Not finding it? Type the full web address and we'll look it up, even outside the global top 1 million. Want to use this name?
+    none_title: "No sites found for “%{q}”"
+    none_body: Try another keyword, or see the suggestions below.
+    empty_title: Which site are you looking for?
+    empty_body: Enter a full domain, a site name or a keyword such as "invoice" or "budget".
+    did_you_mean: "Did you mean:"
+    not_listed_title: "%{q} isn't in the top 1 million yet"
+    not_listed_body: This site is outside the global top 1 million, so its traffic is below what we can measure. Open its page to see what its homepage and domain registry say.
+    open_it: Open this site
+    check_domain: Check other extensions
+    why_not: Listing rules
+    tips_title: Search tips
+    tips:
+      - A full domain (like mintnest.com) opens that site's page directly.
+      - Just a name (like mint) finds every site that contains it.
+      - You can also search what a site does, like "budget" or "design".
+    popular: Popular right now
+    nf_title: "We couldn't find %{q}"
+    partial_title: Sites with similar names
+  cat2:
+    index_title: All categories
+    index_desc: "RisingSites groups sites into %{n} categories. See which areas get the most traffic and which are growing fastest."
+    sort_label: Sort by
+    sort_visits: Total visits
+    sort_growth: Fastest growth
+    sort_count: Most sites
+    total_visits: Total monthly visits
+    median_growth: Typical growth
+    share: Share of all visits
+    share_of: "%{p}% of all visits"
+    median_note: '"Typical growth" is the median 3-month growth of the sites in a category, so one site that shot up doesn''t skew it.'
+    show_title: "Top %{name} sites"
+    show_h1: "%{name} sites"
+    compare_top: Compare the top 4
+    summary: "%{name} has %{n} sites with about %{visits} visits a month in total, %{share}% of all traffic. %{growing}% of them grew over the last 3 months."
+    summary_leader: "The fastest grower is %{domain}, up %{growth} in 3 months."
+    stat_sites: Sites listed
+    stat_new: "%{n} new this month"
+    growing: "%{p}% are growing"
+    stat_paying: Taking payments
+    paying_share: "%{p}% of this category"
+    lists_title: "%{name} rankings"
+    tab_trending: Fastest growth
+    tab_top: Most visits
+    tab_newly_listed: New
+    tab_monetized: Paid
+    list_empty: No sites in this category qualify this month.
+    full_board: "See all on %{board}"
+    trend_title: "Total %{name} traffic"
+    trend_note: The estimated visits of every site in this category added up. New sites joining also raise the total.
+    all_title: "All %{name} sites (%{n})"
+    sort_site_visits: Visits
+    sort_site_growth: Growth
+    sort_site_newest: Newest
+    global_rank: Global rank
+    others: Other categories
+    all_link: All categories
+    name_idea: Building in this space?
+    name_idea_text: "Think of a name for your %{name} product and see if the domain is free."
+    desc:
+      ai: Tools and apps that use AI to write, draw, make video or code.
+      dev: Tools for developers — code hosting, deployment, APIs, monitoring, docs.
+      design: Design tools and assets — fonts, colors, icons, prototypes, portfolios.
+      productivity: Tools that help you work faster — notes, to-dos, calendars, collaboration, automation.
+      finance: Money sites — budgeting, invoices, expenses, payments, investing.
+      ecommerce: Selling and shopping online — stores, product research, price comparison, shipping.
+      education: Learning — online courses, languages, practice questions, teaching tools.
+      media: News, blogs, podcasts, video and newsletters.
+      social: Communities — forums, Q&A, interest groups, meeting people.
+      games: Online games, game tools, guides and player communities.
+      travel: Getting around — trip planning, flights and hotels, guides, maps.
+      health: Health and fitness — workouts, diet, sleep, mental health.
+      gov: "Government and public services: official portals, benefits, taxes, exams and notices."
+      other: "Everything else — search engines, portals, tech companies and telecoms."
+  about:
+    title: About us
+    h1: About RisingSites
+    lead: RisingSites is a free website traffic leaderboard. Every month we use public data to find the sites that are taking off, so anyone can see how big a site is and how fast it is growing.
+    fact_sites: Sites tracked
+    fact_categories: Categories
+    fact_months: Months of data
+    fact_tlds: Extensions to check
+    why_title: Why we built it
+    why:
+      - Finding out how many people use a site, or whether it is catching on, usually takes expensive paid tools full of jargon.
+      - We think it should be simpler — open it and use it, no sign-up, no payment, with the answer in plain words.
+      - So RisingSites does a few things well — find fast-growing sites, show a site's trend, compare sites side by side and check whether a domain is free.
+    name_zh: 飞网
+    name_meaning: Our Chinese name 飞网 means "flying web" — finding the sites that are taking off. RisingSites says the same in English.
+    who_title: Who it's for
+    who:
+      - icon: 🚀
+        t: People building products
+        d: See which areas are growing and how similar products are doing.
+      - icon: 🔎
+        t: The curious
+        d: Heard about a new site? See whether it is really taking off.
+      - icon: ✍️
+        t: Writers and researchers
+        d: A public source with an open method for comparing sites and trends.
+      - icon: 🌐
+        t: People picking a name
+        d: Check every popular extension for your name in one go.
+    principles_title: Our principles
+    principles:
+      - t: Public data only
+        d: Everything comes from public sources. We don't buy user data or put tracking code on any site.
+      - t: An open method
+        d: How visits are estimated and boards are ranked is all on the methodology page for anyone to check.
+      - t: Estimates are labelled
+        d: Every visit count says "estimate". We never dress guesses up as exact data.
+      - t: Free, no sign-up
+        d: Every board, site report and tool is free, with no account needed. Ads keep the site running.
+      - t: Ads kept apart from rankings
+        d: Every ad is labelled "Ad" and shown apart from the boards. Buying an ad never changes any site's ranking or data.
+      - t: Plain words
+        d: Little jargon. Each page leads with a one-line answer, then the details.
+    do_title: What we do and don't do
+    do_yes_title: We do
+    do_yes:
+      - Update rankings and estimated visits monthly
+      - Highlight new and fast-growing sites
+      - Explain our sources and method openly
+      - Offer free compare and domain check tools
+    do_no_title: We don't
+    do_no:
+      - Sell or collect visitors' personal data
+      - Estimate revenue or invent data we can't get, like traffic sources or keywords
+      - Change rankings for money, or dress ads up as board entries
+      - Use third-party ad networks that track visitors
+      - Buy domains for you, or link the names you check to you
+    roadmap_title: What's next
+    roadmap_intro: Features we are considering. None are live yet and the order may change.
+    planned: Planned
+    roadmap:
+      - t: Monthly email
+        d: Get the top 10 fastest-growing sites in your inbox after each update.
+      - t: Follow sites
+        d: Follow a few sites and get told when they jump or drop.
+      - t: More data sources
+        d: Add more public data to make estimates more accurate.
+      - t: Data export
+        d: Download boards and comparisons as spreadsheets.
+    contact_title: Contact us
+    contact_intro: Spotted a data problem, want to advertise or have an idea? Find us on X and Telegram.
+    contact:
+      - icon: ✉️
+        t: Email
+        d: Contact address coming soon
+      - icon: 🐞
+        t: Report a data error
+        d: Include the domain and what looks wrong
+      - icon: 💡
+        t: Feature ideas
+        d: Tell us what you'd like most
+    contact_note: This is a preview. Contact details will be added at launch.
+    ads_title: Advertise
+    ads_intro: We sell ad spots on RisingSites directly, by the month. They appear on the home, board, site, category, search, compare and domain check pages.
+    ads_rules:
+      - Every ad is clearly labelled "Ad" and never mixed into the boards.
+      - Ads are served by our own server. No third-party ad code is loaded and visitors aren't tracked.
+      - No ads for adult content, gambling, scams or anything illegal.
+      - If an advertiser's site is listed, its ranking and data are worked out as usual and never change because of an ad.
+    ads_contact: To advertise, use the contact details below.
+    cta_title: See this month's data now
+    cta_text: No sign-up — just open it.
+  privacy:
+    title: Privacy policy
+    badge: Your privacy
+    intro: RisingSites needs no sign-up and doesn't track you. This page explains what information we come into contact with, where it is kept and how to delete it.
+    updated: "Last updated: %{date}"
+    toc:
+      short: In short
+      collect: What we don't collect
+      local: Data kept in your browser
+      server: Server logs
+      lookups: Domain checks and outside requests
+      subscribe: "Monthly report emails"
+      ads: Ads
+      third: Third parties and outside links
+      rights: What you can do
+      changes: Changes
+      contact: Contact
+    short:
+      - ok: true
+        t: No sign-up
+        d: There are no accounts, so we don't know who you are.
+      - ok: true
+        t: No cookies
+        d: We set no cookies and run no third-party ads or analytics.
+      - ok: true
+        t: No selling data
+        d: We never sell or rent visitor information.
+      - ok: false
+        t: Kept in your browser
+        d: Things like "recently viewed" stay in your own browser and can be cleared in one click.
+      - ok: false
+        t: Server logs
+        d: Like every website, our server keeps short-term access logs to fix problems.
+      - ok: false
+        t: Domain lookups
+        d: Names you check are sent to the registries, without any of your details.
+    collect_intro: Nothing on RisingSites needs a login. We don't collect
+    collect_no:
+      - "Your name, phone number or anything else that directly identifies you; your email is kept only if you subscribe to the monthly report (see “Monthly report emails” below)"
+      - An account or password (RisingSites has no accounts)
+      - Browsing history across other sites, or advertising IDs
+      - Your precise location
+    local_intro: To make the site easier to use, these records are saved in your browser (localStorage). They stay on your device and are never sent to our server.
+    col_name: Name
+    col_what: What it holds
+    col_where: Used on
+    local_items:
+      - key: theme
+        what: Your light or dark mode choice
+        where: Every page
+      - key: rs_recent
+        what: Sites you viewed recently (up to 10)
+        where: Home and site pages
+      - key: rs_cmp
+        what: Comparisons you ran recently (up to 6)
+        where: Compare page
+      - key: rs_tld
+        what: Names you checked recently (up to 8)
+        where: Domain check page
+    clear_title: Clear these records
+    clear_has: This browser holds RisingSites records.
+    clear_none: This browser holds no RisingSites records.
+    clear_btn: Clear all
+    cleared: Cleared
+    no_cookies: RisingSites sets no cookies. Clearing site data in your browser settings does the same thing.
+    server_intro: Like almost every website, our server automatically keeps technical logs when you load a page. They include
+    server_items:
+      - Your IP address
+      - The time and the address you opened (including search terms and domain names you check, since they are in the address)
+      - Your browser and operating system type
+    server_use: We use these logs only to fix problems, measure server load and block abuse. We don't use them to identify people or combine them with other data. Logs are kept for no more than 30 days, then deleted.
+    subscribe_items:
+      - "We keep your email address, and the language you signed up in, only if you choose to subscribe to the monthly report."
+      - "A subscription only starts once you press the button in the confirmation email; unconfirmed addresses get nothing."
+      - "Your address is used only to send the report, at most once a month. It's never used for ads and never given or sold to anyone."
+      - "Emails are sent through our email provider, which handles your address only to deliver them. There are no tracking pixels: we don't measure opens or clicks."
+      - "Every email has a one-click unsubscribe link. To have your address deleted entirely, contact us through the About page."
+    lookups:
+      - When you use the domain check, our server sends the name you entered (such as feiwang.com) to that extension's public registry lookup (RDAP). The request comes from our server and carries none of your details or your IP.
+      - To keep it fast and spare the registries, results are cached on our server for 6 hours, then deleted. The cache holds only the domain and the result, not who asked.
+      - We never pass the names you check to any registrar or third party, and never use them to register domains.
+      - "When an owner claims a site, we keep only the verification code, how it was verified, the site details you edit and any feedback you choose to write. No email or name is needed or kept. The secret in your management link is stored only as a one-way fingerprint, so even we can't read it."
+    third:
+      - RisingSites uses no third-party analytics, ad networks, share buttons or web fonts. All scripts, styles and ads come from our own server.
+      - Pages link to other sites, such as listed sites and registrars like Namecheap and Porkbun. When you click, you leave RisingSites and that site's own privacy policy applies. They learn only that you came from our domain, not which page you were on.
+      - The "RisingSites badge" that site owners embed is served by our server, so loading it creates the server log entry described above.
+    ads:
+      - RisingSites shows ads — that is how the site pays its way. We sell ad spots directly to advertisers, and every ad is labelled "Ad".
+      - Ad text and images come from our own server. No third-party ad code is loaded, and we use no cookies, tracking pixels or device fingerprinting, and no personalised ads based on your browsing. Every visitor sees the same ads, rotated only by page position and date.
+      - We never give advertisers any visitor information. At most they can tell someone came from our domain, through a source tag on the link or the browser's referrer.
+      - Clicking an ad opens the advertiser's site, where their privacy policy applies.
+      - If we ever switch to a third-party ad network, we will update this policy first and ask for your consent where needed.
+    rights:
+      - Clear RisingSites records from your browser at any time, with the button above or in your browser settings.
+      - Use every feature without giving any personal information.
+      - If you believe we hold personal information about you, contact us to see it or have it deleted, and we will handle it in reasonable time.
+      - If you own a listed site and want its category or description corrected, contact us too.
+    changes: "If this policy changes, we will update the date at the top and explain what is collected before any new feature goes live."
+    children: RisingSites isn't designed for children, and we don't knowingly collect children's personal information.
+    contact: For any privacy question, use the contact details on the About page.
+  ads:
+    label: Ad
+    go: Learn more
+    empty_title: Your ad here
+    empty_body: Reach people who follow new sites and products. Sold by the month.
+    empty_go: Advertise
+  terms:
+    title: Terms of service
+    hero_badge: House rules
+    intro: Please take a few minutes to read these rules before using RisingSites. We keep them plain — the key points are that the data is estimated, the site is free, and you should credit us when you quote it.
+    toc:
+      short: In short
+      accept: Accepting these terms
+      service: What RisingSites offers
+      data: About data accuracy
+      use: Rules of use
+      cite: Quoting and sharing
+      badge: Site badge
+      ads: Ads
+      links: Outside sites and domain registration
+      ip: Intellectual property
+      liability: Limits of liability
+      changes: Changes
+      contact: Contact
+    short:
+      - ok: true
+        t: Free to use
+        d: Every feature is free, with no sign-up.
+      - ok: true
+        t: Quote freely
+        d: Use the data in articles and research — just credit RisingSites.
+      - ok: true
+        t: Badges for site owners
+        d: Put your ranking badge on your own site.
+      - ok: false
+        t: Data is estimated
+        d: Visits are estimates — not exact figures or a basis for investing.
+      - ok: false
+        t: No bulk scraping
+        d: Please don't scrape pages at scale and slow the site for others.
+      - ok: false
+        t: Outside sites are their own
+        d: Sites and registrars you click through to are responsible for themselves.
+    accept:
+      - By visiting or using RisingSites you agree to these terms. If you don't agree, please don't use the site.
+      - These terms and our privacy policy together make up the agreement between you and RisingSites.
+    service:
+      - Using public data, RisingSites compiles monthly website rankings, estimated visits, growth and public signals such as payment methods, and offers free boards, site reports, categories, search, compare and domain check tools.
+      - There is no sign-up and nothing to pay for. We may add, change or stop features at any time.
+    data:
+      - Visit counts on RisingSites are estimates worked out from public rankings, not a site's real analytics, and may differ a lot from reality. The method is on the methodology page.
+      - Rankings, categories, registration dates and payment signals come from public sources and automatic detection, and may be late or wrong.
+      - Domain check results come from registries' public lookups and may be cached for up to 6 hours. "Available" doesn't guarantee you can register it — the registrar has the final word.
+      - Everything on RisingSites is for reference only and isn't investment, business, legal or other professional advice. Check for yourself before making decisions.
+      - If you spot an error, let us know and we will check and fix it.
+    use:
+      - You are welcome to browse, search, compare and share RisingSites pages.
+      - Please don't scrape pages or data in bulk or at high frequency with bots or scripts, and don't attack, scan or disrupt the site.
+      - Please don't copy the data wholesale to republish it, or to build a product or database that competes with RisingSites.
+      - Please don't impersonate RisingSites or suggest your product or rankings are official or endorsed by us.
+      - If you need data at scale, contact us first.
+      - We may limit or block access that breaks these rules.
+    cite:
+      - You are welcome to quote RisingSites data and charts in articles, reports, research and social media, for personal or commercial use.
+      - Please credit "Data from RisingSites" and, where you can, link to the page and give the data month.
+      - Please say visits are estimates, and don't present them as a site's official figures.
+    cite_example_label: Example credit
+    cite_example: "Source: RisingSites (%{month}, visits are estimates)"
+    badge:
+      - Owners of listed sites may use the RisingSites badge on their own site for free. It is served by our server and updates with each monthly release.
+      - Please don't alter the numbers on the badge or use it to suggest we endorse your site.
+      - What the badge shows is decided by the data. If a site leaves the boards, its badge may change or stop showing.
+    ads:
+      - RisingSites is funded by ads we sell directly. Ads are labelled "Ad" and shown apart from the boards.
+      - Advertisers supply their ad content. We review it, but we don't guarantee the products, services or claims in ads. Any dealings with an advertiser are between you and them.
+      - Buying an ad never affects any site's ranking, data or position.
+    links:
+      - Pages link to listed sites and to domain registrars such as Namecheap and Porkbun. We don't run those sites; their content, services and privacy practices are their own.
+      - RisingSites doesn't sell domains or register them for you. Purchases, payment and support at a registrar follow the registrar's terms.
+      - A link to a site doesn't mean we recommend or endorse it.
+    ip:
+      - The design, text, charts and logo of RisingSites, and the names "RisingSites" and "飞网", belong to RisingSites.
+      - Names, logos and trademarks of listed sites belong to their owners. We show them only to identify the site.
+      - If you believe something on RisingSites infringes your rights, contact us and we will deal with it promptly.
+    liability:
+      - RisingSites is provided "as is". We don't promise the service will always be available or error-free, or that the data is complete and accurate.
+      - To the extent the law allows, RisingSites isn't liable for any direct or indirect loss from using, being unable to use, or relying on the site or its data.
+      - Some places don't allow certain liability to be excluded; there, the limits apply as far as local law allows.
+    changes:
+      - We may update these terms. When we do, we change the date at the top of this page, and we flag important changes on the site.
+      - Using RisingSites after an update means you accept the new terms.
+    contact: For any question about these terms, or to use data at scale, use the contact details on the About page.
+    disclaimer_note: This is a preview. The operating entity, governing law and dispute resolution will be added at launch.
+  contact:
+    title: Contact
+    badge: Find us
+    h1: Contact RisingSites
+    intro: Spotted a data problem, want to advertise or work with us, or just want to talk about new sites? Find us on X or Telegram.
+    soon: Account coming soon
+    soon_btn: Coming soon
+    copy_link: Copy link
+    ch:
+      x:
+        name: X (Twitter)
+        desc: Follow monthly board updates and new finds, or send us a DM.
+        cta: Follow on X
+      telegram:
+        name: Telegram
+        desc: Get update alerts, or message us directly — usually the fastest way.
+        cta: Open Telegram
+    topics_title: What's it about?
+    topics_intro: Pick the closest topic, copy the template, fill it in and send it — we can help faster that way.
+    template: Message template
+    copy_tpl: Copy template
+    topics:
+      - icon: 🐞
+        t: Data correction
+        d: Visits, rank, category, registration date or payment info look wrong.
+        tpl: "[Data correction]\nSite:\nWhat's wrong:\nWhat you think is right:\nSource (optional):"
+      - icon: 🗂️
+        t: Listing and category
+        d: You own a listed site and want its category, name or description fixed.
+        tpl: "[Site info]\nSite:\nWhat to change:\nHow you can show you own it (optional):"
+      - icon: 📣
+        t: Advertising
+        d: Advertise on RisingSites — spots, prices and dates.
+        tpl: "[Advertising]\nBrand / site:\nPreferred spot:\nWhen:\nBudget (optional):"
+      - icon: 🤝
+        t: Partnerships and data use
+        d: Press, research, or using data at scale.
+        tpl: "[Partnership]\nWho you are / organisation:\nWhat you have in mind:\nData needed (if any):"
+      - icon: 🔒
+        t: Privacy and copyright
+        d: Privacy questions, deletion requests, or content you think infringes your rights.
+        tpl: "[Privacy / copyright]\nPage link:\nWhat's the issue:\nWhat you'd like us to do:"
+      - icon: 💡
+        t: Feature ideas
+        d: Something you'd like, or something that's awkward to use.
+        tpl: "[Idea]\nI'd like:\nWhat for:\n"
+    before_title: Before you write
+    before:
+      - Many data questions, like how visits are estimated or boards are ranked, are answered on the methodology page.
+      - For corrections, include the domain and be as specific as you can.
+      - We try to reply to every message but can't promise how fast.
+    safety_title: Avoid scams
+    safety:
+      - RisingSites only uses the accounts listed on this page. Anyone else claiming to be "official RisingSites" isn't us.
+      - We will never DM you offering a better ranking for money, or ask for passwords, codes or payment. Rankings can't be bought.
+      - Ad deals are only arranged through the official accounts here. If someone asks you to pay in our name, check with us here first.
+  boardsx:
+    all: All boards
+    nav_categories: Categories
+    lead: RisingSites updates four boards every month, each finding sites worth watching from a different angle. Open any of them for the full ranking.
+    count: "%{n} sites"
+    more_title: Want to browse by area?
+    more_text: Explore by category, or see how the boards are ranked.
+    short:
+      trending: Fastest growth in 3 months
+      newly_listed: Brand-new sites
+      top: The 100 most visited
+      monetized: Already charging
+  err:
+    title: Page not found
+    h1: This page has flown away
+    body: The page you're looking for doesn't exist. The address may be mistyped, or the page has moved.
+    path_label: "You tried:"
+    guess_title: "Were you looking for:"
+    site_report: Site report
+    popular: "Popular:"
+    home: Back to home
+    back: Go back
+    links_title: Or start here
+    boards_desc: All four boards at a glance
+    categories_desc: Browse sites by area
+    compare_desc: Put sites side by side
+    tld_desc: See if a name is still free
+    method_desc: How the numbers are worked out
+    report: If a link on RisingSites brought you here, let us know and we'll fix it.
+    e500_title: Something went wrong
+    e500_h1: Our server hit a snag
+    e500_body: It's not you. Please wait a moment and try again.
+    retry: Try again
+  faq:
+    title: "FAQ"
+    badge: "Help"
+    h1: "Frequently asked questions"
+    intro: "The questions people ask most about our data, boards, site listings and privacy. Type a keyword to find an answer fast."
+    search_label: "Search questions"
+    search_placeholder: "e.g. traffic, badge, ads"
+    all: "All"
+    count: "%{n} questions"
+    no_match: "No matching questions. Try another word, or just ask us."
+    clear: "Clear"
+    copy_link: "Copy the link to this question"
+    more_title: "Didn't find your answer?"
+    more_text: "Message us on X or Telegram and we'll do our best to reply. For how the numbers are calculated, see the Methodology page."
+    groups:
+      - key: basics
+        icon: 🧭
+        t: "About RisingSites"
+        items:
+          - id: what
+            q: "What is RisingSites?"
+            a: "RisingSites is a free website traffic leaderboard. Every month we use public data to rank sites and estimate their visits, find the sites that are growing fast and the ones that just appeared, and offer tools like site reports, Compare and Domain check."
+            link: about
+          - id: free
+            q: "Do I need to pay or sign up?"
+            a: "No. All boards, site reports and tools are free. There are no accounts, so just open the site and use it. The site pays its way with ads we sell directly."
+          - id: update
+            q: "How often is the data updated?"
+            a: "Once a month. The top of the home page shows which month the data is for, and the charts in site reports are monthly too."
+          - id: languages
+            q: "Which languages are supported? Does it work on phones?"
+            a: "Simplified Chinese, English, Japanese, Korean, Spanish and Russian. Switch with the globe icon at the top of the page. The site is built for phones too, so just open it in your mobile browser."
+      - key: data
+        icon: 📊
+        t: "Data and traffic"
+        items:
+          - id: where
+            q: "Where do the traffic numbers come from?"
+            a: "RisingSites has no access to any site's real analytics. We take public site rankings (Tranco) and use the usual relationship between rank and traffic to turn a rank into estimated monthly visits. The calibration points and formula are on the Methodology page."
+            link: methodology
+          - id: accurate
+            q: "How accurate is the data?"
+            a: "Visits are estimates and can be several times off from the real numbers, which is why the site marks them as “estimate”. They are best for spotting trends and comparing size, like “this site is growing fast lately” or “A is much bigger than B”. Don't treat them as exact numbers or use them for investment decisions."
+          - id: different
+            q: "Why don't the numbers match what a site publishes?"
+            a: "A site's own numbers come from its real analytics, and “traffic” means different things to different sites: some count visits, others count users. Our numbers are worked out from public rankings, so a gap is normal. Go with the site's official figures."
+          - id: missing_data
+            q: "Why are there no traffic sources, keywords or countries?"
+            a: "That data needs paid tools or access to a site's own analytics. RisingSites only uses free public data. If we can't get something, we don't show it, and we never make it up."
+          - id: wrong
+            q: "What if I find a mistake in the data?"
+            a: "Send us the domain, what's wrong and what you think is right. The contact page has a ready-made “Data correction” template you can copy and fill in. We'll fix it once we've checked."
+            link: contact
+          - id: domains
+            q: "How do you count a site that uses several domains?"
+            a: "Each domain is counted on its own. For example, a site that uses both .com and .io is treated as two sites, each with its own rank and traffic."
+      - key: boards
+        icon: 🏆
+        t: "Boards"
+        items:
+          - id: four
+            q: "What's the difference between the four boards?"
+            a: "Trending shows the sites whose traffic grew fastest over the last 3 months. New sites shows sites that just appeared. Top 100 is the 100 sites with the most traffic. Monetized lists sites whose home page already uses a payment service."
+            link: boards
+          - id: no_giants
+            q: "Why are there no big sites on Trending?"
+            a: "Trending leaves out the top 1,000 sites. Big sites already have big numbers, and their ups and downs can drown out the smaller sites that are really taking off. Leaving them out makes new opportunities easier to spot."
+            link: trending
+          - id: newly
+            q: "What counts as a new site?"
+            a: "A site that entered the top 1 million for the first time in the last 3 months, with a domain registered less than 12 months ago. The registration date comes from the registry's public RDAP lookup."
+            link: newly_listed
+          - id: monetized
+            q: "Does Monetized estimate revenue?"
+            a: "No. We only read the public code on a site's home page, spot which payment services it uses (like Stripe, Paddle or Lemon Squeezy) and list their names. There's no public data on revenue, so we don't estimate it."
+            link: monetized
+          - id: cant_find
+            q: "Why can't I find a certain site?"
+            a: "It may not be in the public rankings yet, or its traffic is too small. Domains that people don't visit directly, like CDNs and APIs, are filtered out, and adult sites aren't shown. Try the search: if nothing matches, we'll suggest similar sites."
+            link: search
+      - key: owners
+        icon: 🌐
+        t: "Site owners"
+        items:
+          - id: submit
+            q: "How do I get my site listed?"
+            a: "You don't need to submit anything. Once your site is in the public rankings, it shows up on RisingSites automatically at the next monthly update. The only way in is to build a good product and win real users."
+          - id: pay_rank
+            q: "Can I pay to rank higher?"
+            a: "No. Rankings come only from public data, and buying ads doesn't change any site's rank or data. If someone asks for money to “boost your rank” in the name of RisingSites, it's a scam. Please check with us first."
+          - id: edit_info
+            q: "My site's category or name is wrong. Can you fix it?"
+            a: "Yes. Categories and names are detected automatically from the home page, so mistakes happen. Tell us using the “Site info” template on the contact page, and we'll change it once we've checked."
+            link: contact
+          - id: badge
+            q: "How do I show a RisingSites badge on my site?"
+            a: "Open your site's report page, find the “Embed badge” section, and copy the code into your web page. The badge is free and updates with the data every month. Please don't change the numbers on it."
+          - id: remove
+            q: "Can you remove my site from RisingSites?"
+            a: "RisingSites only shows public data. If you have a special reason, like privacy or copyright, contact us and explain, and we'll look into it carefully."
+            link: contact
+      - key: tools
+        icon: 🛠️
+        t: "Tools"
+        items:
+          - id: compare
+            q: "How many sites can I compare at once?"
+            a: "Up to 5. Type a domain to add it, and RisingSites puts traffic, growth and rank charts side by side, and marks which site has the most traffic and which is growing fastest. You can share the link to the results."
+            link: compare
+          - id: tld_accurate
+            q: "If Domain check says a name is available, can I definitely register it?"
+            a: "Not always. Results come from the registry's public lookup and are cached for up to 6 hours, so someone may have registered it in the meantime. Some domains are premium or reserved. Trust what the registrar's page says."
+            link: tld_check
+          - id: sell_domains
+            q: "Does RisingSites sell domains?"
+            a: "No. The register buttons on the Domain check page take you to a registrar's site (like Namecheap or Porkbun), where you buy and get support. We never link the names you looked up to you."
+      - key: privacy
+        icon: 🔒
+        t: "Ads and privacy"
+        items:
+          - id: ads
+            q: "Does RisingSites show ads? Do they affect rankings?"
+            a: "Yes, we show ads. We sell ad spots directly, every ad is clearly labelled “Ad” and shown apart from the boards, and ads never affect any site's rank or data. We don't use third-party ad networks that track you."
+            link: about_ads
+          - id: buy_ads
+            q: "How do I advertise on RisingSites?"
+            a: "Contact us through the official accounts on the contact page, and use the “Advertising” template to tell us your brand, the spot you want and when. We don't accept ads for adult content, gambling, scams or anything illegal."
+            link: contact
+          - id: track
+            q: "Does RisingSites track me? Does it use cookies?"
+            a: "No, and no cookies either. RisingSites has no third-party analytics or ad code. Like every website, our server keeps access logs for a short time to fix problems."
+            link: privacy
+          - id: history
+            q: "How do I clear my “Recently viewed” history?"
+            a: "These records live only in your own browser and are never sent to us. Open the Privacy policy page and click “Clear these records” to delete them all at once."
+            link: privacy
+  monthly:
+    title: "Monthly reports"
+    short: "One issue each month"
+    index_lead: "RisingSites puts out a report every month: who grew fastest, who just joined the rankings, and which areas are hottest. Open any issue to look back at the numbers from that time."
+    latest: "Latest"
+    issue: "Issue %{n}"
+    issue_title: "%{month} website traffic report"
+    sites: "%{n} sites"
+    newcomers: "%{n} new"
+    leader: "Top riser"
+    read: "Read this issue"
+    first_issue: "First issue"
+    lead: "In %{month}, RisingSites tracked %{sites} sites. Compared with last month, %{up} sites saw their estimated visits go up and %{down} saw them go down."
+    lead_first: "This is RisingSites' first issue, covering %{sites} sites. From the next issue on, you'll see how things changed from the month before."
+    headline: "The fastest grower this month is %{domain}, with estimated visits up %{pct} from last month."
+    stat_sites: "Sites tracked"
+    stat_new: "New sites"
+    stat_up: "Visits up"
+    stat_down: "Visits down"
+    stat_visits: "Total visits (est.)"
+    risers_title: "Taking off"
+    risers_desc: "Sites whose estimated visits grew most since last month. The top 1,000 sites are left out."
+    new_title: "New this month"
+    new_desc: "Sites that entered the rankings for the first time this month."
+    top_title: "Top 10"
+    top_desc: "The 10 sites with the most estimated visits this month."
+    top_arrows: "Arrows show how their rank moved since last month."
+    cats_title: "By category"
+    cats_desc: "How the combined estimated visits of each category's sites changed since last month."
+    cat_leader: "Top riser: %{domain}"
+    fallers_title: "Cooling off"
+    fallers_desc: "Sites whose estimated visits dropped most since last month."
+    vs_prev: "vs last month"
+    rank_n: "#%{n}"
+    none: "No sites qualified this month."
+    prev: "Previous"
+    next: "Next"
+    all_issues: "All reports"
+    share: "Copy link to this issue"
+    estimate_note: "All visit numbers are estimates worked out from public rankings. They're good for spotting trends and comparing sites, not exact figures."
+    current_title: "Want the latest full rankings?"
+    current_text: "Monthly reports only pick the highlights. The full Trending, New sites and Top 100 boards are updated every month."
+    archive_title: "Past reports"
+    archive_count: "%{n} issues"
+  adv:
+    title: "Advertise"
+    badge: "Advertising"
+    h1: "Advertise on RisingSites"
+    intro: "RisingSites readers are looking for new websites, new products and new opportunities. We sell ad spots ourselves, by the month. Every ad is clearly labelled “Ad”, and we don’t track visitors."
+    stat_sites: "Sites listed"
+    stat_pages: "Page types with ads"
+    stat_langs: "Languages"
+    stat_tracking: "Third-party trackers"
+    who_title: "Who will see your ad"
+    who:
+      - icon: "🚀"
+        t: "Indie makers and founders"
+        d: "Looking for new ideas and checking how similar products are doing."
+      - icon: "📈"
+        t: "Growth and SEO people"
+        d: "Watching competitors’ traffic and industry trends."
+      - icon: "💼"
+        t: "Investors and deal hunters"
+        d: "Hoping to spot fast-rising new products early."
+      - icon: "🌐"
+        t: "People naming a project or buying a domain"
+        d: "Picking a name with our domain check tool."
+    fit_title: "A good fit for"
+    fit: "Developer tools, SaaS products, AI tools, domain and hosting services, design resources, and courses or communities about startups and growth."
+    slots_title: "Ad spots"
+    slots_intro: "There are 7 spots. Card spots sit in the page sidebar, banner spots sit in the middle of the content. On phones they appear below the content."
+    format_card: "Card"
+    format_banner: "Banner"
+    available: "Available"
+    booked: "Booked"
+    slots:
+      home_side:
+        t: "Home page sidebar"
+        d: "On the home page, right next to this month’s boards."
+      board_inline:
+        t: "Boards and monthly reports"
+        d: "In the middle of the Trending, New sites, Top 100, Monetized and Monthly reports pages."
+      site_side:
+        t: "Site report sidebar"
+        d: "On every site’s report page: the most pages and the most long-tail traffic."
+      category_side:
+        t: "Category page sidebar"
+        d: "On pages for browsing by field, good for reaching one industry."
+      search_inline:
+        t: "Search results"
+        d: "In the middle of the search results list."
+      compare_inline:
+        t: "Compare"
+        d: "Below comparison results, seen by people sizing up competitors."
+      tld_inline:
+        t: "Domain check"
+        d: "In the middle of domain check results, good for registrars, hosting and site builders."
+    preview_label: "Ad preview"
+    preview_title: "Your product name"
+    preview_body: "One sentence on what your product does for readers."
+    rules_title: "Ad rules"
+    material_title: "What to send us"
+    material:
+      - "Brand name"
+      - "A title (ideally under 40 characters) and a one-line description (ideally under 80 characters)"
+      - "A landing page link, which must use https"
+      - "You can send separate versions in English, Chinese and other languages, and readers will see the ad in their own language"
+    price_title: "Prices and dates"
+    price: "Spots are sold by the month and prices depend on the spot. Contact us for a quote and available dates."
+    steps_title: "How it works"
+    steps:
+      - t: "Contact us"
+        d: "Use the “Advertising” template on the contact page and tell us your brand, the spot you want and when."
+      - t: "Confirm the spot and dates"
+        d: "We reply with a quote and the months that are available. Once you confirm, you pay."
+      - t: "Send your ad, it goes live on time"
+        d: "Send the title, description and link. After a quick review, it shows in the months we agreed."
+    cta_title: "Want to advertise on RisingSites?"
+    cta_text: "Send us a message about your product and the spot you’d like."
+    cta_btn: "Contact us to advertise"
+  badgepage:
+    title: "Site badge"
+    badge: "For site owners"
+    h1: "Show your RisingSites rank on your site"
+    intro: "Is your site listed on RisingSites? Put a rank badge on it so visitors can see your site growing. The badge is free and updates itself every month with the new data."
+    input_label: "Your site’s domain"
+    placeholder: "Enter a domain, e.g. example.com"
+    go: "Get badge"
+    found: "Badge for %{domain}"
+    not_found: "RisingSites hasn’t listed %{domain} yet."
+    not_found_hint: "Once a site enters the public rankings, it will show up here automatically after the next monthly update."
+    maybe: "Did you mean:"
+    preview: "Preview"
+    html: "HTML code"
+    markdown: "Markdown (for GitHub READMEs)"
+    copy: "Copy code"
+    view_report: "View site report"
+    how_title: "How the badge works"
+    how:
+      - t: "Updates itself"
+        d: "The badge is an image served by RisingSites. After each monthly data update, the rank and visits on it change automatically, with no code changes needed."
+      - t: "What it shows"
+        d: "Global rank and estimated monthly visits, clearly marked as an estimate."
+      - t: "Where to put it"
+        d: "Your footer, About page or GitHub README all work. Clicking the badge opens your site’s report on RisingSites."
+      - t: "Rules of use"
+        d: "Please don’t change the numbers on the image, and don’t use the badge to suggest that RisingSites endorses your site. If your site drops out of the rankings, the badge will show “not ranked”."
+    examples_title: "Examples"
+    privacy_note: "The badge image sets no cookies and doesn’t track people who visit your site."
+  lookup:
+    meta: "%{domain} is not in the world's top 1 million websites, so there is no traffic estimate yet. Here is what its homepage and registry say."
+    badge: "Not ranked"
+    floor_title: "Traffic below what we can measure"
+    floor_body: "This site isn't in the world's top 1 million for %{month}, so there is no reliable traffic figure yet. That's normal for very new or small sites."
+    floor_next: "Once it enters the top 1 million, visits and trends will show up here from the following month."
+    facts_title: "What we found"
+    homepage: "Homepage"
+    home_ok: "Opens normally"
+    home_bad: "Didn't open normally"
+    country: "Country/region"
+    lang: "Page language"
+    payments: "Payment services"
+    payments_none: "None on the homepage"
+    checked: "Checked on"
+    typo: "Not the site you meant? Check the spelling, or"
+    tld_link: "see the same name on other endings"
+    similar_title: "Popular %{cat} sites"
+    tracked: "Tracking the world's top 1 million websites"
+    recheck_title: "Just updated the site?"
+    recheck_body: "Last checked: %{date}. You can ask us to read the homepage again, once an hour at most."
+    recheck_button: "Check again"
+    recheck_done: "Checked again. Here are the latest results."
+    recheck_wait: "This site was checked recently. Please try again in an hour."
+  addsite:
+    title: "Can't find your site?"
+    body: "Enter its full address and we'll read its homepage and registry record right now and build a report. No sign-up, no review queue."
+    placeholder: "e.g. mysite.com"
+    button: "Fetch it now"
+    note: "We only read the public homepage and respect robots.txt. Sites outside the world's top 1 million show as \"Not ranked\"."
+  claim:
+    link: "This is my site"
+    crumb: "Claim site"
+    new_title: "Claim %{domain}"
+    new_lead: "Prove this site is yours and you can edit how it appears on RisingSites."
+    perk_profile: "Edit the name and description"
+    perk_profile_note: "Describe your site in your own words instead of what we picked up automatically."
+    perk_category: "Choose the category and country"
+    perk_category_note: "Wrong category? Set the right one yourself."
+    perk_feedback: "Report a data problem"
+    perk_feedback_note: "If the traffic looks off, tell us directly."
+    perk_badge: "Show “Verified owner”"
+    perk_badge_note: "Your site's page gets a verified badge visitors can trust."
+    no_account: "No sign-up and no email. You'll get a private management link — bookmark it."
+    figures_note: "Traffic and rank come from public data and can't be changed by owners, so every site is treated the same."
+    busy: "Too many claims from you this hour. Please try again later."
+    start: "Start claim"
+    missing_title: "This management link doesn't work"
+    missing_body: "It may have been copied only in part, or it's no longer valid. You can start a new claim from the site's page."
+    missing_home: "Back to home"
+    manage_title: "Manage %{domain}"
+    verified_lead: "You're confirmed as the owner. Changes show on the site's page right away."
+    verify_lead: "One step left: prove the site is yours. Pick any one of three ways."
+    key_title: "Bookmark this page"
+    key_body: "This link is the only way to manage your site. We don't keep your email, so if you lose it you'll need to claim again. Don't share it."
+    key_copy: "Copy link"
+    step_prove: "Add the verification code"
+    pick_one: "Any one of these works. When it's done, press “Verify”."
+    way_file: "Upload a file"
+    easiest: "Easiest"
+    file_1: "Create a text file named"
+    file_2: "Put this inside it:"
+    file_3: "Upload it to your site's root so this address opens:"
+    way_meta: "Add a tag to your homepage"
+    meta_1: "Put this line inside your homepage's <head>:"
+    copy: "Copy"
+    way_dns: "Add a DNS record"
+    dns_1: "In the DNS settings for %{domain}, add a TXT record with this value:"
+    dns_note: "DNS changes can take a few minutes to an hour to go live."
+    step_check: "Verify"
+    check_fail: "We couldn't find the code yet. Make sure the file or tag is live; with DNS, wait a little and try again."
+    check: "Verify"
+    checking: "Checking…"
+    check_ok: "Verified (%{method}). You can now edit your site's details."
+    by_file: "by file"
+    by_meta: "by homepage tag"
+    by_dns: "by DNS"
+    saved: "Saved."
+    see_page: "See the site's page ›"
+    edit_title: "Site details"
+    f_name: "Site name"
+    f_name_note: "Up to 60 characters. Leave empty to show the domain."
+    f_desc: "One-line description"
+    f_desc_note: "Up to 200 characters. Say what the site does."
+    f_category: "Category"
+    f_country: "Country or region"
+    f_rules: "Please keep it accurate. Ad slogans, contact details and gambling or adult content get hidden."
+    save: "Save"
+    fb_title: "Do the figures look wrong?"
+    fb_body: "Visits are estimated from public rankings. If they're far from what your own analytics show, tell us the details and we'll check by hand."
+    fb_sent: "Got it, thanks! We'll take a look soon."
+    fb_placeholder: "For example: our analytics show about 500,000 visits a month, but you show 50,000."
+    fb_send: "Send"
+    owner_chip: "Verified owner"
+    owner_chip_title: "The owner wrote this site's details"
+  sub:
+    card_title: "One email a month: the sites taking off"
+    card_body: "When the data updates, get this month's fastest-growing sites and newcomers in your inbox."
+    placeholder: "Your email"
+    button: "Subscribe"
+    note: "At most one email a month, unsubscribe in one click. We only use your email for the report."
+    privacy_link: "Privacy"
+    page_title: "Get the monthly report"
+    page_lead: "Each month, once the data updates, we send you the highlights — no need to remember to check back."
+    points:
+      - "One email a month, never ads"
+      - "This month's fastest risers, newcomers and the big picture"
+      - "One-click unsubscribe in every email"
+    sample_link: "See past reports first ›"
+    error_email: "That email address doesn't look right. Please check it."
+    error_busy: "Too many sign-ups this hour. Please try again later."
+    sent_title: "Check your inbox"
+    sent_body: "We've sent a confirmation email — press the button in it and you're in. Nothing is sent until you confirm."
+    sent_note: "Nothing yet? Check your spam folder; if it's still not there in a few minutes, sign up again."
+    back_home: "Back to home"
+    done_title: "You're subscribed"
+    done_body: "The report will arrive after the next data update."
+    see_latest: "Read the latest issue ›"
+    invalid_title: "This confirmation link has been used or has expired"
+    invalid_body: "If you already confirmed, there's nothing more to do. Otherwise, sign up again and we'll send a new link."
+    try_again: "Sign up again"
+    confirm_title: "Confirm your subscription"
+    confirm_body: "Press the button below to start getting the RisingSites monthly report."
+    confirm_button: "Confirm"
+    unsub_title: "Unsubscribe from the report?"
+    unsub_body: "You won't get any more report emails. You can sign up again any time."
+    unsub_button: "Unsubscribe"
+    unsubscribed_title: "You're unsubscribed"
+    unsubscribed_body: "We won't send you the report anymore. Thanks for reading."
+
+  mail:
+    confirm_subject: "Please confirm your RisingSites subscription"
+    confirm_title: "Confirm your email"
+    confirm_body: "Someone (hopefully you) subscribed to the RisingSites monthly report with this address. Press the button to confirm, and you'll get one email each month when the data updates."
+    confirm_button: "Confirm subscription"
+    confirm_link_note: "Button not working? Open this link in your browser:"
+    confirm_ignore: "If this wasn't you, just ignore this email — we won't send anything else."
+    monthly_subject: "RisingSites %{month}: %{leader} grew fastest"
+    issue: "Issue %{n} · %{month}"
+    monthly_title: "%{month}: the sites taking off"
+    stat_sites: "Sites tracked"
+    stat_up: "Visits up"
+    stat_new: "New entries"
+    risers_title: "Fastest risers"
+    new_title: "New this month"
+    per_month: "≈ %{n}/mo"
+    read_full: "Read the full report"
+    estimate_note: "Visits are estimated from public rankings — best for spotting trends."
+    why: "You're getting this because %{email} subscribed to the RisingSites monthly report."
+    unsubscribe: "Unsubscribe"
+  ui:
+    menu: Menu
+    theme: Toggle theme
+    traffic_boards: Traffic boards
+    revenue_boards: Monetization
+    tools: Tools
+    about: About
+    monthly: Updated monthly
+    try: Try
+    pill: Web traffic intelligence
+    hero_title_html: Who's <em>taking off</em> on the web.
+    stat_history: History
+    stat_history_v: 18 mo
+    stat_boards: Monthly boards
+    stat_boards_v: "4"
+    stat_reports: Site reports
+    stat_reports_v: Free
+    specimen: From this month's boards
+    fastest_climb: Fastest climb
+    per_month: Visits / month · est.
+    trend_tag: Trend
+    new_tag: New
+    full_board: Full board
+    ticker: Board
+    section_board: This month
+    section_board_title: What happened on the web this month.
+    section_money: Monetization
+    section_money_title: Who has started charging.
+    by_growth: By 3-month growth
+    by_visits: By monthly visits
+    newest: Newest
+    providers: Payments
+    method_card_title: Where the numbers come from
+    method_card_body: All data comes from public sources such as Tranco, RDAP and our homepage scan. Visits are converted from rank, and the method is fully public.
+    method_card_link: Read the methodology
+  nav:
+    trending: Trending
+    newly_listed: New
+    top: Top 100
+    monetized: Monetized
+    compare: Compare
+    tld_check: Domain check
+    methodology: Methodology
+    search_placeholder: Search a domain, e.g. example.com
+    search: Search
+  home:
+    title: Find the websites taking off
+    lead: We track how the top %{count} websites ranked over the last 18 months and update the trending, new and monetized boards every month. The data comes from public lists and the method is fully public.
+    data_month: "Data month: %{month}"
+    sites_tracked: Sites tracked
+    months: Months of history
+    boards: Boards
+    see_all: See all
+    trending_title: Growing fastest this month
+    newly_listed_title: New to the list
+    top_title: Most visited
+    monetized_title: Sites taking payments
+  boards:
+    trending:
+      title: Trending
+      desc: Sites whose estimated visits grew most over the last 3 months. The top 1,000 sites are left out because their percentages barely move.
+    newly_listed:
+      title: New sites
+      desc: Sites that entered the top 1 million for the first time in the last 3 months and whose domain is under a year old.
+    top:
+      title: Top 100
+      desc: The 100 sites with the most estimated visits this month.
+    monetized:
+      title: Monetized
+      desc: Sites whose homepage uses a payment provider such as Stripe, Paddle or Lemon Squeezy. We list the providers we detect and never estimate revenue.
+    all_categories: All categories
+    empty: No sites in this category yet.
+    prev: Previous
+    next: Next
+    page: Page %{page} of %{pages}
+  table:
+    rank: "#"
+    site: Site
+    category: Category
+    visits: Monthly visits (est.)
+    growth: 3-month change
+    web_rank: Web rank
+    age: Domain age
+    payments: Payments
+    trend: 18-month trend
+    new: New
+  site:
+    report: Site report
+    home: Home
+    copy_link: Copy link
+    copied: Copied
+    cat_rank: Category rank
+    cat_rank_of: "%{cat} · %{total} sites"
+    percentile: Ahead of %{p}% of tracked sites
+    change_1m: vs last month
+    metric_visits: Visits
+    metric_rank: Rank
+    range: "%{n} mo"
+    trend_title: Traffic trend
+    rank_note: Higher on the rank chart is better. The axis is logarithmic.
+    positions_title: Board positions this month
+    not_on_board: Not listed
+    changes_title: Visit changes
+    change_n: "%{n} months"
+    peak: Best rank
+    months_listed: Months in the list
+    months_n: "%{n} months"
+    domain_title: Domain
+    tld: Extension
+    money_title: Monetization signals
+    money_yes: We found these payment providers on the homepage, so it probably sells subscriptions or products. RisingSites never estimates revenue.
+    money_no: We found no common payment provider on the homepage. It may be free, ad-supported, or take payments in a way we can't detect.
+    neighbors_title: Ranked nearby
+    compare_similar: Compare with similar sites
+    badge_title: Embed badge
+    badge_body: Site owners can put this badge on their site to show their RisingSites rank. It updates with each month's data.
+    copy_code: Copy code
+    faq_title: FAQ
+    faq_q1: "How many visits does %{domain} get a month?"
+    faq_a1: "Based on public rankings for %{month}, %{domain} gets about %{visits} visits a month and ranks #%{rank} worldwide. This is an estimate and can be off by several times."
+    faq_q2: "Is %{domain}'s traffic growing?"
+    faq_a2_up: "Yes. Its estimated visits changed by %{growth} over the last 3 months."
+    faq_a2_down: "No. Its estimated visits changed by %{growth} over the last 3 months."
+    faq_a2_na: "It joined the list less than 3 months ago, so there is no 3-month change yet."
+    faq_q3: "When was %{domain} registered?"
+    faq_a3: "The domain was registered on %{date}, about %{age} ago. It first entered the top 1 million tracked by RisingSites in %{first}."
+    faq_q4: Where does this data come from?
+    faq_a4: From free public data such as Tranco, RDAP and our homepage scan. The method is fully public on the methodology page.
+    mom_rank: Rank vs last month
+    mom_visits: Visits vs last month
+    overview: Overview
+    visits: Monthly visits (est.)
+    web_rank: Web rank
+    rank_change: Rank change, 3 months
+    growth: Visit change, 3 months
+    registered: Domain registered
+    first_seen: First in the list
+    age: Domain age
+    payments: Payment providers detected
+    none_detected: None detected
+    chart_title: Estimated visits, last 18 months
+    history: Monthly data
+    month: Month
+    similar: Similar sites
+    visit_site: Visit site
+    compare_with: Compare
+    not_found_title: We couldn't find this site
+    not_found_body: The address may be misspelled, or the domain may not exist (it has no DNS records). Check the spelling and try again.
+    unavailable: n/a
+    not_measured: "Free public data can't tell us these, so we don't show them: traffic sources, search keywords and visits by country."
+  search:
+    title: Search results
+    results_for: Results for “%{q}”
+    none: No matching sites.
+    hint: Type a full domain to open its page directly.
+  compare:
+    pill: Compare
+    headline_html: Put sites side by side and <em>see who's faster</em>.
+    add_placeholder: Type a domain and press Enter
+    add: Add
+    full: Up to 5 sites
+    remove: Remove
+    report: Report
+    share: Copy comparison link
+    clear: Clear
+    winners: Verdict
+    win_visits: Most visits
+    win_growth: Fastest growth
+    win_rank: Best rank
+    win_young: Newest domain
+    metric_index: Growth index
+    index_note: The growth index sets each site's first month in the chosen range to 100, so gains are easy to compare. The axis is logarithmic.
+    rank_note: Higher on the rank chart is better. The axis is logarithmic.
+    table_title: Side by side
+    best: Best
+    row_visits: Monthly visits (est.)
+    row_change_1: 1-month change
+    row_change_3: 3-month change
+    row_change_12: 12-month change
+    row_rank: Web rank
+    row_peak: Best rank
+    row_cat_rank: Category rank
+    row_category: Category
+    row_registered: Registered
+    row_age: Domain age
+    row_listed: Months in the list
+    row_payments: Payments
+    row_boards: On boards this month
+    empty_title: Pick some sites to compare
+    empty_body: Enter 2 to 5 domains, or start from one of the suggestions below.
+    presets_title: Suggested comparisons
+    preset_trending: Top 3 trending
+    preset_top: Top 3 by visits
+    preset_newly_listed: Top 3 new sites
+    preset_category: "Top 3 in %{cat}"
+    one_more: Add one more site to start comparing.
+    title: Compare sites
+    desc: Compare the estimated visit trends of up to 5 sites. Separate domains with commas or spaces.
+    placeholder: e.g. a.com, b.io
+    submit: Compare
+    missing: "Not in the list: %{list}"
+    log_note: The vertical axis is logarithmic so big and small sites fit on one chart.
+  tld:
+    pill: Domain check
+    headline_html: Got a name? <em>See which extensions are left</em>.
+    summary: "%{free} of %{total} extensions look available"
+    group_popular: Popular
+    group_tech: Popular for tech products
+    group_short: Short and others
+    registered_on: Registered %{date}
+    expires_on: Expires %{date}
+    registrar: Registrar
+    register_at: Register at
+    retry: Retry
+    rank_in_list: "RisingSites rank #%{rank} · %{visits}/mo"
+    variants_title: Alternative names
+    variants_meta: .com only
+    facts_length: "%{n} characters"
+    facts_digits: Has digits
+    facts_no_digits: No digits
+    facts_hyphen: Has a hyphen
+    facts_no_hyphen: No hyphen
+    facts_short: Short names are easier to remember
+    examples: Try
+    how_title: How it works
+    how:
+      - title: We ask the registry
+        body: Each extension has its own registry. We find its RDAP server through the directory IANA publishes and ask it directly.
+      - title: Details for taken names
+        body: For registered names we read the registration date, expiry date and registrar, so you can judge whether it may lapse.
+      - title: Not the final word
+        body: Reserved, premium and recently deleted names may not show up correctly. Check with a registrar before you buy.
+    title: Domain extension check
+    desc: Type a name to see whether it is registered under common extensions. Lookups go straight to each registry's RDAP server.
+    placeholder: e.g. risingsites
+    submit: Check
+    taken: Registered
+    free: Possibly free
+    unknown: Lookup failed
+    in_list: In the list
+    disclaimer: “Possibly free” only means RDAP found no record. Reserved or premium names may still be unavailable; check with a registrar.
+  methodology:
+    title: Methodology
+    intro: RisingSites uses only free public data, and every visit figure is an estimate. Here is where the data comes from and how we compute it.
+    sources_title: Data sources
+    sources:
+      - name: Tranco
+        body: A research-grade ranking that averages 5 sources over 30 days. Published daily, with history.
+      - name: RDAP
+        body: The registries' official lookup for domain registration data. We use it for registration dates.
+      - name: Homepage scan
+        body: Once a month, after checking robots.txt, we read each site's public homepage to get its title, description, language, category and payment providers. It also lets us filter out domains that aren't real websites, such as CDNs, APIs and DNS hosts.
+    estimate_title: Estimating visits
+    estimate_body: Rank and traffic roughly follow a power law. We convert rank to monthly visits by interpolating linearly on a log-log scale between these calibration points.
+    anchor_rank: Rank
+    anchor_visits: Estimated monthly visits
+    rules_title: Board rules
+    rules:
+      - "Trending: compares estimated visits this month with 3 months ago, leaving out the top 1,000."
+      - "New: entered the top 1 million for the first time in the last 3 months, with a domain under 12 months old."
+      - "Monetized: a payment provider was detected on the homepage. We list provider names only, never revenue."
+      - Adult sites are filtered out of every board.
+    limits_title: Limits
+    limits:
+      - Visits estimated from rank can be off by several times. Use them for trends and relative size, not as exact counts.
+      - Free data has no traffic sources, keywords or country split, so RisingSites doesn't show them.
+      - A site that uses several domains is counted separately for each.
+  footer:
+    about: RisingSites tracks website rankings from public data. All visit figures are estimates.
+    data: "Data: Tranco, RDAP, homepage scan"
+  months_short: "%{n} mo"
+  years_short: "%{n} yr"
+  categories:
+    ai: AI tools
+    dev: Developer
+    design: Design
+    productivity: Productivity
+    finance: Finance
+    ecommerce: E-commerce
+    education: Education
+    media: Media
+    social: Community
+    games: Games
+    travel: Travel
+    health: Health
+    gov: "Government"
+    other: "Other"

@@ -1,0 +1,43 @@
+<% content_for :title, t("monthly.title") %>
+<% content_for :description, t("monthly.index_lead") %>
+<% latest = @summaries.first %>
+<div class="page monthpage">
+  <header class="board-hero card">
+    <div>
+      <h1><%= t("monthly.title") %></h1>
+      <p class="lead"><%= t("monthly.index_lead") %></p>
+    </div>
+    <span class="label muted"><%= t("monthly.archive_count", n: @summaries.size) %></span>
+  </header>
+
+  <% if latest %>
+    <%= link_to report_path(month: latest[:month].strftime("%Y-%m")), class: "card mr-latest" do %>
+      <span class="mr-latest-tag"><%= t("monthly.latest") %> · <%= t("monthly.issue", n: latest[:issue]) %></span>
+      <b class="mr-latest-title"><%= t("monthly.issue_title", month: month_label(latest[:month])) %></b>
+      <span class="mr-latest-meta">
+        <span><%= t("monthly.sites", n: number_with_delimiter(latest[:sites])) %></span>
+        <% if latest[:newcomers] %><span><%= t("monthly.newcomers", n: latest[:newcomers]) %></span><% end %>
+        <% if latest[:leader] %><span><%= icon(:rocket) %> <%= t("monthly.leader") %> <b><%= latest[:leader] %></b> <%= growth_badge(latest[:leader_growth]) %></span><% end %>
+      </span>
+      <span class="btn"><%= t("monthly.read") %> ›</span>
+    <% end %>
+  <% end %>
+
+  <%= render "shared/subscribe" %>
+
+  <section>
+    <h2 class="mr-archive-title"><%= t("monthly.archive_title") %></h2>
+    <div class="mr-archive">
+      <% @summaries.drop(1).each do |s| %>
+        <%= link_to report_path(month: s[:month].strftime("%Y-%m")), class: "card mr-issue" do %>
+          <span class="mr-issue-no"><%= t("monthly.issue", n: s[:issue]) %><% if s[:issue] == 1 %> · <%= t("monthly.first_issue") %><% end %></span>
+          <b><%= month_label(s[:month]) %></b>
+          <small class="muted"><%= t("monthly.sites", n: number_with_delimiter(s[:sites])) %><% if s[:newcomers] %> · <%= t("monthly.newcomers", n: s[:newcomers]) %><% end %></small>
+          <% if s[:leader] %><span class="mr-issue-leader"><%= icon(:rocket) %> <%= s[:leader] %> <%= growth_badge(s[:leader_growth]) %></span><% end %>
+        <% end %>
+      <% end %>
+    </div>
+  </section>
+
+  <p class="note">ⓘ <%= t("monthly.estimate_note") %></p>
+</div>

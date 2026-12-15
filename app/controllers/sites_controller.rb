@@ -1,0 +1,75 @@
+class SitesController < ApplicationController
+  PER_PAGE = 20
+
+  def show
+    domain = SiteSearch.normalize(params[:id])
+    return redirect_to(site_path(id: domain), status: :moved_permanently) if domain.present? && domain != params[:id]
+    # Any real domain can be opened: unknown ones are looked up on the spot.
+    @site = SiteLookup.find_or_create(domain, ip: request.remote_ip)
+    @site = SiteLookup.refresh(@site) if @site && @site.crawled_at.nil?
+    if @site.nil? || @site.adult?
+      prepare_not_found(params[:id])
+      return render("sites/not_found", status: :not_found)
+    end
+    return show_unranked if @site.latest_rank.nil?
+    @ranks = @site.monthly_ranks.to_a
+    @similar = @site.similar(6).includes(:monthly_ranks).to_a
+    @neighbors = @site.neighbors
+    @positions = @site.board_positions
+    @month = DataMonth.current
+  end
+
+  # "Check again" on a site outside the top million: reads the homepage now, once an hour at most.
+  def recheck
+    site = Site.find_by(domain: SiteSearch.normalize(params[:id]))
+    return head(:not_found) if site.nil? || site.adult?
+    if site.crawled_at && site.crawled_at > SiteLookup::RECHECK_AFTER.ago
+      result = "wait"
+    else
+      SiteLookup.refresh(site)
+      result = "done"
+    end
+    # No cookies on this site, so the outcome travels in the address rather than the flash.
+    redirect_to site_path(id: site.domain, checked: result), status: :see_other
+  end
+
+  def search
+    @search = SiteSearch.new(params[:q], category: params[:category], sort: params[:sort])
+    @q = @search.q
+    # A web address goes straight to its report, ranked or not.
+    if params[:category].blank? && params[:sort].blank? && (@search.exact || @search.looks_like_domain?)
+      return redirect_to(site_path(id: @search.exact&.domain || @q))
+    end
+    @counts = @search.category_counts
+    @total = @counts.values.sum
+    scope = @search.scope
+    @filtered_total = @search.category ? @counts[@search.category].to_i : @total
+    @pages = [(@filtered_total / PER_PAGE.to_f).ceil, 1].max
+    @page = params[:page].to_i.clamp(1, @pages)
+    @sites = scope.offset((@page - 1) * PER_PAGE).limit(PER_PAGE).includes(:monthly_ranks).to_a
+    @suggestions = @total.zero? ? @search.suggestions : []
+    prepare_empty if @q.blank? || @total.zero?
+  end
+
+  private
+
+  # A domain outside the top million: what its homepage and registry say, no traffic figures.
+  def show_unranked
+    @month = DataMonth.current
+    @similar = @site.category.in?([nil, "other"]) ? [] : Site.visible.where(category: @site.category).order(:latest_rank).limit(6).to_a
+    render "sites/unranked"
+  end
+
+  def prepare_not_found(raw)
+    @search = SiteSearch.new(raw)
+    @q = @search.q
+    @suggestions = @search.suggestions
+    @partial = @search.base.order(:latest_rank).limit(5).to_a
+    prepare_empty
+  end
+
+  def prepare_empty
+    @popular = Site.top.limit(4).pluck(:domain) + Site.trending.limit(4).pluck(:domain)
+    @month = DataMonth.current
+  end
+end

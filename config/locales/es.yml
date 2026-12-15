@@ -1,0 +1,1477 @@
+es:
+  brand: RisingSites
+  brand_full: RisingSites
+  tagline: Descubre cada mes los sitios web que despegan
+  demo_notice: "Versión preliminar: los rankings provienen de datos públicos de Tranco y todas las visitas son estimaciones."
+  estimate: estimación
+  estimate_note: Las visitas se estiman a partir de rankings públicos. No son las analíticas propias de los sitios.
+  mast:
+    issue: "Edición de %{month} · N.º %{n}"
+    theme: Oscuro / Claro
+    sub: El informe mensual de la web
+    boards: Rankings
+    data: Fuentes de datos
+  cover:
+    kicker: Portada · N.º 1 en Tendencia
+    deck: "Sus visitas estimadas cambiaron un %{growth} en 3 meses y su puesto en la web subió del #%{from} al #%{to}."
+    deck_new: "Entró en la lista por primera vez en %{month} y ahora ocupa el puesto #%{to} a nivel mundial."
+    read: Ver el perfil completo
+    brief: En esta edición
+    brief_tracked: sitios en esta edición
+    brief_new: sitios nuevos que entran en la lista por primera vez
+    brief_paying: sitios que cobran
+    brief_cat: categoría con mayor crecimiento medio
+    lookup: Buscar un sitio
+    columns: Rankings de este mes
+    top: Top 10 por visitas
+    editor: Nota del editor
+    editor_body: RisingSites solo usa datos públicos y gratuitos. Las visitas se calculan a partir de rankings públicos y pueden desviarse varias veces de la cifra real, así que tómalas como tendencias, no como cifras exactas. Nunca inventamos ingresos y no mostramos fuentes de tráfico ni palabras clave que los datos gratuitos no pueden ofrecer.
+    more: Ver todo
+  nav2:
+    home: Inicio
+    boards: Rankings
+    domain: Dominios
+    search_short: Buscar sitios
+  home2:
+    title: Consulta el tráfico y el ranking de cualquier web
+    sub: Gratis · Actualizado cada mes · %{count} sitios analizados
+    placeholder: Escribe una web, p. ej. example.com
+    go: Consultar
+    hot: Populares
+    tools_title: Qué puedes hacer
+    tool_trending: Mira qué sitios crecen más rápido
+    tool_newly_listed: Sitios que acaban de aparecer
+    tool_top: Los 100 sitios más visitados
+    tool_monetized: Sitios que cobran
+    tool_compare: Compara varios sitios lado a lado
+    tool_tld: Mira si el dominio que quieres está libre
+    ranks_title: Rankings de este mes
+    view_all: Ver el ranking completo
+    spotlight: El que más crece este mes
+    spotlight_body: "Las visitas estimadas de %{domain} crecieron un %{growth} en 3 meses. Ahora recibe unas %{visits} visitas al mes."
+    view_report: Ver detalles
+    help_title: Cómo leer estas cifras
+    help:
+      - q: "¿Las cifras son exactas?"
+        a: Las visitas se estiman a partir de rankings públicos. Úsalas para ver tendencias y comparar, no como las analíticas propias del sitio.
+      - q: "¿Cada cuánto se actualiza?"
+        a: Una vez al mes. El mes de los datos actuales aparece arriba en la página.
+      - q: "¿Necesito una cuenta?"
+        a: No. Todos los rankings, informes de sitios y herramientas son gratis.
+    data_month: "Mes de los datos: %{month}"
+  board2:
+    count: "%{n} sitios"
+    updated: "Datos de %{month}"
+    filter_category: Categoría
+    filter_tld: Extensión
+    filter_sort: Ordenar
+    filter_provider: Pagos
+    all: Todos
+    sort_growth: Mayor crecimiento
+    sort_visits: Más visitas
+    sort_newest: Más recientes
+    reset: Quitar filtros
+    podium_title: Top 3 de este mes
+    rank_move: Cambio de puesto
+    vs_last_month: frente al mes pasado
+    select_hint: Marca sitios para compararlos (hasta 5)
+    compare_selected: Comparar seleccionados
+    selected: Seleccionados
+    rules_title: Cómo funciona este ranking
+    rules:
+      trending:
+        - Los sitios se ordenan según cuánto crecieron sus visitas estimadas desde hace 3 meses hasta este mes.
+        - Se excluyen los 1.000 primeros sitios porque su crecimiento suele ser pequeño.
+        - Los sitios con menos de 3 meses en la lista aún no tienen cifra de crecimiento y aparecen en el ranking de Nuevos.
+      newly_listed:
+        - Entró por primera vez en el top 1 millón mundial en los últimos 3 meses.
+        - El dominio tiene menos de 12 meses.
+        - Ordenados por visitas por defecto; también puedes ordenarlos por los más recientes.
+      top:
+        - Ordenados por visitas estimadas de este mes, solo el top 100.
+        - Las visitas se calculan a partir del puesto mundial y son estimaciones.
+      monetized:
+        - Se detectó en la página de inicio un proveedor de pagos como Stripe, Paddle o Lemon Squeezy.
+        - Solo indica que el sitio cobra. RisingSites nunca estima ingresos.
+        - Ordenados por visitas por defecto; puedes filtrar por proveedor de pagos.
+    page_n: "Página %{n}"
+    no_results: Ningún sitio coincide con estos filtros. Prueba con otros.
+  site2:
+    share: Compartir
+    summary_label: "En resumen:"
+    summary: "%{domain} recibe unas %{visits} visitas al mes, ocupa el puesto #%{rank} a nivel mundial y el #%{cat_rank} en %{cat}."
+    summary_fast: "Las visitas crecieron un %{growth} en los últimos 3 meses: un crecimiento muy rápido."
+    summary_steady: "Las visitas crecieron un %{growth} en los últimos 3 meses: un crecimiento constante."
+    summary_flat: "Las visitas se mantuvieron más o menos igual en los últimos 3 meses."
+    summary_down: "Las visitas bajaron un %{growth} en los últimos 3 meses."
+    summary_new: "Entró en la lista en %{first}, así que aún no hay variación a 3 meses."
+    status:
+      fast: Crece rápido
+      steady: Crece
+      flat: Estable
+      down: En descenso
+      new: Recién incluido
+    on_this_page: En esta página
+    nav:
+      trend: Tráfico
+      boards: Rankings
+      domain: Dominio
+      similar: Sitios similares
+      history: Datos mensuales
+      faq: Preguntas frecuentes
+    beats: "Por delante del %{p}% de los sitios"
+    no_n: "#%{n}"
+    show_all: "Mostrar los %{n} meses"
+    show_less: Mostrar menos
+    same_name: Mismo nombre
+    recent: Vistos recientemente
+    recent_clear: Borrar
+  compare2:
+    desc: Escribe de 2 a 5 webs para ver cuál recibe más visitas y cuál crece más rápido.
+    first_placeholder: Escribe un primer sitio, p. ej. example.com
+    count: "%{n} de %{max} seleccionados"
+    quick_add: "Sitios como %{site}:"
+    verdict_label: "En resumen:"
+    v_leader: "%{a} recibe más visitas, unas %{visits} al mes: %{x}× más que %{b}, en segundo lugar."
+    v_close: "%{a} y %{b} tienen un tráfico parecido, unas %{visits} visitas al mes."
+    v_grower: "%{a} es el que más rápido crece: un %{growth} más en 3 meses."
+    v_grower_same: "También es el que más rápido crece: un %{growth} más en 3 meses."
+    v_faller: "%{a} bajó un %{growth} en los últimos 3 meses."
+    medal_visits: Más visitas
+    medal_growth: Crecimiento más rápido
+    medal_young: El más joven
+    bars_title: La diferencia de un vistazo
+    trend_title: Tendencias
+    best_hint: marca el mejor de cada fila
+    steps:
+      - t: Escribe un primer sitio
+        d: Escribe un dominio en el cuadro de arriba y pulsa Intro
+      - t: Añade otro sitio
+        d: Necesitas al menos 2, hasta 5
+      - t: Mira el resultado
+        d: Aparecen un veredicto, barras de diferencia y gráficos de tendencia
+    recent: Comparados recientemente
+  tld2:
+    title: "¿Sigue libre el dominio que quieres?"
+    sub: "Escribe un nombre para comprobar %{n} extensiones populares a la vez. Gratis y sin registro."
+    placeholder: Escribe un nombre, p. ej. risingsites
+    go: Comprobar
+    busy_btn: Comprobando…
+    busy_title: Comprobando…
+    busy_body: "Consultando a los registros %{n} extensiones. Suele tardar de 2 a 5 segundos."
+    recent: Recientes
+    com_free: "¡Buenas noticias! %{domain} parece libre"
+    com_free_body: ".com es la extensión más conocida. Regístralo pronto: los buenos nombres vuelan."
+    com_taken: "%{domain} está ocupado"
+    com_taken_body: "No te preocupes: mira las otras extensiones o los nombres alternativos de abajo."
+    com_since: "Registrado el %{date}, "
+    com_until: "caduca el %{date}."
+    com_unknown: "Aún no hay respuesta para %{domain}"
+    com_unknown_body: El registro no respondió a tiempo. Vuelve a intentarlo en un momento.
+    register_on: "Registrar en %{site}"
+    copy: Copiar
+    open_site: Abrir este sitio
+    see_variants: Ver alternativas
+    free_count: Extensiones libres
+    recommend: Recomendado
+    register: Registrar
+    none_free: Todas las extensiones populares están ocupadas. Prueba las alternativas de abajo.
+    name_check: Análisis del nombre
+    score_3: Fácil de recordar
+    score_2: Bastante bueno
+    score_1: Piénsalo otra vez
+    score_0: Prueba otro nombre
+    len_short: "%{n} caracteres: corto y fácil de recordar"
+    len_ok: "%{n} caracteres: buena longitud"
+    len_long: "%{n} caracteres: algo largo"
+    digits_no: Sin números
+    digits_yes: Tiene números, fácil de confundir al oído
+    hyphen_no: Sin guiones
+    hyphen_yes: Tiene un guion, fácil de olvidar
+    f_all: Todos
+    f_free: Libres
+    f_taken: Ocupados
+    filter_empty: No hay nada en este grupo.
+    soon: caduca pronto
+    variants_meta: Con palabras comunes añadidas, solo .com
+    check_all: Comprobar todas las extensiones
+    faq:
+      - q: "¿Qué significa «Posiblemente libre»?"
+        a: El registro dice que el dominio no existe, lo que normalmente significa que puedes registrarlo. Algunos nombres reservados o premium aparecen igual, así que confírmalo con el registrador antes de comprar.
+      - q: "¿Comprobar un nombre puede hacer que alguien lo registre antes?"
+        a: No. Consultamos directamente los servicios RDAP públicos de los registros, nunca a un registrador, y no guardamos quién consultó qué. Para que sea rápido, los resultados se guardan en caché en nuestro servidor durante 6 horas y después se borran.
+      - q: "¿Hay esperanza para un dominio ocupado?"
+        a: Mira su fecha de caducidad. Si el dueño no lo renueva, pasa por un proceso de eliminación y se puede volver a registrar. También puedes contactar con el dueño para comprarlo.
+      - q: "¿Qué extensión elijo?"
+        a: .com es lo mejor si está libre. Los productos tecnológicos suelen usar .io, .ai, .app o .dev; .co y .me también son habituales. Que sea corto y fácil de escribir.
+  home3:
+    badge: "Ya están los datos de %{month}"
+    stat_sites: Sitios analizados
+    stat_rising: Se duplicaron en 3 meses
+    stat_fresh: Nuevos este mes
+    stat_paying: Cobran
+    tld_title: Comprueba un dominio
+    tld_text: "¿Buscas nombre para un proyecto nuevo? Mira qué extensiones siguen libres."
+    compare_title: Compara dos sitios
+    compare_text: Escribe dos webs para ver cuál recibe más visitas.
+    site_a: Primer sitio
+    site_b: Segundo sitio
+    cats_title: Explorar por categoría
+    cats_sub: Mira los sitios que más crecen en cada categoría
+    cat_count: "%{n} sitios"
+    cat_leader: "liderada por %{domain}"
+    fresh_title: Caras nuevas este mes
+    per_month_short: /mes
+    listed_in: "Incluido en %{month}"
+  method2:
+    badge: Sobre los datos
+    title: "¿De dónde salen los datos de RisingSites?"
+    intro: RisingSites solo usa datos públicos y gratuitos, y cada cifra de visitas es una estimación. Esta página explica con palabras sencillas de dónde vienen los datos, cómo se calculan y hasta qué punto puedes fiarte de ellos.
+    toc:
+      quick: En 30 segundos
+      steps: Cómo se calcula
+      calc: Pruébalo tú
+      sources: Fuentes de datos
+      boards: Reglas de los rankings
+      trust: Cuánto fiarse
+      glossary: Glosario
+    quick:
+      - icon: 📥
+        t: De dónde viene
+        d: Rankings públicos de sitios web como Tranco, más datos públicos de los registros. Sin datos de pago y sin código de seguimiento.
+      - icon: 🧮
+        t: Cómo se estiman las visitas
+        d: Cuanto mejor es el puesto, más visitas. Una tabla de conversión fija convierte el puesto mundial en unas visitas mensuales aproximadas.
+      - icon: 🎯
+        t: Cuánto fiarse
+        d: Sirve para tendencias y comparaciones, como quién crece o quién es más grande. Las cifras exactas pueden desviarse varias veces.
+    steps:
+      - t: Recoger rankings
+        d: Cada mes reunimos rankings públicos y usamos medias de 30 días para suavizar el ruido.
+      - t: Convertir en visitas
+        d: La tabla de conversión transforma el puesto mundial en visitas mensuales estimadas.
+      - t: Calcular cambios
+        d: Comparamos con hace 1, 3 y 12 meses para obtener las variaciones porcentuales.
+      - t: Añadir detalles
+        d: Consultamos las fechas de registro de los dominios y revisamos las páginas de inicio para detectar la categoría y los proveedores de pago.
+      - t: Crear los rankings
+        d: Ordenamos según las reglas de cada ranking y publicamos cada mes.
+    calc_intro: Escribe un puesto mundial para ver cuántas visitas mensuales estimaría RisingSites.
+    anchors_toggle: Ver la tabla de conversión completa
+    log_bars: Las barras usan escala logarítmica; cada paso equivale a unas 10× más visitas.
+    sources:
+      - name: Ranking Tranco
+        freq: Diario
+        use: Un ranking muy usado en investigación que promedia varias fuentes durante 30 días. Nos da el puesto mundial.
+      - name: Datos de dominio RDAP
+        freq: En tiempo real
+        use: La consulta oficial de los registros para la fecha de registro, la fecha de caducidad y el registrador.
+      - name: Análisis de la página de inicio
+        freq: Mensual
+        use: Una vez al mes, tras revisar el robots.txt, lee la página de inicio pública de cada sitio para detectar el título, la descripción, el idioma, la categoría y proveedores de pago como Stripe. También sirve para descartar dominios de CDN, API y DNS que no son sitios reales.
+    view_board: Ver ranking
+    adult: Los sitios para adultos se excluyen de todos los rankings.
+    good_title: Sirve para
+    good:
+      - Ver si un sitio crece o se encoge
+      - Comparar cuál de varios sitios es más grande
+      - Descubrir sitios nuevos que acaban de aparecer
+      - Encontrar ideas y productos similares
+    bad_title: No sirve para
+    bad:
+      - Citarlo como el tráfico real de un sitio
+      - Estimar los ingresos de un sitio
+      - Fuentes de tráfico, palabras clave o países
+      - Ser la única base para invertir o comprar
+    glossary:
+      - t: Puesto mundial
+        d: La posición de un sitio entre todos los sitios del ranking; el n.º 1 recibe más visitas. Cuanto más bajo, mejor.
+      - t: Visitas mensuales (est.)
+        d: Visitas mensuales calculadas a partir del puesto mundial; una estimación, no las analíticas propias del sitio.
+      - t: Variación a 3 meses
+        d: El cambio porcentual de las visitas estimadas frente a hace 3 meses.
+      - t: Índice de crecimiento
+        d: El primer mes vale 100 y los siguientes se escalan a partir de ahí, para comparar con justicia sitios grandes y pequeños.
+      - t: Escala logarítmica
+        d: Cada paso en el eje del gráfico es 10×, no una cantidad fija, para que sitios grandes y pequeños quepan en un mismo gráfico.
+      - t: Posiblemente libre
+        d: El registro no tiene constancia del dominio, lo que normalmente significa que se puede registrar. Confírmalo con un registrador.
+    cta_title: "¿Listo? Mira los datos de este mes"
+    cta_text: Actualizado cada mes, gratis y sin registro.
+  search2:
+    placeholder: Busca un nombre de sitio, dominio o palabra clave
+    found_html: "<b>%{n}</b> sitios encontrados para «<b>%{q}</b>»"
+    sort_relevance: Más relevantes
+    sort_visits: Más visitas
+    sort_growth: Crecimiento más rápido
+    all_n: "Todos (%{n})"
+    footer: "¿No lo encuentras? Escribe la dirección completa y lo buscamos, aunque esté fuera del top 1 millón mundial. ¿Quieres usar este nombre?"
+    none_title: "No se encontraron sitios para «%{q}»"
+    none_body: Prueba con otra palabra o mira las sugerencias de abajo.
+    empty_title: "¿Qué sitio buscas?"
+    empty_body: Escribe un dominio completo, un nombre de sitio o una palabra clave como «factura» o «presupuesto».
+    did_you_mean: "¿Quisiste decir:"
+    not_listed_title: "%{q} aún no está en el top 1 millón"
+    not_listed_body: Este sitio está fuera del top 1 millón mundial, así que su tráfico está por debajo de lo que podemos medir. En su página verás lo que dicen su página de inicio y el registro del dominio.
+    open_it: Abrir este sitio
+    check_domain: Comprobar otras extensiones
+    why_not: Reglas de inclusión
+    tips_title: Consejos de búsqueda
+    tips:
+      - Un dominio completo (como mintnest.com) abre directamente la página de ese sitio.
+      - Solo un nombre (como mint) encuentra todos los sitios que lo contienen.
+      - También puedes buscar por lo que hace un sitio, como «presupuesto» o «diseño».
+    popular: Populares ahora
+    nf_title: "No encontramos %{q}"
+    partial_title: Sitios con nombres parecidos
+  cat2:
+    index_title: Todas las categorías
+    index_desc: "RisingSites agrupa los sitios en %{n} categorías. Mira qué áreas reciben más tráfico y cuáles crecen más rápido."
+    sort_label: Ordenar por
+    sort_visits: Visitas totales
+    sort_growth: Crecimiento más rápido
+    sort_count: Más sitios
+    total_visits: Visitas mensuales totales
+    median_growth: Crecimiento típico
+    share: Cuota del total de visitas
+    share_of: "%{p}% del total de visitas"
+    median_note: "«Crecimiento típico» es la mediana del crecimiento a 3 meses de los sitios de una categoría, así un solo sitio que se dispara no distorsiona el dato."
+    show_title: "Mejores sitios de %{name}"
+    show_h1: "Sitios de %{name}"
+    compare_top: Comparar los 4 primeros
+    summary: "%{name} tiene %{n} sitios con unas %{visits} visitas al mes en total, el %{share}% de todo el tráfico. El %{growing}% creció en los últimos 3 meses."
+    summary_leader: "El que más crece es %{domain}, con un %{growth} más en 3 meses."
+    stat_sites: Sitios incluidos
+    stat_new: "%{n} nuevos este mes"
+    growing: "El %{p}% está creciendo"
+    stat_paying: Cobran
+    paying_share: "El %{p}% de esta categoría"
+    lists_title: "Rankings de %{name}"
+    tab_trending: Crecimiento más rápido
+    tab_top: Más visitas
+    tab_newly_listed: Nuevos
+    tab_monetized: De pago
+    list_empty: Ningún sitio de esta categoría cumple los requisitos este mes.
+    full_board: "Ver todo en %{board}"
+    trend_title: "Tráfico total de %{name}"
+    trend_note: La suma de las visitas estimadas de todos los sitios de esta categoría. Los sitios nuevos que se incorporan también aumentan el total.
+    all_title: "Todos los sitios de %{name} (%{n})"
+    sort_site_visits: Visitas
+    sort_site_growth: Crecimiento
+    sort_site_newest: Más recientes
+    global_rank: Puesto mundial
+    others: Otras categorías
+    all_link: Todas las categorías
+    name_idea: "¿Estás creando algo en este sector?"
+    name_idea_text: "Piensa un nombre para tu producto de %{name} y mira si el dominio está libre."
+    desc:
+      ai: Herramientas y apps que usan IA para escribir, dibujar, hacer vídeo o programar.
+      dev: "Herramientas para desarrolladores: alojamiento de código, despliegue, APIs, monitorización y documentación."
+      design: "Herramientas y recursos de diseño: fuentes, colores, iconos, prototipos y portafolios."
+      productivity: "Herramientas para trabajar más rápido: notas, tareas, calendarios, colaboración y automatización."
+      finance: "Sitios sobre dinero: presupuestos, facturas, gastos, pagos e inversión."
+      ecommerce: "Vender y comprar en línea: tiendas, investigación de productos, comparadores de precios y envíos."
+      education: "Aprendizaje: cursos en línea, idiomas, ejercicios de práctica y herramientas para enseñar."
+      media: Noticias, blogs, pódcasts, vídeo y newsletters.
+      social: "Comunidades: foros, preguntas y respuestas, grupos de intereses y conocer gente."
+      games: Juegos en línea, herramientas para juegos, guías y comunidades de jugadores.
+      travel: "Viajar: planificación de viajes, vuelos y hoteles, guías y mapas."
+      health: "Salud y forma física: ejercicio, alimentación, sueño y salud mental."
+      gov: "Gobierno y servicios públicos: portales oficiales, ayudas, impuestos, exámenes y avisos."
+      other: "Todo lo demás: buscadores, portales, empresas tecnológicas y telecomunicaciones."
+  about:
+    title: Sobre nosotros
+    h1: Sobre RisingSites
+    lead: RisingSites es un ranking gratuito de tráfico web. Cada mes usamos datos públicos para encontrar los sitios que están despegando, para que cualquiera pueda ver lo grande que es un sitio y lo rápido que crece.
+    fact_sites: Sitios analizados
+    fact_categories: Categorías
+    fact_months: Meses de datos
+    fact_tlds: Extensiones para comprobar
+    why_title: Por qué lo creamos
+    why:
+      - Saber cuánta gente usa un sitio, o si se está haciendo popular, suele requerir herramientas de pago caras y llenas de jerga.
+      - "Creemos que debería ser más sencillo: abrirlo y usarlo, sin registro ni pagos, con la respuesta en palabras claras."
+      - "Por eso RisingSites hace pocas cosas, pero bien: encontrar sitios que crecen rápido, mostrar la tendencia de un sitio, comparar sitios lado a lado y comprobar si un dominio está libre."
+    name_zh: 飞网
+    name_meaning: "Nuestro nombre chino, 飞网 (Fēiwǎng), significa «web que vuela»: encontrar los sitios que están despegando. RisingSites dice lo mismo en inglés."
+    who_title: Para quién es
+    who:
+      - icon: 🚀
+        t: Quienes crean productos
+        d: Mira qué áreas están creciendo y cómo les va a productos similares.
+      - icon: 🔎
+        t: Los curiosos
+        d: "¿Has oído hablar de un sitio nuevo? Mira si de verdad está despegando."
+      - icon: ✍️
+        t: Periodistas e investigadores
+        d: Una fuente pública con un método abierto para comparar sitios y tendencias.
+      - icon: 🌐
+        t: Quienes buscan nombre
+        d: Comprueba de una vez todas las extensiones populares para tu nombre.
+    principles_title: Nuestros principios
+    principles:
+      - t: Solo datos públicos
+        d: Todo viene de fuentes públicas. No compramos datos de usuarios ni ponemos código de seguimiento en ningún sitio.
+      - t: Un método abierto
+        d: Cómo se estiman las visitas y cómo se ordenan los rankings está todo en la página de metodología para que cualquiera lo revise.
+      - t: Las estimaciones van señaladas
+        d: Cada cifra de visitas indica «estimación». Nunca hacemos pasar suposiciones por datos exactos.
+      - t: Gratis y sin registro
+        d: Todos los rankings, informes de sitios y herramientas son gratis y no necesitas cuenta. Los anuncios mantienen el sitio en marcha.
+      - t: Anuncios separados de los rankings
+        d: Cada anuncio lleva la etiqueta «Anuncio» y se muestra aparte de los rankings. Comprar un anuncio nunca cambia el puesto ni los datos de ningún sitio.
+      - t: Palabras claras
+        d: Poca jerga. Cada página empieza con una respuesta de una línea y luego los detalles.
+    do_title: Lo que hacemos y lo que no
+    do_yes_title: Hacemos
+    do_yes:
+      - Actualizar cada mes los rankings y las visitas estimadas
+      - Destacar los sitios nuevos y los que crecen rápido
+      - Explicar abiertamente nuestras fuentes y nuestro método
+      - Ofrecer herramientas gratuitas para comparar y comprobar dominios
+    do_no_title: No hacemos
+    do_no:
+      - Vender ni recopilar datos personales de los visitantes
+      - Estimar ingresos ni inventar datos que no podemos obtener, como fuentes de tráfico o palabras clave
+      - Cambiar rankings a cambio de dinero ni disfrazar anuncios de entradas del ranking
+      - Usar redes publicitarias de terceros que rastrean a los visitantes
+      - Comprar dominios por ti ni vincularte con los nombres que compruebas
+    roadmap_title: Lo que viene
+    roadmap_intro: Funciones que estamos considerando. Ninguna está disponible aún y el orden puede cambiar.
+    planned: Previsto
+    roadmap:
+      - t: Correo mensual
+        d: Recibe en tu bandeja de entrada los 10 sitios que más crecen después de cada actualización.
+      - t: Seguir sitios
+        d: Sigue unos cuantos sitios y te avisamos cuando suban o bajen de golpe.
+      - t: Más fuentes de datos
+        d: Añadir más datos públicos para que las estimaciones sean más precisas.
+      - t: Exportar datos
+        d: Descarga rankings y comparaciones como hojas de cálculo.
+    contact_title: Contacto
+    contact_intro: "¿Has visto un error en los datos, quieres anunciarte o tienes una idea? Encuéntranos en X y Telegram."
+    contact:
+      - icon: ✉️
+        t: Correo electrónico
+        d: Dirección de contacto próximamente
+      - icon: 🐞
+        t: Informar de un error en los datos
+        d: Indica el dominio y qué parece estar mal
+      - icon: 💡
+        t: Ideas de funciones
+        d: Cuéntanos qué te gustaría más
+    contact_note: Esto es una vista previa. Los datos de contacto se añadirán en el lanzamiento.
+    ads_title: Publicidad
+    ads_intro: Vendemos espacios publicitarios en RisingSites directamente, por meses. Aparecen en las páginas de inicio, rankings, sitios, categorías, búsqueda, comparación y comprobación de dominios.
+    ads_rules:
+      - Cada anuncio lleva claramente la etiqueta «Anuncio» y nunca se mezcla con los rankings.
+      - Los anuncios se sirven desde nuestro propio servidor. No se carga código publicitario de terceros ni se rastrea a los visitantes.
+      - No se admiten anuncios de contenido para adultos, apuestas, estafas ni nada ilegal.
+      - Si el sitio de un anunciante está en la lista, su puesto y sus datos se calculan como siempre y nunca cambian por un anuncio.
+    ads_contact: Para anunciarte, usa los datos de contacto de abajo.
+    cta_title: Mira ya los datos de este mes
+    cta_text: "Sin registro: solo ábrelo."
+  privacy:
+    title: Política de privacidad
+    badge: Tu privacidad
+    intro: RisingSites no necesita registro y no te rastrea. Esta página explica con qué información tenemos contacto, dónde se guarda y cómo borrarla.
+    updated: "Última actualización: %{date}"
+    toc:
+      short: En resumen
+      collect: Lo que no recopilamos
+      local: Datos guardados en tu navegador
+      server: Registros del servidor
+      lookups: Comprobaciones de dominios y solicitudes externas
+      subscribe: "Informe mensual por correo"
+      ads: Anuncios
+      third: Terceros y enlaces externos
+      rights: Lo que puedes hacer
+      changes: Cambios
+      contact: Contacto
+    short:
+      - ok: true
+        t: Sin registro
+        d: No hay cuentas, así que no sabemos quién eres.
+      - ok: true
+        t: Sin cookies
+        d: No usamos cookies ni anuncios o analíticas de terceros.
+      - ok: true
+        t: No vendemos datos
+        d: Nunca vendemos ni alquilamos información de los visitantes.
+      - ok: false
+        t: Guardado en tu navegador
+        d: Cosas como «vistos recientemente» se quedan en tu propio navegador y se pueden borrar con un clic.
+      - ok: false
+        t: Registros del servidor
+        d: Como cualquier sitio web, nuestro servidor guarda registros de acceso temporales para solucionar problemas.
+      - ok: false
+        t: Consultas de dominios
+        d: Los nombres que compruebas se envían a los registros, sin ninguno de tus datos.
+    collect_intro: "Nada en RisingSites requiere iniciar sesión. No recopilamos:"
+    collect_no:
+      - "Tu nombre, teléfono ni nada más que te identifique directamente; tu correo solo se guarda si te suscribes al informe mensual (ver «Informe mensual por correo» más abajo)"
+      - Una cuenta o contraseña (RisingSites no tiene cuentas)
+      - Tu historial de navegación en otros sitios ni identificadores publicitarios
+      - Tu ubicación exacta
+    local_intro: Para que el sitio sea más fácil de usar, estos registros se guardan en tu navegador (localStorage). Se quedan en tu dispositivo y nunca se envían a nuestro servidor.
+    col_name: Nombre
+    col_what: Qué guarda
+    col_where: Dónde se usa
+    local_items:
+      - key: theme
+        what: Tu elección de modo claro u oscuro
+        where: Todas las páginas
+      - key: rs_recent
+        what: Sitios que viste recientemente (hasta 10)
+        where: Páginas de inicio y de sitios
+      - key: rs_cmp
+        what: Comparaciones que hiciste recientemente (hasta 6)
+        where: Página de comparación
+      - key: rs_tld
+        what: Nombres que comprobaste recientemente (hasta 8)
+        where: Página de comprobación de dominios
+    clear_title: Borrar estos registros
+    clear_has: Este navegador guarda registros de RisingSites.
+    clear_none: Este navegador no guarda registros de RisingSites.
+    clear_btn: Borrar todo
+    cleared: Borrado
+    no_cookies: RisingSites no usa cookies. Borrar los datos del sitio en los ajustes de tu navegador tiene el mismo efecto.
+    server_intro: "Como casi todos los sitios web, nuestro servidor guarda automáticamente registros técnicos cuando cargas una página. Incluyen:"
+    server_items:
+      - Tu dirección IP
+      - La hora y la dirección que abriste (incluidos los términos de búsqueda y los dominios que compruebas, ya que aparecen en la dirección)
+      - El tipo de navegador y de sistema operativo
+    server_use: Usamos estos registros solo para solucionar problemas, medir la carga del servidor y bloquear abusos. No los usamos para identificar a personas ni los combinamos con otros datos. Se guardan como máximo 30 días y después se borran.
+    subscribe_items:
+      - "Guardamos tu correo, y el idioma en que te suscribiste, solo si eliges suscribirte al informe mensual."
+      - "La suscripción empieza solo cuando pulsas el botón del correo de confirmación; a las direcciones sin confirmar no les llega nada."
+      - "Tu correo solo se usa para enviar el informe, como mucho una vez al mes. Nunca se usa para publicidad ni se cede o vende a nadie."
+      - "Los correos se envían a través de nuestro proveedor de correo, que trata tu dirección solo para entregarlos. No hay píxeles de seguimiento: no medimos aperturas ni clics."
+      - "Cada correo tiene un enlace para darte de baja con un clic. Para borrar tu dirección por completo, contáctanos desde la página Acerca de."
+    lookups:
+      - Cuando usas la comprobación de dominios, nuestro servidor envía el nombre que escribiste (por ejemplo feiwang.com) a la consulta pública del registro de esa extensión (RDAP). La solicitud sale de nuestro servidor y no lleva ninguno de tus datos ni tu IP.
+      - Para que sea rápido y no sobrecargar a los registros, los resultados se guardan en caché en nuestro servidor durante 6 horas y después se borran. La caché solo guarda el dominio y el resultado, no quién preguntó.
+      - Nunca pasamos los nombres que compruebas a ningún registrador ni a terceros, y nunca los usamos para registrar dominios.
+      - "Cuando un propietario reclama un sitio, guardamos solo el código de verificación, cómo se verificó, los datos del sitio que edites y los comentarios que decidas escribir. No hace falta ni guardamos correo ni nombre. El secreto de tu enlace de gestión se guarda solo como una huella irreversible, así que ni nosotros podemos leerlo."
+    third:
+      - RisingSites no usa analíticas de terceros, redes publicitarias, botones para compartir ni fuentes web externas. Todos los scripts, estilos y anuncios vienen de nuestro propio servidor.
+      - Las páginas enlazan a otros sitios, como los sitios de la lista y registradores como Namecheap y Porkbun. Al hacer clic, sales de RisingSites y se aplica la política de privacidad de ese sitio. Solo saben que llegaste desde nuestro dominio, no desde qué página.
+      - La «insignia de RisingSites» que insertan los dueños de sitios se sirve desde nuestro servidor, así que cargarla genera la entrada en el registro del servidor descrita arriba.
+    ads:
+      - "RisingSites muestra anuncios: así se financia el sitio. Vendemos los espacios directamente a los anunciantes y cada anuncio lleva la etiqueta «Anuncio»."
+      - Los textos e imágenes de los anuncios vienen de nuestro propio servidor. No se carga código publicitario de terceros y no usamos cookies, píxeles de seguimiento ni huellas digitales del dispositivo, ni anuncios personalizados según tu navegación. Todos los visitantes ven los mismos anuncios, que rotan solo según la posición en la página y la fecha.
+      - Nunca damos a los anunciantes información de los visitantes. Como mucho pueden saber que alguien llegó desde nuestro dominio, mediante una etiqueta de origen en el enlace o el referente del navegador.
+      - Al hacer clic en un anuncio se abre el sitio del anunciante, donde se aplica su política de privacidad.
+      - Si algún día pasamos a una red publicitaria de terceros, primero actualizaremos esta política y pediremos tu consentimiento cuando sea necesario.
+    rights:
+      - Borrar en cualquier momento los registros de RisingSites de tu navegador, con el botón de arriba o en los ajustes del navegador.
+      - Usar todas las funciones sin dar ninguna información personal.
+      - Si crees que tenemos información personal sobre ti, contáctanos para verla o pedir que se borre, y lo gestionaremos en un plazo razonable.
+      - Si eres dueño de un sitio de la lista y quieres corregir su categoría o descripción, contáctanos también.
+    changes: "Si esta política cambia, actualizaremos la fecha de arriba y explicaremos qué se recopila antes de lanzar cualquier función nueva."
+    children: RisingSites no está pensado para niños y no recopilamos a sabiendas información personal de menores.
+    contact: Para cualquier pregunta sobre privacidad, usa los datos de contacto de la página Sobre nosotros.
+  ads:
+    label: Anuncio
+    go: Más información
+    empty_title: Tu anuncio aquí
+    empty_body: Llega a quienes siguen sitios y productos nuevos. Se vende por meses.
+    empty_go: Anúnciate
+  terms:
+    title: Condiciones de uso
+    hero_badge: Normas de la casa
+    intro: "Dedica unos minutos a leer estas normas antes de usar RisingSites. Las mantenemos sencillas; lo esencial es: los datos son estimados, el sitio es gratis y debes citarnos cuando uses nuestros datos."
+    toc:
+      short: En resumen
+      accept: Aceptación de estas condiciones
+      service: Qué ofrece RisingSites
+      data: Sobre la precisión de los datos
+      use: Normas de uso
+      cite: Citar y compartir
+      badge: Insignia para sitios
+      ads: Anuncios
+      links: Sitios externos y registro de dominios
+      ip: Propiedad intelectual
+      liability: Limitación de responsabilidad
+      changes: Cambios
+      contact: Contacto
+    short:
+      - ok: true
+        t: Uso gratuito
+        d: Todas las funciones son gratis y sin registro.
+      - ok: true
+        t: Cita libremente
+        d: "Usa los datos en artículos e investigaciones; solo menciona a RisingSites."
+      - ok: true
+        t: Insignias para dueños de sitios
+        d: Pon la insignia con tu puesto en tu propio sitio.
+      - ok: false
+        t: Los datos son estimados
+        d: "Las visitas son estimaciones: no son cifras exactas ni una base para invertir."
+      - ok: false
+        t: Sin extracción masiva
+        d: Por favor, no extraigas páginas a gran escala ni ralentices el sitio para los demás.
+      - ok: false
+        t: Los sitios externos son cosa suya
+        d: Los sitios y registradores a los que accedes desde aquí son responsables de sí mismos.
+    accept:
+      - Al visitar o usar RisingSites aceptas estas condiciones. Si no estás de acuerdo, por favor no uses el sitio.
+      - Estas condiciones y nuestra política de privacidad forman juntas el acuerdo entre tú y RisingSites.
+    service:
+      - Con datos públicos, RisingSites elabora rankings mensuales de sitios web, visitas estimadas, crecimiento y señales públicas como los métodos de pago, y ofrece gratis rankings, informes de sitios, categorías, búsqueda, comparación y comprobación de dominios.
+      - No hay registro ni nada que pagar. Podemos añadir, cambiar o retirar funciones en cualquier momento.
+    data:
+      - Las cifras de visitas de RisingSites son estimaciones calculadas a partir de rankings públicos, no las analíticas reales de un sitio, y pueden diferir mucho de la realidad. El método está en la página de metodología.
+      - Los rankings, categorías, fechas de registro y señales de pago vienen de fuentes públicas y de detección automática, y pueden estar desactualizados o ser incorrectos.
+      - Los resultados de la comprobación de dominios vienen de las consultas públicas de los registros y pueden estar en caché hasta 6 horas. «Libre» no garantiza que puedas registrarlo; el registrador tiene la última palabra.
+      - Todo lo que hay en RisingSites es solo orientativo y no constituye asesoramiento de inversión, empresarial, legal ni profesional de ningún tipo. Compruébalo por tu cuenta antes de tomar decisiones.
+      - Si ves un error, avísanos y lo revisaremos y corregiremos.
+    use:
+      - Puedes navegar, buscar, comparar y compartir las páginas de RisingSites con total libertad.
+      - Por favor, no extraigas páginas ni datos de forma masiva o muy frecuente con bots o scripts, y no ataques, escanees ni perturbes el sitio.
+      - Por favor, no copies los datos en bloque para volver a publicarlos ni para crear un producto o base de datos que compita con RisingSites.
+      - Por favor, no te hagas pasar por RisingSites ni sugieras que tu producto o tus rankings son oficiales o están respaldados por nosotros.
+      - Si necesitas datos a gran escala, contáctanos primero.
+      - Podemos limitar o bloquear el acceso que incumpla estas normas.
+    cite:
+      - Puedes citar los datos y gráficos de RisingSites en artículos, informes, investigaciones y redes sociales, para uso personal o comercial.
+      - Por favor, indica «Datos de RisingSites» y, si puedes, enlaza a la página e indica el mes de los datos.
+      - Por favor, aclara que las visitas son estimaciones y no las presentes como cifras oficiales de un sitio.
+    cite_example_label: Ejemplo de mención
+    cite_example: "Fuente: RisingSites (%{month}, las visitas son estimaciones)"
+    badge:
+      - Los dueños de sitios de la lista pueden usar gratis la insignia de RisingSites en su propio sitio. Se sirve desde nuestro servidor y se actualiza con cada publicación mensual.
+      - Por favor, no modifiques las cifras de la insignia ni la uses para sugerir que respaldamos tu sitio.
+      - Lo que muestra la insignia lo deciden los datos. Si un sitio sale de los rankings, su insignia puede cambiar o dejar de mostrarse.
+    ads:
+      - RisingSites se financia con anuncios que vendemos directamente. Los anuncios llevan la etiqueta «Anuncio» y se muestran aparte de los rankings.
+      - Los anunciantes aportan el contenido de sus anuncios. Lo revisamos, pero no garantizamos los productos, servicios ni afirmaciones de los anuncios. Cualquier trato con un anunciante es entre tú y él.
+      - Comprar un anuncio nunca afecta al puesto, los datos ni la posición de ningún sitio.
+    links:
+      - Las páginas enlazan a sitios de la lista y a registradores de dominios como Namecheap y Porkbun. No gestionamos esos sitios; su contenido, servicios y prácticas de privacidad son cosa suya.
+      - RisingSites no vende dominios ni los registra por ti. Las compras, los pagos y la asistencia en un registrador se rigen por las condiciones del registrador.
+      - Enlazar a un sitio no significa que lo recomendemos ni lo respaldemos.
+    ip:
+      - El diseño, los textos, los gráficos y el logotipo de RisingSites, así como los nombres «RisingSites» y «飞网» (nuestro nombre en chino), pertenecen a RisingSites.
+      - Los nombres, logotipos y marcas de los sitios de la lista pertenecen a sus dueños. Solo los mostramos para identificar el sitio.
+      - Si crees que algo en RisingSites infringe tus derechos, contáctanos y lo atenderemos enseguida.
+    liability:
+      - RisingSites se ofrece «tal cual». No prometemos que el servicio esté siempre disponible o libre de errores, ni que los datos sean completos y exactos.
+      - En la medida en que lo permita la ley, RisingSites no se hace responsable de ninguna pérdida directa o indirecta derivada del uso del sitio o sus datos, de no poder usarlos o de confiar en ellos.
+      - Algunos lugares no permiten excluir ciertas responsabilidades; allí, los límites se aplican en la medida en que lo permita la ley local.
+    changes:
+      - Podemos actualizar estas condiciones. Cuando lo hagamos, cambiaremos la fecha de arriba en esta página y avisaremos en el sitio de los cambios importantes.
+      - Seguir usando RisingSites después de una actualización significa que aceptas las nuevas condiciones.
+    contact: Para cualquier pregunta sobre estas condiciones, o para usar datos a gran escala, usa los datos de contacto de la página Sobre nosotros.
+    disclaimer_note: Esto es una vista previa. La entidad responsable, la ley aplicable y la resolución de conflictos se añadirán en el lanzamiento.
+  contact:
+    title: Contacto
+    badge: Encuéntranos
+    h1: Contacta con RisingSites
+    intro: "¿Has visto un error en los datos, quieres anunciarte o colaborar con nosotros, o simplemente quieres hablar de sitios nuevos? Encuéntranos en X o Telegram."
+    soon: Cuenta próximamente
+    soon_btn: Próximamente
+    copy_link: Copiar enlace
+    ch:
+      x:
+        name: X (Twitter)
+        desc: Sigue las actualizaciones mensuales de los rankings y los nuevos hallazgos, o envíanos un mensaje directo.
+        cta: Seguir en X
+      telegram:
+        name: Telegram
+        desc: "Recibe avisos de actualizaciones o escríbenos directamente: suele ser la vía más rápida."
+        cta: Abrir Telegram
+    topics_title: "¿De qué se trata?"
+    topics_intro: "Elige el tema más parecido, copia la plantilla, rellénala y envíala: así podremos ayudarte más rápido."
+    template: Plantilla de mensaje
+    copy_tpl: Copiar plantilla
+    topics:
+      - icon: 🐞
+        t: Corrección de datos
+        d: Las visitas, el puesto, la categoría, la fecha de registro o la información de pagos parecen incorrectos.
+        tpl: "[Corrección de datos]\nSitio:\nQué está mal:\nLo que crees que es correcto:\nFuente (opcional):"
+      - icon: 🗂️
+        t: Inclusión y categoría
+        d: Eres dueño de un sitio de la lista y quieres corregir su categoría, nombre o descripción.
+        tpl: "[Datos del sitio]\nSitio:\nQué cambiar:\nCómo puedes demostrar que es tuyo (opcional):"
+      - icon: 📣
+        t: Publicidad
+        d: "Anúnciate en RisingSites: espacios, precios y fechas."
+        tpl: "[Publicidad]\nMarca / sitio:\nEspacio preferido:\nCuándo:\nPresupuesto (opcional):"
+      - icon: 🤝
+        t: Colaboraciones y uso de datos
+        d: Prensa, investigación o uso de datos a gran escala.
+        tpl: "[Colaboración]\nQuién eres / organización:\nQué tienes en mente:\nDatos que necesitas (si aplica):"
+      - icon: 🔒
+        t: Privacidad y derechos de autor
+        d: Preguntas sobre privacidad, solicitudes de borrado o contenido que crees que infringe tus derechos.
+        tpl: "[Privacidad / derechos de autor]\nEnlace de la página:\nCuál es el problema:\nQué te gustaría que hiciéramos:"
+      - icon: 💡
+        t: Ideas de funciones
+        d: Algo que te gustaría, o algo que resulta incómodo de usar.
+        tpl: "[Idea]\nMe gustaría:\nPara qué:\n"
+    before_title: Antes de escribir
+    before:
+      - Muchas dudas sobre los datos, como cómo se estiman las visitas o cómo se ordenan los rankings, se responden en la página de metodología.
+      - Para correcciones, indica el dominio y sé lo más concreto posible.
+      - Intentamos responder a todos los mensajes, pero no podemos prometer cuándo.
+    safety_title: Evita estafas
+    safety:
+      - RisingSites solo usa las cuentas que aparecen en esta página. Cualquier otra persona que diga ser «RisingSites oficial» no somos nosotros.
+      - Nunca te enviaremos mensajes ofreciendo un mejor puesto a cambio de dinero, ni te pediremos contraseñas, códigos o pagos. Los puestos no se pueden comprar.
+      - Los acuerdos publicitarios solo se cierran a través de las cuentas oficiales de aquí. Si alguien te pide que pagues en nuestro nombre, consúltanos aquí primero.
+  boardsx:
+    all: Todos los rankings
+    nav_categories: Categorías
+    lead: RisingSites actualiza cuatro rankings cada mes, y cada uno encuentra sitios interesantes desde un ángulo distinto. Abre cualquiera para ver la clasificación completa.
+    count: "%{n} sitios"
+    more_title: ¿Prefieres ver por área?
+    more_text: Explora por categoría o mira cómo se elaboran los rankings.
+    short:
+      trending: Los que más crecen en 3 meses
+      newly_listed: Sitios recién llegados
+      top: Los 100 más visitados
+      monetized: Ya cobran a sus usuarios
+  err:
+    title: Página no encontrada
+    h1: Esta página salió volando
+    body: La página que buscas no existe. Puede que la dirección tenga un error o que la página se haya movido.
+    path_label: "Intentaste abrir:"
+    guess_title: "¿Buscabas esto?"
+    site_report: Informe del sitio
+    popular: "Lo más visto:"
+    home: Volver al inicio
+    back: Volver atrás
+    links_title: O empieza por aquí
+    boards_desc: Los cuatro rankings de un vistazo
+    categories_desc: Explora sitios por área
+    compare_desc: Compara sitios lado a lado
+    tld_desc: Mira si un nombre sigue libre
+    method_desc: Cómo se calculan las cifras
+    report: Si un enlace de RisingSites te trajo aquí, avísanos y lo arreglaremos.
+    e500_title: Algo salió mal
+    e500_h1: Nuestro servidor tuvo un problema
+    e500_body: No es culpa tuya. Espera un momento y vuelve a intentarlo.
+    retry: Reintentar
+  faq:
+    title: "Preguntas frecuentes"
+    badge: "Ayuda"
+    h1: "Preguntas frecuentes"
+    intro: "Aquí están las preguntas más comunes sobre los datos, los rankings, la inclusión de sitios y la privacidad. Escribe una palabra clave para encontrar la respuesta rápido."
+    search_label: "Buscar preguntas"
+    search_placeholder: "Por ejemplo: tráfico, insignia, anuncios"
+    all: "Todas"
+    count: "%{n} preguntas"
+    no_match: "No encontramos preguntas parecidas. Prueba con otra palabra o pregúntanos directamente."
+    clear: "Borrar"
+    copy_link: "Copiar el enlace de esta pregunta"
+    more_title: "¿No encontraste tu respuesta?"
+    more_text: "Escríbenos por X o Telegram y haremos lo posible por responder. Los detalles del cálculo están en la página de Metodología."
+    groups:
+      - key: basics
+        icon: 🧭
+        t: "Sobre RisingSites"
+        items:
+          - id: what
+            q: "¿Qué es RisingSites?"
+            a: "RisingSites es un ranking gratuito de tráfico web. Cada mes usamos datos públicos para ordenar los sitios y estimar sus visitas, encontrar los que crecen rápido y los que acaban de aparecer, y ofrecer herramientas como informes de sitios, Comparar y Dominios."
+            link: about
+          - id: free
+            q: "¿Hay que pagar o registrarse?"
+            a: "No. Todos los rankings, informes y herramientas son gratis. No hay cuentas: abres la web y la usas. El sitio se mantiene con anuncios que vendemos directamente."
+          - id: update
+            q: "¿Cada cuánto se actualizan los datos?"
+            a: "Una vez al mes. Arriba de la página de inicio se indica de qué mes son los datos, y los gráficos de los informes también van por meses."
+          - id: languages
+            q: "¿Qué idiomas hay? ¿Se puede usar en el móvil?"
+            a: "Chino simplificado, inglés, japonés, coreano, español y ruso. Puedes cambiar de idioma con el icono del globo arriba de la página. La web está adaptada a móviles, así que basta con abrirla en el navegador del teléfono."
+      - key: data
+        icon: 📊
+        t: "Datos y tráfico"
+        items:
+          - id: where
+            q: "¿De dónde sale el tráfico?"
+            a: "RisingSites no tiene acceso a las analíticas reales de ningún sitio. Partimos de rankings públicos (Tranco) y, según la relación habitual entre puesto y tráfico, convertimos el puesto en visitas mensuales estimadas. Los puntos de calibración y la fórmula están en la página de Metodología."
+            link: methodology
+          - id: accurate
+            q: "¿Son exactos los datos?"
+            a: "Las visitas son estimaciones y pueden diferir varias veces de las cifras reales, por eso la web las marca como «estimación». Sirven para ver tendencias y comparar tamaños, como «este sitio está creciendo rápido» o «A es mucho más grande que B». No las tomes como cifras exactas ni como base para invertir."
+          - id: different
+            q: "¿Por qué no coinciden con las cifras que publica el propio sitio?"
+            a: "El sitio cuenta sus datos reales, y cada uno entiende «tráfico» de una forma: unos cuentan visitas y otros usuarios. Nuestras cifras salen de rankings públicos, así que es normal que haya diferencias. Fíate de los datos oficiales del sitio."
+          - id: missing_data
+            q: "¿Por qué no hay fuentes de tráfico, palabras clave ni países?"
+            a: "Esos datos solo se obtienen con herramientas de pago o desde el panel del propio sitio. RisingSites usa solo datos públicos y gratuitos. Lo que no podemos obtener, no lo mostramos, y nunca lo inventamos."
+          - id: wrong
+            q: "¿Qué hago si encuentro un error en los datos?"
+            a: "Envíanos el dominio, qué está mal y lo que crees que es correcto. En la página de contacto hay una plantilla de «Corrección de datos» lista para copiar y rellenar. Lo corregiremos después de comprobarlo."
+            link: contact
+          - id: domains
+            q: "¿Cómo se cuenta un sitio que usa varios dominios?"
+            a: "Cada dominio se cuenta por separado. Por ejemplo, un sitio que usa .com y .io se trata como dos sitios, cada uno con su propio puesto y su propio tráfico."
+      - key: boards
+        icon: 🏆
+        t: "Rankings"
+        items:
+          - id: four
+            q: "¿En qué se diferencian los cuatro rankings?"
+            a: "Tendencia muestra los sitios cuyo tráfico más creció en los últimos 3 meses. Sitios nuevos muestra los que acaban de aparecer. Top 100 son los 100 sitios con más tráfico. Monetizados reúne los sitios que ya tienen un servicio de pagos en su página de inicio."
+            link: boards
+          - id: no_giants
+            q: "¿Por qué no hay sitios grandes en Tendencia?"
+            a: "Tendencia deja fuera los 1.000 primeros sitios. Los grandes ya tienen cifras enormes, y sus subidas y bajadas pueden tapar a los sitios pequeños y medianos que de verdad están despegando. Sin ellos es más fácil ver nuevas oportunidades."
+            link: trending
+          - id: newly
+            q: "¿Qué cuenta como sitio nuevo?"
+            a: "Un sitio que entró por primera vez en el primer millón en los últimos 3 meses y cuyo dominio tiene menos de 12 meses. La fecha de registro sale de la consulta pública RDAP del registro."
+            link: newly_listed
+          - id: monetized
+            q: "¿Monetizados estima ingresos?"
+            a: "No. Solo leemos el código público de la página de inicio, detectamos qué servicios de pago usa (como Stripe, Paddle o Lemon Squeezy) y mostramos sus nombres. No hay datos públicos de ingresos, así que no los estimamos."
+            link: monetized
+          - id: cant_find
+            q: "¿Por qué no encuentro un sitio?"
+            a: "Puede que aún no esté en los rankings públicos o que tenga muy poco tráfico. También filtramos dominios que la gente no visita directamente, como CDN y API, y no mostramos sitios para adultos. Prueba el buscador: si no aparece, te sugeriremos sitios parecidos."
+            link: search
+      - key: owners
+        icon: 🌐
+        t: "Dueños de sitios"
+        items:
+          - id: submit
+            q: "¿Cómo incluyo mi sitio?"
+            a: "No hace falta enviar nada. Cuando tu sitio entra en los rankings públicos, aparece solo en RisingSites en la siguiente actualización mensual. La única forma es hacer un buen producto y ganar usuarios reales."
+          - id: pay_rank
+            q: "¿Puedo pagar para subir en el ranking?"
+            a: "No. El puesto depende solo de datos públicos, y comprar anuncios no cambia el puesto ni los datos de ningún sitio. Si alguien te pide dinero en nombre de RisingSites para «subir tu puesto», es una estafa. Consúltanos primero."
+          - id: edit_info
+            q: "La categoría o el nombre de mi sitio están mal. ¿Se pueden cambiar?"
+            a: "Sí. La categoría y el nombre se detectan solos a partir de la página de inicio, así que a veces fallan. Avísanos con la plantilla de «Datos del sitio» de la página de contacto y lo cambiaremos después de comprobarlo."
+            link: contact
+          - id: badge
+            q: "¿Cómo muestro una insignia de RisingSites en mi web?"
+            a: "Abre la página del informe de tu sitio, busca la sección «Insignia para insertar» y copia el código en tu web. La insignia es gratis y se actualiza sola cada mes con los datos. Por favor, no cambies las cifras que muestra."
+          - id: remove
+            q: "¿Pueden quitar mi sitio de RisingSites?"
+            a: "RisingSites solo muestra datos públicos. Si tienes un motivo especial, como privacidad o derechos de autor, escríbenos y cuéntanos el caso. Lo revisaremos con cuidado."
+            link: contact
+      - key: tools
+        icon: 🛠️
+        t: "Herramientas"
+        items:
+          - id: compare
+            q: "¿Cuántos sitios puedo comparar a la vez?"
+            a: "Hasta 5. Escribe un dominio para añadirlo y RisingSites pondrá juntos los gráficos de tráfico, crecimiento y puesto, y marcará cuál tiene más tráfico y cuál crece más rápido. Puedes compartir el enlace del resultado."
+            link: compare
+          - id: tld_accurate
+            q: "Si Dominios dice «disponible», ¿seguro que puedo registrarlo?"
+            a: "No siempre. El resultado viene de la consulta pública del registro y se guarda en caché hasta 6 horas, así que alguien podría haberlo registrado mientras tanto. Algunos dominios son premium o están reservados. Fíate de lo que diga la página del registrador."
+            link: tld_check
+          - id: sell_domains
+            q: "¿RisingSites vende dominios?"
+            a: "No. Los botones de registro de la página Dominios te llevan a la web de un registrador (como Namecheap o Porkbun), donde se hacen la compra y la atención. Nunca relacionamos los nombres que buscaste contigo."
+      - key: privacy
+        icon: 🔒
+        t: "Anuncios y privacidad"
+        items:
+          - id: ads
+            q: "¿RisingSites tiene anuncios? ¿Afectan al ranking?"
+            a: "Sí, hay anuncios. Vendemos los espacios directamente, cada anuncio lleva la etiqueta «Anuncio» bien visible y se muestra aparte de los rankings, y nunca afecta al puesto ni a los datos de ningún sitio. No usamos redes de anuncios de terceros que te rastreen."
+            link: about_ads
+          - id: buy_ads
+            q: "¿Cómo me anuncio en RisingSites?"
+            a: "Escríbenos desde las cuentas oficiales de la página de contacto y usa la plantilla de «Publicidad» para contarnos tu marca, el espacio que quieres y cuándo. No aceptamos anuncios de contenido para adultos, apuestas, estafas ni nada ilegal."
+            link: contact
+          - id: track
+            q: "¿RisingSites me rastrea? ¿Usa cookies?"
+            a: "No, y tampoco usa cookies. RisingSites no tiene analíticas ni código de anuncios de terceros. Como cualquier web, el servidor guarda los registros de acceso durante poco tiempo para resolver fallos."
+            link: privacy
+          - id: history
+            q: "¿Cómo borro mi historial de «Vistos recientemente»?"
+            a: "Estos registros solo se guardan en tu navegador y nunca nos llegan. Abre la página de Política de privacidad y pulsa el botón «Borrar estos registros» para eliminarlos todos de una vez."
+            link: privacy
+  monthly:
+    title: "Informes mensuales"
+    short: "Un número cada mes"
+    index_lead: "RisingSites publica un informe cada mes: quién creció más rápido, quién acaba de entrar en los rankings y qué áreas están más activas. Abre cualquier número para volver a ver los datos de ese momento."
+    latest: "Último"
+    issue: "Número %{n}"
+    issue_title: "Informe de tráfico web de %{month}"
+    sites: "%{n} sitios"
+    newcomers: "%{n} nuevos"
+    leader: "Mayor subida"
+    read: "Ver este número"
+    first_issue: "Primer número"
+    lead: "En %{month}, RisingSites siguió %{sites} sitios. Frente al mes anterior, %{up} sitios aumentaron sus visitas estimadas y %{down} las redujeron."
+    lead_first: "Este es el primer número de RisingSites, con %{sites} sitios. A partir del próximo número verás la comparación con el mes anterior."
+    headline: "El que más creció este mes es %{domain}: sus visitas estimadas subieron un %{pct} respecto al mes anterior."
+    stat_sites: "Sitios incluidos"
+    stat_new: "Nuevos"
+    stat_up: "Visitas al alza"
+    stat_down: "Visitas a la baja"
+    stat_visits: "Visitas totales (est.)"
+    risers_title: "Despegan este mes"
+    risers_desc: "Sitios cuyas visitas estimadas más crecieron frente al mes anterior. Se excluyen los 1.000 sitios más grandes."
+    new_title: "Nuevos este mes"
+    new_desc: "Sitios que entraron en el ranking por primera vez este mes."
+    top_title: "Top 10"
+    top_desc: "Los 10 sitios con más visitas estimadas este mes."
+    top_arrows: "Las flechas muestran cómo cambió su puesto frente al mes anterior."
+    cats_title: "Por categoría"
+    cats_desc: "Cómo cambiaron las visitas estimadas sumadas de los sitios de cada categoría frente al mes anterior."
+    cat_leader: "Mayor subida: %{domain}"
+    fallers_title: "Los que más bajan"
+    fallers_desc: "Sitios cuyas visitas estimadas más cayeron frente al mes anterior."
+    vs_prev: "vs. mes anterior"
+    rank_n: "Puesto %{n}"
+    none: "Este mes no hay sitios que cumplan los criterios."
+    prev: "Anterior"
+    next: "Siguiente"
+    all_issues: "Todos los informes"
+    share: "Copiar enlace de este número"
+    estimate_note: "Todas las visitas son estimaciones calculadas a partir de rankings públicos. Sirven para ver tendencias y comparar tamaños, no son cifras exactas."
+    current_title: "¿Quieres ver el ranking completo más reciente?"
+    current_text: "El informe mensual solo recoge lo más destacado. Los rankings completos de Tendencia, Sitios nuevos y Top 100 se actualizan cada mes."
+    archive_title: "Informes anteriores"
+    archive_count: "%{n} números"
+  adv:
+    title: "Publicidad"
+    badge: "Anúnciate"
+    h1: "Anúnciate en RisingSites"
+    intro: "Los lectores de RisingSites buscan sitios nuevos, productos nuevos y nuevas oportunidades. Vendemos los espacios directamente, por meses. Cada anuncio lleva la etiqueta «Anuncio» bien visible y no rastreamos a los visitantes."
+    stat_sites: "Sitios en la lista"
+    stat_pages: "Tipos de página con anuncios"
+    stat_langs: "Idiomas"
+    stat_tracking: "Rastreadores de terceros"
+    who_title: "Quién verá tu anuncio"
+    who:
+      - icon: "🚀"
+        t: "Desarrolladores independientes y fundadores"
+        d: "Buscan nuevas ideas y miran cómo les va a productos parecidos."
+      - icon: "📈"
+        t: "Gente de growth y SEO"
+        d: "Siguen el tráfico de la competencia y las tendencias del sector."
+      - icon: "💼"
+        t: "Inversores y buscadores de proyectos"
+        d: "Quieren descubrir pronto los productos nuevos que empiezan a despegar."
+      - icon: "🌐"
+        t: "Quien busca nombre y dominio"
+        d: "Están eligiendo un nombre con nuestra herramienta de dominios."
+    fit_title: "Ideal para"
+    fit: "Herramientas para desarrolladores, productos SaaS, herramientas de IA, servicios de dominios y hosting, recursos de diseño, y cursos o comunidades sobre emprendimiento y crecimiento."
+    slots_title: "Espacios publicitarios"
+    slots_intro: "Hay 7 espacios. Las tarjetas aparecen en la barra lateral de la página y los banners, en medio del contenido. En el móvil se muestran debajo del contenido."
+    format_card: "Tarjeta"
+    format_banner: "Banner"
+    available: "Disponible"
+    booked: "Reservado"
+    slots:
+      home_side:
+        t: "Barra lateral de inicio"
+        d: "En la página de inicio, justo al lado de los rankings del mes."
+      board_inline:
+        t: "Rankings e informes mensuales"
+        d: "En medio de las páginas Tendencia, Sitios nuevos, Top 100, Monetizados e Informes mensuales."
+      site_side:
+        t: "Barra lateral del informe del sitio"
+        d: "En el informe de cada sitio: el tipo de página más numeroso y con más tráfico de cola larga."
+      category_side:
+        t: "Barra lateral de categorías"
+        d: "En las páginas para explorar por sector, ideal para llegar a una industria concreta."
+      search_inline:
+        t: "Resultados de búsqueda"
+        d: "En medio de la lista de resultados de búsqueda."
+      compare_inline:
+        t: "Comparar"
+        d: "Debajo de los resultados de la comparación, donde mira quien estudia a la competencia."
+      tld_inline:
+        t: "Dominios"
+        d: "En medio de los resultados de la búsqueda de dominios, ideal para registradores, hosting y creadores de webs."
+    preview_label: "Vista previa del anuncio"
+    preview_title: "El nombre de tu producto"
+    preview_body: "Una frase sobre lo que tu producto hace por los lectores."
+    rules_title: "Normas de publicación"
+    material_title: "Qué necesitas preparar"
+    material:
+      - "Nombre de la marca"
+      - "Un título (mejor de menos de 40 caracteres) y una descripción de una frase (mejor de menos de 80 caracteres)"
+      - "El enlace a la página de destino, que debe usar https"
+      - "Puedes enviar versiones en español, inglés y otros idiomas, y cada lector verá el anuncio en su idioma"
+    price_title: "Precios y fechas"
+    price: "Se vende por meses y el precio depende del espacio. Escríbenos para pedir presupuesto y ver las fechas disponibles."
+    steps_title: "Cómo funciona"
+    steps:
+      - t: "Escríbenos"
+        d: "Usa la plantilla «Publicidad» de la página de contacto y cuéntanos tu marca, el espacio que quieres y cuándo."
+      - t: "Confirma espacio y fechas"
+        d: "Te respondemos con el presupuesto y los meses disponibles. Una vez confirmado, pagas."
+      - t: "Envía tu anuncio y sale a tiempo"
+        d: "Mándanos el título, la descripción y el enlace. Tras revisarlo, se muestra en los meses acordados."
+    cta_title: "¿Quieres anunciarte en RisingSites?"
+    cta_text: "Escríbenos y cuéntanos sobre tu producto y el espacio que te interesa."
+    cta_btn: "Contactar para anunciarme"
+  badgepage:
+    title: "Insignia del sitio"
+    badge: "Para dueños de sitios"
+    h1: "Muestra tu puesto en RisingSites en tu web"
+    intro: "¿Tu sitio está en RisingSites? Pon la insignia con tu puesto en tu web para que los visitantes vean cómo crece. La insignia es gratis y se actualiza sola cada mes con los nuevos datos."
+    input_label: "El dominio de tu sitio"
+    placeholder: "Escribe un dominio, por ejemplo example.com"
+    go: "Crear insignia"
+    found: "Insignia de %{domain}"
+    not_found: "RisingSites todavía no incluye %{domain}."
+    not_found_hint: "Cuando un sitio entra en los rankings públicos, aparece aquí automáticamente en la siguiente actualización mensual."
+    maybe: "¿Quizás buscabas…?"
+    preview: "Vista previa"
+    html: "Código HTML"
+    markdown: "Markdown (para README de GitHub)"
+    copy: "Copiar código"
+    view_report: "Ver informe del sitio"
+    how_title: "Cómo funciona la insignia"
+    how:
+      - t: "Se actualiza sola"
+        d: "La insignia es una imagen servida por RisingSites. Tras cada actualización mensual de datos, el puesto y las visitas cambian automáticamente, sin tocar el código."
+      - t: "Qué muestra"
+        d: "El puesto mundial y las visitas mensuales estimadas, indicando que son una estimación."
+      - t: "Dónde ponerla"
+        d: "En el pie de página, en la página «Acerca de» o en un README de GitHub, donde quieras. Al hacer clic se abre el informe de tu sitio en RisingSites."
+      - t: "Normas de uso"
+        d: "Por favor, no cambies las cifras de la imagen ni uses la insignia para dar a entender que RisingSites respalda tu sitio. Si tu sitio sale de los rankings, la insignia mostrará «not ranked»."
+    examples_title: "Ejemplos"
+    privacy_note: "La imagen de la insignia no usa cookies ni rastrea a quienes visitan tu sitio."
+  lookup:
+    meta: "%{domain} no está entre el millón de sitios más visitados del mundo, así que aún no hay estimación de visitas. Aquí tienes lo que dicen su página de inicio y el registro."
+    badge: "Sin ranking"
+    floor_title: "Tráfico por debajo de lo que podemos medir"
+    floor_body: "Este sitio no está entre el millón de sitios más visitados en %{month}, así que todavía no hay datos fiables de visitas. Es normal en sitios muy nuevos o pequeños."
+    floor_next: "En cuanto entre en el top 1 millón, aquí aparecerán sus visitas y su evolución a partir del mes siguiente."
+    facts_title: "Lo que encontramos"
+    homepage: "Página de inicio"
+    home_ok: "Abre con normalidad"
+    home_bad: "No abrió con normalidad"
+    country: "País/región"
+    lang: "Idioma de la página"
+    payments: "Servicios de pago"
+    payments_none: "Ninguno en la portada"
+    checked: "Revisado el"
+    typo: "¿No es el sitio que buscabas? Revisa la ortografía o"
+    tld_link: "mira el mismo nombre con otras terminaciones"
+    similar_title: "Sitios populares de %{cat}"
+    tracked: "Seguimos el top 1 millón de sitios del mundo"
+    recheck_title: "¿Acabas de actualizar el sitio?"
+    recheck_body: "Última revisión: %{date}. Puedes pedirnos que volvamos a leer la página de inicio, como máximo una vez por hora."
+    recheck_button: "Revisar de nuevo"
+    recheck_done: "Revisado de nuevo. Estos son los resultados más recientes."
+    recheck_wait: "Este sitio se revisó hace poco. Vuelve a intentarlo en una hora."
+  addsite:
+    title: "¿No encuentras tu sitio?"
+    body: "Escribe su dirección completa y leeremos ahora mismo su página de inicio y su registro para crear un informe. Sin registrarte ni esperar revisión."
+    placeholder: "p. ej. misitio.com"
+    button: "Obtener ahora"
+    note: "Solo leemos la página de inicio pública y respetamos robots.txt. Los sitios fuera del top 1 millón aparecen como «Sin ranking»."
+  claim:
+    link: "Este sitio es mío"
+    crumb: "Reclamar sitio"
+    new_title: "Reclamar %{domain}"
+    new_lead: "Demuestra que el sitio es tuyo y podrás editar cómo aparece en RisingSites."
+    perk_profile: "Editar nombre y descripción"
+    perk_profile_note: "Presenta tu sitio con tus palabras en lugar de lo que recogimos automáticamente."
+    perk_category: "Elegir categoría y país"
+    perk_category_note: "¿Categoría equivocada? Pon la correcta tú mismo."
+    perk_feedback: "Informar de un problema de datos"
+    perk_feedback_note: "Si el tráfico parece incorrecto, avísanos directamente."
+    perk_badge: "Mostrar «Propietario verificado»"
+    perk_badge_note: "La página de tu sitio lleva una insignia que da confianza a los visitantes."
+    no_account: "Sin registro ni correo. Recibirás un enlace privado de gestión: guárdalo en favoritos."
+    figures_note: "Las visitas y el puesto vienen de datos públicos y los propietarios no pueden cambiarlos, para que sea justo con todos."
+    busy: "Demasiadas solicitudes tuyas en esta hora. Inténtalo más tarde."
+    start: "Empezar"
+    missing_title: "Este enlace de gestión no funciona"
+    missing_body: "Puede que se copiara incompleto o que ya no sea válido. Puedes empezar de nuevo desde la página del sitio."
+    missing_home: "Volver al inicio"
+    manage_title: "Gestionar %{domain}"
+    verified_lead: "Confirmamos que eres el propietario. Los cambios se ven al momento en la página del sitio."
+    verify_lead: "Falta un paso: demuestra que el sitio es tuyo. Elige una de las tres formas."
+    key_title: "Guarda esta página en favoritos"
+    key_body: "Este enlace es la única forma de gestionar tu sitio. No guardamos tu correo; si lo pierdes, tendrás que reclamarlo de nuevo. No lo compartas."
+    key_copy: "Copiar enlace"
+    step_prove: "Coloca el código"
+    pick_one: "Basta con una de estas formas. Cuando termines, pulsa «Verificar»."
+    way_file: "Subir un archivo"
+    easiest: "Lo más fácil"
+    file_1: "Crea un archivo de texto llamado"
+    file_2: "Escribe dentro:"
+    file_3: "Súbelo a la raíz del sitio para que abra esta dirección:"
+    way_meta: "Añadir una etiqueta a la portada"
+    meta_1: "Pon esta línea dentro del <head> de tu portada:"
+    copy: "Copiar"
+    way_dns: "Añadir un registro DNS"
+    dns_1: "En el DNS de %{domain}, añade un registro TXT con este valor:"
+    dns_note: "Los cambios de DNS pueden tardar de unos minutos a una hora."
+    step_check: "Verificar"
+    check_fail: "Aún no encontramos el código. Comprueba que el archivo o la etiqueta estén publicados; con DNS, espera un poco y vuelve a intentarlo."
+    check: "Verificar"
+    checking: "Comprobando…"
+    check_ok: "Verificado (%{method}). Ya puedes editar los datos del sitio."
+    by_file: "por archivo"
+    by_meta: "por etiqueta en la portada"
+    by_dns: "por DNS"
+    saved: "Guardado."
+    see_page: "Ver la página del sitio ›"
+    edit_title: "Datos del sitio"
+    f_name: "Nombre del sitio"
+    f_name_note: "Hasta 60 caracteres. Si lo dejas vacío, mostramos el dominio."
+    f_desc: "Descripción en una línea"
+    f_desc_note: "Hasta 200 caracteres. Explica qué hace el sitio."
+    f_category: "Categoría"
+    f_country: "País o región"
+    f_rules: "Sé preciso. Los eslóganes, datos de contacto y el contenido de apuestas o para adultos se ocultan."
+    save: "Guardar"
+    fb_title: "¿Las cifras parecen incorrectas?"
+    fb_body: "Las visitas se estiman a partir de rankings públicos. Si difieren mucho de tu analítica, cuéntanos los detalles y lo revisaremos a mano."
+    fb_sent: "¡Recibido, gracias! Lo revisaremos pronto."
+    fb_placeholder: "Por ejemplo: nuestra analítica muestra unas 500.000 visitas al mes, pero aquí aparecen 50.000."
+    fb_send: "Enviar"
+    owner_chip: "Propietario verificado"
+    owner_chip_title: "Los datos de este sitio los escribió su propietario"
+  sub:
+    card_title: "Un correo al mes: los sitios que despegan"
+    card_body: "Cuando se actualizan los datos, recibe los sitios que más crecieron y las novedades del mes."
+    placeholder: "Tu correo"
+    button: "Suscribirme"
+    note: "Como mucho un correo al mes; date de baja con un clic. Solo usamos tu correo para el informe."
+    privacy_link: "Privacidad"
+    page_title: "Recibe el informe mensual"
+    page_lead: "Cada mes, al actualizarse los datos, te enviamos lo más destacado: no tienes que acordarte de volver."
+    points:
+      - "Un correo al mes, nunca publicidad"
+      - "Los que más suben, las novedades y el panorama general"
+      - "Baja con un clic en cada correo"
+    sample_link: "Ver informes anteriores ›"
+    error_email: "Ese correo no parece correcto. Revísalo, por favor."
+    error_busy: "Demasiadas suscripciones en esta hora. Inténtalo más tarde."
+    sent_title: "Revisa tu correo"
+    sent_body: "Te enviamos un correo de confirmación: pulsa el botón y listo. No enviamos nada hasta que confirmes."
+    sent_note: "¿No llega? Mira en spam; si en unos minutos sigue sin aparecer, suscríbete de nuevo."
+    back_home: "Volver al inicio"
+    done_title: "Ya estás suscrito"
+    done_body: "El informe llegará tras la próxima actualización de datos."
+    see_latest: "Leer el último número ›"
+    invalid_title: "Este enlace ya se usó o ha caducado"
+    invalid_body: "Si ya confirmaste, no hace falta nada más. Si no, suscríbete otra vez y te enviaremos un enlace nuevo."
+    try_again: "Suscribirme de nuevo"
+    confirm_title: "Confirma tu suscripción"
+    confirm_body: "Pulsa el botón para empezar a recibir el informe mensual de RisingSites."
+    confirm_button: "Confirmar"
+    unsub_title: "¿Darte de baja del informe?"
+    unsub_body: "Dejarás de recibir los correos del informe. Puedes volver a suscribirte cuando quieras."
+    unsub_button: "Darme de baja"
+    unsubscribed_title: "Te has dado de baja"
+    unsubscribed_body: "Ya no te enviaremos el informe. Gracias por leernos."
+
+  mail:
+    confirm_subject: "Confirma tu suscripción a RisingSites"
+    confirm_title: "Confirma tu correo"
+    confirm_body: "Alguien (esperamos que tú) suscribió esta dirección al informe mensual de RisingSites. Pulsa el botón para confirmar y recibirás un correo al mes cuando se actualicen los datos."
+    confirm_button: "Confirmar suscripción"
+    confirm_link_note: "¿El botón no funciona? Abre este enlace en tu navegador:"
+    confirm_ignore: "Si no fuiste tú, ignora este correo: no enviaremos nada más."
+    monthly_subject: "RisingSites %{month}: %{leader} fue el que más creció"
+    issue: "Número %{n} · %{month}"
+    monthly_title: "%{month}: los sitios que despegan"
+    stat_sites: "Sitios seguidos"
+    stat_up: "Con más visitas"
+    stat_new: "Nuevas entradas"
+    risers_title: "Los que más suben"
+    new_title: "Novedades del mes"
+    per_month: "≈ %{n}/mes"
+    read_full: "Leer el informe completo"
+    estimate_note: "Las visitas se estiman a partir de rankings públicos; sirven para ver tendencias."
+    why: "Recibes este correo porque %{email} se suscribió al informe mensual de RisingSites."
+    unsubscribe: "Darme de baja"
+  ui:
+    menu: Menú
+    theme: Cambiar tema
+    traffic_boards: Rankings de tráfico
+    revenue_boards: Monetización
+    tools: Herramientas
+    about: Sobre nosotros
+    monthly: Actualizado cada mes
+    try: Prueba
+    pill: Inteligencia de tráfico web
+    hero_title_html: Quién está <em>despegando</em> en la web.
+    stat_history: Historial
+    stat_history_v: 18 meses
+    stat_boards: Rankings mensuales
+    stat_boards_v: "4"
+    stat_reports: Informes de sitios
+    stat_reports_v: Gratis
+    specimen: De los rankings de este mes
+    fastest_climb: Subida más rápida
+    per_month: Visitas / mes · est.
+    trend_tag: Tendencia
+    new_tag: Nuevo
+    full_board: Ranking completo
+    ticker: Ranking
+    section_board: Este mes
+    section_board_title: Lo que pasó en la web este mes.
+    section_money: Monetización
+    section_money_title: Quién ha empezado a cobrar.
+    by_growth: Por crecimiento a 3 meses
+    by_visits: Por visitas mensuales
+    newest: Más recientes
+    providers: Pagos
+    method_card_title: De dónde salen las cifras
+    method_card_body: Todos los datos vienen de fuentes públicas como Tranco, RDAP y el análisis de la página de inicio. Las visitas se calculan a partir del puesto y el método es totalmente público.
+    method_card_link: Leer la metodología
+  nav:
+    trending: Tendencia
+    newly_listed: Nuevos
+    top: Top 100
+    monetized: Monetizados
+    compare: Comparar
+    tld_check: Dominios
+    methodology: Metodología
+    search_placeholder: Busca un dominio, p. ej. example.com
+    search: Buscar
+  home:
+    title: Descubre los sitios web que despegan
+    lead: Seguimos cómo ha evolucionado el puesto de los %{count} sitios web principales en los últimos 18 meses y actualizamos cada mes los rankings de tendencia, nuevos y monetizados. Los datos vienen de listas públicas y el método es totalmente público.
+    data_month: "Mes de los datos: %{month}"
+    sites_tracked: Sitios analizados
+    months: Meses de historial
+    boards: Rankings
+    see_all: Ver todo
+    trending_title: Los que más crecen este mes
+    newly_listed_title: Nuevos en la lista
+    top_title: Los más visitados
+    monetized_title: Sitios que cobran
+  boards:
+    trending:
+      title: Tendencia
+      desc: Sitios cuyas visitas estimadas más crecieron en los últimos 3 meses. Se excluyen los 1.000 primeros porque sus porcentajes apenas se mueven.
+    newly_listed:
+      title: Sitios nuevos
+      desc: Sitios que entraron por primera vez en el top 1 millón en los últimos 3 meses y cuyo dominio tiene menos de un año.
+    top:
+      title: Top 100
+      desc: Los 100 sitios con más visitas estimadas este mes.
+    monetized:
+      title: Monetizados
+      desc: Sitios cuya página de inicio usa un proveedor de pagos como Stripe, Paddle o Lemon Squeezy. Mostramos los proveedores que detectamos y nunca estimamos ingresos.
+    all_categories: Todas las categorías
+    empty: Aún no hay sitios en esta categoría.
+    prev: Anterior
+    next: Siguiente
+    page: Página %{page} de %{pages}
+  table:
+    rank: "#"
+    site: Sitio
+    category: Categoría
+    visits: Visitas mensuales (est.)
+    growth: Variación a 3 meses
+    web_rank: Puesto web
+    age: Antigüedad del dominio
+    payments: Pagos
+    trend: Tendencia de 18 meses
+    new: Nuevo
+  site:
+    report: Informe del sitio
+    home: Inicio
+    copy_link: Copiar enlace
+    copied: Copiado
+    cat_rank: Puesto en la categoría
+    cat_rank_of: "%{cat} · %{total} sitios"
+    percentile: Por delante del %{p}% de los sitios analizados
+    change_1m: frente al mes pasado
+    metric_visits: Visitas
+    metric_rank: Puesto
+    range: "%{n} meses"
+    trend_title: Tendencia del tráfico
+    rank_note: En el gráfico de puesto, más arriba es mejor. El eje es logarítmico.
+    positions_title: Posiciones en los rankings este mes
+    not_on_board: No incluido
+    changes_title: Cambios en las visitas
+    change_n: "%{n} meses"
+    peak: Mejor puesto
+    months_listed: Meses en la lista
+    months_n: "%{n} meses"
+    domain_title: Dominio
+    tld: Extensión
+    money_title: Señales de monetización
+    money_yes: Encontramos estos proveedores de pago en la página de inicio, así que probablemente vende suscripciones o productos. RisingSites nunca estima ingresos.
+    money_no: No encontramos ningún proveedor de pago habitual en la página de inicio. Puede ser gratis, vivir de la publicidad o cobrar de una forma que no podemos detectar.
+    neighbors_title: Puestos cercanos
+    compare_similar: Comparar con sitios similares
+    badge_title: Insignia para insertar
+    badge_body: Los dueños de sitios pueden poner esta insignia en su web para mostrar su puesto en RisingSites. Se actualiza con los datos de cada mes.
+    copy_code: Copiar código
+    faq_title: Preguntas frecuentes
+    faq_q1: "¿Cuántas visitas al mes recibe %{domain}?"
+    faq_a1: "Según los rankings públicos de %{month}, %{domain} recibe unas %{visits} visitas al mes y ocupa el puesto #%{rank} a nivel mundial. Es una estimación y puede desviarse varias veces de la cifra real."
+    faq_q2: "¿Está creciendo el tráfico de %{domain}?"
+    faq_a2_up: "Sí. Sus visitas estimadas cambiaron un %{growth} en los últimos 3 meses."
+    faq_a2_down: "No. Sus visitas estimadas cambiaron un %{growth} en los últimos 3 meses."
+    faq_a2_na: "Entró en la lista hace menos de 3 meses, así que aún no hay variación a 3 meses."
+    faq_q3: "¿Cuándo se registró %{domain}?"
+    faq_a3: "El dominio se registró el %{date}, hace unos %{age}. Entró por primera vez en el top 1 millón que sigue RisingSites en %{first}."
+    faq_q4: "¿De dónde salen estos datos?"
+    faq_a4: De datos públicos y gratuitos como Tranco, RDAP y el análisis de la página de inicio. El método es totalmente público en la página de metodología.
+    mom_rank: Puesto frente al mes pasado
+    mom_visits: Visitas frente al mes pasado
+    overview: Resumen
+    visits: Visitas mensuales (est.)
+    web_rank: Puesto web
+    rank_change: Cambio de puesto, 3 meses
+    growth: Cambio de visitas, 3 meses
+    registered: Dominio registrado
+    first_seen: Primera vez en la lista
+    age: Antigüedad del dominio
+    payments: Proveedores de pago detectados
+    none_detected: Ninguno detectado
+    chart_title: Visitas estimadas, últimos 18 meses
+    history: Datos mensuales
+    month: Mes
+    similar: Sitios similares
+    visit_site: Visitar sitio
+    compare_with: Comparar
+    not_found_title: No encontramos este sitio
+    not_found_body: Puede que la dirección esté mal escrita o que el dominio no exista (no tiene registros DNS). Revisa la ortografía y vuelve a intentarlo.
+    unavailable: n/d
+    not_measured: "Los datos públicos gratuitos no nos dicen esto, así que no lo mostramos: fuentes de tráfico, palabras clave de búsqueda y visitas por país."
+  search:
+    title: Resultados de búsqueda
+    results_for: Resultados para «%{q}»
+    none: No hay sitios que coincidan.
+    hint: Escribe un dominio completo para abrir su página directamente.
+  compare:
+    pill: Comparar
+    headline_html: Pon sitios lado a lado y <em>mira quién va más rápido</em>.
+    add_placeholder: Escribe un dominio y pulsa Intro
+    add: Añadir
+    full: Hasta 5 sitios
+    remove: Quitar
+    report: Informe
+    share: Copiar enlace de la comparación
+    clear: Borrar
+    winners: Veredicto
+    win_visits: Más visitas
+    win_growth: Crecimiento más rápido
+    win_rank: Mejor puesto
+    win_young: Dominio más reciente
+    metric_index: Índice de crecimiento
+    index_note: El índice de crecimiento fija en 100 el primer mes del periodo elegido para cada sitio, así es fácil comparar las subidas. El eje es logarítmico.
+    rank_note: En el gráfico de puesto, más arriba es mejor. El eje es logarítmico.
+    table_title: Lado a lado
+    best: Mejor
+    row_visits: Visitas mensuales (est.)
+    row_change_1: Variación a 1 mes
+    row_change_3: Variación a 3 meses
+    row_change_12: Variación a 12 meses
+    row_rank: Puesto web
+    row_peak: Mejor puesto
+    row_cat_rank: Puesto en la categoría
+    row_category: Categoría
+    row_registered: Registrado
+    row_age: Antigüedad del dominio
+    row_listed: Meses en la lista
+    row_payments: Pagos
+    row_boards: En rankings este mes
+    empty_title: Elige sitios para comparar
+    empty_body: Escribe de 2 a 5 dominios o empieza con una de las sugerencias de abajo.
+    presets_title: Comparaciones sugeridas
+    preset_trending: Top 3 en tendencia
+    preset_top: Top 3 por visitas
+    preset_newly_listed: Top 3 sitios nuevos
+    preset_category: "Top 3 en %{cat}"
+    one_more: Añade un sitio más para empezar a comparar.
+    title: Comparar sitios
+    desc: Compara la tendencia de visitas estimadas de hasta 5 sitios. Separa los dominios con comas o espacios.
+    placeholder: p. ej. a.com, b.io
+    submit: Comparar
+    missing: "No están en la lista: %{list}"
+    log_note: El eje vertical es logarítmico para que sitios grandes y pequeños quepan en un mismo gráfico.
+  tld:
+    pill: Comprobar dominio
+    headline_html: "¿Tienes un nombre? <em>Mira qué extensiones quedan</em>."
+    summary: "%{free} de %{total} extensiones parecen libres"
+    group_popular: Populares
+    group_tech: Populares para productos tecnológicos
+    group_short: Cortas y otras
+    registered_on: Registrado el %{date}
+    expires_on: Caduca el %{date}
+    registrar: Registrador
+    register_at: Registrar en
+    retry: Reintentar
+    rank_in_list: "Puesto en RisingSites #%{rank} · %{visits}/mes"
+    variants_title: Nombres alternativos
+    variants_meta: Solo .com
+    facts_length: "%{n} caracteres"
+    facts_digits: Tiene números
+    facts_no_digits: Sin números
+    facts_hyphen: Tiene un guion
+    facts_no_hyphen: Sin guion
+    facts_short: Los nombres cortos se recuerdan mejor
+    examples: Prueba
+    how_title: Cómo funciona
+    how:
+      - title: Preguntamos al registro
+        body: Cada extensión tiene su propio registro. Encontramos su servidor RDAP a través del directorio que publica la IANA y le preguntamos directamente.
+      - title: Detalles de los nombres ocupados
+        body: Para los nombres registrados leemos la fecha de registro, la fecha de caducidad y el registrador, para que puedas valorar si podría quedar libre.
+      - title: No es la última palabra
+        body: Los nombres reservados, premium o eliminados hace poco pueden no aparecer correctamente. Confírmalo con un registrador antes de comprar.
+    title: Comprobador de extensiones de dominio
+    desc: Escribe un nombre para ver si está registrado con las extensiones más comunes. Las consultas van directamente al servidor RDAP de cada registro.
+    placeholder: p. ej. risingsites
+    submit: Comprobar
+    taken: Registrado
+    free: Posiblemente libre
+    unknown: Error en la consulta
+    in_list: En la lista
+    disclaimer: «Posiblemente libre» solo significa que RDAP no encontró ningún registro. Los nombres reservados o premium pueden no estar disponibles; confírmalo con un registrador.
+  methodology:
+    title: Metodología
+    intro: RisingSites solo usa datos públicos y gratuitos, y cada cifra de visitas es una estimación. Aquí te contamos de dónde vienen los datos y cómo los calculamos.
+    sources_title: Fuentes de datos
+    sources:
+      - name: Tranco
+        body: Un ranking de calidad investigadora que promedia 5 fuentes durante 30 días. Se publica a diario, con historial.
+      - name: RDAP
+        body: La consulta oficial de los registros para los datos de registro de dominios. La usamos para las fechas de registro.
+      - name: Análisis de la página de inicio
+        body: Una vez al mes, tras revisar el robots.txt, leemos la página de inicio pública de cada sitio para obtener su título, descripción, idioma, categoría y proveedores de pago. También nos sirve para descartar dominios que no son sitios web reales, como CDN, API y servidores DNS.
+    estimate_title: Cómo estimamos las visitas
+    estimate_body: El puesto y el tráfico siguen aproximadamente una ley de potencias. Convertimos el puesto en visitas mensuales interpolando linealmente en escala log-log entre estos puntos de calibración.
+    anchor_rank: Puesto
+    anchor_visits: Visitas mensuales estimadas
+    rules_title: Reglas de los rankings
+    rules:
+      - "Tendencia: compara las visitas estimadas de este mes con las de hace 3 meses, sin contar los 1.000 primeros."
+      - "Nuevos: entraron por primera vez en el top 1 millón en los últimos 3 meses, con un dominio de menos de 12 meses."
+      - "Monetizados: se detectó un proveedor de pagos en la página de inicio. Solo mostramos el nombre del proveedor, nunca ingresos."
+      - Los sitios para adultos se excluyen de todos los rankings.
+    limits_title: Limitaciones
+    limits:
+      - Las visitas estimadas a partir del puesto pueden desviarse varias veces de la cifra real. Úsalas para ver tendencias y tamaños relativos, no como cifras exactas.
+      - Los datos gratuitos no incluyen fuentes de tráfico, palabras clave ni desglose por país, así que RisingSites no los muestra.
+      - Un sitio que usa varios dominios se cuenta por separado en cada uno.
+  footer:
+    about: RisingSites sigue los rankings de sitios web con datos públicos. Todas las cifras de visitas son estimaciones.
+    data: "Datos: Tranco, RDAP, análisis de la página de inicio"
+  months_short: "%{n} meses"
+  years_short: "%{n} años"
+  categories:
+    ai: Herramientas de IA
+    dev: Desarrollo
+    design: Diseño
+    productivity: Productividad
+    finance: Finanzas
+    ecommerce: Comercio electrónico
+    education: Educación
+    media: Medios
+    social: Comunidad
+    games: Juegos
+    travel: Viajes
+    health: Salud
+    gov: "Gobierno"
+    other: "Otros"

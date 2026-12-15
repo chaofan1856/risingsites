@@ -1,0 +1,12 @@
+<% content_for :title, t("err.e500_title") %>
+<div class="page errpage">
+  <section class="card err-hero">
+    <div class="err-big">500</div>
+    <h1><%= t("err.e500_h1") %></h1>
+    <p class="lead"><%= t("err.e500_body") %></p>
+    <div class="cta-btns err-btns">
+      <button type="button" class="btn" onclick="location.reload()"><%= t("err.retry") %></button>
+      <%= link_to t("err.home"), root_path, class: "btn ghost" %>
+    </div>
+  </section>
+</div>

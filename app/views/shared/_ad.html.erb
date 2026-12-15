@@ -1,0 +1,21 @@
+<% ad = AdSlot.pick(slot) %>
+<% layout = local_assigns.fetch(:layout, "card") %>
+<% if ad %>
+  <aside class="ad ad-<%= layout %>" aria-label="<%= t("ads.label") %>" data-ad="<%= ad.id %>">
+    <span class="ad-tag"><%= t("ads.label") %></span>
+    <a href="<%= ad.url %>" rel="sponsored noopener" target="_blank" class="ad-link">
+      <span class="ad-logo" aria-hidden="true"><%= ad.advertiser.to_s[0]&.upcase %></span>
+      <span class="ad-text"><b><%= ad.title %></b><small><%= ad.body %></small></span>
+      <span class="ad-go"><%= t("ads.go") %> ↗</span>
+    </a>
+  </aside>
+<% else %>
+  <aside class="ad ad-<%= layout %> ad-empty" aria-label="<%= t("ads.label") %>">
+    <span class="ad-tag"><%= t("ads.label") %></span>
+    <%= link_to advertise_path, class: "ad-link" do %>
+      <span class="ad-logo" aria-hidden="true">＋</span>
+      <span class="ad-text"><b><%= t("ads.empty_title") %></b><small><%= t("ads.empty_body") %></small></span>
+      <span class="ad-go"><%= t("ads.empty_go") %> ›</span>
+    <% end %>
+  </aside>
+<% end %>

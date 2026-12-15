@@ -1,0 +1,45 @@
+<% month = month_label(@report.month) %>
+<p style="margin:0 0 4px;font-size:13px;color:#6b7280;"><%= t("mail.issue", n: @report.issue, month: month) %></p>
+<h1 style="margin:0 0 16px;font-size:22px;line-height:1.35;"><%= t("mail.monthly_title", month: month) %></h1>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;">
+  <tr>
+    <% [[number_with_delimiter(@stats[:sites]), t("mail.stat_sites")], [number_with_delimiter(@stats[:up]), t("mail.stat_up")], [(@stats[:newcomers] ? number_with_delimiter(@stats[:newcomers]) : "–"), t("mail.stat_new")]].each do |value, label| %>
+      <td width="33%" style="padding:12px 8px;background:#f8fafc;border-radius:10px;text-align:center;">
+        <div style="font-size:18px;font-weight:700;"><%= value %></div>
+        <div style="font-size:12px;color:#6b7280;"><%= label %></div>
+      </td>
+      <td width="8"></td>
+    <% end %>
+  </tr>
+</table>
+
+<% [[:risers, @risers, t("mail.risers_title")], [:newcomers, @newcomers, t("mail.new_title")]].each do |kind, list, title| %>
+  <% next if list.empty? %>
+  <h2 style="margin:0 0 8px;font-size:16px;"><%= title %></h2>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;border-collapse:collapse;">
+    <% list.each_with_index do |e, i| %>
+      <tr>
+        <td width="24" style="padding:10px 0;border-top:1px solid #f1f5f9;color:#9ca3af;font-size:13px;vertical-align:top;"><%= i + 1 %></td>
+        <td style="padding:10px 8px 10px 0;border-top:1px solid #f1f5f9;vertical-align:top;">
+          <a href="<%= site_url(id: e.site.domain, locale: (I18n.locale unless I18n.locale == I18n.default_locale)) %>" style="color:#111827;font-weight:600;text-decoration:none;"><%= e.site.domain %></a>
+          <% if e.site.description.present? %><div style="font-size:13px;line-height:1.5;color:#6b7280;"><%= e.site.description.truncate(90) %></div><% end %>
+        </td>
+        <td align="right" style="padding:10px 0;border-top:1px solid #f1f5f9;white-space:nowrap;vertical-align:top;font-size:14px;">
+          <% if kind == :risers && e.growth %>
+            <b style="color:#dc2626;">+<%= number_with_delimiter((e.growth * 100).round) %>%</b>
+          <% end %>
+          <div style="font-size:12px;color:#6b7280;"><%= t("mail.per_month", n: compact_number(e.visits)) %></div>
+        </td>
+      </tr>
+    <% end %>
+  </table>
+<% end %>
+
+<p style="margin:0 0 8px;"><a href="<%= @report_url %>" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:10px;"><%= t("mail.read_full") %></a></p>
+<p style="margin:12px 0 0;font-size:12px;color:#9ca3af;"><%= t("mail.estimate_note") %></p>
+
+<% content_for :footer do %>
+  <%= t("mail.why", email: @sub.email) %><br>
+  <a href="<%= @unsubscribe_url %>" style="color:#6b7280;"><%= t("mail.unsubscribe") %></a>
+<% end %>

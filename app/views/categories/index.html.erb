@@ -1,0 +1,39 @@
+<% content_for :title, t("cat2.index_title") %>
+<div class="page catpage">
+  <header class="board-hero card">
+    <div>
+      <h1><%= t("cat2.index_title") %></h1>
+      <p class="lead"><%= t("cat2.index_desc", n: Site::CATEGORIES.size) %></p>
+    </div>
+    <div class="board-meta"><span class="chip"><%= t("board2.updated", month: month_label(@month)) %></span></div>
+  </header>
+
+  <div class="result-head">
+    <p class="result-count"><%= t("cat2.sort_label") %></p>
+    <div class="seg sort-seg">
+      <% { "visits" => nil, "growth" => "growth", "count" => "count" }.each do |k, v| %>
+        <%= link_to t("cat2.sort_#{k}"), categories_path(sort: v), class: ("on" if @order == k) %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="cat-index">
+    <% max_share = @cats.map { |c| c[:share] }.max.to_f %>
+    <% @cats.each_with_index do |c, i| %>
+      <%= link_to category_path(id: c[:key]), class: "cat-big" do %>
+        <header>
+          <span class="cat-icon" style="<%= category_style(c[:key]) %>" aria-hidden="true"><%= category_icon(c[:key]) %></span>
+          <span class="cat-big-name"><b><%= category_label(c[:key]) %></b><small><%= t("home3.cat_count", n: c[:count]) %></small></span>
+          <span class="rank-badge r<%= i + 1 if @order != "count" %>"><%= i + 1 %></span>
+        </header>
+        <div class="cat-big-stats">
+          <div><small><%= t("cat2.total_visits") %></small><b><%= compact_number(c[:visits]) %></b></div>
+          <div><small><%= t("cat2.median_growth") %></small><b><%= growth_badge(c[:median]) %></b></div>
+        </div>
+        <span class="share-bar" title="<%= t("cat2.share") %>"><i style="width: <%= max_share.zero? ? 0 : (c[:share] / max_share * 100).round(1) %>%"></i></span>
+        <span class="cat-big-foot"><span><%= t("cat2.share_of", p: (c[:share] * 100).round(1)) %></span><%= sparkline(c[:series], width: 100, height: 26) %></span>
+      <% end %>
+    <% end %>
+  </div>
+  <p class="note"><%= t("cat2.median_note") %> <%= t("estimate_note") %></p>
+</div>

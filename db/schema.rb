@@ -1,0 +1,91 @@
+# This file is auto-generated from the current state of the database. Instead
+# of editing this file, please use the migrations feature of Active Record to
+# incrementally modify your database, and then regenerate this schema definition.
+#
+# This file is the source Rails uses to define your schema when running `bin/rails
+# db:schema:load`. When creating a new database, `bin/rails db:schema:load` tends to
+# be faster and is potentially less error prone than running all of your
+# migrations from scratch. Old migrations may fail to apply correctly if those
+# migrations use external dependencies or application code.
+#
+# It's strongly recommended that you check this file into your version control system.
+
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_000001) do
+  # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_catalog.plpgsql"
+  enable_extension "pg_trgm"
+
+  create_table "monthly_ranks", force: :cascade do |t|
+    t.bigint "site_id", null: false
+    t.date "month", null: false
+    t.integer "rank", null: false
+    t.bigint "visits", null: false
+    t.index ["month"], name: "index_monthly_ranks_on_month"
+    t.index ["site_id", "month"], name: "index_monthly_ranks_on_site_id_and_month", unique: true
+    t.index ["site_id"], name: "index_monthly_ranks_on_site_id"
+  end
+
+  create_table "site_claims", force: :cascade do |t|
+    t.bigint "site_id", null: false
+    t.string "code", null: false
+    t.string "key_digest", null: false
+    t.string "verified_by"
+    t.datetime "verified_at"
+    t.text "feedback"
+    t.datetime "feedback_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.datetime "feedback_done_at"
+    t.index ["key_digest"], name: "index_site_claims_on_key_digest", unique: true
+    t.index ["site_id"], name: "index_site_claims_on_site_id"
+  end
+
+  create_table "sites", force: :cascade do |t|
+    t.string "domain", null: false
+    t.string "name"
+    t.string "tld", null: false
+    t.string "category"
+    t.text "description"
+    t.date "registered_on"
+    t.date "first_seen_on"
+    t.string "payment_providers", default: [], null: false, array: true
+    t.boolean "adult", default: false, null: false
+    t.integer "latest_rank"
+    t.bigint "latest_visits"
+    t.float "growth_3m"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "country", limit: 3
+    t.boolean "listed", default: true, null: false
+    t.string "html_lang", limit: 16
+    t.datetime "crawled_at"
+    t.boolean "spam", default: false, null: false
+    t.datetime "claimed_at"
+    t.boolean "hidden", default: false, null: false
+    t.datetime "reviewed_at"
+    t.index ["category"], name: "index_sites_on_category"
+    t.index ["country"], name: "index_sites_on_country"
+    t.index ["description"], name: "index_sites_on_description_trgm", opclass: :gin_trgm_ops, using: :gin
+    t.index ["domain"], name: "index_sites_on_domain", unique: true
+    t.index ["domain"], name: "index_sites_on_domain_trgm", opclass: :gin_trgm_ops, using: :gin
+    t.index ["growth_3m"], name: "index_sites_on_growth_3m"
+    t.index ["latest_rank"], name: "index_sites_on_latest_rank"
+    t.index ["listed"], name: "index_sites_on_listed"
+    t.index ["name"], name: "index_sites_on_name_trgm", opclass: :gin_trgm_ops, using: :gin
+  end
+
+  create_table "subscribers", force: :cascade do |t|
+    t.string "email", null: false
+    t.string "locale", default: "zh", null: false
+    t.datetime "confirmed_at"
+    t.datetime "unsubscribed_at"
+    t.datetime "confirm_sent_at"
+    t.date "last_sent_month"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_subscribers_on_email", unique: true
+  end
+
+  add_foreign_key "monthly_ranks", "sites"
+  add_foreign_key "site_claims", "sites"
+end
