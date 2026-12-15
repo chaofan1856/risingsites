@@ -1,4 +1,5 @@
 class SitesController < ApplicationController
+  rate_limit to: 60, within: 1.minute, only: :search, with: -> { too_many_requests }
   PER_PAGE = 20
 
   def show

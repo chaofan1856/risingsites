@@ -44,7 +44,9 @@ Rails.application.configure do
   config.active_support.report_deprecations = false
 
   # Replace the default in-process memory cache store with a durable alternative.
-  # config.cache_store = :mem_cache_store
+  # One cache for every web process and the monthly scripts: rate limits count across
+  # processes, and `Rails.cache.clear` after an import reaches the whole site.
+  config.cache_store = :file_store, Rails.root.join("tmp/cache/store"), { expires_in: 1.week }
 
   # Replace the default in-process and non-durable queuing backend for Active Job.
   # config.active_job.queue_adapter = :resque

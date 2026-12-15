@@ -768,6 +768,9 @@ en:
     e500_h1: Our server hit a snag
     e500_body: It's not you. Please wait a moment and try again.
     retry: Try again
+    e429_title: "Too many requests"
+    e429_h1: "Slow down a little"
+    e429_body: "You’ve sent a lot of requests in a short time. Please wait a few minutes and try again; normal browsing isn’t affected."
   faq:
     title: "FAQ"
     badge: "Help"

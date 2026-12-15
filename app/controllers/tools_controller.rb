@@ -1,4 +1,7 @@
 class ToolsController < ApplicationController
+  # Each new name asks every registry (RDAP), so cap how fast one visitor can check names.
+  rate_limit to: 60, within: 1.hour, only: :tld, name: "tld", with: -> { too_many_requests }
+  rate_limit to: 60, within: 1.minute, only: :compare, name: "compare", with: -> { too_many_requests }
   MAX_COMPARE = 5
 
   def compare

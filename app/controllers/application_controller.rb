@@ -12,6 +12,12 @@ class ApplicationController < ActionController::Base
 
   private
 
+  # For rate_limit: a friendly page in the visitor's language (also sent to scripts as 429).
+  def too_many_requests
+    response.headers["Retry-After"] = "300"
+    render "errors/too_many", status: :too_many_requests
+  end
+
   def same_origin_only
     fetch_site = request.headers["Sec-Fetch-Site"]
     origin = request.headers["Origin"]

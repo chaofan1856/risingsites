@@ -768,6 +768,9 @@ es:
     e500_h1: Nuestro servidor tuvo un problema
     e500_body: No es culpa tuya. Espera un momento y vuelve a intentarlo.
     retry: Reintentar
+    e429_title: "Demasiadas solicitudes"
+    e429_h1: "Un poco más despacio"
+    e429_body: "Has enviado muchas solicitudes en poco tiempo. Espera unos minutos y vuelve a intentarlo; la navegación normal no se ve afectada."
   faq:
     title: "Preguntas frecuentes"
     badge: "Ayuda"

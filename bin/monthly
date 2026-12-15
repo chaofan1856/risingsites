@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# The monthly data update, start to finish. Run it early each month (e.g. on the 2nd):
+#   cron:  0 6 2 * *  cd /path/to/app && RAILS_ENV=production bin/monthly >> log/monthly.log 2>&1
+# Steps: fetch the new Tranco list → import ranks → crawl new and stale homepages →
+# registration dates → reclassify → clear the page cache. If a step fails, the address in
+# 后台 → 系统设置 → 邮件 → 站长反馈通知 gets an email. Sending the monthly report email stays a
+# button (后台 → 月报订阅), so you can look at the new data first; SEND=1 sends it here too.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+step() {
+  echo "[$(date -u +%FT%TZ)] $1"
+  shift
+  if ! "$@"; then
+    echo "[$(date -u +%FT%TZ)] FAILED: $*"
+    FAILED_STEP="$*" bin/rails runner 'AdminMailer.alert("每月数据更新失败", "这一步出错了：#{ENV["FAILED_STEP"]}\n详情见服务器上的 log/monthly.log").deliver_now' || true
+    exit 1
+  fi
+}
+step "Fetch Tranco list"        bin/rails runner script/fetch_tranco.rb
+step "Import ranks"             bin/rails runner script/import_tranco.rb
+step "Crawl homepages"          bin/rails runner script/crawl_homepages.rb
+step "Registration dates"       bin/rails runner script/registration_dates.rb
+step "Reclassify"               bin/rails runner script/reclassify.rb
+step "Clear page cache"         bin/rails runner 'Rails.cache.clear'
+if [ "${SEND:-}" = "1" ]; then
+  step "Send monthly report"    bin/rails runner script/send_monthly.rb
+fi
+echo "[$(date -u +%FT%TZ)] Done. Check the new month in the admin, then send the report from 后台 → 月报订阅."

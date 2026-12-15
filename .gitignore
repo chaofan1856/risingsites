@@ -29,3 +29,7 @@
 
 # Front-end packages (copied from a local install). Built bundles in app/assets/builds are committed, so servers need no Node.
 /node_modules
+
+# Data kept across deploys: Tranco history (storage/tranco) and database backups (storage/backups)
+/storage/*
+!/storage/.keep

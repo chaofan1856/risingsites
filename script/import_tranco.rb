@@ -1,7 +1,7 @@
 # Loads monthly ranks for every domain in the latest Tranco list (top 1M).
 #   bin/rails runner script/import_tranco.rb
 #
-# Reads tmp/tranco/YYYY-MM.csv (rank,domain), one file per month, and the
+# Reads storage/tranco/YYYY-MM.csv (rank,domain), one file per month, and the
 # hand-checked site list in db/data/sites.json (domain => name, category, description, country).
 #
 # - Sites are upserted by domain, so ids, crawl results and lookups survive re-imports.
@@ -11,7 +11,7 @@
 # - Visits are estimated from rank with TrafficEstimate.
 require "json"
 
-dir = Rails.root.join(ENV.fetch("TRANCO_DIR", "tmp/tranco"))
+dir = Rails.root.join(ENV.fetch("TRANCO_DIR", "storage/tranco"))
 files = Dir[dir.join("*.csv")].sort
 abort "No Tranco files in #{dir}" if files.empty?
 months = files.map { |f| Date.strptime(File.basename(f, ".csv"), "%Y-%m") }

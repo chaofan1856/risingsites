@@ -1,0 +1,12 @@
+<% content_for :title, t("err.e429_title") %>
+<% content_for :noindex, true %>
+<div class="page errpage">
+  <section class="card err-hero">
+    <div class="err-big">429</div>
+    <h1><%= t("err.e429_h1") %></h1>
+    <p class="lead"><%= t("err.e429_body") %></p>
+    <div class="cta-btns err-btns">
+      <%= link_to t("err.home"), root_path, class: "btn" %>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Database backup: storage/backups/risingsites-YYYYMMDD-HHMM.dump (pg_dump custom format),
+# keeping the newest KEEP (default 14). Copy them off the server too (e.g. rclone / S3).
+#   cron:  30 3 * * *  cd /path/to/app && bin/backup >> log/backup.log 2>&1
+# Restore: pg_restore --clean --no-owner -d "$DATABASE_URL" storage/backups/<file>.dump
+set -euo pipefail
+cd "$(dirname "$0")/.."
+: "${DATABASE_URL:?set DATABASE_URL (the production database)}"
+mkdir -p storage/backups
+file="storage/backups/risingsites-$(date -u +%Y%m%d-%H%M).dump"
+pg_dump --format=custom --no-owner --file="$file.part" "$DATABASE_URL"
+mv "$file.part" "$file"
+echo "saved $file ($(du -h "$file" | cut -f1))"
+ls -1t storage/backups/risingsites-*.dump | tail -n +$(( ${KEEP:-14} + 1 )) | xargs -r rm --
