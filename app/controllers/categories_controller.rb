@@ -1,4 +1,5 @@
 class CategoriesController < ApplicationController
+  cache_page :index, :show, params: %w[sort page]
   SORTS = %w[visits growth newest].freeze
   PER_PAGE = 100
 

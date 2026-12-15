@@ -1,0 +1,46 @@
+# Runs on every push and pull request: security scan, then the test suite against PostgreSQL.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: Brakeman (security)
+        run: bin/brakeman --no-pager --quiet --no-exit-on-warn --exit-on-error
+      - name: Gem advisories
+        run: bin/bundler-audit check --update
+
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: siteradar
+          POSTGRES_PASSWORD: siteradar_dev
+        ports: ["5432:5432"]
+        options: --health-cmd="pg_isready" --health-interval=5s --health-timeout=5s --health-retries=10
+    env:
+      RAILS_ENV: test
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: Prepare database
+        run: bin/rails db:create db:schema:load
+      - name: Tests
+        run: bin/rails test
+      - name: Admin console bundle is committed
+        run: test -s app/assets/builds/admin.js

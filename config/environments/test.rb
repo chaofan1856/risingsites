@@ -4,6 +4,10 @@
 # and recreated between test runs. Don't rely on the data there!
 
 Rails.application.configure do
+  # Test-only encryption keys, so the suite (and CI) runs without config/master.key.
+  config.active_record.encryption.primary_key = "test-primary-key-not-secret-000000"
+  config.active_record.encryption.deterministic_key = "test-deterministic-key-not-secret-0"
+  config.active_record.encryption.key_derivation_salt = "test-key-derivation-salt-not-secret"
   # Settings specified here will take precedence over those in config/application.rb.
 
   # While tests run files are not watched, reloading is not necessary.

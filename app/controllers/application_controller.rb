@@ -1,4 +1,5 @@
 class ApplicationController < ActionController::Base
+  include PageCache
   # The site has no accounts and sets no cookies.
   before_action { request.session_options[:skip] = true }
   # Rails' CSRF tokens live in the session, which never reaches the browser here, so every

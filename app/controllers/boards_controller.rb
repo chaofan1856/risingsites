@@ -1,4 +1,5 @@
 class BoardsController < ApplicationController
+  cache_page :index, :trending, :newly_listed, :top, :monetized, params: %w[category tld sort provider page]
   PER_PAGE = 50
   PODIUM = 3
   SORTS = {

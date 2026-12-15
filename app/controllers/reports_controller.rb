@@ -1,4 +1,5 @@
 class ReportsController < ApplicationController
+  cache_page :index, :show
   def index
     @summaries = MonthlyReport.summaries
   end

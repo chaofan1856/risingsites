@@ -1,4 +1,5 @@
 class CountriesController < ApplicationController
+  cache_page :index, :show, params: %w[category sort page]
   SORTS = %w[visits growth newest].freeze
   PER_PAGE = 100
 

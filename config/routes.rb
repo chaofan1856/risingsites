@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  get "up" => "rails/health#show", as: :rails_health_check
+  get "up" => "health#show", as: :rails_health_check
   get "robots.txt" => "seo#robots", format: false
   get "sitemap.xml" => "seo#index", as: :sitemap, format: false
   get "sitemaps/pages.xml" => "seo#pages", as: :sitemap_pages, format: false

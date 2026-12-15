@@ -14,6 +14,8 @@ class SitesController < ApplicationController
     end
     return show_unranked if @site.latest_rank.nil?
     @ranks = @site.monthly_ranks.to_a
+    # A million of these, so no copy is kept on our disk (PageCache), but a CDN may keep one.
+    response.headers["Cache-Control"] = PageCache::CACHE_CONTROL unless params[:checked]
     @similar = @site.similar(6).includes(:monthly_ranks).to_a
     @neighbors = @site.neighbors
     @positions = @site.board_positions

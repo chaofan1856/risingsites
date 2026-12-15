@@ -43,8 +43,13 @@ class Setting < ApplicationRecord
   validates :key, inclusion: { in: FIELDS.keys }, uniqueness: true
 
   # All stored values, read once per request (Current is reset between requests).
+  # When the database can't be reached (the case an alert email is most needed), fall back to
+  # the environment variables and defaults, and try the database again next time.
   def self.values
     Current.settings ||= all.to_h { |s| [ s.key, s.secret? ? s.secret : s.value ] }
+  rescue ActiveRecord::ConnectionNotEstablished, ActiveRecord::StatementInvalid => e
+    Rails.logger.warn("[settings] database unavailable, using environment: #{e.class}")
+    {}
   end
 
   def self.get(key)

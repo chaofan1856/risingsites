@@ -1,14 +1,41 @@
 #!/usr/bin/env bash
-# Database backup: storage/backups/risingsites-YYYYMMDD-HHMM.dump (pg_dump custom format),
-# keeping the newest KEEP (default 14). Copy them off the server too (e.g. rclone / S3).
+# Daily database backup.
+#   1. pg_dump to storage/backups/risingsites-YYYYMMDD-HHMM.dump (custom format)
+#   2. check the file can be read back (pg_restore --list), so a broken backup is noticed now
+#   3. copy it off this server when BACKUP_REMOTE is set (an rclone remote: S3, R2, OSS, B2,
+#      Google Drive …), e.g. BACKUP_REMOTE=r2:risingsites-backups
+#   4. keep the newest KEEP (default 14) here and REMOTE_KEEP_DAYS (default 60) days there
+#   5. delete expired page-cache files (the file cache never removes them by itself)
+# Any failure emails the admin address (后台 → 系统设置 → 邮件) and exits non-zero.
 #   cron:  30 3 * * *  cd /path/to/app && bin/backup >> log/backup.log 2>&1
 # Restore: pg_restore --clean --no-owner -d "$DATABASE_URL" storage/backups/<file>.dump
 set -euo pipefail
 cd "$(dirname "$0")/.."
 : "${DATABASE_URL:?set DATABASE_URL (the production database)}"
+
+fail() {
+  echo "backup failed: $1" >&2
+  FAILED_STEP="数据库备份：$1" bin/rails runner 'AdminMailer.alert("数据库备份失败", ENV["FAILED_STEP"]).deliver_now' || true
+  exit 1
+}
+
 mkdir -p storage/backups
 file="storage/backups/risingsites-$(date -u +%Y%m%d-%H%M).dump"
-pg_dump --format=custom --no-owner --file="$file.part" "$DATABASE_URL"
+trap 'rm -f "$file.part"' EXIT # a half-written dump never stays behind
+pg_dump --format=custom --no-owner "$DATABASE_URL" > "$file.part" || fail "pg_dump 出错"
+pg_restore --list < "$file.part" > /dev/null || fail "备份文件读不回来（pg_restore --list）"
+[ -s "$file.part" ] || fail "备份文件是空的"
 mv "$file.part" "$file"
 echo "saved $file ($(du -h "$file" | cut -f1))"
+
+if [ -n "${BACKUP_REMOTE:-}" ]; then
+  command -v rclone > /dev/null || fail "设置了 BACKUP_REMOTE，但服务器上没有 rclone"
+  rclone copy "$file" "$BACKUP_REMOTE" || fail "复制到 $BACKUP_REMOTE 出错"
+  rclone delete --min-age "${REMOTE_KEEP_DAYS:-60}d" "$BACKUP_REMOTE" --include "risingsites-*.dump" || true
+  echo "copied to $BACKUP_REMOTE"
+else
+  echo "note: BACKUP_REMOTE is not set, so the backup only lives on this server"
+fi
+
 ls -1t storage/backups/risingsites-*.dump | tail -n +$(( ${KEEP:-14} + 1 )) | xargs -r rm --
+bin/rails runner 'Rails.cache.cleanup if Rails.cache.respond_to?(:cleanup)' || true

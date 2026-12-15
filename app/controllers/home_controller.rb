@@ -1,4 +1,5 @@
 class HomeController < ApplicationController
+  cache_page :index
   def index
     @month = DataMonth.current
     @boards = {

@@ -28,6 +28,36 @@ bin/build-admin
 
 它直接调用 `node_modules` 里的 esbuild 程序，不需要安装 Node.js。打包结果 `app/assets/builds/admin.js` 提交到仓库，服务器上不需要 Node。`node_modules` 不进仓库，需要时从已有的机器复制一份。
 
+### 自动测试
+
+```bash
+RAILS_ENV=test bin/rails db:create db:schema:load   # 第一次
+bin/rails test
+```
+
+测试会用一组小的示例数据，检查以下内容：
+- 6 种语言的所有页面
+- CSV 下载
+- 订阅、认领
+- 后台接口、页面缓存、健康检查
+- 6 种语言的文字是否一一对应
+
+推送到 GitHub 后，`.github/workflows/ci.yml` 会自动跑安全扫描和全部测试，不需要设置任何密钥。
+
+## 部署
+
+- 用项目里的 `Dockerfile` 打包。容器启动时会自动执行数据库迁移。
+- 把服务器上的一个目录挂到容器的 `/rails/storage`，里面放每月原始榜单和数据库备份，重新部署时不会丢。
+- 后台的打包文件 `app/assets/builds/admin.js` 已提交到仓库，服务器上不需要 Node。改了后台界面，要先在本机运行 `bin/build-admin` 再提交。
+- 页面缓存：
+  - 首页、榜单、分类、国家、月报和说明页，会在服务器上整页缓存 15 分钟。
+  - 后台保存任何内容、每月数据更新后，缓存会立即清空。
+  - 这些页面和网站详情页都会带上 `Cache-Control: public, s-maxage=900` 头，前面加 Cloudflare 这类 CDN 可以直接缓存。
+- 健康检查：`/up`。
+  - 数据库和缓存都正常时返回 `ok`，否则返回 503。
+  - `/up?detail=1` 会多告诉你数据月份是不是过期了。
+  - 用 UptimeRobot 之类的免费服务每 5 分钟访问一次 `/up`，网站挂了会发提醒给你。
+
 ## 服务器环境变量
 
 | 变量 | 说明 |
@@ -38,19 +68,21 @@ bin/build-admin
 | `APP_HOST` | 网站域名，用于邮件里的链接，默认 `risingsites.com` |
 | `RESEND_API_KEY`、`MAIL_FROM`、`NOTIFY_EMAIL` | 可选。也可以在后台“系统设置 → 邮件”里填，后台填的优先 |
 | `GA_MEASUREMENT_ID`、`GTM_ID` | 可选。也可以在后台“系统设置 → 访问统计”里填 |
+| `BACKUP_REMOTE` | 可选。备份复制到哪里（rclone 远程名，如 `r2:risingsites-backups`），需要服务器上装好 rclone |
+| `KEEP` / `REMOTE_KEEP_DAYS` | 可选。本机保留几份备份（默认 14）、远程保留几天（默认 60） |
 
 ## 定时任务
 
 ```cron
 # 每月 2 日：下载新的 Tranco 榜单 → 导入 → 抓取首页 → 注册日期 → 重新分类 → 清缓存
 0 6 2 * *  cd /app && RAILS_ENV=production bin/monthly >> log/monthly.log 2>&1
-# 每天备份数据库，保留最近 14 份
+# 每天备份数据库：检查能否读回、复制到 BACKUP_REMOTE、本机保留 14 份、清理过期缓存文件
 30 3 * * * cd /app && bin/backup >> log/backup.log 2>&1
 ```
 
 - 某一步失败时，会给后台“系统设置 → 邮件 → 站长反馈通知”里的邮箱发提醒；网站运行中出错也会提醒（同一个错误 30 分钟内只发一次）。
 - 月报邮件不会自动发出：数据更新完后，在后台“月报订阅”里先发一封测试给自己，再点“发送本月月报”。想自动发送就用 `SEND=1 bin/monthly`。
-- `storage/` 要放在部署之间保留的磁盘上：`storage/tranco/` 是每个月的原始榜单，导入时会用它们重建全部历史；`storage/backups/` 是数据库备份。备份最好再复制一份到服务器以外的地方。
+- `storage/` 要放在部署之间保留的磁盘上：`storage/tranco/` 是每个月的原始榜单，导入时会用它们重建全部历史；`storage/backups/` 是数据库备份。设置了 `BACKUP_REMOTE`，备份会自动再复制一份到服务器以外的地方。备份失败也会发邮件提醒，就算数据库连不上也能发出，这时用的是环境变量里的 `NOTIFY_EMAIL` 和 `RESEND_API_KEY`。
 
 ## 常用脚本
 

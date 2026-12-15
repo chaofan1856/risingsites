@@ -1,4 +1,5 @@
 class PagesController < ApplicationController
+  cache_page :about, :privacy, :terms, :contact, :faq, :advertise, :badges, :methodology
   def about
     @month = DataMonth.current
     @facts = {

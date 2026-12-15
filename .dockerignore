@@ -24,11 +24,18 @@
 /tmp/pids/*
 !/tmp/pids/.keep
 
-# Ignore assets.
+# Ignore assets. app/assets/builds stays: the admin console (admin.js) is built on a
+# developer machine with bin/build-admin and committed, because the image has no Node.
 /node_modules/
-/app/assets/builds/*
-!/app/assets/builds/.keep
 /public/assets
+
+# Data and backups live on a volume mounted at /rails/storage, not in the image.
+/storage/*
+!/storage/.keep
+
+# Test files and design drafts.
+/test/
+/gitnav-design/
 
 # Ignore development files
 /.devcontainer
