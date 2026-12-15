@@ -1533,6 +1533,8 @@ ko:
     others: "다른 국가·지역"
     note: "사이트의 국가는 도메인 끝(.jp 등)이나 페이지 언어로 추정한 값이에요. 등록 사이트가 %{min}개 미만인 국가는 아직 별도 순위가 없어요."
     all_title: "%{name} 사이트 (%{n})"
+    short: "국가·지역별 순위"
+    count: "%{n}개 국가·지역"
   csv:
     download: "CSV 다운로드"
     hint: "방문 수는 RisingSites의 추정치예요. 자유롭게 쓰되 출처로 RisingSites를 밝혀 주세요."

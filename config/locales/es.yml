@@ -1533,6 +1533,8 @@ es:
     others: "Otros países"
     note: "El país de un sitio se deduce de su dominio (como .jp) o del idioma de la página, así que es una estimación. Los países con menos de %{min} sitios aún no tienen ranking propio."
     all_title: "Sitios de %{name} (%{n})"
+    short: "Rankings por país"
+    count: "%{n} países y regiones"
   csv:
     download: "Descargar CSV"
     hint: "Las visitas son estimaciones de RisingSites. Puedes usarlas libremente, citando a RisingSites."

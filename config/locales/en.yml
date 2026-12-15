@@ -1533,6 +1533,8 @@ en:
     others: "Other countries"
     note: "A site’s country comes from its domain ending (like .jp) or its page language, so it is a best guess. Countries with fewer than %{min} listed sites don’t get their own board yet."
     all_title: "Sites from %{name} (%{n})"
+    short: "Rankings by country"
+    count: "%{n} countries and regions"
   csv:
     download: "Download CSV"
     hint: "Visits are RisingSites estimates. Free to use — please credit RisingSites."

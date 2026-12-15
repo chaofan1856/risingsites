@@ -1533,6 +1533,8 @@ zh:
     others: "其他国家和地区"
     note: "网站的国家来自域名后缀（如 .jp）或网页语言，是估计值。收录少于 %{min} 个网站的国家暂不单独成榜。"
     all_title: "%{name}的网站（%{n}）"
+    short: "按国家和地区看排名"
+    count: "%{n} 个国家和地区"
   csv:
     download: "下载 CSV"
     hint: "访问量是飞网的估计值，可以自由使用，请注明来源 RisingSites。"

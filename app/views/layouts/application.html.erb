@@ -46,6 +46,10 @@
                 <span class="np-icon" aria-hidden="true"><%= icon(:calendar) %></span>
                 <span class="np-text"><b><%= t("monthly.title") %></b><small><%= t("monthly.short") %></small></span>
               <% end %>
+              <%= link_to countries_path, class: ("on" if controller_name == "countries") do %>
+                <span class="np-icon" aria-hidden="true"><%= icon(:globe) %></span>
+                <span class="np-text"><b><%= t("country.nav") %></b><small><%= t("country.short") %></small></span>
+              <% end %>
               <%= link_to "#{t("boardsx.all")} ›", boards_path, class: "np-all" %>
             </div>
           </details>

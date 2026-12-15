@@ -34,6 +34,29 @@
         <%= link_to "#{t("home2.view_all")} ›", b[:path], class: "card-more" %>
       </section>
     <% end %>
+    <% if @countries.any? %>
+      <section class="card board-summary">
+        <header class="bs-head">
+          <span class="bs-icon" aria-hidden="true"><%= icon(:globe) %></span>
+          <div class="bs-title">
+            <h2><%= link_to t("country.index_title"), countries_path %></h2>
+            <p><%= t("country.index_desc", n: @countries.size) %></p>
+          </div>
+          <span class="bs-count"><%= t("country.count", n: @countries.size) %></span>
+        </header>
+        <ol class="rank-list">
+          <% @countries.first(5).each_with_index do |c, i| %>
+            <li><%= link_to country_path(code: c[:code].downcase) do %>
+              <span class="rank-badge r<%= i + 1 %>"><%= i + 1 %></span>
+              <span class="country-flag" aria-hidden="true"><%= country_flag(c[:code]) %></span>
+              <span class="rank-name"><b><%= country_name(c[:code]) %></b><small><%= c[:top].first(3).join(" · ") %></small></span>
+              <span class="rank-value"><b><%= compact_number(c[:visits]) %></b><small><%= t("boardsx.count", n: number_with_delimiter(c[:count])) %></small></span>
+            <% end %></li>
+          <% end %>
+        </ol>
+        <%= link_to "#{t("home2.view_all")} ›", countries_path, class: "card-more" %>
+      </section>
+    <% end %>
   </div>
 
   <section class="card board-more">

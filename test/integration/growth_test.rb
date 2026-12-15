@@ -76,6 +76,14 @@ class GrowthTest < ActionDispatch::IntegrationTest
     assert_equal "ja", response.parsed_body["locale"]
   end
 
+  test "country boards are listed with the other boards" do
+    get "/boards"
+    assert_includes response.body, %(href="/countries/jp")
+    assert_select "details.nav-menu a[href='/countries']"
+    get "/en/boards"
+    assert_includes response.body, "Rankings by country"
+  end
+
   test "the footer and sign-up card link to the channels once they are set" do
     get "/monthly"
     assert_not_includes response.body, "https://x.com/"

@@ -23,6 +23,7 @@ class BoardsController < ApplicationController
       total = key == :top ? [scope.count, 100].min : scope.count
       [key, { sites: scope.includes(:monthly_ranks).limit(5).to_a, total: total, path: path }]
     end
+    @countries = CountryStats.overview
   end
 
   def trending = board(:trending, Site.trending)
