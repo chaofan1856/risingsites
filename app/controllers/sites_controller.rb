@@ -58,6 +58,7 @@ class SitesController < ApplicationController
     @page = params[:page].to_i.clamp(1, @pages)
     @sites = scope.offset((@page - 1) * PER_PAGE).limit(PER_PAGE).includes(:monthly_ranks).to_a
     @suggestions = @total.zero? ? @search.suggestions : []
+    @topics = @search.topics
     prepare_empty if @q.blank? || @total.zero?
   end
 

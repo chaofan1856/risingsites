@@ -3,6 +3,7 @@
 <% surl = ->(changes) { search_path(base.merge(changes).merge(page: changes[:page]).compact) } %>
 <div class="page searchpage">
   <%= render "sites/search_box", q: @q %>
+  <%= render "sites/search_topics", topics: @topics %>
 
   <% if @q.present? && @total.positive? %>
     <div class="result-head">
@@ -26,8 +27,8 @@
           <%= link_to site_path(id: s.domain), class: "result-main" do %>
             <%= site_avatar(s, size: 44) %>
             <span class="result-text">
-              <b><%= highlight(s.domain, @q) %> <%= flag_tag(s) %><% if s.new_site? %> <span class="tag-new"><%= t("table.new") %></span><% end %></b>
-              <span class="result-desc"><%= highlight(s.description.to_s, @q) %></span>
+              <b><%= highlight(s.domain, @search.terms) %> <%= flag_tag(s) %><% if s.new_site? %> <span class="tag-new"><%= t("table.new") %></span><% end %></b>
+              <span class="result-desc"><%= highlight(s.description.to_s, @search.terms) %></span>
               <span class="result-meta">
                 <span class="chip"><%= category_label(s.category) %></span>
                 <span><%= t("site.web_rank") %> #<%= number_with_delimiter(s.latest_rank) %></span>

@@ -21,7 +21,7 @@ Site.where.not(crawled_at: nil).where(claimed_at: nil, reviewed_at: nil).select(
         attrs[f] = s[f] = Nokogiri::HTML5.fragment(v).text.strip
       end
       text = [s.name, s.description].compact.join(" ")
-      attrs[:adult] = true if !s.adult && "#{s.name} #{s.domain}".downcase.match?(HomepageCrawl::ADULT_WORDS)
+      attrs[:adult] = true if !s.adult && HomepageCrawl.adult_text?(s.name, s.domain, s.description)
       cat = SiteClassifier.category(s.domain, text)
       attrs[:category] = cat if cat != s.category
       spam = SiteClassifier.gambling?(s.domain, text)

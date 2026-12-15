@@ -21,9 +21,13 @@ module SeoHelper
 
   def seo_indexable? = Setting.get("seo.indexing") && !seo_page&.noindex && !content_for?(:noindex)
 
+  # A page's own image, else the one set in 后台 → SEO, else the built-in card for this
+  # language (public/og/share-<locale>.jpg, 1200×630).
   def seo_image
-    content_for(:og_image).presence || Setting.get("seo.og_image").presence
+    content_for(:og_image).presence || Setting.get("seo.og_image").presence || "#{request.base_url}/og/share-#{I18n.locale}.jpg"
   end
+
+  def default_seo_image? = content_for(:og_image).blank? && Setting.get("seo.og_image").blank?
 
   def seo_meta_tags
     tags = []
@@ -34,12 +38,13 @@ module SeoHelper
     tags << tag.meta(property: "og:description", content: seo_description)
     tags << tag.meta(property: "og:url", content: request.base_url + request.path)
     tags << tag.meta(property: "og:locale", content: html_lang.tr("-", "_"))
-    if (image = seo_image)
-      tags << tag.meta(property: "og:image", content: image)
-      tags << tag.meta(name: "twitter:card", content: "summary_large_image")
-    else
-      tags << tag.meta(name: "twitter:card", content: "summary")
+    tags << tag.meta(property: "og:image", content: seo_image)
+    if default_seo_image?
+      tags << tag.meta(property: "og:image:width", content: 1200)
+      tags << tag.meta(property: "og:image:height", content: 630)
     end
+    tags << tag.meta(property: "og:image:alt", content: t("brand_full"))
+    tags << tag.meta(name: "twitter:card", content: "summary_large_image")
     VERIFICATIONS.each do |key, name|
       code = Setting.get("seo.#{key}_verification").to_s.strip
       tags << tag.meta(name: name, content: code) if code.present?

@@ -324,6 +324,8 @@ zh:
     popular: 大家都在看
     nf_title: "没有找到 %{q}"
     partial_title: 名字相近的网站
+    topics: "相关榜单："
+    topic_category: "%{name}分类榜"
   cat2:
     index_title: 全部分类
     index_desc: "飞网把网站分成 %{n} 个分类。看看哪个领域访问量最大、哪个领域涨得最快。"
@@ -1252,6 +1254,7 @@ zh:
     method_card_title: 数字是怎么算出来的
     method_card_body: 所有数据来自 Tranco、RDAP 和首页扫描等公开来源。访问量由排名换算而来，计算方法完全公开。
     method_card_link: 阅读方法说明
+    skip: "跳到正文"
   nav:
     trending: 增长榜
     newly_listed: 新站榜

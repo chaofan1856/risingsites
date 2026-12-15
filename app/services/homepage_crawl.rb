@@ -26,7 +26,14 @@ class HomepageCrawl
     "lv" => "LV", "et" => "EE", "bn" => "BD", "hi" => "IN", "ur" => "PK", "ms" => "MY", "ar" => "SA", "kk" => "KZ",
     "uz" => "UZ", "az" => "AZ", "ka" => "GE", "hy" => "AM", "sl" => "SI", "en" => "US"
   }.freeze
-  ADULT_WORDS = /porn|xxx|hentai|bold ?web ?series|\bjav\b|\Ajav\d|\b\d+av\b|onlyfans|\bleaked\b|\bleaks?\b.*\bvideos\b|成人|av女優|アダルト|야동|성인|\bescorts?\b|blocked due to legislation|\bnsfw\b|sex ?(cams?|videos?|chat)|色情|порно/
+  ADULT_WORDS = /porn|xxx|hentai|bold ?web ?series|\bjav\b|\Ajav\d|\b\d+av\b|onlyfans|\bleaked\b|\bleaks?\b.*\bvideos\b|成人|av女優|アダルト|야동|성인|\bescorts?\b(?!\s+(carriers?|ships?|vessels?|destroyers?|missions?|duty|fighters?))|blocked due to legislation|\bnsfw\b|sex ?(cams?|videos?|chat)|色情|порно/
+  # Descriptions are longer and wordier, so only unmistakable terms count there ("leaked"
+  # alone would catch news sites). "Jav…" is often a cut-off "JavaScript".
+  ADULT_DESCRIPTION_WORDS = /porn|hentai|\bxxx\s+(videos?|movies?|tube|porn|sex)|\bfree\s+xxx\b|sex\s?(videos?|stories|story|cams?|chat|tube)|\badult\s+(videos?|games?|films?|movies?|content|sites?|humor)|\berotica?\b|\bnsfw\b|\bescorts?\b(?!\s+(carriers?|ships?|vessels?|destroyers?|missions?|duty|fighters?))|\bbokep\b|\bjav\b(?![.…a-z])|camrips?|\bmms\b.*\b(desi|leaked)|desi\s+(sex|mms)|色情|成人(影片|视频|視頻|网站|網站)|порно|хентай|секс|야동|アダルト|エロ/i
+
+  def self.adult_text?(name, domain, description)
+    "#{name} #{domain}".downcase.match?(ADULT_WORDS) || "#{name} #{description}".match?(ADULT_DESCRIPTION_WORDS)
+  end
 
   def initialize(domain)
     @domain = domain.to_s.downcase
@@ -48,7 +55,7 @@ class HomepageCrawl
     description = meta(head, "description") || meta(head, "og:description")
     lang = head[/<html[^>]*\blang\s*=\s*["']?([a-zA-Z]{2,3}(?:[-_][a-zA-Z0-9]{2,4})?)/i, 1]&.downcase&.tr("_", "-")
     text = [title, site_name, description, @domain].compact.join(" ").downcase
-    adult = head.match?(/RTA-5042-1996-1400-1577-RTA|<meta[^>]+name=["']rating["'][^>]+content=["'](adult|mature|RTA)/i) || [title, @domain].compact.join(" ").downcase.match?(ADULT_WORDS)
+    adult = head.match?(/RTA-5042-1996-1400-1577-RTA|<meta[^>]+name=["']rating["'][^>]+content=["'](adult|mature|RTA)/i) || self.class.adult_text?(title, @domain, description)
 
     Result.new(
       status: :ok,

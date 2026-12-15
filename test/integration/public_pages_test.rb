@@ -57,6 +57,26 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     assert_not_includes response.body, "/countries/us" # only two US sites in this world
   end
 
+  test "search shows the matching board and highlights each word" do
+    get "/search?q=#{CGI.escape("日本")}"
+    assert_includes response.body, %(href="/countries/jp")
+    get "/search?q=JP+description"
+    assert_response :success
+    assert_includes response.body, "<mark>JP</mark>"
+  end
+
+  test "every page has a skip link, icons and a share image for its language" do
+    get "/ja/top"
+    assert_includes response.body, %(class="skip-link" href="#main")
+    assert_includes response.body, %(id="main")
+    assert_includes response.body, %(<link rel="manifest" href="/manifest.webmanifest">)
+    assert_includes response.body, %(<meta property="og:image" content="http://www.example.com/og/share-ja.jpg">)
+    Setting.update_all_from({ "seo.og_image" => "https://cdn.example/custom.png" })
+    get "/ja/top"
+    assert_includes response.body, %(content="https://cdn.example/custom.png")
+    %w[zh en ja ko ru es].each { |l| assert File.exist?(Rails.root.join("public/og/share-#{l}.jpg")), l }
+  end
+
   test "unknown pages are a friendly 404" do
     get "/nope-this-page"
     assert_response :not_found

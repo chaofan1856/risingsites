@@ -324,6 +324,8 @@ ko:
     popular: 지금 인기
     nf_title: "%{q}을(를) 찾지 못했어요"
     partial_title: 이름이 비슷한 사이트
+    topics: "관련 순위:"
+    topic_category: "%{name} 분류 순위"
   cat2:
     index_title: 전체 카테고리
     index_desc: "RisingSites는 사이트를 %{n}개 카테고리로 나눕니다. 어느 분야에 트래픽이 가장 많고 어디가 가장 빠르게 크는지 확인하세요."
@@ -1252,6 +1254,7 @@ ko:
     method_card_title: 숫자는 어디서 오나요
     method_card_body: 모든 데이터는 Tranco, RDAP, 홈페이지 스캔 같은 공개 출처에서 옵니다. 방문 수는 순위를 환산한 추정치이며, 방법은 모두 공개되어 있습니다.
     method_card_link: 방법론 읽기
+    skip: "본문으로 건너뛰기"
   nav:
     trending: 급상승
     newly_listed: 신규

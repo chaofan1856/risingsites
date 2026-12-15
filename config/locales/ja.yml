@@ -324,6 +324,8 @@ ja:
     popular: いま人気
     nf_title: "%{q}は見つかりませんでした"
     partial_title: 名前が似ているサイト
+    topics: "関連ランキング："
+    topic_category: "%{name}カテゴリのランキング"
   cat2:
     index_title: すべてのカテゴリ
     index_desc: "RisingSitesはサイトを%{n}のカテゴリに分けています。どの分野のアクセスが多く、どこが速く伸びているかを見てみましょう。"
@@ -1252,6 +1254,7 @@ ja:
     method_card_title: 数字の出どころ
     method_card_body: データはすべてTranco、RDAP、トップページの読み取りなどの公開情報から取得しています。訪問数は順位から換算した推定値で、算出方法はすべて公開しています。
     method_card_link: 算出方法を読む
+    skip: "本文へ移動"
   nav:
     trending: 急上昇
     newly_listed: 新着

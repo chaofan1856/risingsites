@@ -1,0 +1,13 @@
+<%# Boards whose category or country name matches the search ("日本", "AI 工具"…). %>
+<% if topics.any? %>
+  <nav class="topic-links" aria-label="<%= t("search2.topics") %>">
+    <span class="muted"><%= t("search2.topics") %></span>
+    <% topics.each do |kind, key| %>
+      <% if kind == :category %>
+        <%= link_to category_path(id: key), class: "topic-link" do %><span class="cat-icon sm" style="<%= category_style(key) %>" aria-hidden="true"><%= category_icon(key) %></span><%= t("search2.topic_category", name: category_label(key)) %> ›<% end %>
+      <% else %>
+        <%= link_to country_path(code: key.downcase), class: "topic-link" do %><span class="country-flag sm" aria-hidden="true"><%= country_flag(key) %></span><%= t("country.show_title", name: country_name(key)) %> ›<% end %>
+      <% end %>
+    <% end %>
+  </nav>
+<% end %>

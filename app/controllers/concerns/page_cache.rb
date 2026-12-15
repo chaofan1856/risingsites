@@ -10,8 +10,10 @@
 module PageCache
   extend ActiveSupport::Concern
   EXPIRES = 15.minutes
-  # Tells browsers to check back soon and shared caches (a CDN) to keep a copy longer.
-  CACHE_CONTROL = "public, max-age=60, s-maxage=900, stale-while-revalidate=300".freeze
+  # Browsers check back every time (a cheap 304 thanks to the ETag), so after a deploy no
+  # one is left with a page pointing at old asset files. A CDN may keep a copy for 15
+  # minutes: purge it after each deploy.
+  CACHE_CONTROL = "public, max-age=0, must-revalidate, s-maxage=900".freeze
 
   class_methods do
     def cache_page(*actions, params: [])
@@ -28,7 +30,7 @@ module PageCache
     unless request.get? && (query.keys - allowed).empty?
       return yield
     end
-    key = ["page", request.path, query.sort, DataMonth.current]
+    key = ["page", Rails.configuration.x.code_stamp, request.path, query.sort, DataMonth.current]
     if (body = Rails.cache.read(key))
       response.headers["Cache-Control"] = CACHE_CONTROL
       response.headers["X-Page-Cache"] = "hit"

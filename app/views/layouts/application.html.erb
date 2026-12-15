@@ -7,7 +7,12 @@
     <%= seo_meta_tags %>
     <%= csp_meta_tag %>
     <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#1677ff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#111317" media="(prefers-color-scheme: dark)">
     <% I18n.available_locales.each do |l| %><link rel="alternate" hreflang="<%= html_lang(l) %>" href="<%= locale_switch_path(l) %>">
     <% end %><link rel="alternate" hreflang="x-default" href="<%= locale_switch_path(:en) %>">
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
@@ -16,6 +21,7 @@
     <%= yield :head %>
   </head>
   <body>
+    <a class="skip-link" href="#main"><%= t("ui.skip") %></a>
     <% if Setting.get("site.notice") %><div class="demo-bar"><%= t("demo_notice") %></div><% end %>
     <header class="header">
       <div class="wrap header-row">
@@ -73,7 +79,7 @@
       </div>
     </header>
 
-    <main class="wrap content"><%= yield %></main>
+    <main class="wrap content" id="main" tabindex="-1"><%= yield %></main>
 
     <footer class="footer">
       <div class="wrap footer-row">
@@ -356,6 +362,29 @@
           }
           follow();
         });
+        // Chart ranges, list tabs and "show all" are hidden inputs switched by their labels.
+        // Make those labels buttons: reachable with Tab, pressed with Enter or Space, and
+        // announced as pressed or not.
+        var toggles = function () {
+          document.querySelectorAll("label[for]").forEach(function (l) {
+            var input = document.getElementById(l.htmlFor);
+            if (!input || !input.hidden || !/^(radio|checkbox)$/.test(input.type)) return;
+            l.tabIndex = 0; l.setAttribute("role", "button"); l.setAttribute("aria-pressed", input.checked);
+          });
+        };
+        document.addEventListener("change", function (e) {
+          var t = e.target;
+          if (!t.hidden || !/^(radio|checkbox)$/.test(t.type)) return;
+          var group = t.type === "radio" && t.name ? document.querySelectorAll('input[name="' + t.name + '"]') : [t];
+          group.forEach(function (i) { document.querySelectorAll('label[for="' + i.id + '"]').forEach(function (l) { l.setAttribute("aria-pressed", i.checked); }); });
+        });
+        document.addEventListener("keydown", function (e) {
+          var l = e.target.closest && e.target.closest('label[role="button"][for]');
+          if (!l || (e.key !== "Enter" && e.key !== " ")) return;
+          e.preventDefault(); l.click();
+        });
+        document.addEventListener("turbo:load", toggles);
+        if (!window.Turbo) document.addEventListener("DOMContentLoaded", toggles);
         document.addEventListener("turbo:load", follow);
         if (!window.Turbo) document.addEventListener("DOMContentLoaded", follow);
         document.addEventListener("keydown", function (e) {

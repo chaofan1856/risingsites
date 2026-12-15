@@ -324,6 +324,8 @@ en:
     popular: Popular right now
     nf_title: "We couldn't find %{q}"
     partial_title: Sites with similar names
+    topics: "Related boards:"
+    topic_category: "%{name} board"
   cat2:
     index_title: All categories
     index_desc: "RisingSites groups sites into %{n} categories. See which areas get the most traffic and which are growing fastest."
@@ -1252,6 +1254,7 @@ en:
     method_card_title: Where the numbers come from
     method_card_body: All data comes from public sources such as Tranco, RDAP and our homepage scan. Visits are converted from rank, and the method is fully public.
     method_card_link: Read the methodology
+    skip: "Skip to content"
   nav:
     trending: Trending
     newly_listed: New

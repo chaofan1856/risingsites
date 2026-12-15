@@ -324,6 +324,8 @@ es:
     popular: Populares ahora
     nf_title: "No encontramos %{q}"
     partial_title: Sitios con nombres parecidos
+    topics: "Rankings relacionados:"
+    topic_category: "Ranking de %{name}"
   cat2:
     index_title: Todas las categorías
     index_desc: "RisingSites agrupa los sitios en %{n} categorías. Mira qué áreas reciben más tráfico y cuáles crecen más rápido."
@@ -1252,6 +1254,7 @@ es:
     method_card_title: De dónde salen las cifras
     method_card_body: Todos los datos vienen de fuentes públicas como Tranco, RDAP y el análisis de la página de inicio. Las visitas se calculan a partir del puesto y el método es totalmente público.
     method_card_link: Leer la metodología
+    skip: "Saltar al contenido"
   nav:
     trending: Tendencia
     newly_listed: Nuevos
