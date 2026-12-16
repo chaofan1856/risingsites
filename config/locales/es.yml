@@ -156,6 +156,7 @@ es:
         d: Aparecen un veredicto, barras de diferencia y gráficos de tendencia
     recent: Comparados recientemente
   tld2:
+    affiliate_note: "Algunos enlaces de registro son de afiliado: si registras a través de ellos, podemos recibir una comisión sin coste extra para ti."
     title: "¿Sigue libre el dominio que quieres?"
     sub: "Escribe un nombre para comprobar %{n} extensiones populares a la vez. Gratis y sin registro."
     placeholder: Escribe un nombre, p. ej. risingsites

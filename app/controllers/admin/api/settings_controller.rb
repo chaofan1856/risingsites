@@ -3,7 +3,11 @@ module Admin
     class SettingsController < BaseController
       before_action :set_group, only: %i[show update]
 
-      def show = render(json: Setting.group_values(@group))
+      def show
+        data = Setting.group_values(@group)
+        data = data.merge(clicks: AffiliateClick.totals, names: Registrars::LIST.transform_values(&:first)) if @group == "affiliate"
+        render json: data
+      end
 
       def update
         fields = Setting::FIELDS.select { |_, f| f[:group] == @group }
@@ -13,7 +17,7 @@ module Admin
         end
         Setting.update_all_from(values, clear: Array(params[:clear]) & fields.keys)
         clear_public_cache if @group.in?(%w[site seo analytics]) # these show on every page
-        render json: Setting.group_values(@group)
+        show
       end
 
       def mail_test
@@ -53,6 +57,10 @@ module Admin
         return "发帖语言只能是网站的六种语言之一" if v.key?("social.locale") && !v["social.locale"].in?(Setting::LOCALES)
         return "频道填 @频道名，或以 -100 开头的数字 ID" if v["social.telegram_chat"].present? && v["social.telegram_chat"] !~ /\A(@[A-Za-z0-9_]{4,32}|-?\d{5,20})\z/
         return "机器人 Token 格式应为 数字:字母串（从 @BotFather 获得）" if v["social.telegram_bot_token"].present? && v["social.telegram_bot_token"] !~ /\A\d+:[\w-]{20,}\z/
+        Registrars::LIST.each do |key, (name, _)|
+          tpl = v["affiliate.#{key}"].to_s.strip
+          return "#{name} 推广链接要以 https:// 开头，并包含 {domain} 或 {url}" if tpl.present? && !Registrars.valid_template?(tpl)
+        end
         %w[mail.from].each do |k|
           return "发件人格式：名称 <地址>，例如 RisingSites <report@risingsites.com>" if v.key?(k) && v[k].to_s !~ /\A[^<>]*<[^<>@\s]+@[^<>@\s]+>\z|\A[^<>@\s]+@[^<>@\s]+\z/
         end

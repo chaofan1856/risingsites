@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_190000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -28,6 +28,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_190000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["slot"], name: "index_ads_on_slot"
+  end
+
+  create_table "affiliate_clicks", force: :cascade do |t|
+    t.date "day", null: false
+    t.string "registrar", limit: 24, null: false
+    t.integer "clicks", default: 0, null: false
+    t.index ["day", "registrar"], name: "index_affiliate_clicks_on_day_and_registrar", unique: true
   end
 
   create_table "articles", force: :cascade do |t|

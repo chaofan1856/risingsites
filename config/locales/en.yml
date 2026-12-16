@@ -156,6 +156,7 @@ en:
         d: A verdict, gap bars and trend charts appear
     recent: Recently compared
   tld2:
+    affiliate_note: "Some registrar links are affiliate links: if you register through one, we may earn a commission at no extra cost to you."
     title: Is the domain you want still free?
     sub: "Enter a name to check %{n} popular extensions at once. Free, no sign-up."
     placeholder: Enter a name, e.g. risingsites
