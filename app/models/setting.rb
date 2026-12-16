@@ -47,14 +47,7 @@ class Setting < ApplicationRecord
     "analytics.ga_measurement_id" => { group: "analytics", type: :string, env: "GA_MEASUREMENT_ID" },
     "analytics.gtm_id"            => { group: "analytics", type: :string, env: "GTM_ID" },
     "analytics.ga_property_id"    => { group: "analytics", type: :string },
-    "analytics.ga_credentials"    => { group: "analytics", type: :secret },
-
-    # 推广链接（域名检查页的注册商链接，见 Registrars）
-    "affiliate.namecheap" => { group: "affiliate", type: :string },
-    "affiliate.porkbun"   => { group: "affiliate", type: :string },
-    "affiliate.spaceship" => { group: "affiliate", type: :string },
-    "affiliate.dynadot"   => { group: "affiliate", type: :string },
-    "affiliate.godaddy"   => { group: "affiliate", type: :string }
+    "analytics.ga_credentials"    => { group: "analytics", type: :secret }
   }.freeze
 
   GROUPS = FIELDS.values.map { |f| f[:group] }.uniq.freeze

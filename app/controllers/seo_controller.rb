@@ -8,7 +8,7 @@ class SeoController < ActionController::Base
   def robots
     expires_in 1.hour, public: true
     rules = if Setting.get("seo.indexing")
-      ["Disallow: /search", "Disallow: /*/search", "Disallow: /badge/", "Disallow: /claims/", "Disallow: /*/claims/", "Disallow: /admin", "Disallow: /go/"]
+      ["Disallow: /search", "Disallow: /*/search", "Disallow: /badge/", "Disallow: /claims/", "Disallow: /*/claims/", "Disallow: /admin"]
     else
       ["Disallow: /"]
     end

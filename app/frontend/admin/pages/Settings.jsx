@@ -283,52 +283,6 @@ function AnalyticsTab() {
   );
 }
 
-// Affiliate links for the registrar buttons on the domain check page (Registrars on the server).
-const AFFILIATE_KEYS = ['namecheap', 'porkbun', 'spaceship', 'dynadot', 'godaddy'];
-const affiliateRule = { pattern: /^$|^https:\/\/\S*(\{domain\}|\{url\})\S*$/, message: '以 https:// 开头，并包含 {domain} 或 {url}' };
-
-function AffiliateTab() {
-  const { form, data, loading, saving, save } = useSettings('affiliate');
-  if (loading && !data) return <Skeleton active />;
-  const names = data?.names || {};
-  const clicks = data?.clicks || {};
-  const rows = AFFILIATE_KEYS.map((k) => ({ key: k, name: names[k] || k, on: !!data?.[`affiliate.${k}`], d7: clicks[k]?.[7] || 0, d30: clicks[k]?.[30] || 0 }));
-  return (
-    <Row gutter={24}>
-      <Col xs={24} lg={14}>
-        <Form form={form} layout="vertical">
-          <Typography.Paragraph type="secondary" style={{ marginTop: 0 }}>
-            域名检查页上，没被注册的域名旁边有“去注册”按钮。填了推广链接的注册商排在前面（最多显示 2 个），访客点进去注册，你拿佣金；都不填时显示 Namecheap 和 Porkbun 的普通链接。
-            填了任意一个推广链接后，页面底部会自动加一句“部分注册链接是推广链接”的说明。
-          </Typography.Paragraph>
-          {AFFILIATE_KEYS.map((k) => (
-            <Form.Item key={k} name={k} label={names[k] || k} rules={[affiliateRule]}>
-              <Input placeholder="https://…{domain}… 或 https://…?u={url}" />
-            </Form.Item>
-          ))}
-          <Button type="primary" loading={saving} onClick={() => save()}>保存</Button>
-        </Form>
-      </Col>
-      <Col xs={24} lg={10}>
-        <Alert type="info" showIcon message="怎么填" description={<Steps items={[
-          '先在注册商的推广（Affiliate）计划注册，拿到你的推广链接',
-          <>链接里用 <Typography.Text code>{'{domain}'}</Typography.Text> 代表访客要注册的域名，例如 https://注册商/search?domain={'{domain}'}&ref=你的ID</>,
-          <>如果推广平台（如 Impact、CJ）是把目标网址包在链接里，用 <Typography.Text code>{'{url}'}</Typography.Text> 代表这个注册商的搜索页网址，例如 https://平台链接?u={'{url}'}</>,
-          '保存后到前台“域名检查”查一个没被注册的名字，点按钮确认能跳到注册页',
-        ]} />} />
-        <Card size="small" title="点击次数" style={{ marginTop: 16 }}>
-          <Table size="small" pagination={false} dataSource={rows} columns={[
-            { title: '注册商', dataIndex: 'name', render: (n, r) => <Space>{n}{r.on ? <Tag color="green">推广链接</Tag> : <Tag>普通链接</Tag>}</Space> },
-            { title: '近 7 天', dataIndex: 'd7', align: 'right' },
-            { title: '近 30 天', dataIndex: 'd30', align: 'right' },
-          ]} />
-          <Typography.Paragraph type="secondary" style={{ marginTop: 8, marginBottom: 0 }}>只记点击次数，不记访客信息；搜索引擎爬虫的点击不算。实际注册和佣金以推广平台的后台为准。</Typography.Paragraph>
-        </Card>
-      </Col>
-    </Row>
-  );
-}
-
 export default function Settings() {
   const [tab, setTab] = useState(new URLSearchParams(window.location.search).get('tab') || 'site');
   const change = (k) => { setTab(k); window.history.replaceState({}, '', `/admin/settings?tab=${k}`); };
@@ -340,7 +294,6 @@ export default function Settings() {
         { key: 'seo', label: 'SEO', children: <SeoTab /> },
         { key: 'analytics', label: '访问统计（Google Analytics）', children: <AnalyticsTab /> },
         { key: 'login', label: '用户登录', children: <LoginTab /> },
-        { key: 'affiliate', label: '推广链接', children: <AffiliateTab /> },
       ]} />
     </Card>
   );

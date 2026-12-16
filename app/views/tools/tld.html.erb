@@ -1,6 +1,5 @@
 <% content_for :title, @name.present? ? "#{@name} – #{t("tld.title")}" : t("tld.title") %>
-<%# Registrar links go through /go/… (counted, then on to the registrar; affiliate link when set in the admin). %>
-<% reg_links = ->(domain) { Registrars.shown.map { |k| [Registrars.name(k), go_register_path(registrar: k, d: domain, locale: nil)] } } %>
+<% reg_links = ->(domain) { [["Namecheap", "https://www.namecheap.com/domains/registration/results/?domain=#{domain}"], ["Porkbun", "https://porkbun.com/checkout/search?q=#{domain}"]] } %>
 <div class="page tldpage" <% if @name.present? %>data-tld-name="<%= @name %>"<% end %>>
   <section class="tld-hero">
     <h1><%= t("tld2.title") %></h1>
@@ -53,7 +52,7 @@
         <div class="com-actions">
           <% if com.free? %>
             <% reg_links.(com.domain).each_with_index do |(label, url), i| %>
-              <a class="btn <%= "ghost" if i.positive? %>" href="<%= url %>" rel="sponsored nofollow noopener" target="_blank"><%= t("tld2.register_on", site: label) %> ↗</a>
+              <a class="btn <%= "ghost" if i.positive? %>" href="<%= url %>" rel="nofollow noopener" target="_blank"><%= t("tld2.register_on", site: label) %> ↗</a>
             <% end %>
             <button type="button" class="btn ghost" data-copy="<%= com.domain %>" data-done="<%= t("site.copied") %>"><%= t("tld2.copy") %></button>
           <% elsif com.taken? %>
@@ -82,7 +81,7 @@
         <% if free_list.any? %>
           <div class="rec-list">
             <% free_list.first(3).each do |r| %>
-              <a class="rec" href="<%= reg_links.(r.domain).first.last %>" rel="sponsored nofollow noopener" target="_blank"><b><%= r.domain %></b><span><%= t("tld2.register") %> ↗</span></a>
+              <a class="rec" href="<%= reg_links.(r.domain).first.last %>" rel="nofollow noopener" target="_blank"><b><%= r.domain %></b><span><%= t("tld2.register") %> ↗</span></a>
             <% end %>
           </div>
         <% else %>
@@ -130,7 +129,7 @@
                     </dl>
                   <% elsif r.free? %>
                     <p class="tld-actions">
-                      <% reg_links.(r.domain).each do |label, url| %><a href="<%= url %>" rel="sponsored nofollow noopener" target="_blank"><%= label %> ↗</a><% end %>
+                      <% reg_links.(r.domain).each do |label, url| %><a href="<%= url %>" rel="nofollow noopener" target="_blank"><%= label %> ↗</a><% end %>
                       <button type="button" class="linkish copy-mini" data-copy="<%= r.domain %>" data-done="<%= t("site.copied") %>"><%= t("tld2.copy") %></button>
                     </p>
                   <% else %>
@@ -154,14 +153,14 @@
               <span class="status"><%= r.free? ? "✓ " : "" %><%= t("tld.#{r.status}") %></span>
               <span class="domain"><%= r.domain %></span>
               <% if (site = @listed[r.domain]) %><%= link_to t("tld.in_list"), site_path(id: site.domain), class: "chip" %><% end %>
-              <% if r.free? %><a class="label link" href="<%= reg_links.(r.domain).first.last %>" rel="sponsored nofollow noopener" target="_blank"><%= t("tld2.register") %> ↗</a><% end %>
+              <% if r.free? %><a class="label link" href="<%= reg_links.(r.domain).first.last %>" rel="nofollow noopener" target="_blank"><%= t("tld2.register") %> ↗</a><% end %>
               <%= link_to "#{t("tld2.check_all")} ›", tld_check_path(name: r.domain.delete_suffix(".com")), class: "label link" %>
             </li>
           <% end %>
         </ul>
       </section>
     <% end %>
-    <p class="note"><%= t("tld.disclaimer") %><% if Registrars.any_affiliate? %> <%= t("tld2.affiliate_note") %><% end %></p>
+    <p class="note"><%= t("tld.disclaimer") %></p>
   <% end %>
 
   <section class="board-card">

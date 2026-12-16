@@ -114,18 +114,6 @@
         89
       ],
       "note": "Only code constants (LISTED, BOARD, HEAD_RANK), Date#iso8601 of a month parsed with strptime, and n.to_i are interpolated; no request input reaches this SQL."
-    },
-    {
-      "warning_type": "Redirect",
-      "warning_code": 18,
-      "fingerprint": "f64a85bddd6df16853f5f467629e238897ed07a86999e2697b5cbf20704f99e9",
-      "check_name": "Redirect",
-      "message": "Possible unprotected redirect",
-      "file": "app/controllers/outbound_controller.rb",
-      "line": 13,
-      "link": "https://brakemanscanner.org/docs/warning_types/redirect/",
-      "confidence": "High",
-      "note": "Destination is one of the fixed registrars in Registrars::LIST (or its admin-set affiliate link) with a domain checked against Registrars::DOMAIN; a visitor cannot choose the host. Covered by test/integration/affiliate_test.rb."
     }
   ],
   "brakeman_version": "8.1.1"
