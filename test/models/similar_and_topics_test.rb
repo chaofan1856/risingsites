@@ -95,4 +95,11 @@ class SimilarAndTopicsTest < ActionDispatch::IntegrationTest
     assert SiteClassifier.placeholder?("Remoby", "This domain is an active and legitimate web address operated by Remoby LTD for technical purposes.")
     assert_not SiteClassifier.placeholder?("Domain information for .uk", "Look up who owns a .uk domain")
   end
+
+  test "thai and indonesian betting sites count as gambling" do
+    assert SiteClassifier.gambling?("m98.example", "M98 เว็บตรงไม่ผ่านเอเย่นต์ ฝากถอนภายใน 10 วินาที")
+    assert SiteClassifier.gambling?("w4d.example", "Rasakan sensasi hiburan digital bersama WASIAT4D")
+    # Coin Master tips mention free spins but are not gambling.
+    assert_not SiteClassifier.gambling?("tips.example", "Today's Coin Master free spins and coin links")
+  end
 end

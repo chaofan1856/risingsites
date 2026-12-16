@@ -179,7 +179,7 @@ module SiteClassifier
     }
   }.freeze
 
-  GAMBLING = /🎰|ganhe até r\$|ক্যাসিনো|ক্যাসিনো|gali (bazar|disawar)|disawar|satta|matka(?!t)|kalyan ?(matka|chart|result|night|panel|jodi)|casino|\bslots?\b|slot gacor|gacor|togel|\bjudi\b|baccarat|jackpot|1xbet|\bbetting\b|sportsbook|lottery|lotto|bookmaker|roulette|próximo milionário|կազինո|խաղադրույք|apostas|bet365|\bmostbet|melbet|\b1win\b|dafabet|betway|sbobet|\bpkv\b|aviator game|\btoto\b|казино|ставки на спорт|букмекер|博彩|赌场|赌博|彩票|时时彩|娱乐城|腾龙娱乐|カジノ|토토|카지노|도박|바카라|슬롯|apuestas/
+  GAMBLING = /välkomstbonus|เว็บตรง|ฝากถอน|เว็บพนัน|คาสิโน|บาคาร่า|สล็อต|বেটিং|sign-?up bonus|hiburan digital|🎰|ganhe até r\$|ক্যাসিনো|ক্যাসিনো|gali (bazar|disawar)|disawar|satta|matka(?!t)|kalyan ?(matka|chart|result|night|panel|jodi)|casino|\bslots?\b|slot gacor|gacor|togel|\bjudi\b|baccarat|jackpot|1xbet|\bbetting\b|sportsbook|lottery|lotto|bookmaker|roulette|próximo milionário|կազինո|խաղադրույք|apostas|bet365|\bmostbet|melbet|\b1win\b|dafabet|betway|sbobet|\bpkv\b|aviator game|\btoto\b|казино|ставки на спорт|букмекер|博彩|赌场|赌博|彩票|时时彩|娱乐城|腾龙娱乐|カジノ|토토|카지노|도박|바카라|슬롯|apuestas/
   # Gambling words that show up squashed into domain names (mawartoto, 1x-cricketwin, slot88).
   GAMBLING_DOMAIN = /toto(?=\d|-|\z)|mawartoto|olxtoto|togel|gacor|casino|kasino|judi(?!c)|slot(s|\d|gacor|online)|1xbet|\A1x-|1win|cricketwin|bet\d{2,}|\d{2,}bet|betting|sportsbook|baccarat|jackpot|satta|matka(?!t)|lottery|lotto|exchbet|\Avbet\z/
   # Placeholder and parked pages: not a real website yet.
