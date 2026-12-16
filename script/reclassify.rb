@@ -4,7 +4,8 @@
 # Hand-checked sites (db/data/sites.json) keep their category and are never flagged.
 #   bin/rails runner script/reclassify.rb
 $stdout.sync = true
-hand_checked = JSON.parse(File.read(Rails.root.join("db/data/sites.json"))).keys.to_set
+hand_list = JSON.parse(File.read(Rails.root.join("db/data/sites.json")))
+hand_checked = hand_list.keys.to_set
 changes = Hash.new(0)
 checked = 0
 
@@ -15,9 +16,13 @@ Site.where.not(crawled_at: nil).where(claimed_at: nil, reviewed_at: nil).select(
       checked += 1
       attrs = {}
       if hand_checked.include?(s.domain)
-        # Hand-checked: category stays, only the finer topic is worked out.
-        sub = SiteClassifier.subcategory(s.category, [s.name, s.description].compact.join(" "))
-        s.update_columns(subcategory: sub) if sub != s.subcategory
+        # Hand-checked: the category is the one in the list (when it gives one); only the
+        # finer topic is worked out from the text.
+        cat = hand_list.dig(s.domain, "category").presence_in(Site::CATEGORIES) || s.category
+        sub = SiteClassifier.subcategory(cat, [s.name, s.description].compact.join(" "))
+        hand = { category: cat, subcategory: sub }.reject { |k, v| s[k] == v }
+        hand.each_key { |k| changes[k] += 1 }
+        s.update_columns(hand) if hand.any?
         next
       end
       # Names and descriptions stored before entities were decoded (&eacute; …).
@@ -44,10 +49,21 @@ end
 
 Rails.cache.clear
 puts "checked #{checked}: #{changes.to_h}"
-# Owner-edited sites keep their category; their finer topic still follows it.
+# Sites their owners claimed, or that were looked at in the admin, keep a category a person
+# chose. "Other" is not a choice (approving a batch of sites for the boards marks them
+# reviewed too), so a reviewed site still in "other" takes the list's category or the
+# classifier's. Owner-claimed sites are never changed. The finer topic always follows.
+upgraded = 0
 Site.where.not(crawled_at: nil).where("claimed_at IS NOT NULL OR reviewed_at IS NOT NULL").find_each do |s|
-  sub = SiteClassifier.subcategory(s.category, [s.name, s.description].compact.join(" "))
-  s.update_columns(subcategory: sub) if sub != s.subcategory
+  text = [s.name, s.description].compact.join(" ")
+  cat = s.category
+  if s.claimed_at.nil? && cat == "other"
+    cat = hand_list.dig(s.domain, "category").presence_in(Site::CATEGORIES) || SiteClassifier.category(s.domain, text)
+    upgraded += 1 if cat != "other"
+  end
+  sub = SiteClassifier.subcategory(cat, text)
+  s.update_columns(category: cat, subcategory: sub) if cat != s.category || sub != s.subcategory
 end
+puts "reviewed sites moved out of other: #{upgraded}"
 puts Site.visible.group(:category).count.sort_by { -_2 }.map { |c, n| "#{c} #{n}" }.join(", ")
 puts "spam: #{Site.where(spam: true).count}, visible: #{Site.visible.count}"

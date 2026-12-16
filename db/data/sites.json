@@ -31,7 +31,7 @@
  },
  "apple.com": {
   "name": "Apple",
-  "category": "",
+  "category": "ecommerce",
   "description": "Consumer electronics and software company",
   "country": "US"
  },
@@ -253,7 +253,7 @@
  },
  "europa.eu": {
   "name": "European Union",
-  "category": "",
+  "category": "gov",
   "description": "European Union official portal",
   "country": "INT"
  },
@@ -277,7 +277,7 @@
  },
  "samsung.com": {
   "name": "Samsung",
-  "category": "",
+  "category": "ecommerce",
   "description": "Electronics manufacturer website",
   "country": "KR"
  },
@@ -307,7 +307,7 @@
  },
  "android.com": {
   "name": "Android",
-  "category": "",
+  "category": "dev",
   "description": "Android operating system website",
   "country": "US"
  },
@@ -415,7 +415,7 @@
  },
  "kaspersky.com": {
   "name": "Kaspersky",
-  "category": "",
+  "category": "dev",
   "description": "Cybersecurity software company",
   "country": "RU"
  },
@@ -433,7 +433,7 @@
  },
  "mts.ru": {
   "name": "MTS",
-  "category": "",
+  "category": "dev",
   "description": "Russian mobile operator",
   "country": "RU"
  },
@@ -493,7 +493,7 @@
  },
  "nist.gov": {
   "name": "NIST",
-  "category": "",
+  "category": "gov",
   "description": "US standards and technology agency",
   "country": "US"
  },
@@ -517,7 +517,7 @@
  },
  "xiaomi.com": {
   "name": "Xiaomi",
-  "category": "",
+  "category": "ecommerce",
   "description": "Consumer electronics manufacturer",
   "country": "CN"
  },
@@ -529,7 +529,7 @@
  },
  "cisco.com": {
   "name": "Cisco",
-  "category": "",
+  "category": "dev",
   "description": "Networking technology company",
   "country": "US"
  },
@@ -589,7 +589,7 @@
  },
  "ibm.com": {
   "name": "IBM",
-  "category": "",
+  "category": "dev",
   "description": "Technology and consulting company",
   "country": "US"
  },
@@ -619,7 +619,7 @@
  },
  "www.gov.uk": {
   "name": "GOV.UK",
-  "category": "",
+  "category": "gov",
   "description": "UK government services portal",
   "country": "GB"
  },
@@ -679,7 +679,7 @@
  },
  "avast.com": {
   "name": "Avast",
-  "category": "",
+  "category": "dev",
   "description": "Antivirus software company",
   "country": "CZ"
  },
@@ -739,7 +739,7 @@
  },
  "nvidia.com": {
   "name": "NVIDIA",
-  "category": "",
+  "category": "business",
   "description": "Graphics and AI chip maker",
   "country": "US"
  },
@@ -799,13 +799,13 @@
  },
  "dell.com": {
   "name": "Dell",
-  "category": "",
+  "category": "ecommerce",
   "description": "Computer maker and online store",
   "country": "US"
  },
  "netease.com": {
   "name": "NetEase",
-  "category": "",
+  "category": "games",
   "description": "Chinese internet and gaming company",
   "country": "CN"
  },
@@ -817,7 +817,7 @@
  },
  "un.org": {
   "name": "United Nations",
-  "category": "",
+  "category": "gov",
   "description": "United Nations official website",
   "country": "INT"
  },
@@ -919,7 +919,7 @@
  },
  "miit.gov.cn": {
   "name": "MIIT",
-  "category": "",
+  "category": "gov",
   "description": "Chinese Ministry of Industry and IT",
   "country": "CN"
  },
@@ -991,7 +991,7 @@
  },
  "mcafee.com": {
   "name": "McAfee",
-  "category": "",
+  "category": "dev",
   "description": "Antivirus and security software",
   "country": "US"
  },
@@ -1045,7 +1045,7 @@
  },
  "trendmicro.com": {
   "name": "Trend Micro",
-  "category": "",
+  "category": "dev",
   "description": "Cybersecurity software company",
   "country": "JP"
  },
@@ -1135,7 +1135,7 @@
  },
  "eventbrite.com": {
   "name": "Eventbrite",
-  "category": "",
+  "category": "media",
   "description": "Event ticketing and discovery platform",
   "country": "US"
  },
@@ -1213,7 +1213,7 @@
  },
  "eset.com": {
   "name": "ESET",
-  "category": "",
+  "category": "dev",
   "description": "Antivirus and security software",
   "country": "SK"
  },
@@ -1231,7 +1231,7 @@
  },
  "maricopa.gov": {
   "name": "Maricopa County",
-  "category": "",
+  "category": "gov",
   "description": "Maricopa County government portal",
   "country": "US"
  },
@@ -1255,7 +1255,7 @@
  },
  "ca.gov": {
   "name": "California Government",
-  "category": "",
+  "category": "gov",
   "description": "California state government portal",
   "country": "US"
  },
@@ -1291,13 +1291,13 @@
  },
  "comcast.com": {
   "name": "Comcast",
-  "category": "",
+  "category": "dev",
   "description": "Telecom and cable provider",
   "country": "US"
  },
  "chinamobile.com": {
   "name": "China Mobile",
-  "category": "",
+  "category": "dev",
   "description": "Chinese mobile telecom operator",
   "country": "CN"
  },
@@ -1315,7 +1315,7 @@
  },
  "noaa.gov": {
   "name": "NOAA",
-  "category": "",
+  "category": "gov",
   "description": "US weather and ocean agency",
   "country": "US"
  },
@@ -1405,7 +1405,7 @@
  },
  "ring.com": {
   "name": "Ring",
-  "category": "",
+  "category": "ecommerce",
   "description": "Home security cameras and doorbells",
   "country": "US"
  },
@@ -1435,7 +1435,7 @@
  },
  "accuweather.com": {
   "name": "AccuWeather",
-  "category": "",
+  "category": "media",
   "description": "Weather forecasts",
   "country": "US"
  },
@@ -1459,13 +1459,13 @@
  },
  "meta.com": {
   "name": "Meta",
-  "category": "",
+  "category": "social",
   "description": "Meta company and products site",
   "country": "US"
  },
  "ups.com": {
   "name": "UPS",
-  "category": "",
+  "category": "business",
   "description": "Package delivery and tracking",
   "country": "US"
  },
@@ -1525,7 +1525,7 @@
  },
  "spectrum.com": {
   "name": "Spectrum",
-  "category": "",
+  "category": "dev",
   "description": "Internet and cable provider",
   "country": "US"
  },
@@ -1579,7 +1579,7 @@
  },
  "free.fr": {
   "name": "Free",
-  "category": "",
+  "category": "dev",
   "description": "French internet service provider",
   "country": "FR"
  },
@@ -1621,7 +1621,7 @@
  },
  "life360.com": {
   "name": "Life360",
-  "category": "",
+  "category": "productivity",
   "description": "Family location sharing app",
   "country": "US"
  },
@@ -1639,7 +1639,7 @@
  },
  "gosuslugi.ru": {
   "name": "Gosuslugi",
-  "category": "",
+  "category": "gov",
   "description": "Russian government services portal",
   "country": "RU"
  },
@@ -1705,7 +1705,7 @@
  },
  "yelp.com": {
   "name": "Yelp",
-  "category": "",
+  "category": "food",
   "description": "Local business reviews",
   "country": "US"
  },
@@ -1717,7 +1717,7 @@
  },
  "360.cn": {
   "name": "360",
-  "category": "",
+  "category": "dev",
   "description": "Qihoo 360 security and portal",
   "country": "CN"
  },
@@ -1819,7 +1819,7 @@
  },
  "zillow.com": {
   "name": "Zillow",
-  "category": "",
+  "category": "realestate",
   "description": "Real estate listings",
   "country": "US"
  },
@@ -1891,7 +1891,7 @@
  },
  "www.gov.br": {
   "name": "Gov.br",
-  "category": "",
+  "category": "gov",
   "description": "Brazilian federal government portal",
   "country": "BR"
  },
@@ -1927,7 +1927,7 @@
  },
  "usps.com": {
   "name": "USPS",
-  "category": "",
+  "category": "business",
   "description": "United States Postal Service website",
   "country": "US"
  },
@@ -1951,7 +1951,7 @@
  },
  "usda.gov": {
   "name": "USDA",
-  "category": "",
+  "category": "gov",
   "description": "US Department of Agriculture",
   "country": "US"
  },
@@ -1987,7 +1987,7 @@
  },
  "worldbank.org": {
   "name": "World Bank",
-  "category": "",
+  "category": "gov",
   "description": "International development finance institution",
   "country": "INT"
  },
@@ -2041,7 +2041,7 @@
  },
  "epa.gov": {
   "name": "EPA",
-  "category": "",
+  "category": "gov",
   "description": "US Environmental Protection Agency",
   "country": "US"
  },
@@ -2155,7 +2155,7 @@
  },
  "state.gov": {
   "name": "US State Department",
-  "category": "",
+  "category": "gov",
   "description": "US Department of State",
   "country": "US"
  },
@@ -2167,7 +2167,7 @@
  },
  "bund.de": {
   "name": "Bund.de",
-  "category": "",
+  "category": "gov",
   "description": "German federal government portal",
   "country": "DE"
  },
@@ -2293,7 +2293,7 @@
  },
  "ssa.gov": {
   "name": "Social Security",
-  "category": "",
+  "category": "gov",
   "description": "US Social Security Administration",
   "country": "US"
  },
@@ -2305,7 +2305,7 @@
  },
  "ancestry.com": {
   "name": "Ancestry",
-  "category": "",
+  "category": "education",
   "description": "Genealogy and family history records",
   "country": "US"
  },
@@ -2329,7 +2329,7 @@
  },
  "docomo.ne.jp": {
   "name": "NTT Docomo",
-  "category": "",
+  "category": "dev",
   "description": "Japanese mobile carrier",
   "country": "JP"
  },
@@ -2353,7 +2353,7 @@
  },
  "oecd.org": {
   "name": "OECD",
-  "category": "",
+  "category": "gov",
   "description": "International economic policy organization",
   "country": "INT"
  },
@@ -2389,7 +2389,7 @@
  },
  "t-mobile.com": {
   "name": "T-Mobile",
-  "category": "",
+  "category": "dev",
   "description": "Mobile network operator",
   "country": "US"
  },
@@ -2443,7 +2443,7 @@
  },
  "whitehouse.gov": {
   "name": "The White House",
-  "category": "",
+  "category": "gov",
   "description": "Official White House website",
   "country": "US"
  },
@@ -2509,7 +2509,7 @@
  },
  "weforum.org": {
   "name": "World Economic Forum",
-  "category": "",
+  "category": "business",
   "description": "International economic organization",
   "country": "INT"
  },
@@ -2545,7 +2545,7 @@
  },
  "redfin.com": {
   "name": "Redfin",
-  "category": "",
+  "category": "realestate",
   "description": "Real estate listings and brokerage",
   "country": "US"
  },
@@ -2617,7 +2617,7 @@
  },
  "apkpure.com": {
   "name": "APKPure",
-  "category": "",
+  "category": "dev",
   "description": "Android app download site",
   "country": "HK"
  },
@@ -2629,13 +2629,13 @@
  },
  "canada.ca": {
   "name": "Government of Canada",
-  "category": "",
+  "category": "gov",
   "description": "Canadian federal government portal",
   "country": "CA"
  },
  "rt.ru": {
   "name": "Rostelecom",
-  "category": "",
+  "category": "dev",
   "description": "Russian telecom provider",
   "country": "RU"
  },
@@ -2677,13 +2677,13 @@
  },
  "rustore.ru": {
   "name": "RuStore",
-  "category": "",
+  "category": "dev",
   "description": "Russian Android app store",
   "country": "RU"
  },
  "tabelog.com": {
   "name": "Tabelog",
-  "category": "",
+  "category": "food",
   "description": "Japanese restaurant reviews and ratings",
   "country": "JP"
  },
@@ -2713,7 +2713,7 @@
  },
  "cookpad.com": {
   "name": "Cookpad",
-  "category": "",
+  "category": "food",
   "description": "Recipe sharing community",
   "country": "JP"
  },
@@ -2779,7 +2779,7 @@
  },
  "xerox.com": {
   "name": "Xerox",
-  "category": "",
+  "category": "business",
   "description": "Printing and document technology company",
   "country": "US"
  },
@@ -2815,7 +2815,7 @@
  },
  "vivo.com": {
   "name": "vivo",
-  "category": "",
+  "category": "ecommerce",
   "description": "Smartphone manufacturer",
   "country": "CN"
  },
@@ -2869,7 +2869,7 @@
  },
  "tesla.com": {
   "name": "Tesla",
-  "category": "",
+  "category": "auto",
   "description": "Electric vehicle and energy company",
   "country": "US"
  },
@@ -2881,7 +2881,7 @@
  },
  "hotpepper.jp": {
   "name": "Hot Pepper",
-  "category": "",
+  "category": "food",
   "description": "Japanese restaurant and salon booking",
   "country": "JP"
  },
@@ -2977,7 +2977,7 @@
  },
  "admin.ch": {
   "name": "admin.ch",
-  "category": "",
+  "category": "gov",
   "description": "Swiss federal government portal",
   "country": "CH"
  },
@@ -3013,7 +3013,7 @@
  },
  "ftc.gov": {
   "name": "FTC",
-  "category": "",
+  "category": "gov",
   "description": "US Federal Trade Commission website",
   "country": "US"
  },
@@ -3031,7 +3031,7 @@
  },
  "gismeteo.ru": {
   "name": "Gismeteo",
-  "category": "",
+  "category": "media",
   "description": "Weather forecast website",
   "country": "RU"
  },
@@ -3061,7 +3061,7 @@
  },
  "rightmove.co.uk": {
   "name": "Rightmove",
-  "category": "",
+  "category": "realestate",
   "description": "UK property listings portal",
   "country": "GB"
  },
@@ -3091,13 +3091,13 @@
  },
  "idealista.com": {
   "name": "Idealista",
-  "category": "",
+  "category": "realestate",
   "description": "Real estate listings portal",
   "country": "ES"
  },
  "ico.org.uk": {
   "name": "ICO",
-  "category": "",
+  "category": "gov",
   "description": "UK data protection regulator website",
   "country": "GB"
  },
@@ -3163,7 +3163,7 @@
  },
  "att.com": {
   "name": "AT&T",
-  "category": "",
+  "category": "dev",
   "description": "US telecommunications provider",
   "country": "US"
  },
@@ -3301,7 +3301,7 @@
  },
  "irs.gov": {
   "name": "IRS",
-  "category": "",
+  "category": "gov",
   "description": "US tax agency website",
   "country": "US"
  },
@@ -3313,7 +3313,7 @@
  },
  "suumo.jp": {
   "name": "SUUMO",
-  "category": "",
+  "category": "realestate",
   "description": "Japanese real estate listings",
   "country": "JP"
  },
@@ -3325,7 +3325,7 @@
  },
  "id.me": {
   "name": "ID.me",
-  "category": "",
+  "category": "business",
   "description": "Digital identity verification service",
   "country": "US"
  },
@@ -3349,7 +3349,7 @@
  },
  "rajasthan.gov.in": {
   "name": "Rajasthan Government",
-  "category": "",
+  "category": "gov",
   "description": "Rajasthan state government portal",
   "country": "IN"
  },
@@ -3391,7 +3391,7 @@
  },
  "weathernews.jp": {
   "name": "Weathernews",
-  "category": "",
+  "category": "media",
   "description": "Japanese weather forecast service",
   "country": "JP"
  },
@@ -3421,7 +3421,7 @@
  },
  "gst.gov.in": {
   "name": "GST Portal",
-  "category": "",
+  "category": "gov",
   "description": "Indian GST tax portal",
   "country": "IN"
  },
@@ -3535,7 +3535,7 @@
  },
  "ilmeteo.it": {
   "name": "ilMeteo",
-  "category": "",
+  "category": "media",
   "description": "Italian weather forecast website",
   "country": "IT"
  },
@@ -3553,13 +3553,13 @@
  },
  "turkiye.gov.tr": {
   "name": "e-Devlet",
-  "category": "",
+  "category": "gov",
   "description": "Turkish e-government portal",
   "country": "TR"
  },
  "tenki.jp": {
   "name": "tenki.jp",
-  "category": "",
+  "category": "media",
   "description": "Japanese weather forecast website",
   "country": "JP"
  },
@@ -3571,7 +3571,7 @@
  },
  "inps.it": {
   "name": "INPS",
-  "category": "",
+  "category": "gov",
   "description": "Italian social security institute",
   "country": "IT"
  },
@@ -3643,7 +3643,7 @@
  },
  "property24.com": {
   "name": "Property24",
-  "category": "",
+  "category": "realestate",
   "description": "South African property listings",
   "country": "ZA"
  },
@@ -3673,7 +3673,7 @@
  },
  "bihar.gov.in": {
   "name": "Bihar Government",
-  "category": "",
+  "category": "gov",
   "description": "Bihar state government portal",
   "country": "IN"
  },
@@ -3709,7 +3709,7 @@
  },
  "eltiempo.es": {
   "name": "El Tiempo",
-  "category": "",
+  "category": "media",
   "description": "Spanish weather forecast website",
   "country": "ES"
  },
@@ -3751,25 +3751,25 @@
  },
  "uidai.gov.in": {
   "name": "UIDAI",
-  "category": "",
+  "category": "gov",
   "description": "Indian Aadhaar identity authority",
   "country": "IN"
  },
  "nfse.gov.br": {
   "name": "NFS-e",
-  "category": "",
+  "category": "gov",
   "description": "Brazilian electronic invoice portal",
   "country": "BR"
  },
  "eff.org": {
   "name": "EFF",
-  "category": "",
+  "category": "business",
   "description": "Digital rights nonprofit organization",
   "country": "US"
  },
  "wb.gov.in": {
   "name": "West Bengal Government",
-  "category": "",
+  "category": "gov",
   "description": "West Bengal government portal",
   "country": "IN"
  },
@@ -3799,19 +3799,19 @@
  },
  "mp.gov.in": {
   "name": "Madhya Pradesh Government",
-  "category": "",
+  "category": "gov",
   "description": "Madhya Pradesh government portal",
   "country": "IN"
  },
  "3bmeteo.com": {
   "name": "3B Meteo",
-  "category": "",
+  "category": "media",
   "description": "Italian weather forecast website",
   "country": "IT"
  },
  "immobiliare.it": {
   "name": "Immobiliare.it",
-  "category": "",
+  "category": "realestate",
   "description": "Italian real estate listings",
   "country": "IT"
  },
@@ -3907,13 +3907,13 @@
  },
  "parivahan.gov.in": {
   "name": "Parivahan",
-  "category": "",
+  "category": "gov",
   "description": "Indian transport services portal",
   "country": "IN"
  },
  "up.gov.in": {
   "name": "Uttar Pradesh Government",
-  "category": "",
+  "category": "gov",
   "description": "Uttar Pradesh government portal",
   "country": "IN"
  },
@@ -3931,7 +3931,7 @@
  },
  "fedex.com": {
   "name": "FedEx",
-  "category": "",
+  "category": "business",
   "description": "Shipping and delivery services",
   "country": "US"
  },
@@ -3961,7 +3961,7 @@
  },
  "absher.sa": {
   "name": "Absher",
-  "category": "",
+  "category": "gov",
   "description": "Saudi government e-services portal",
   "country": "SA"
  },
@@ -3979,7 +3979,7 @@
  },
  "bikewale.com": {
   "name": "BikeWale",
-  "category": "",
+  "category": "auto",
   "description": "Indian motorcycle research site",
   "country": "IN"
  },
@@ -3997,7 +3997,7 @@
  },
  "afip.gob.ar": {
   "name": "AFIP",
-  "category": "",
+  "category": "gov",
   "description": "Argentine tax agency",
   "country": "AR"
  },
@@ -4075,7 +4075,7 @@
  },
  "va.gov": {
   "name": "VA.gov",
-  "category": "",
+  "category": "gov",
   "description": "US Department of Veterans Affairs portal",
   "country": "US"
  },
@@ -4105,7 +4105,7 @@
  },
  "ewaybillgst.gov.in": {
   "name": "e-Way Bill System",
-  "category": "",
+  "category": "gov",
   "description": "Indian GST e-way bill portal",
   "country": "IN"
  },
@@ -4147,19 +4147,19 @@
  },
  "patria.org.ve": {
   "name": "Patria",
-  "category": "",
+  "category": "gov",
   "description": "Venezuelan government services platform",
   "country": "VE"
  },
  "fao.org": {
   "name": "FAO",
-  "category": "",
+  "category": "gov",
   "description": "UN Food and Agriculture Organization",
   "country": "INT"
  },
  "administracionelectronica.gob.es": {
   "name": "Administración Electrónica",
-  "category": "",
+  "category": "gov",
   "description": "Spanish government e-administration portal",
   "country": "ES"
  },
@@ -4171,7 +4171,7 @@
  },
  "pmkisan.gov.in": {
   "name": "PM-KISAN",
-  "category": "",
+  "category": "gov",
   "description": "Indian farmer income support scheme portal",
   "country": "IN"
  },
@@ -4189,7 +4189,7 @@
  },
  "tjsp.jus.br": {
   "name": "TJSP",
-  "category": "",
+  "category": "gov",
   "description": "São Paulo State Court of Justice",
   "country": "BR"
  },
@@ -4219,7 +4219,7 @@
  },
  "kemensos.go.id": {
   "name": "Kemensos",
-  "category": "",
+  "category": "gov",
   "description": "Indonesian Ministry of Social Affairs",
   "country": "ID"
  },
@@ -4255,13 +4255,13 @@
  },
  "surfshark.com": {
   "name": "Surfshark",
-  "category": "",
+  "category": "productivity",
   "description": "VPN and online privacy service",
   "country": "NL"
  },
  "avira.com": {
   "name": "Avira",
-  "category": "",
+  "category": "dev",
   "description": "Antivirus and security software",
   "country": "DE"
  },
@@ -4273,7 +4273,7 @@
  },
  "megafon.ru": {
   "name": "MegaFon",
-  "category": "",
+  "category": "dev",
   "description": "Russian mobile telecom operator",
   "country": "RU"
  },
@@ -4285,7 +4285,7 @@
  },
  "bitdefender.com": {
   "name": "Bitdefender",
-  "category": "",
+  "category": "dev",
   "description": "Antivirus and cybersecurity software",
   "country": "RO"
  },
@@ -4357,7 +4357,7 @@
  },
  "blackberry.com": {
   "name": "BlackBerry",
-  "category": "",
+  "category": "dev",
   "description": "Cybersecurity and software company",
   "country": "CA"
  },
@@ -4405,7 +4405,7 @@
  },
  "usgs.gov": {
   "name": "USGS",
-  "category": "",
+  "category": "gov",
   "description": "US Geological Survey",
   "country": "US"
  },
@@ -4483,7 +4483,7 @@
  },
  "utorrent.com": {
   "name": "µTorrent",
-  "category": "",
+  "category": "dev",
   "description": "BitTorrent client software",
   "country": "US"
  },
@@ -4495,7 +4495,7 @@
  },
  "beeline.ru": {
   "name": "Beeline",
-  "category": "",
+  "category": "dev",
   "description": "Russian mobile telecom operator",
   "country": "RU"
  },
@@ -4561,7 +4561,7 @@
  },
  "dhl.com": {
   "name": "DHL",
-  "category": "",
+  "category": "business",
   "description": "Package delivery and logistics",
   "country": "DE"
  },
@@ -4615,7 +4615,7 @@
  },
  "norton.com": {
   "name": "Norton",
-  "category": "",
+  "category": "dev",
   "description": "Antivirus and security software",
   "country": "US"
  },
@@ -4675,7 +4675,7 @@
  },
  "starlink.com": {
   "name": "Starlink",
-  "category": "",
+  "category": "dev",
   "description": "Satellite internet service",
   "country": "US"
  },
@@ -4837,7 +4837,7 @@
  },
  "mitre.org": {
   "name": "MITRE",
-  "category": "",
+  "category": "education",
   "description": "Nonprofit federally funded research organization",
   "country": "US"
  },
@@ -4873,7 +4873,7 @@
  },
  "bls.gov": {
   "name": "Bureau of Labor Statistics",
-  "category": "",
+  "category": "gov",
   "description": "US government labor statistics agency",
   "country": "US"
  },
@@ -4921,7 +4921,7 @@
  },
  "wunderground.com": {
   "name": "Weather Underground",
-  "category": "",
+  "category": "media",
   "description": "Weather forecasts and conditions",
   "country": "US"
  },
@@ -4969,7 +4969,7 @@
  },
  "login.gov": {
   "name": "Login.gov",
-  "category": "",
+  "category": "gov",
   "description": "US government sign-in service",
   "country": "US"
  },
@@ -5029,7 +5029,7 @@
  },
  "acronis.com": {
   "name": "Acronis",
-  "category": "",
+  "category": "dev",
   "description": "Backup and cybersecurity software",
   "country": "CH"
  },
@@ -5053,7 +5053,7 @@
  },
  "sap.com": {
   "name": "SAP",
-  "category": "",
+  "category": "business",
   "description": "Enterprise software company",
   "country": "DE"
  },
@@ -5083,25 +5083,25 @@
  },
  "house.gov": {
   "name": "U.S. House of Representatives",
-  "category": "",
+  "category": "gov",
   "description": "US House of Representatives website",
   "country": "US"
  },
  "matterport.com": {
   "name": "Matterport",
-  "category": "",
+  "category": "business",
   "description": "3D virtual tours platform",
   "country": "US"
  },
  "unicef.org": {
   "name": "UNICEF",
-  "category": "",
+  "category": "gov",
   "description": "United Nations children's agency",
   "country": "INT"
  },
  "videotron.ca": {
   "name": "Vidéotron",
-  "category": "",
+  "category": "dev",
   "description": "Quebec telecom and internet provider",
   "country": "CA"
  },
@@ -5149,7 +5149,7 @@
  },
  "justice.gov": {
   "name": "U.S. Department of Justice",
-  "category": "",
+  "category": "gov",
   "description": "US federal justice department",
   "country": "US"
  },
@@ -5161,7 +5161,7 @@
  },
  "census.gov": {
   "name": "U.S. Census Bureau",
-  "category": "",
+  "category": "gov",
   "description": "US government census and statistics",
   "country": "US"
  },
@@ -5191,7 +5191,7 @@
  },
  "itu.int": {
   "name": "ITU",
-  "category": "",
+  "category": "gov",
   "description": "UN telecommunications agency",
   "country": "INT"
  },
@@ -5209,13 +5209,13 @@
  },
  "verizon.com": {
   "name": "Verizon",
-  "category": "",
+  "category": "dev",
   "description": "US telecom and wireless carrier",
   "country": "US"
  },
  "kemenag.go.id": {
   "name": "Kemenag",
-  "category": "",
+  "category": "gov",
   "description": "Indonesian Ministry of Religious Affairs",
   "country": "ID"
  },
@@ -5257,7 +5257,7 @@
  },
  "gallup.com": {
   "name": "Gallup",
-  "category": "",
+  "category": "business",
   "description": "Polling and analytics company",
   "country": "US"
  },
@@ -5317,7 +5317,7 @@
  },
  "tse.jus.br": {
   "name": "TSE",
-  "category": "",
+  "category": "gov",
   "description": "Brazil's Superior Electoral Court",
   "country": "BR"
  },
@@ -5329,7 +5329,7 @@
  },
  "anses.gob.ar": {
   "name": "ANSES",
-  "category": "",
+  "category": "gov",
   "description": "Argentine social security agency",
   "country": "AR"
  },
@@ -5371,7 +5371,7 @@
  },
  "automattic.com": {
   "name": "Automattic",
-  "category": "",
+  "category": "dev",
   "description": "Company behind WordPress.com",
   "country": "US"
  },
@@ -5383,7 +5383,7 @@
  },
  "tsc.go.ke": {
   "name": "TSC Kenya",
-  "category": "",
+  "category": "gov",
   "description": "Kenya Teachers Service Commission",
   "country": "KE"
  },
@@ -5449,7 +5449,7 @@
  },
  "earthlink.net": {
   "name": "EarthLink",
-  "category": "",
+  "category": "dev",
   "description": "Internet service provider",
   "country": "US"
  },
@@ -5497,7 +5497,7 @@
  },
  "www.gov.cn": {
   "name": "Chinese Government Portal",
-  "category": "",
+  "category": "gov",
   "description": "Central government of China website",
   "country": "CN"
  },
@@ -5509,7 +5509,7 @@
  },
  "mos.ru": {
   "name": "Mos.ru",
-  "category": "",
+  "category": "gov",
   "description": "Moscow city government portal",
   "country": "RU"
  },
@@ -5539,7 +5539,7 @@
  },
  "hpe.com": {
   "name": "HPE",
-  "category": "",
+  "category": "dev",
   "description": "Enterprise IT and servers",
   "country": "US"
  },
@@ -5563,7 +5563,7 @@
  },
  "ny.gov": {
   "name": "New York State",
-  "category": "",
+  "category": "gov",
   "description": "New York State government portal",
   "country": "US"
  },
@@ -5599,7 +5599,7 @@
  },
  "icann.org": {
   "name": "ICANN",
-  "category": "",
+  "category": "dev",
   "description": "Internet domain name governance body",
   "country": "US"
  },
@@ -5641,13 +5641,13 @@
  },
  "weather.gov": {
   "name": "National Weather Service",
-  "category": "",
+  "category": "gov",
   "description": "US government weather forecasts",
   "country": "US"
  },
  "windy.com": {
   "name": "Windy",
-  "category": "",
+  "category": "media",
   "description": "Interactive weather forecast maps",
   "country": "CZ"
  },
@@ -5671,7 +5671,7 @@
  },
  "energy.gov": {
   "name": "U.S. Department of Energy",
-  "category": "",
+  "category": "gov",
   "description": "US federal energy department website",
   "country": "US"
  },
@@ -5815,7 +5815,7 @@
  },
  "congress.gov": {
   "name": "Congress.gov",
-  "category": "",
+  "category": "gov",
   "description": "US legislative information portal",
   "country": "US"
  },
@@ -5833,7 +5833,7 @@
  },
  "cnil.fr": {
   "name": "CNIL",
-  "category": "",
+  "category": "gov",
   "description": "French data protection authority",
   "country": "FR"
  },
@@ -5869,13 +5869,13 @@
  },
  "orange.fr": {
   "name": "Orange",
-  "category": "",
+  "category": "dev",
   "description": "French telecom operator and web portal",
   "country": "FR"
  },
  "hihonor.com": {
   "name": "Honor",
-  "category": "",
+  "category": "ecommerce",
   "description": "Honor smartphone and device maker",
   "country": "CN"
  },
@@ -5953,7 +5953,7 @@
  },
  "senate.gov": {
   "name": "U.S. Senate",
-  "category": "",
+  "category": "gov",
   "description": "Official United States Senate website",
   "country": "US"
  },

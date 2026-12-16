@@ -79,4 +79,14 @@ class SimilarAndTopicsTest < ActionDispatch::IntegrationTest
     get "/categories/food"
     assert_response :success
   end
+
+  test "broad words only keep a site out of other" do
+    assert_equal "dev", SiteClassifier.category("debian.example", "Debian Linux operating system distribution")
+    assert_equal "business", SiteClassifier.category("parcel.example", "Send parcels across Europe")
+    # "Software" alone does not pull a time tracker out of productivity.
+    assert_equal "productivity", SiteClassifier.category("tt.example", "Automatic time tracking software with a timer")
+    assert_equal "travel", SiteClassifier.category("ship.example", "Book cruises to the Caribbean")
+    assert_equal "gov", SiteClassifier.category("city.example", "Portal del Ayuntamiento de Sevilla")
+    assert_equal "logistics", SiteClassifier.subcategory("business", "Package delivery and tracking")
+  end
 end
