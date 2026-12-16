@@ -89,4 +89,10 @@ class SimilarAndTopicsTest < ActionDispatch::IntegrationTest
     assert_equal "gov", SiteClassifier.category("city.example", "Portal del Ayuntamiento de Sevilla")
     assert_equal "logistics", SiteClassifier.subcategory("business", "Package delivery and tracking")
   end
+
+  test "technical parking pages count as placeholders" do
+    assert SiteClassifier.placeholder?("Domain Information", nil)
+    assert SiteClassifier.placeholder?("Remoby", "This domain is an active and legitimate web address operated by Remoby LTD for technical purposes.")
+    assert_not SiteClassifier.placeholder?("Domain information for .uk", "Look up who owns a .uk domain")
+  end
 end
