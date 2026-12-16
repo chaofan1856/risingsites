@@ -2,7 +2,7 @@ es:
   brand: RisingSites
   brand_full: RisingSites
   tagline: Descubre cada mes los sitios web que despegan
-  demo_notice: "Versión preliminar: los rankings provienen de datos públicos de Tranco y todas las visitas son estimaciones."
+  demo_notice: "Los rankings provienen de datos públicos de Tranco y todas las visitas son estimaciones."
   estimate: estimación
   estimate_note: Las visitas se estiman a partir de rankings públicos. No son las analíticas propias de los sitios.
   mast:
@@ -472,7 +472,6 @@ es:
       - icon: 💡
         t: Ideas de funciones
         d: Cuéntanos qué te gustaría más
-    contact_note: Esto es una vista previa. Los datos de contacto se añadirán en el lanzamiento.
     ads_title: Publicidad
     ads_intro: Vendemos espacios publicitarios en RisingSites directamente, por meses. Aparecen en las páginas de inicio, rankings, sitios, categorías, búsqueda, comparación y comprobación de dominios.
     ads_rules:

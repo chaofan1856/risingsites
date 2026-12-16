@@ -2,7 +2,7 @@ en:
   brand: RisingSites
   brand_full: RisingSites
   tagline: Find the websites taking off, every month
-  demo_notice: "Preview: rankings come from public Tranco data, and all visit numbers are estimates."
+  demo_notice: "Rankings come from public Tranco data, and all visit numbers are estimates."
   estimate: estimate
   estimate_note: Visits are estimated from public rankings. They are not the sites' own analytics.
   mast:
@@ -472,7 +472,6 @@ en:
       - icon: 💡
         t: Feature ideas
         d: Tell us what you'd like most
-    contact_note: This is a preview. Contact details will be added at launch.
     ads_title: Advertise
     ads_intro: We sell ad spots on RisingSites directly, by the month. They appear on the home, board, site, category, search, compare and domain check pages.
     ads_rules:

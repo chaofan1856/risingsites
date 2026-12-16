@@ -2,7 +2,7 @@ zh:
   brand: 飞网
   brand_full: RisingSites 飞网
   tagline: 每月发现正在起飞的网站
-  demo_notice: "预览版：网站排名来自 Tranco 公开数据，访问量都是估算值。"
+  demo_notice: "网站排名来自 Tranco 公开数据，访问量都是估算值。"
   estimate: 估算
   estimate_note: 访问量是根据公开排名推算的估计值，不是网站的真实统计。
   mast:
@@ -472,7 +472,6 @@ zh:
       - icon: 💡
         t: 功能建议
         d: 告诉我们你最想要的功能
-    contact_note: 当前为预览版本，联系方式会在正式上线时补充。
     ads_title: 广告投放
     ads_intro: 飞网的广告位由我们直接售卖，按月投放，出现在首页、榜单、网站详情、分类、搜索、对比和域名检查页面。
     ads_rules:

@@ -2,7 +2,7 @@ ko:
   brand: RisingSites
   brand_full: RisingSites
   tagline: 매달 뜨고 있는 웹사이트를 찾아보세요
-  demo_notice: "미리보기: 순위는 공개 데이터 Tranco 기준이며, 방문 수는 모두 추정치입니다."
+  demo_notice: "순위는 공개 데이터 Tranco 기준이며, 방문 수는 모두 추정치입니다."
   estimate: 추정치
   estimate_note: 방문 수는 공개 순위를 바탕으로 추정한 값입니다. 각 사이트의 실제 분석 데이터가 아닙니다.
   mast:
@@ -472,7 +472,6 @@ ko:
       - icon: 💡
         t: 기능 제안
         d: 가장 원하는 기능을 알려 주세요
-    contact_note: 미리보기 버전입니다. 연락처는 정식 출시 때 추가됩니다.
     ads_title: 광고 문의
     ads_intro: RisingSites의 광고 자리는 월 단위로 직접 판매합니다. 홈, 순위표, 사이트, 카테고리, 검색, 비교, 도메인 확인 페이지에 나옵니다.
     ads_rules:

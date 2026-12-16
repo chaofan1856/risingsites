@@ -2,7 +2,7 @@ ja:
   brand: RisingSites
   brand_full: RisingSites
   tagline: 毎月、急成長中のサイトが見つかる
-  demo_notice: "プレビュー版：順位は公開データ Tranco にもとづき、訪問数はすべて推定値です。"
+  demo_notice: "順位は公開データ Tranco にもとづき、訪問数はすべて推定値です。"
   estimate: 推定
   estimate_note: 訪問数は公開ランキングから推定した値で、各サイトの公式アクセス解析ではありません。
   mast:
@@ -472,7 +472,6 @@ ja:
       - icon: 💡
         t: 機能のアイデア
         d: いちばん欲しい機能を教えてください
-    contact_note: これはプレビュー版です。連絡先は正式公開時に追加します。
     ads_title: 広告掲載
     ads_intro: RisingSitesの広告枠は月単位で直接販売しています。ホーム、ランキング、サイト、カテゴリ、検索、比較、ドメインチェックの各ページに表示されます。
     ads_rules:

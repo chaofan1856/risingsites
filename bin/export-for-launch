@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# One-off, before the first launch: copy this computer's database (rankings, homepages,
+# categories, hidden sites, article drafts …) into one file to load on the server with
+# bin/import-launch-data. Much faster than crawling 100,000 homepages again there.
+#
+# Left out (the tables stay, their rows don't):
+#   users           local sign-ups and test accounts
+#   email_messages  the local mail log
+#
+#   bin/export-for-launch            → storage/backups/launch-YYYYMMDD.dump
+# Uses pg_dump on this computer, or the one in the siteradar-db Docker container.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+db="${DB_NAME:-siteradar_development}"
+user="${DB_USER:-siteradar}"
+container="${DB_CONTAINER:-siteradar-db}"
+mkdir -p storage/backups
+file="storage/backups/launch-$(date -u +%Y%m%d).dump"
+trap 'rm -f "$file.part"' EXIT
+
+args=(--format=custom --no-owner --no-privileges --exclude-table-data=users --exclude-table-data=email_messages)
+if command -v pg_dump > /dev/null; then
+  PGPASSWORD="${DB_PASSWORD:-siteradar_dev}" pg_dump -h "${DB_HOST:-127.0.0.1}" -p "${DB_PORT:-5445}" -U "$user" "${args[@]}" "$db" > "$file.part"
+  list() { pg_restore --list; }
+else
+  docker exec "$container" pg_dump -U "$user" "${args[@]}" "$db" > "$file.part"
+  list() { docker exec -i "$container" pg_restore --list; }
+fi
+[ -s "$file.part" ] || { echo "export failed: the file is empty" >&2; exit 1; }
+list < "$file.part" > /dev/null || { echo "export failed: the file can't be read back" >&2; exit 1; }
+mv "$file.part" "$file"
+echo "saved $file ($(du -h "$file" | cut -f1))"
+echo "next: copy it and storage/tranco/ + storage/covers/ to the server, then run bin/import-launch-data there (see README)"

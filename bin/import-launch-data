@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# One-off, on the server, at the first launch: load the file made by bin/export-for-launch
+# into the production database, then bring it up to the current schema.
+#   bin/import-launch-data storage/backups/launch-YYYYMMDD.dump
+# It replaces everything in the database, so it stops if the database already has
+# registered users (a site that is already live). FORCE=1 skips that check.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+: "${DATABASE_URL:?set DATABASE_URL (the production database)}"
+file="${1:?which file? e.g. bin/import-launch-data storage/backups/launch-20261216.dump}"
+[ -s "$file" ] || { echo "no such file: $file" >&2; exit 1; }
+pg_restore --list "$file" > /dev/null || { echo "$file is not a readable dump" >&2; exit 1; }
+
+if [ "${FORCE:-}" != "1" ]; then
+  users=$(psql "$DATABASE_URL" -tAc "SELECT CASE WHEN to_regclass('users') IS NULL THEN 0 ELSE (SELECT count(*) FROM users) END")
+  if [ "${users:-0}" != "0" ]; then
+    echo "stopped: this database already has $users registered users. Is the site already live?" >&2
+    echo "to replace everything anyway: FORCE=1 bin/import-launch-data $file" >&2
+    exit 1
+  fi
+fi
+
+echo "loading $file (a few minutes for a few GB) …"
+pg_restore --clean --if-exists --no-owner --no-privileges --exit-on-error -d "$DATABASE_URL" "$file"
+bin/rails db:migrate
+bin/rails runner 'Rails.cache.clear; puts "sites shown: #{Site.visible.count}, data month: #{DataMonth.current}"'
+echo "done. Open /up?detail=1 to check."

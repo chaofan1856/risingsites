@@ -58,6 +58,31 @@ bin/rails test
   - `/up?detail=1` 会多告诉你数据月份是不是过期了。
   - 用 UptimeRobot 之类的免费服务每 5 分钟访问一次 `/up`，网站挂了会发提醒给你。
 
+## 第一次上线：把本机数据搬到服务器
+
+本机已经抓好了约 10 万个网站的首页、分好了类，直接搬过去，不用在服务器上重新抓。
+
+1. 在本机导出（约 200 MB，不含本机的注册账号和邮件记录）：
+
+   ```bash
+   bin/export-for-launch
+   ```
+
+2. 把导出文件和每月原始榜单、封面图复制到服务器上挂载的 `storage/` 目录（`服务器` 换成你的服务器地址和目录）：
+
+   ```bash
+   rsync -av --progress storage/backups/launch-*.dump storage/tranco storage/covers 服务器:/path/to/storage/
+   ```
+
+3. 在服务器的容器里导入（数据库里已经有注册用户时会停下，不会覆盖正在运行的网站）：
+
+   ```bash
+   bin/import-launch-data storage/backups/launch-YYYYMMDD.dump
+   ```
+
+4. 打开 `/up?detail=1` 确认数据月份正确，再到后台看看网站数量。
+5. 之后再用 `MISSING=1 bin/rails runner script/crawl_homepages.rb` 慢慢补抓剩下的网站。
+
 ## 服务器环境变量
 
 | 变量 | 说明 |

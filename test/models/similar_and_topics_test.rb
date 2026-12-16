@@ -12,6 +12,9 @@ class SimilarAndTopicsTest < ActionDispatch::IntegrationTest
     assert_equal "books", SiteClassifier.category("read.example", "Read web novels and fiction online free")
     assert_equal "news", SiteClassifier.subcategory("media", "Senaste nyheterna och nyheter från Sverige")
     assert_equal "crypto", SiteClassifier.subcategory("finance", "Buy bitcoin and crypto with low fees")
+    lvbp = "Sigue toda la acción de la Liga Venezolana de Béisbol Profesional. Resultados, estadísticas en vivo y noticias"
+    assert_equal "media", SiteClassifier.category("lvbp.example", lvbp)
+    assert_equal "sports", SiteClassifier.subcategory("media", lvbp)
     assert_nil SiteClassifier.subcategory("other", "anything")
     assert_nil SiteClassifier.subcategory("media", "nothing that fits")
     # "Book an appointment" is not a book site.
