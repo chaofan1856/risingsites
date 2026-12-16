@@ -44,3 +44,8 @@ jobs:
         run: bin/rails test
       - name: Admin console bundle is committed
         run: test -s app/assets/builds/admin.js
+
+      - name: Validate deploy script and compose config
+        run: |
+          bash -n deploy/deploy.sh
+          docker compose --env-file .env.example -f deploy/docker-compose.yml config --quiet

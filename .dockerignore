@@ -2,7 +2,9 @@
 
 # Ignore git directory.
 /.git/
+/.github/
 /.gitignore
+/deploy/
 
 # Ignore bundler config.
 /.bundle
