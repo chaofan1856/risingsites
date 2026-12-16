@@ -89,5 +89,4 @@ curl -fsS --max-time 10 \
   "http://${WEB_BIND}:${WEB_PORT}/" >/dev/null
 
 trap - ERR
-docker image prune -f >/dev/null 2>&1 || true
 echo "[deploy] risingsites @ $GIT_REVISION is live and healthy."
