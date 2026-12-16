@@ -28,7 +28,8 @@ def faq
 end
 
 def advertise
-  @slots = AdSlot::FORMATS.map { |k, fmt| { key: k, format: fmt, booked: AdSlot.booked?(k) } }
+  @slots = AdSlot::FORMATS.map { |k, fmt| { key: k, format: fmt, price: AdSlot.price_text(k), until: AdSlot.booked_until(k) } }
+  @priced = @slots.any? { |s| s[:price] }
   @facts = { sites: Site.ranked_count, pages: 8, langs: I18n.available_locales.size, tracking: 0 }
 end
 

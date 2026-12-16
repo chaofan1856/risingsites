@@ -12,7 +12,7 @@ module Admin
           return render(json: { error: error }, status: :unprocessable_content)
         end
         Setting.update_all_from(values, clear: Array(params[:clear]) & fields.keys)
-        clear_public_cache if @group.in?(%w[site seo analytics]) # these show on every page
+        clear_public_cache if @group.in?(%w[site seo analytics ads]) # these show on cached pages
         render json: Setting.group_values(@group)
       end
 
@@ -53,6 +53,11 @@ module Admin
         return "发帖语言只能是网站的六种语言之一" if v.key?("social.locale") && !v["social.locale"].in?(Setting::LOCALES)
         return "频道填 @频道名，或以 -100 开头的数字 ID" if v["social.telegram_chat"].present? && v["social.telegram_chat"] !~ /\A(@[A-Za-z0-9_]{4,32}|-?\d{5,20})\z/
         return "机器人 Token 格式应为 数字:字母串（从 @BotFather 获得）" if v["social.telegram_bot_token"].present? && v["social.telegram_bot_token"] !~ /\A\d+:[\w-]{20,}\z/
+        return "币种只能是 #{AdSlot::CURRENCIES.keys.join(" / ")}" if v.key?("ads.currency") && !v["ads.currency"].in?(AdSlot::CURRENCIES.keys)
+        AdSlot::FORMATS.each_key do |slot|
+          p = v["ads.price_#{slot}"].to_s.strip
+          return "价格只填整数（1 到 #{AdSlot::MAX_PRICE}），留空表示联系获取报价" if p.present? && !(p.match?(/\A\d{1,7}\z/) && p.to_i.between?(1, AdSlot::MAX_PRICE))
+        end
         %w[mail.from].each do |k|
           return "发件人格式：名称 <地址>，例如 RisingSites <report@risingsites.com>" if v.key?(k) && v[k].to_s !~ /\A[^<>]*<[^<>@\s]+@[^<>@\s]+>\z|\A[^<>@\s]+@[^<>@\s]+\z/
         end

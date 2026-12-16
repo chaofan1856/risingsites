@@ -47,8 +47,11 @@ class Setting < ApplicationRecord
     "analytics.ga_measurement_id" => { group: "analytics", type: :string, env: "GA_MEASUREMENT_ID" },
     "analytics.gtm_id"            => { group: "analytics", type: :string, env: "GTM_ID" },
     "analytics.ga_property_id"    => { group: "analytics", type: :string },
-    "analytics.ga_credentials"    => { group: "analytics", type: :secret }
-  }.freeze
+    "analytics.ga_credentials"    => { group: "analytics", type: :secret },
+
+    # 广告价格（投放说明页公开显示；每个广告位每月的价格，留空显示“联系获取报价”）
+    "ads.currency" => { group: "ads", type: :string, default: "USD" }
+  }.merge(AdSlot::FORMATS.keys.to_h { |slot| ["ads.price_#{slot}", { group: "ads", type: :string }] }).freeze
 
   GROUPS = FIELDS.values.map { |f| f[:group] }.uniq.freeze
   HANDLE = /\A[A-Za-z0-9_]{1,32}\z/

@@ -40,8 +40,9 @@
             <small><%= t("adv.slots.#{s[:key]}.d") %></small>
             <span class="adv-tags">
               <span class="chip"><%= t("adv.format_#{s[:format]}") %></span>
-              <span class="adv-state <%= s[:booked] ? "booked" : "open" %>"><%= s[:booked] ? t("adv.booked") : t("adv.available") %></span>
+              <span class="adv-state <%= s[:until] ? "booked" : "open" %>"><%= case s[:until] when nil then t("adv.available") when :open then t("adv.booked") else t("adv.booked_until", date: long_date(s[:until])) end %></span>
             </span>
+            <span class="adv-price"><% if s[:price] %><b><%= s[:price] %></b> <small><%= t("adv.per_month") %></small><% else %><small><%= t("adv.price_ask") %></small><% end %></span>
           </div>
         </div>
       <% end %>
@@ -76,7 +77,7 @@
       <h2><%= t("adv.material_title") %></h2>
       <ul class="plain-list"><% t("adv.material").each do |x| %><li><%= x %></li><% end %></ul>
       <h2 class="adv-price-h"><%= t("adv.price_title") %></h2>
-      <p class="m-text"><%= t("adv.price") %></p>
+      <p class="m-text"><%= @priced ? t("adv.price_listed", currency: AdSlot.currency) : t("adv.price") %></p>
     </section>
   </div>
 

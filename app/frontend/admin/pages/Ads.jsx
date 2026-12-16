@@ -1,12 +1,41 @@
 import React, { useState } from 'react';
-import { Button, Card, Col, DatePicker, Form, Input, Popconfirm, Row, Select, Space, Switch, Table, Tag, Typography } from 'antd';
+import { Button, Card, Col, DatePicker, Form, Input, InputNumber, Popconfirm, Row, Select, Skeleton, Space, Switch, Table, Tag, Typography } from 'antd';
 import { EyeOutlined, PlusOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import { api } from '../api';
 import FormDrawer from '../components/FormDrawer';
 import { LocaleFields, fmtDay, useAction, useApi, useMeta } from '../shared';
+import { useSettings } from './Settings';
 
 const STATUS = { live: <Tag color="green">投放中</Tag>, scheduled: <Tag color="blue">未开始</Tag>, ended: <Tag>已结束</Tag>, off: <Tag color="default">已停用</Tag> };
+
+// Monthly prices shown on the public advertise page (settings group "ads").
+const CURRENCIES = [{ value: 'USD', label: '美元 USD（$）' }, { value: 'CNY', label: '人民币 CNY（¥）' }, { value: 'EUR', label: '欧元 EUR（€）' }];
+
+function Prices({ slots }) {
+  const { form, data, loading, saving, save } = useSettings('ads');
+  if (loading && !data) return <Card size="small" title="公开价格"><Skeleton active /></Card>;
+  return (
+    <Card size="small" title="公开价格" extra={<Button type="primary" size="small" loading={saving} onClick={() => save()}>保存价格</Button>}>
+      <Typography.Paragraph type="secondary" style={{ marginTop: 0 }}>
+        每个广告位每月的价格，会显示在前台“广告投放”页上。留空的位置显示“价格面议”。广告主看到价格后通过联系页找你，付款后在下面“新增广告”上架。
+      </Typography.Paragraph>
+      <Form form={form} layout="vertical">
+        <Row gutter={[12, 0]}>
+          <Col xs={24} sm={12} lg={6}><Form.Item name="currency" label="币种"><Select options={CURRENCIES} /></Form.Item></Col>
+          {slots.map((s) => (
+            <Col key={s.value} xs={24} sm={12} lg={6}>
+              <Form.Item name={`price_${s.value}`} label={`${s.label} · 每月`}
+                getValueProps={(v) => ({ value: v === '' || v == null ? null : Number(v) })} normalize={(v) => (v == null ? '' : String(v))}>
+                <InputNumber min={1} max={1000000} precision={0} style={{ width: '100%' }} placeholder="留空 = 价格面议" />
+              </Form.Item>
+            </Col>
+          ))}
+        </Row>
+      </Form>
+    </Card>
+  );
+}
 
 export default function Ads() {
   const [ads, loading, reload] = useApi('/ads');
@@ -27,6 +56,7 @@ export default function Ads() {
 
   return (
     <Space direction="vertical" size={16} style={{ width: '100%' }}>
+      {slots.length > 0 && <Prices slots={slots} />}
       <Card size="small" title="广告位置" extra={<Button icon={<EyeOutlined />} href="/advertise" target="_blank">查看投放说明页</Button>}>
         <Row gutter={[12, 12]}>
           {slots.map((s) => (

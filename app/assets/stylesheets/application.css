@@ -1862,3 +1862,8 @@ main:focus { outline: none; }
   .similar-list li { padding: 12px 14px; gap: 10px; flex-wrap: wrap; }
   .sl-vs { display: none; }
 }
+
+/* Advertise page: public monthly price on each slot card. */
+.adv-price { display: block; margin-top: 8px; }
+.adv-price b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.adv-price small { color: var(--ink-3); font-size: 12.5px; }
