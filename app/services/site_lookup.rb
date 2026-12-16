@@ -14,6 +14,7 @@ module SiteLookup
   CRAWL_SECONDS = 9
   RDAP_SECONDS = 5
   RECHECK_AFTER = 1.hour # how soon a visitor may ask for a site to be checked again
+  STALE_AFTER = 30.days  # details older than this are read again when someone opens the page
 
   module_function
 
@@ -39,6 +40,13 @@ module SiteLookup
     site.apply_crawl!(result) if result
     site.update_columns(registered_on: date) if date
     site.reload
+  end
+
+  # Old details: queue a fresh read in the background, at most once a day per site.
+  def refresh_later(site)
+    return if site.crawled_at.nil? || site.crawled_at > STALE_AFTER.ago || site.claimed_at
+    return unless Rails.cache.write("site-refresh:#{site.id}", true, unless_exist: true, expires_in: 1.day)
+    SiteRefreshJob.perform_later(site.id)
   end
 
   def registration(domain)

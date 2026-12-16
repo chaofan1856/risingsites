@@ -10,6 +10,7 @@ class SitesController < ApplicationController
     # Any real domain can be opened: unknown ones are looked up on the spot.
     @site = SiteLookup.find_or_create(domain, ip: request.remote_ip)
     @site = SiteLookup.refresh(@site) if @site && @site.crawled_at.nil?
+    SiteLookup.refresh_later(@site) if @site
     if @site.nil? || @site.adult?
       prepare_not_found(params[:id])
       return render("sites/not_found", status: :not_found)

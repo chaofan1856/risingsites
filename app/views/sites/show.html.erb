@@ -211,6 +211,19 @@
         </dl>
       </section>
 
+      <section class="board-card" id="recheck">
+        <header class="board-head"><h2><%= t("lookup.recheck_title") %></h2></header>
+        <div class="method-body">
+          <p class="muted small">
+            <% if params[:checked] == "done" %><%= t("lookup.recheck_done") %>
+            <% elsif params[:checked] == "wait" %><%= t("lookup.recheck_wait") %>
+            <% else %><%= t("lookup.recheck_body", date: s.crawled_at&.to_date&.iso8601 || "—") %>
+            <% end %>
+          </p>
+          <%= button_to t("lookup.recheck_button"), recheck_site_path(id: s.domain), method: :post, class: "btn ghost block", form_class: "recheck-form", disabled: s.crawled_at && s.crawled_at > SiteLookup::RECHECK_AFTER.ago %>
+        </div>
+      </section>
+
       <section class="board-card">
         <header class="board-head"><h2><%= t("site.money_title") %></h2></header>
         <div class="method-body">
