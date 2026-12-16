@@ -17,6 +17,9 @@ class SimilarAndTopicsTest < ActionDispatch::IntegrationTest
     assert_equal "sports", SiteClassifier.subcategory("media", lvbp)
     assert_nil SiteClassifier.subcategory("other", "anything")
     assert_nil SiteClassifier.subcategory("media", "nothing that fits")
+    # Parked-domain and unfinished-template pages are not sites.
+    assert SiteClassifier.placeholder?("x.example", "x.example has been informing visitors about topics such as free movies.")
+    assert SiteClassifier.placeholder?("Pest Control", "Static city and sub-service pages generated from cities.json and templates.")
     # "Book an appointment" is not a book site.
     assert_not_equal "books", SiteClassifier.category("salon.example", "Book an appointment at salons and spas near you")
   end
