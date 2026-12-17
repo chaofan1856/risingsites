@@ -22,7 +22,8 @@ class BoardsController < ApplicationController
       top: [Site.top, top_path],
       monetized: [Site.monetized, monetized_path]
     }.to_h do |key, (scope, path)|
-      total = key == :top ? [scope.count, 100].min : scope.count
+      count = Site.cached_count(key) { scope }
+      total = key == :top ? [count, 100].min : count
       [key, { sites: scope.includes(:monthly_ranks).limit(5).to_a, total: total, path: path }]
     end
     @countries = CountryStats.overview

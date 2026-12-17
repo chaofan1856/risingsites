@@ -8,6 +8,8 @@ module CacheWarmer
     started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
     Site.ranked_count
     Site::BOARD_SCOPES.each_key { |k| Site.board_places(k) }
+    Site::BOARD_SCOPES.each { |k, scope| Site.cached_count(k, &scope) }
+    Site.cached_count(:rising) { Site.trending.where("growth_3m >= 1") }
     CategoryStats.overview
     CategoryStats.totals_by_month(18)
     Site::CATEGORIES.each { |c| CategoryStats.new(c).figures }

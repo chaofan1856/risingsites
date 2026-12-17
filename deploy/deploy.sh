@@ -107,3 +107,21 @@ fi
 
 trap - ERR
 echo "[deploy] risingsites @ $GIT_REVISION is live and healthy."
+
+# Pages are cached per code version, so a deploy starts them cold and the first visitor to
+# each language waited up to 20 s. Open the main pages in every language once, in the
+# background (the deploy is already done), so visitors get the cached copy.
+WARM_LOG="$REPO_ROOT/storage/warm-pages.log"
+(
+  for locale in "" en ja ko ru es; do
+    for page in "" boards trending yearly new top monetized categories countries monthly compare; do
+      path="/${locale}${locale:+${page:+/}}${page}"
+      curl -fsS -o /dev/null --max-time 120 -w "%{http_code} %{time_total}s ${path}\n" \
+        -H "Host: ${APP_HOST}" -H "X-Forwarded-Proto: https" \
+        "http://${WEB_BIND}:${WEB_PORT}${path}" || echo "failed ${path}"
+    done
+  done
+  echo "done $(date -u +%FT%TZ)"
+) >"$WARM_LOG" 2>&1 </dev/null &
+disown || true
+echo "[deploy] Warming pages in the background (log: storage/warm-pages.log)."

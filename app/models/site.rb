@@ -160,6 +160,12 @@ class Site < ApplicationRecord
     end
   end
 
+  # How many sites a scope holds this month. The same figure appears on the home and boards
+  # pages in all six languages, so it is counted once per data month, not once per language.
+  def self.cached_count(name, &scope)
+    Rails.cache.fetch(["scope-count", name, DataMonth.current], expires_in: DataMonth::STATS_TTL) { scope.call.count }
+  end
+
   # Where the site sits on each board this month, nil when it isn't on one.
   def board_positions = BOARD_SCOPES.keys.index_with { |key| Site.board_places(key)[id] }
 
