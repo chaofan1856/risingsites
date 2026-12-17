@@ -6,7 +6,7 @@
 <% faq = [
      [t("site.faq_q1", domain: s.domain), t("site.faq_a1", domain: s.domain, month: month_label(@month), visits: compact_number(s.latest_visits), rank: number_with_delimiter(s.latest_rank))],
      [t("site.faq_q2", domain: s.domain), g.nil? ? t("site.faq_a2_na") : t(g >= 0 ? "site.faq_a2_up" : "site.faq_a2_down", growth: pct_text(g))],
-     [t("site.faq_q3", domain: s.domain), t("site.faq_a3", date: s.registered_on&.iso8601, age: age_label(s.age_months), first: month_label(s.first_seen_on))],
+     [t("site.faq_q3", domain: s.domain), (s.registered_on ? t("site.faq_a3", date: s.registered_on.iso8601, age: age_label(s.age_months), first: month_label(s.first_seen_on)) : t("site.faq_a3_na", first: month_label(s.first_seen_on)))],
      [t("site.faq_q4"), t("site.faq_a4")]
    ] %>
 <% content_for :head do %>

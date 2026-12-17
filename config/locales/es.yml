@@ -1380,6 +1380,7 @@ es:
     faq_a2_na: "Entró en la lista hace menos de 3 meses, así que aún no hay variación a 3 meses."
     faq_q3: "¿Cuándo se registró %{domain}?"
     faq_a3: "El dominio se registró el %{date}, hace unos %{age}. Entró por primera vez en el top 1 millón que sigue RisingSites en %{first}."
+    faq_a3_na: "Aún no conocemos la fecha de registro del dominio. Entró por primera vez en el top 1 millón que sigue RisingSites en %{first}."
     faq_q4: "¿De dónde salen estos datos?"
     faq_a4: De datos públicos y gratuitos como Tranco, RDAP y el análisis de la página de inicio. El método es totalmente público en la página de metodología.
     mom_rank: Puesto frente al mes pasado

@@ -21,7 +21,7 @@
         <span class="pick-full"><%= t("compare.full") %></span>
       <% else %>
         <input type="text" name="add" list="site-list" aria-label="<%= t("compare.add_placeholder") %>" placeholder="<%= @sites.empty? ? t("compare2.first_placeholder") : t("compare.add_placeholder") %>" autocomplete="off" <%= "autofocus" if @sites.size < 2 %>>
-        <datalist id="site-list"><% @suggestions.each do |d| %><option value="<%= d %>"><% end %></datalist>
+        <datalist id="site-list" data-sites="<%= @suggestions.join(" ") %>"></datalist>
         <button><%= t("compare.add") %></button>
       <% end %>
     <% end %>
