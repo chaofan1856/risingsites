@@ -41,10 +41,10 @@ class BoardsController < ApplicationController
     @board = key
     @month = DataMonth.current
     @category = params[:category].presence_in(Site::CATEGORIES)
-    @tld = params[:tld].presence_in(tld_options(scope))
     @sort = params[:sort].presence_in(SORTS[key]) || SORTS[key].first
     @provider = params[:provider].presence_in(PROVIDERS) if key == :monetized
-    @tlds = tld_options(scope)
+    @tlds = Rails.cache.fetch(["board-tlds", key, DataMonth.current], expires_in: DataMonth::STATS_TTL) { tld_options(scope) }
+    @tld = params[:tld].presence_in(@tlds)
 
     scope = scope.in_category(@category)
     scope = scope.where(tld: @tld) if @tld
@@ -58,14 +58,23 @@ class BoardsController < ApplicationController
       return send_csv(scope, ["risingsites", key.to_s.dasherize, @category, @tld, @provider, @month.strftime("%Y-%m")].compact.join("-"))
     end
 
-    @total = limit ? [scope.count, limit].min : scope.count
+    # Counting, filtering and sorting ~300k sites took 20-30 s on a cold page, and each of the
+    # six languages did it again. The answer (total and this page's ids) only changes with the
+    # data month, so it is worked out once and shared.
+    requested = [params[:page].to_i, 1].max
+    @total, ids = Rails.cache.fetch(["board-page", key, @category, @tld, @sort, @provider, requested, DataMonth.current], expires_in: DataMonth::STATS_TTL) do
+      total = limit ? [scope.count, limit].min : scope.count
+      page = requested.clamp(1, [(total / PER_PAGE.to_f).ceil, 1].max)
+      offset = (page - 1) * PER_PAGE
+      take = limit ? [PER_PAGE, limit - offset].min : PER_PAGE
+      [total, scope.offset(offset).limit(take).pluck(:id)]
+    end
     @pages = [(@total / PER_PAGE.to_f).ceil, 1].max
-    @page = params[:page].to_i.clamp(1, @pages)
+    @page = requested.clamp(1, @pages)
     offset = (@page - 1) * PER_PAGE
-    take = limit ? [PER_PAGE, limit - offset].min : PER_PAGE
     # Without an account only the first page; the rest isn't even in the page.
     @locked = @page > 1 && !signed_in?
-    rows = @locked ? [] : scope.offset(offset).limit(take).includes(:monthly_ranks).to_a
+    rows = @locked ? [] : Site.where(id: ids).includes(:monthly_ranks).index_by(&:id).values_at(*ids).compact
 
     @podium = @page == 1 ? rows.shift(PODIUM) : []
     @sites = rows
