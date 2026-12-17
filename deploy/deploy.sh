@@ -45,7 +45,7 @@ fi
 NEW_REV="$(git rev-parse HEAD)"
 export GIT_REVISION="${NEW_REV:0:12}"
 
-mkdir -p "$REPO_ROOT/storage/tranco" "$REPO_ROOT/storage/backups" "$REPO_ROOT/storage/covers"
+mkdir -p "$REPO_ROOT/storage/tranco" "$REPO_ROOT/storage/backups" "$REPO_ROOT/storage/covers" "$REPO_ROOT/storage/cache"
 
 rollback() {
   local exit_code=$?
@@ -82,11 +82,26 @@ if [[ "$HEALTH_OK" != "1" ]]; then
   exit 1
 fi
 
+# The first homepage after a deploy may be built from scratch (counts over 1M sites), so
+# give it time and a few tries; it is cached afterwards.
 echo "[deploy] Smoke checking https://${APP_HOST}/ via loopback..."
-curl -fsS --max-time 10 \
-  -H "Host: ${APP_HOST}" \
-  -H "X-Forwarded-Proto: https" \
-  "http://${WEB_BIND}:${WEB_PORT}/" >/dev/null
+SMOKE_OK=0
+for attempt in 1 2 3; do
+  if curl -fsS --max-time 60 \
+    -H "Host: ${APP_HOST}" \
+    -H "X-Forwarded-Proto: https" \
+    "http://${WEB_BIND}:${WEB_PORT}/" >/dev/null; then
+    SMOKE_OK=1
+    break
+  fi
+  echo "[deploy] Homepage not ready yet (try $attempt/3)..."
+  sleep 5
+done
+if [[ "$SMOKE_OK" != "1" ]]; then
+  echo "ERROR: homepage smoke check failed." >&2
+  compose logs --tail=80 web >&2 || true
+  false
+fi
 
 trap - ERR
 echo "[deploy] risingsites @ $GIT_REVISION is live and healthy."

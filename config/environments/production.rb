@@ -46,7 +46,17 @@ Rails.application.configure do
   # Replace the default in-process memory cache store with a durable alternative.
   # One cache for every web process and the monthly scripts: rate limits count across
   # processes, and `Rails.cache.clear` after an import reaches the whole site.
-  config.cache_store = :file_store, Rails.root.join("tmp/cache/store"), { expires_in: 1.week }
+  # Kept in storage/ (a volume on the server) so a deploy starts warm: page keys carry the code
+  # version (config.x.code_stamp), and the costly counts are keyed by data month. Falls back
+  # to tmp/ when storage/ cannot be written.
+  cache_dir = Rails.root.join("storage/cache")
+  begin
+    FileUtils.mkdir_p(cache_dir)
+    cache_dir = Rails.root.join("tmp/cache/store") unless File.writable?(cache_dir)
+  rescue SystemCallError
+    cache_dir = Rails.root.join("tmp/cache/store")
+  end
+  config.cache_store = :file_store, cache_dir, { expires_in: 1.week }
 
   # Replace the default in-process and non-durable queuing backend for Active Job.
   # config.active_job.queue_adapter = :resque
