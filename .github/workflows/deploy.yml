@@ -49,7 +49,7 @@ jobs:
               -o ConnectTimeout=25 \
               -o BatchMode=yes \
               "${DEPLOY_USER}@${DEPLOY_HOST}" \
-              "bash /data/docker-apps/risingsites/deploy/deploy.sh" && exit 0
+              "cd /data/docker-apps/risingsites && git fetch -q origin main && git show origin/main:deploy/deploy.sh > /tmp/risingsites-deploy.sh && REPO_ROOT=/data/docker-apps/risingsites bash /tmp/risingsites-deploy.sh" && exit 0
             code=$?
             if [ "$code" -ne 255 ] || [ "$attempt" -eq 3 ]; then
               exit "$code"
