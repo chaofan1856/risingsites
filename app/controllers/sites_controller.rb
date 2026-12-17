@@ -23,7 +23,9 @@ class SitesController < ApplicationController
     # A million of these, so no copy is kept on our disk (PageCache), but a CDN may keep one.
     response.headers["Cache-Control"] = signed_in? ? PageCache::PRIVATE : PageCache::CACHE_CONTROL unless params[:checked]
     response.headers["Vary"] = "Cookie"
-    @similar = @site.similar(6).includes(:monthly_ranks).to_a
+    # The similar-sites search scans the whole table; its answer only changes with the data month.
+    similar_ids = Rails.cache.fetch(["similar-ids", @site.id, DataMonth.current], expires_in: 1.week) { @site.similar(6).map(&:id) }
+    @similar = Site.visible.where(id: similar_ids).includes(:monthly_ranks).index_by(&:id).values_at(*similar_ids).compact
     @neighbors = @site.neighbors
     @positions = @site.board_positions
     @month = DataMonth.current

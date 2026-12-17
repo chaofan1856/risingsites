@@ -131,18 +131,17 @@ class Site < ApplicationRecord
 
   def category_rank
     return unless latest_rank && category
-    Site.visible.where(category: category).where("latest_rank < ?", latest_rank).count + 1
+    @category_rank ||= RankIndex.category_rank(category, latest_rank)
   end
 
   def category_total
-    Site.visible.where(category: category).count
+    @category_total ||= RankIndex.category_total(category)
   end
 
   # Share of tracked sites ranked below this one, 0..100.
   def percentile
-    total = Site.visible.count
-    return if total.zero? || latest_rank.nil?
-    ((Site.visible.where("latest_rank > ?", latest_rank).count.to_f / total) * 100).round
+    return if latest_rank.nil?
+    RankIndex.percentile(latest_rank)
   end
 
   def peak_row = monthly_ranks.min_by(&:rank)

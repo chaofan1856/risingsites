@@ -35,6 +35,7 @@ module Admin
       # Public pages are cached by data month; after a hand edit drop the cache so it shows at once.
       def clear_public_cache
         Rails.cache.clear
+        RankIndex.reset!
         WarmCacheJob.perform_later
       end
     end

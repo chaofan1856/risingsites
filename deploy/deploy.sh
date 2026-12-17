@@ -57,7 +57,7 @@ rollback() {
     git reset --hard "$PREV_REV"
     export GIT_REVISION="${PREV_REV:0:12}"
     compose build web || true
-    compose up -d --remove-orphans db web || true
+    compose up -d --remove-orphans db web scheduler || true
   fi
   exit "$exit_code"
 }
@@ -67,6 +67,9 @@ echo "[deploy] Building risingsites @ $GIT_REVISION..."
 compose up -d db
 compose build web
 compose up -d --remove-orphans web
+# The scheduler (monthly data update) restarts on the new image too; a run in progress is
+# picked up again on its next start, since each step skips work that is already done.
+compose up -d scheduler || echo "[deploy] WARNING: scheduler did not start" >&2
 
 echo "[deploy] Waiting for http://${WEB_BIND}:${WEB_PORT}/up..."
 HEALTH_OK=0

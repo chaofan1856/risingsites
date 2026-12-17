@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Runs in the "scheduler" container (deploy/docker-compose.yml), so the data keeps itself up
+# to date without anyone logging in to the server:
+#   - once: look up registration dates for the newest sites (the "new sites" board needs them),
+#   - every month, from the MONTHLY_DAY (default the 2nd, UTC): bin/monthly.
+# What ran is remembered in storage/scheduler/, the output goes to storage/logs/.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+STATE=storage/scheduler
+LOGS=storage/logs
+mkdir -p "$STATE" "$LOGS"
+log() { echo "[$(date -u +%FT%TZ)] $*"; }
+
+# On the first start, data that already covers last month counts as this month's update,
+# so the scheduler doesn't redo a fresh import straight away.
+if [ ! -f "$STATE/monthly.last" ]; then
+  data_month=$(bin/rails runner 'puts DataMonth.current.strftime("%Y-%m")' 2>/dev/null | tail -n 1)
+  if [ "$data_month" = "$(date -u -d "$(date -u +%Y-%m-01) -1 month" +%Y-%m)" ]; then
+    date -u +%Y-%m > "$STATE/monthly.last"
+    log "data already covers $data_month; next update next month"
+  fi
+fi
+
+if [ ! -f "$STATE/registration-dates.done" ]; then
+  log "looking up registration dates for the newest sites"
+  if bin/rails runner script/registration_dates.rb >> "$LOGS/registration-dates.log" 2>&1; then
+    touch "$STATE/registration-dates.done"
+    log "registration dates done"
+  else
+    log "registration dates failed; will retry on the next start (see $LOGS/registration-dates.log)"
+  fi
+fi
+
+while true; do
+  month=$(date -u +%Y-%m)
+  day=$(date -u +%-d)
+  if [ "$day" -ge "${MONTHLY_DAY:-2}" ] && [ "$(cat "$STATE/monthly.last" 2>/dev/null)" != "$month" ]; then
+    log "monthly update for $month"
+    if bin/monthly >> "$LOGS/monthly.log" 2>&1; then
+      echo "$month" > "$STATE/monthly.last"
+      log "monthly update done"
+    else
+      log "monthly update failed (see $LOGS/monthly.log); trying again in 6 hours"
+      sleep 21600
+      continue
+    fi
+  fi
+  sleep 3600
+done
