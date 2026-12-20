@@ -7,6 +7,7 @@ class BotGuardTest < ActionDispatch::IntegrationTest
     build_world
     @cache = Rails.cache
     Rails.cache = ActiveSupport::Cache::MemoryStore.new
+    freeze_time # counters are per clock minute; a run crossing one would reset them
   end
 
   teardown { Rails.cache = @cache }
