@@ -87,6 +87,10 @@ if [[ "$HEALTH_OK" != "1" ]]; then
   exit 1
 fi
 
+# Articles kept as files in db/articles/ (only the ones not in the database yet). Before the
+# first page is opened, so the cached homepage already lists them.
+compose exec -T web bin/rails articles:import || echo "[deploy] WARNING: article import failed" >&2
+
 # The first homepage after a deploy may be built from scratch (counts over 1M sites), so
 # give it time and a few tries; it is cached afterwards.
 echo "[deploy] Smoke checking https://${APP_HOST}/ via loopback..."
