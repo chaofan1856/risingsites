@@ -3,3 +3,7 @@
 
 ignore:
   - CVE-THAT-DOES-NOT-APPLY
+  # crass 1.0.9: a CSS sanitizer bypass (needs >= 1.0.10). The app never runs Rails' HTML/CSS
+  # sanitizer (no sanitize calls; article bodies are written in the admin only). Drop this line
+  # at the next gem update, which brings crass 1.0.10.
+  - GHSA-r354-rvfx-wqvc
