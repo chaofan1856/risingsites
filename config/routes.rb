@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
   get "up" => "health#show", as: :rails_health_check
   get "robots.txt" => "seo#robots", format: false
+  # A link only bots follow (hidden, and disallowed in robots.txt): see BotGuard.
+  get "data/all-sites" => "pages#trap", format: false
   get "sitemap.xml" => "seo#index", as: :sitemap, format: false
   get "sitemaps/pages.xml" => "seo#pages", as: :sitemap_pages, format: false
   get "sitemaps/articles.xml" => "seo#articles", as: :sitemap_articles, format: false

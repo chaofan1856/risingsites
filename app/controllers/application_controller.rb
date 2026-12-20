@@ -1,4 +1,5 @@
 class ApplicationController < ActionController::Base
+  include BotGuard
   include PageCache
   include UserLogin
   # No Rails session: a signed-in visitor is known by the rs_user cookie alone (UserLogin).

@@ -8,11 +8,14 @@ class SeoController < ActionController::Base
   def robots
     expires_in 1.hour, public: true
     rules = if Setting.get("seo.indexing")
-      ["Disallow: /search", "Disallow: /*/search", "Disallow: /badge/", "Disallow: /claims/", "Disallow: /*/claims/", "Disallow: /admin"]
+      ["Disallow: #{BotGuard::TRAP_PATH}", "Disallow: /search", "Disallow: /*/search", "Disallow: /badge/", "Disallow: /claims/", "Disallow: /*/claims/", "Disallow: /admin"]
     else
       ["Disallow: /"]
     end
-    render plain: "User-agent: *\n#{rules.join("\n")}\n\nSitemap: #{sitemap_url}\n", content_type: "text/plain"
+    # Crawlers that harvest pages for AI training or SEO databases: not welcome (BotGuard also blocks them).
+    closed = %w[GPTBot CCBot ClaudeBot anthropic-ai Google-Extended Bytespider AhrefsBot SemrushBot MJ12bot DotBot DataForSeoBot]
+    blocked = closed.map { |a| "User-agent: #{a}\nDisallow: /\n" }.join("\n")
+    render plain: "#{blocked}\nUser-agent: *\n#{rules.join("\n")}\n\nSitemap: #{sitemap_url}\n", content_type: "text/plain"
   end
 
   def index

@@ -109,8 +109,10 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     assert_includes response.body, "Disallow: /\n"
     Setting.update_all_from({ "seo.indexing" => true })
     get "/robots.txt"
-    assert_includes response.body, "Disallow: /admin"
-    assert_not_includes response.body, "Disallow: /\n"
+    everyone = response.body.split("User-agent: *\n").last
+    assert_includes everyone, "Disallow: /admin"
+    assert_not_includes everyone, "Disallow: /\n", "open to search engines"
+    assert_includes response.body, "User-agent: GPTBot\nDisallow: /", "AI training crawlers stay out"
   end
 
   test "sitemaps list pages, countries and sites in every language" do

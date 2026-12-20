@@ -1,5 +1,8 @@
 class PagesController < ApplicationController
   cache_page :about, :privacy, :terms, :contact, :faq, :advertise, :badges, :methodology
+  # The hidden bot trap (BotGuard blocks outside visitors before they get here).
+  def trap = head(:not_found)
+
   def about
     @month = DataMonth.current
     @facts = {
