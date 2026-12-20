@@ -9,24 +9,33 @@
 # The deploy runs `bin/rails articles:import`. Only articles that are not in the database
 # yet (same slug and language) are created, so an article edited or deleted in the admin
 # stays as the admin left it.
+# Covers: public/article-covers/<slug>-<locale>.jpg (1200×630, drawn like the console's) is
+# used when it exists, and also given to an article already imported that has no cover yet.
 module ArticleImport
   module_function
 
   def dir = Rails.root.join("db/articles")
+  def covers = Rails.root.join("public/article-covers")
 
   # Returns [created, skipped, failed] counts; failures are logged and don't stop the rest.
-  def run(root = dir, out: $stdout)
+  def run(root = dir, covers_root: covers, out: $stdout)
     created = skipped = failed = 0
     Dir.glob(File.join(root, "*", "*.md")).sort.each do |path|
       slug = File.basename(File.dirname(path))
       locale = File.basename(path, ".md")
-      if Article.exists?(slug: slug, locale: locale)
+      cover = "#{slug}-#{locale}.jpg"
+      cover_url = ("/article-covers/#{cover}" if File.exist?(File.join(covers_root, cover)))
+      if (existing = Article.find_by(slug: slug, locale: locale))
+        if cover_url && existing.cover_url.blank?
+          existing.update!(cover_url: cover_url)
+          out.puts "cover added #{locale}/#{slug}"
+        end
         skipped += 1
         next
       end
       meta, body = parse(File.read(path))
       article = Article.new(slug: slug, locale: locale, title: meta["title"], summary: meta["summary"],
-                            body: body, published_at: meta["published_at"] || Time.current)
+                            body: body, cover_url: cover_url, published_at: meta["published_at"] || Time.current)
       if article.save
         created += 1
         out.puts "created #{locale}/#{slug}"

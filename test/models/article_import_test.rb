@@ -18,6 +18,26 @@ class ArticleImportTest < ActiveSupport::TestCase
 
   teardown { FileUtils.rm_rf(@root) }
 
+  test "a cover file is used, and given later to an article without one" do
+    covers = File.join(@root, "covers")
+    FileUtils.mkdir_p(covers)
+    ArticleImport.run(@root, covers_root: covers, out: StringIO.new)
+    assert_nil Article.find_by!(slug: "rising-sites", locale: "en").cover_url
+
+    File.write(File.join(covers, "rising-sites-en.jpg"), "jpg")
+    Article.find_by!(slug: "rising-sites", locale: "zh").update!(cover_url: "/covers/own.jpg")
+    ArticleImport.run(@root, covers_root: covers, out: StringIO.new)
+    assert_equal "/article-covers/rising-sites-en.jpg", Article.find_by!(slug: "rising-sites", locale: "en").cover_url
+    assert_equal "/covers/own.jpg", Article.find_by!(slug: "rising-sites", locale: "zh").cover_url, "a cover set in the admin stays"
+  end
+
+  test "every article in the repository has its cover" do
+    Dir.glob(ArticleImport.dir.join("*", "*.md")).each do |path|
+      name = "#{File.basename(File.dirname(path))}-#{File.basename(path, '.md')}.jpg"
+      assert File.exist?(ArticleImport.covers.join(name)), "missing public/article-covers/#{name}"
+    end
+  end
+
   test "creates missing articles once and leaves existing ones alone" do
     created, skipped, failed = ArticleImport.run(@root, out: StringIO.new)
     assert_equal [ 2, 0, 0 ], [ created, skipped, failed ]
