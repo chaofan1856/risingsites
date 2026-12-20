@@ -3,6 +3,8 @@
 # to date without anyone logging in to the server:
 #   - once: look up registration dates for the newest sites (the "new sites" board needs them),
 #   - every month, from the MONTHLY_DAY (default the 2nd, UTC): bin/monthly.
+#   - every day, from BACKUP_HOUR (default 3, UTC): bin/backup (database dump into
+#     storage/backups/, the newest 14 kept; copied off the server when BACKUP_REMOTE is set).
 # What ran is remembered in storage/scheduler/, the output goes to storage/logs/.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -32,6 +34,17 @@ if [ ! -f "$STATE/registration-dates.done" ]; then
 fi
 
 while true; do
+  today=$(date -u +%F)
+  if [ "$(date -u +%-H)" -ge "${BACKUP_HOUR:-3}" ] && [ "$(cat "$STATE/backup.last" 2>/dev/null)" != "$today" ]; then
+    log "daily database backup"
+    if bin/backup >> "$LOGS/backup.log" 2>&1; then
+      log "backup done: $(ls -1t storage/backups/risingsites-*.dump | head -n 1)"
+    else
+      log "backup failed (see $LOGS/backup.log); the admin got an email, next try tomorrow"
+    fi
+    echo "$today" > "$STATE/backup.last" # one try a day, so a failing backup doesn't loop
+  fi
+
   month=$(date -u +%Y-%m)
   day=$(date -u +%-d)
   if [ "$day" -ge "${MONTHLY_DAY:-2}" ] && [ "$(cat "$STATE/monthly.last" 2>/dev/null)" != "$month" ]; then

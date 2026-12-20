@@ -117,9 +117,11 @@ echo "[deploy] risingsites @ $GIT_REVISION is live and healthy."
 WARM_LOG="$REPO_ROOT/storage/warm-pages.log"
 (
   for locale in "" en ja ko ru es; do
-    for page in "" boards trending yearly new top monetized categories countries monthly compare; do
+    # The boards' second sort order is a link on every board, so it is warmed too.
+    for page in "" boards trending yearly new top monetized categories countries monthly compare \
+      "trending?sort=visits" "yearly?sort=visits" "new?sort=newest" "monetized?sort=growth"; do
       path="/${locale}${locale:+${page:+/}}${page}"
-      curl -fsS -o /dev/null --max-time 120 -w "%{http_code} %{time_total}s ${path}\n" \
+      curl -fsS -o /dev/null --max-time 120 -A "risingsites-warmup" -w "%{http_code} %{time_total}s ${path}\n" \
         -H "Host: ${APP_HOST}" -H "X-Forwarded-Proto: https" \
         "http://${WEB_BIND}:${WEB_PORT}${path}" || echo "failed ${path}"
     done

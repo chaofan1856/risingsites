@@ -108,6 +108,7 @@ services:
     environment:
       <<: *web-env
       MONTHLY_DAY: ${MONTHLY_DAY:-2}
+      BACKUP_HOUR: ${BACKUP_HOUR:-3}
     volumes:
       - ../storage:/rails/storage
     networks:
