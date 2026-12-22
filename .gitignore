@@ -34,3 +34,6 @@
 # Data kept across deploys: Tranco history (storage/tranco) and database backups (storage/backups)
 /storage/*
 !/storage/.keep
+
+# macOS folder settings
+.DS_Store
