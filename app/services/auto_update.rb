@@ -8,6 +8,8 @@
 module AutoUpdate
   Error = Class.new(StandardError)
   RETRY_AFTER = 6.hours
+  CUT_OFF = "运行被中断".freeze # by a deploy or a restart, not by a problem
+  MAX_CUT_OFF = 3
   DAYS = (1..28)
   WEEKDAYS = (1..7) # Monday is 1
 
@@ -29,7 +31,7 @@ module AutoUpdate
   # The kind to run now, marked as running; nil when there is nothing to do.
   def claim
     # The scheduler does one thing at a time, so a run still open here was cut off (a deploy, a restart).
-    UpdateRun.where(status: "running").find_each { |r| r.note("运行被中断"); r.update!(status: "failed", finished_at: Time.current) }
+    UpdateRun.where(status: "running").find_each { |r| r.note(CUT_OFF); r.update!(status: "failed", finished_at: Time.current) }
     run = UpdateRun.where(status: "requested").order(:id).first
     unless run
       kind = UpdateRun::KINDS.find { |k| due?(k) } or return
@@ -43,7 +45,10 @@ module AutoUpdate
     return false unless on?(kind)
     runs = UpdateRun.where(kind: kind, period: period(kind))
     failed = runs.where(status: "failed")
-    return false if failed.exists?(started_at: RETRY_AFTER.ago..)
+    # A run that was cut off starts again at once, unless that keeps happening.
+    recent = failed.where(started_at: RETRY_AFTER.ago..).pluck(:message)
+    cut_off = recent.count { |m| m.to_s.include?(CUT_OFF) }
+    return false if cut_off < recent.size || cut_off >= MAX_CUT_OFF
     return !WeeklyReport.made?(period(kind)) if kind == "weekly"
     return false if runs.exists?(status: "done")
     return true if kind == "lists"

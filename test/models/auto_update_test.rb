@@ -93,6 +93,16 @@ class AutoUpdateTest < ActiveSupport::TestCase
     FileUtils.remove_entry(dir) if dir
   end
 
+  test "a run cut off by a deploy starts again at once, but not for ever" do
+    Setting.update_all_from({ "updates.monthly_on" => false })
+    at([ 2026, 12, 22, 1 ]) do
+      3.times { assert_equal "weekly", AutoUpdate.claim }
+      assert_nil AutoUpdate.claim
+      assert_equal 3, UpdateRun.where(status: "failed").count
+    end
+    at([ 2026, 12, 22, 8 ]) { assert_equal "weekly", AutoUpdate.claim }
+  end
+
   test "weekly: due from the chosen weekday, once, and again 6 hours after a failure" do
     at([ 2026, 12, 21, 12 ]) { assert_equal Date.new(2026, 12, 14), AutoUpdate.period("weekly") } # Monday: still last week's
     at([ 2026, 12, 22, 0, 5 ]) do
