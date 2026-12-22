@@ -1,0 +1,37 @@
+<% content_for :title, t("member.radar.title") %>
+<% content_for :noindex, true %>
+<div class="page watchpage">
+  <nav class="crumbs"><%= link_to t("member.list_title"), watches_path %><span>/</span><b><%= t("member.radar.title") %></b></nav>
+  <header class="page-head">
+    <h1><%= t("member.radar.title") %></h1>
+    <p class="lead"><%= t("member.radar.lead") %></p>
+  </header>
+
+  <% if @member && (m = current_user.membership) %>
+    <%= button_to t(m.digest ? "member.radar.off" : "member.radar.on"), paid_starts_path, method: :patch, params: { digest: m.digest ? "0" : "1" }, class: "btn ghost sm", form: { data: { turbo: false } } %>
+  <% end %>
+
+  <% if @starts.any? %>
+    <section class="board-card"><div class="table-wrap">
+      <table class="sites">
+        <thead><tr><th><%= t("table.site") %></th><th><%= t("member.radar.pay") %></th><th class="hide-sm"><%= t("member.radar.found") %></th></tr></thead>
+        <tbody>
+          <% @starts.each do |x| %>
+            <tr>
+              <td><%= link_to site_path(id: x.site.domain), class: "site-cell" do %><%= site_avatar(x.site) %><span><span class="domain"><%= x.site.domain %></span><small><%= site_blurb(x.site) %></small></span><% end %></td>
+              <td><% x.providers.each do |p| %><span class="pay"><%= p %></span> <% end %></td>
+              <td class="hide-sm muted"><%= long_date(x.created_at.to_date) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div></section>
+  <% else %>
+    <section class="card"><p class="empty"><%= t("member.radar.none") %></p></section>
+  <% end %>
+
+  <% unless @member %>
+    <section class="card empty-card"><p><%= t("member.radar.sample", n: @starts.size, total: @total) %></p><%= link_to "#{t("member.see_plan")} ›", membership_path, class: "btn" %></section>
+  <% end %>
+  <p class="note"><%= t("member.radar.credit") %></p>
+</div>

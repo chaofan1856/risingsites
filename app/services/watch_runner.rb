@@ -12,11 +12,18 @@ class WatchRunner
   def call
     renew
     looked = look
-    sent = Setting.mail_ready? ? notify : 0
+    sent = Setting.mail_ready? ? notify + digest : 0
     @log&.call("looked at #{looked} sites, sent #{sent} emails") if looked.positive? || sent.positive?
   end
 
-  # Members only: when a plan ends, the list stays but nothing is checked or sent.
+  # The watches that count: all of a member's, and the first one of anyone else (while the
+  # plan is for sale). When a plan ends the list stays, but only its first site is looked at.
+  def self.active_watches
+    all = Watch.where(user: members)
+    return all unless Billing.ready?
+    all.or(Watch.where("watches.id IN (SELECT id FROM (SELECT id, row_number() OVER (PARTITION BY user_id ORDER BY id) AS n FROM watches) w WHERE n <= ?)", Billing::FREE_WATCHES))
+  end
+
   def self.members = User.joins(:membership).merge(Membership.subscribed).where("memberships.paid_until IS NULL OR memberships.paid_until > ?", Membership::GRACE.ago)
 
   private
@@ -33,7 +40,7 @@ class WatchRunner
 
   def look
     checks = SiteCheck.all.index_by(&:site_id)
-    sites = Site.where(id: Watch.where(user: self.class.members).select(:site_id)).select { |s| checks[s.id].nil? || checks[s.id].due? }
+    sites = Site.where(id: self.class.active_watches.select(:site_id)).select { |s| checks[s.id].nil? || checks[s.id].due? }
     queue = Queue.new
     sites.each { |s| queue << s }
     Array.new([ THREADS, sites.size ].min) do
@@ -52,15 +59,34 @@ class WatchRunner
 
   def notify
     sent = 0
-    self.class.members.includes(:watches).find_each do |user|
-      news = user.watches.to_h { |w| [ w, SiteChange.where(site_id: w.site_id).where("id > ?", w.last_change_id).where(created_at: NEWS.ago..).order(:id).to_a ] }.reject { |_, c| c.empty? }
+    self.class.active_watches.group_by(&:user_id).each do |user_id, watches|
+      user = User.find(user_id)
+      next unless user.alert_emails
+      news = watches.to_h { |w| [ w, SiteChange.where(site_id: w.site_id).where("id > ?", w.last_change_id).where(created_at: NEWS.ago..).order(:id).to_a ] }.reject { |_, c| c.empty? }
       next if news.empty?
       WatchMailer.changes(user, news.values.flatten).deliver_now
       news.each { |w, changes| w.update_columns(last_change_id: changes.last.id) }
       sent += 1
       sleep 0.1 unless Rails.env.test? # stay under the mail provider's rate limit
     rescue StandardError => e
-      @log&.call("email to user #{user.id}: #{e.class}: #{e.message.first(200)}")
+      @log&.call("email to user #{user_id}: #{e.class}: #{e.message.first(200)}")
+    end
+    sent
+  end
+
+  # Once a week: the sites that just started taking payment, to members who want it.
+  def digest
+    monday = Time.now.utc.to_date.beginning_of_week
+    starts = PaidStart.showable.where(created_at: 7.days.before(monday)...monday).includes(:site).newest.limit(WatchMailer::MAX).to_a
+    return 0 if starts.empty?
+    sent = 0
+    Membership.where(user: self.class.members.where(alert_emails: true), digest: true).where("digest_sent_on IS NULL OR digest_sent_on < ?", monday).includes(:user).find_each do |m|
+      WatchMailer.paid_starts(m.user, starts).deliver_now
+      m.update_columns(digest_sent_on: monday)
+      sent += 1
+      sleep 0.1 unless Rails.env.test?
+    rescue StandardError => e
+      @log&.call("digest to user #{m.user_id}: #{e.class}: #{e.message.first(200)}")
     end
     sent
   end

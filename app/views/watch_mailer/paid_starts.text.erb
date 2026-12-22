@@ -1,0 +1,10 @@
+<%= t("member.radar.title") %>
+
+<% @starts.each do |x| %>- <%= x.site.domain %> · <%= x.providers.join(", ") %>
+<% end %>
+<%= t("member.radar.mail_button") %>: <%= @url %>
+
+<%= t("member.radar.credit") %>
+
+<%= t("member.radar.mail_footer") %>
+<%= t("member.stop.button") %>: <%= @stop_url %>

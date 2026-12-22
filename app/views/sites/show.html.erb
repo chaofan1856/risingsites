@@ -40,7 +40,7 @@
       <a class="btn" href="https://<%= s.domain %>" rel="nofollow noopener" target="_blank"><%= t("site.visit_site") %> ↗</a>
       <button type="button" class="btn ghost follow-btn" data-follow="<%= s.domain %>" data-on="<%= t("follow.btn_on") %>" data-off="<%= t("follow.btn_off") %>" aria-pressed="false"><%= icon(:star) %> <span class="fl-text"><%= t("follow.btn_off") %></span></button>
       <%= link_to t("site.compare_with"), compare_path(d: s.domain), class: "btn ghost" %>
-      <% if Billing.ready? %><%= link_to with_icon(:eye, t("member.site_button")), signed_in? && current_user.member? ? watches_path(domain: s.domain) : membership_path, class: "btn ghost", rel: "nofollow" %><% end %>
+      <% if Billing.ready? %><%= link_to with_icon(:eye, t("member.site_button")), signed_in? ? watches_path(domain: s.domain) : membership_path, class: "btn ghost", rel: "nofollow" %><% end %>
       <button type="button" class="btn ghost" data-copy="<%= site_url(id: s.domain) %>" data-done="<%= t("site.copied") %>"><%= t("site2.share") %></button>
     </div>
   </header>

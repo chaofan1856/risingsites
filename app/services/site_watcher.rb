@@ -2,7 +2,7 @@
 # A change counts once two looks in a row agree, so a page that differs from visit to visit
 # (tests, rotating slogans) stays quiet. Down means three failed looks in a row.
 class SiteWatcher
-  FIELDS = %w[title description payment layout].freeze
+  FIELDS = %w[title description payment prices layout].freeze
   DOWN_AFTER = 3
   LAYOUT_SIZE = 200       # how many of a page's building blocks are kept
   LAYOUT_MIN = 40         # too simple a page to tell a redesign from
@@ -20,7 +20,7 @@ class SiteWatcher
     result = crawler.call
     @check.checked_at = Time.current
     case result.status
-    when :ok then changes = looked(snapshot(result, crawler.html))
+    when :ok then changes = looked(snapshot(result, crawler))
     when :unreachable then changes = failed
     else # it answers, but doesn't let our reader in: only up or down can be told
       changes = back_up
@@ -34,8 +34,17 @@ class SiteWatcher
 
   private
 
-  def snapshot(result, html)
-    { "title" => result.name.to_s, "description" => result.description.to_s, "payment" => result.providers.sort, "layout" => self.class.layout(html) }
+  def snapshot(result, crawler)
+    @check.audit = SiteAudit.new(crawler).call
+    seen = { "title" => result.name.to_s, "description" => result.description.to_s, "payment" => result.providers.sort, "layout" => self.class.layout(crawler.html) }
+    # No prices found (no such page, or it didn't load) says nothing, so it isn't compared.
+    if (page = PricePage.new(crawler, known: @check.price_url).call)
+      @check.price_url = page[:url]
+      seen["prices"] = page[:prices]
+    elsif @check.price_url && @check.seen["prices"].present?
+      @check.price_url = nil # look for it afresh next time: it may have moved
+    end
+    seen
   end
 
   def looked(now)
@@ -43,6 +52,7 @@ class SiteWatcher
     seen = @check.seen
     pending = {}
     FIELDS.each do |f|
+      next unless now.key?(f)
       if !seen.key?(f) || same?(f, seen[f], now[f])
         # A design drifts a little every week; follow it, so only a jump counts.
         seen = seen.merge(f => now[f]) if !seen.key?(f) || f == "layout"
@@ -82,6 +92,7 @@ class SiteWatcher
   def details(field, from, to)
     case field
     when "payment" then { "added" => to - from, "removed" => from - to }
+    when "prices" then { "added" => to - from, "removed" => from - to, "url" => @check.price_url }
     when "layout" then {}
     else { "from" => from.truncate(200), "to" => to.truncate(200) }
     end

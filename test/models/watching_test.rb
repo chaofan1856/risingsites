@@ -1,7 +1,12 @@
 require "test_helper"
 
 class WatchingTest < ActiveSupport::TestCase
-  Crawl = Struct.new(:call, :html)
+  Crawl = Struct.new(:call, :html, :pages) do
+    def address = "https://github.com/"
+    def robots = "User-agent: GPTBot\nDisallow: /\n\nSitemap: https://github.com/sitemap.xml"
+    def closed_to?(agent) = agent == "gptbot"
+    def read(url) = pages.to_h[url]
+  end
   PAGE = (1..60).map { |i| "<div class=\"box-#{("a".."zz").to_a[i]} row\">x</div>" }.join.freeze
   NEW_PAGE = (1..60).map { |i| "<section class=\"panel-#{("a".."zz").to_a[i]} grid\">x</section>" }.join.freeze
 
@@ -10,8 +15,8 @@ class WatchingTest < ActiveSupport::TestCase
     ActionMailer::Base.deliveries.clear
   end
 
-  def result(status = :ok, name: "GitHub", description: "Build software", providers: [], html: PAGE)
-    Crawl.new(HomepageCrawl::Result.new(status: status, name: name, description: description, providers: providers), html)
+  def result(status = :ok, name: "GitHub", description: "Build software", providers: [], html: PAGE, pages: nil)
+    Crawl.new(HomepageCrawl::Result.new(status: status, name: name, description: description, providers: providers), html, pages)
   end
 
   def look(...) = SiteWatcher.new(@github, crawl: ->(_) { result(...) }).call.map(&:kind)
@@ -42,6 +47,79 @@ class WatchingTest < ActiveSupport::TestCase
     assert_empty look(html: NEW_PAGE)
     assert_equal [ "layout" ], look(html: NEW_PAGE)
     2.times { assert_empty look(html: "<p>short</p>"), "too little to tell" }
+  end
+
+  test "prices: a change counts, a page that shows none says nothing" do
+    home = PAGE + '<a href="/pricing?x=1">Pricing</a>'
+    at = ->(body) { look(html: home, pages: { "https://github.com/pricing" => body }) }
+    assert_empty at.("<b>$9</b>/mo and <span>$</span><span>29</span>, 1.299,00 €")
+    assert_equal [ "$29", "$9", "1.299,00€" ], check.seen["prices"]
+    3.times { assert_empty at.("<div id=app></div>") }
+    assert_empty at.("$12 $29 1.299,00 €")
+    assert_equal [ "prices" ], at.("$12 $29 1.299,00 €")
+    assert_equal({ "added" => [ "$12" ], "removed" => [ "$9" ], "url" => "https://github.com/pricing" }, SiteChange.last.details)
+  end
+
+  test "the pricing page is found on the site's links" do
+    link = ->(html) { PricePage.link(html, "https://a.com/") }
+    assert_equal "https://a.com/pricing", link.('<a href="/blog/our-new-prices-explained-at-length">x</a><a class="n" href="/pricing#top">Plans</a>')
+    assert_equal "https://a.com/en/plans/", link.('<a href="https://a.com/en/plans/">See</a>')
+    assert_nil link.('<a href="/about">About</a><a href="mailto:x@a.com">Mail</a>')
+    assert_nil link.("")
+  end
+
+  test "robots.txt decides which other pages are read" do
+    crawl = HomepageCrawl.new("a.com")
+    crawl.instance_variable_set(:@robots, "User-agent: *\nDisallow: /private\nDisallow: /*.php$\nAllow: /private/ok")
+    { "/pricing" => true, "/private/x" => false, "/private/ok" => true, "/a.php" => false, "/a.php5" => true }.each { |path, ok| assert_equal ok, crawl.send(:path_allowed?, path), path }
+    assert_not crawl.closed_to?("gptbot")
+  end
+
+  test "health check" do
+    html = '<html lang="zh"><head><title>飞网网站排行榜</title><meta name="Viewport" content="width=device-width"><meta name="robots" content="noindex"></head><body><h1>A</h1><h1>B</h1></body></html>'
+    a = SiteAudit.new(Crawl.new(nil, html)).call
+    assert_equal SiteAudit::CHECKS, a.keys
+    assert_equal %w[title mobile lang https sitemap], a.select { |_, v| v }.keys
+    assert_nil a["image_alt"]
+    assert_equal 42, SiteAudit.score(a)
+    assert_nil SiteAudit.score({})
+    SiteAudit.new(Crawl.new(nil, nil)).call
+  end
+
+  test "newly paid sites: free first, then paid twice in a row; weekly email to members" do
+    Dir.mktmpdir do |dir|
+      ENV["FREE_LISTS_DIR"] = dir
+      Zlib::GzipWriter.open("#{dir}/majestic-2026-12-21.csv.gz") { |z| z.puts "1,github.com", "2,fresh-tool.ai", "3,unknown.example" }
+      paid = { "github.com" => [ "Stripe" ], "fresh-tool.ai" => [] }
+      run = -> { PaymentRadar.new(crawl: ->(d) { HomepageCrawl::Result.new(status: :ok, providers: paid[d]) }).call }
+      assert_equal 2, run.call
+      assert_equal 0, run.call, "seen already this week"
+      paid["fresh-tool.ai"] = [ "Paddle" ]
+      travel 7.days
+      run.call
+      assert_equal 0, PaidStart.count, "once isn't enough"
+      travel 1.hour
+      assert_equal 1, run.call
+      assert_equal [ [ @fresh.id, [ "Paddle" ] ] ], PaidStart.pluck(:site_id, :providers), "github was paid from the start"
+    ensure
+      ENV.delete("FREE_LISTS_DIR")
+    end
+    Setting.update_all_from({ "mail.resend_api_key" => "re_x" })
+    ActionMailer::Base.delivery_method = :test
+    %w[a b c].each_with_index { |n, i| Membership.create!(user: User.create!(email: "#{n}@example.com", password: "correct horse", locale: %w[zh ru en][i]), status: "active", paid_until: 60.days.from_now, digest: i < 2) }
+    WatchRunner.new.call
+    travel 7.days
+    2.times { WatchRunner.new.call }
+    assert_equal %w[a@example.com b@example.com], ActionMailer::Base.deliveries.flat_map(&:to).sort
+    assert_includes ActionMailer::Base.deliveries.first.html_part.decoded, "fresh-tool.ai"
+  end
+
+  test "free accounts: only their first site is looked at, while the plan is for sale" do
+    u = User.create!(email: "f@example.com", password: "correct horse", locale: "en")
+    [ @github, @fresh ].each { |s| u.watches.create!(site: s) }
+    assert_empty WatchRunner.active_watches
+    Setting.update_all_from({ "billing.on" => true, "billing.stripe_secret_key" => "sk_test_a", "billing.stripe_webhook_secret" => "whsec_1", "billing.portal_id" => "bpc_1", "mail.resend_api_key" => "re_x" })
+    assert_equal [ @github.id ], WatchRunner.active_watches.pluck(:site_id)
   end
 
   test "down after three failures, then back" do
@@ -83,6 +161,9 @@ class WatchingTest < ActiveSupport::TestCase
     html = mail.html_part.decoded
     assert_includes html, "&lt;b&gt;New"
     assert_not_includes html, "Down:", "from before the site was added"
+    assert_match %r{/en/alerts/stop/}, mail["List-Unsubscribe"].value
+    users[0].update!(alert_emails: false)
+    SiteChange.create!(site: @github, kind: "layout")
     WatchRunner.new(watcher: watcher).call
     assert_equal 2, looked.size, "not due again yet"
     assert_equal 1, ActionMailer::Base.deliveries.size

@@ -37,7 +37,20 @@ class HomepageCrawl
     "#{name} #{domain}".downcase.match?(ADULT_WORDS) || "#{name} #{description}".match?(ADULT_DESCRIPTION_WORDS)
   end
 
-  attr_reader :html # the homepage as read, after call
+  attr_reader :html, :address, :robots # after call: the homepage as read, where it was, robots.txt
+
+  # Another page of the same site, if its robots.txt lets us; nil otherwise.
+  def read(url)
+    uri = URI(url)
+    return unless same_site?(uri.host) && path_allowed?(uri.path.presence || "/")
+    page = fetch(uri)
+    page[:body] if page && page[:html] && !page[:blocked] && same_site?(page[:host])
+  rescue URI::InvalidURIError
+    nil
+  end
+
+  # Whether robots.txt shuts this reader out of the whole site.
+  def closed_to?(agent) = home_closed?(rules_for(agent))
 
   # public_only: refuse addresses inside our own network (for domains a visitor picked).
   def initialize(domain, public_only: false)
@@ -55,6 +68,7 @@ class HomepageCrawl
     return Result.new(status: :blocked, listed: same_site?(page[:host]), providers: []) if page[:blocked]
 
     html = @html = page[:body]
+    @address = page[:address]
     head = html
     title = clean(head[%r{<title[^>]*>(.*?)</title>}im, 1])
     site_name = meta(head, "og:site_name")
@@ -83,10 +97,17 @@ class HomepageCrawl
 
   def robots_blocks_home?
     res = get(URI("https://#{@domain}/robots.txt"), max: 200_000)
-    return false unless res.is_a?(Net::HTTPSuccess)
+    @robots = res.is_a?(Net::HTTPSuccess) ? to_utf8(res.body.to_s, "") : ""
+    closed_to?("risingsitesbot")
+  rescue StandardError
+    false
+  end
+
+  # The robots.txt rules for one reader: its own group, else the one for everybody.
+  def rules_for(agent)
     groups = []
     current = nil
-    res.body.to_s.each_line do |line|
+    @robots.to_s.each_line do |line|
       key, value = line.sub(/#.*/, "").split(":", 2).map { |s| s.to_s.strip }
       next if key.blank?
       case key.downcase
@@ -98,12 +119,19 @@ class HomepageCrawl
         current[:rules] << [key.downcase, value] if current
       end
     end
-    group = groups.find { |g| g[:agents].any? { |a| a.include?("risingsitesbot") } } || groups.find { |g| g[:agents].include?("*") }
-    return false unless group
-    rules = group[:rules]
+    group = groups.find { |g| g[:agents].any? { |a| a.include?(agent) } } || groups.find { |g| g[:agents].include?("*") }
+    group ? group[:rules] : []
+  end
+
+  # The longest rule that fits decides; on a tie, "allow" wins.
+  def path_allowed?(path)
+    fits = rules_for("risingsitesbot").select { |_, v| v.present? && path.match?(/\A#{Regexp.escape(v).gsub("\\*", ".*").sub(/\\\$\z/, "\\z")}/) }
+    best = fits.max_by { |k, v| [ v.size, k == "allow" ? 1 : 0 ] }
+    best.nil? || best.first == "allow"
+  end
+
+  def home_closed?(rules)
     rules.any? { |k, v| k == "disallow" && %w[/ /*].include?(v) } && rules.none? { |k, v| k == "allow" && %w[/ /$].include?(v) }
-  rescue StandardError
-    false
   end
 
   def fetch(uri, hops = 0)
@@ -120,7 +148,7 @@ class HomepageCrawl
          next_uri.is_a?(URI::HTTP) && same_site?(next_uri.host) && next_uri.to_s != uri.to_s
         return fetch(next_uri, hops + 1)
       end
-      { host: uri.host, html: type.blank? || type.include?("html"), body: body }
+      { host: uri.host, address: uri.to_s, html: type.blank? || type.include?("html"), body: body }
     when Net::HTTPForbidden, Net::HTTPUnauthorized, Net::HTTPTooManyRequests, Net::HTTPServiceUnavailable
       { host: uri.host, html: true, blocked: true, body: "" } if res["content-type"].to_s.include?("html")
     end

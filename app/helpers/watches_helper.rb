@@ -9,6 +9,8 @@ module WatchesHelper
     when "payment"
       [ (t("member.change.payment_added", list: d["added"].join(", ")) if d["added"].present?),
         (t("member.change.payment_removed", list: d["removed"].join(", ")) if d["removed"].present?) ].compact.join(" ")
+    when "prices"
+      t("member.change.prices", added: d["added"].presence&.join(", ") || "—", removed: d["removed"].presence&.join(", ") || "—")
     else t("member.change.#{change.kind}")
     end
   end

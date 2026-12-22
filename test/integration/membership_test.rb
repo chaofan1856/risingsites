@@ -199,12 +199,68 @@ class MembershipTest < ActionDispatch::IntegrationTest
     assert_response :service_unavailable
   end
 
-  test "the alert list: members only, listed sites only, up to the limit" do
+  test "alert emails can be stopped from the email, without signing in" do
+    token = @user.generate_token_for(:stop_alerts)
+    [ "", "/en", "/ja", "/ko", "/ru", "/es" ].each do |prefix|
+      get "#{prefix}/alerts/stop/#{token}"
+      assert_response :success
+      assert_no_match(/translation missing|translation_missing/i, response.body)
+    end
+    assert @user.reload.alert_emails, "opening the link isn't enough: mail scanners do that"
+    post "/alerts/stop/#{token}", params: { "List-Unsubscribe" => "One-Click" }
+    assert_response :success
+    assert_not @user.reload.alert_emails
+    get "/alerts/stop/nonsense"
+    assert_response :not_found
+    sign_in
+    patch "/account/alerts", headers: same_origin
+    assert @user.reload.alert_emails
+  end
+
+  test "a free account watches one site; the paid list shows a sample" do
+    sign_in
+    post "/account/alerts", params: { domain: "github.com" }, headers: same_origin
+    assert_redirected_to "/account/alerts"
+    post "/account/alerts", params: { domain: @jp[0].domain }, headers: same_origin
+    assert_response :unprocessable_content
+    assert_equal 1, @user.watches.count
+    ([ @github, @fresh ] + @jp.first(3)).each { |s| PaidStart.create!(site: s, providers: [ "Stripe" ]) }
+    get "/account/new-paid-sites"
+    assert_equal 3, response.body.scan('class="pay"').size
+    join!
+    get "/account/new-paid-sites"
+    assert_equal 5, response.body.scan('class="pay"').size
+    patch "/account/new-paid-sites", params: { digest: "0" }, headers: same_origin
+    assert_not @user.membership.reload.digest
+  end
+
+  test "a watched site's page shows prices, health check and changes, to its owner only" do
+    sign_in
+    w = @user.watches.create!(site: @github)
+    get "/account/alerts/#{w.id}"
+    assert_response :success
+    SiteCheck.create!(site: @github, status: "ok", checked_at: 1.hour.ago, price_url: "https://github.com/pricing", seen: { prices: [ "$4", "$21" ] },
+                      audit: SiteAudit::CHECKS.to_h { |c| [ c, c == "h1" ? false : (c == "image_alt" ? nil : true) ] })
+    SiteChange.create!(site: @github, kind: "prices", details: { added: [ "$5" ], removed: [ "$4" ] })
+    [ "", "/en", "/ja", "/ko", "/ru", "/es" ].each do |prefix|
+      %W[alerts/#{w.id} new-paid-sites alerts].each do |page|
+        get "#{prefix}/account/#{page}"
+        assert_response :success
+        assert_no_match(/translation missing|translation_missing|%\{/i, response.body)
+      end
+      get "#{prefix}/account/alerts/#{w.id}"
+      assert_includes response.body, "$21"
+      assert_includes response.body, "92"
+    end
+    other = User.create!(email: "o@example.com", password: "correct horse").watches.create!(site: @fresh)
+    get "/account/alerts/#{other.id}"
+    assert_redirected_to "/account/alerts"
+  end
+
+  test "the alert list: listed sites only, up to the limit" do
     sign_in
     get "/account/alerts"
     assert_response :success
-    post "/account/alerts", params: { domain: "github.com" }, headers: same_origin
-    assert_redirected_to "/membership"
     join!
     %w[https://www.github.com/ github.com].each { |d| post "/account/alerts", params: { domain: d }, headers: same_origin }
     assert_equal [ @github.id ], @user.watches.pluck(:site_id)

@@ -6,4 +6,4 @@
   </div>
 <% end %>
 <p style="margin:0;"><a href="<%= @url %>" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:10px;"><%= t("member.mail.button") %></a></p>
-<% content_for :footer do %><%= t("member.mail.footer") %><% end %>
+<% content_for :footer do %><%= t("member.mail.footer") %> <a href="<%= @stop_url %>" style="color:#6b7280;"><%= t("member.stop.button") %></a><% end %>

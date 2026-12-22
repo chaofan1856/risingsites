@@ -1,0 +1,49 @@
+<% s = @watch.site %>
+<% content_for :title, s.domain %>
+<% content_for :noindex, true %>
+<% audit = @check&.audit.presence %>
+<% prices = @check&.seen&.dig("prices") if @check&.price_url %>
+<div class="page watchpage">
+  <nav class="crumbs"><%= link_to t("member.list_title"), watches_path %><span>/</span><b><%= s.domain %></b></nav>
+  <header class="page-head">
+    <h1><%= s.domain %></h1>
+    <p class="lead"><%= check_text(@check) %><% if @check&.checked_at %> · <%= t("member.last_look") %> <%= @check.checked_at.utc.strftime("%Y-%m-%d %H:%M UTC") %><% end %></p>
+  </header>
+
+  <section class="card">
+    <div class="card-head"><h2><%= t("member.changes_title") %></h2></div>
+    <% if @changes.empty? %>
+      <p class="empty"><%= t("member.no_changes") %></p>
+    <% else %>
+      <ul class="change-list two">
+        <% @changes.each do |c| %><li><span><%= change_text(c) %></span><small class="muted"><%= long_date(c.created_at.to_date) %></small></li><% end %>
+      </ul>
+    <% end %>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2><%= t("member.detail.prices_t") %></h2><% if prices.present? %><%= link_to "#{t("member.detail.open_page")} ↗", @check.price_url, target: "_blank", rel: "noopener nofollow" %><% end %></div>
+    <% if prices.present? %>
+      <p class="chips"><% prices.each do |p| %><span class="chip"><%= p %></span><% end %></p>
+    <% else %>
+      <p class="muted"><%= t("member.detail.prices_none") %></p>
+    <% end %>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2><%= t("member.detail.audit_t") %></h2><% if audit %><b><%= t("member.detail.score", n: SiteAudit.score(audit)) %></b><% end %></div>
+    <% if audit %>
+      <ul class="audit-list">
+        <% SiteAudit::CHECKS.select { |c| audit.key?(c) }.sort_by { |c| audit[c] == false ? 0 : 1 }.each do |c| %>
+          <li class="<%= audit[c].nil? ? "na" : (audit[c] ? "ok" : "bad") %>">
+            <i aria-hidden="true"><%= audit[c].nil? ? "–" : (audit[c] ? "✓" : "!") %></i>
+            <span><b><%= t("member.audit.#{c}.t") %></b><% if audit[c] == false %><small><%= t("member.audit.#{c}.fix") %></small><% elsif audit[c].nil? %><small><%= t("member.detail.na") %></small><% end %></span>
+          </li>
+        <% end %>
+      </ul>
+      <p class="note"><%= t("member.detail.audit_note") %></p>
+    <% else %>
+      <p class="muted"><%= t("member.detail.audit_wait") %></p>
+    <% end %>
+  </section>
+</div>

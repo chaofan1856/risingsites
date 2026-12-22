@@ -1,0 +1,12 @@
+<% on = @user.alert_emails %>
+<% title = t(on ? "member.stop.button" : "member.stop.done_t") %>
+<% content_for :title, title %>
+<% content_for :head do %><meta name="robots" content="noindex, nofollow"><% end %>
+<div class="page sub-page">
+  <section class="card sub-msg">
+    <span class="sub-msg-icon <%= on ? "warn" : "ok" %>" aria-hidden="true"><%= icon(on ? :mail : :check_circle) %></span>
+    <h1><%= title %></h1>
+    <p class="lead"><%= t(on ? "member.stop.body" : "member.stop.done_d") %></p>
+    <% if on %><%= button_to t("member.stop.button"), alert_stop_path(token: params[:token]), class: "btn ghost", form: { data: { turbo: false } } %><% else %><p><%= link_to t("sub.back_home"), root_path, class: "btn ghost" %></p><% end %>
+  </section>
+</div>

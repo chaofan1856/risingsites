@@ -1893,3 +1893,13 @@ input[list]::-webkit-calendar-picker-indicator { display: none !important; opaci
   .report-head .report-title { flex: 1 1 calc(100% - 100px); }
   .report-head .site-actions { flex-basis: 100%; }
 }
+.change-list.two li { grid-template-columns: minmax(0, 1fr) auto; }
+.audit-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px 24px; }
+.audit-list li { display: flex; gap: 10px; align-items: flex-start; }
+.audit-list i { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 13px; font-weight: 700; color: #fff; background: #8a94a6; }
+.audit-list .ok i { background: #15803d; }
+.audit-list .bad i { background: #c2410c; }
+.audit-list small { display: block; color: var(--muted); margin-top: 2px; }
+.watchpage .audit-list { padding: 16px 20px; }
+.watchpage .card-head + .chips, .watchpage .card-head + .muted { padding: 14px 20px 16px; margin: 0; }
+.watchpage .audit-list + .note { padding: 0 20px 16px; margin: 0; }

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -69,6 +69,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_120000) do
     t.datetime "synced_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "digest", default: true, null: false
+    t.date "digest_sent_on"
     t.index ["customer_id"], name: "index_memberships_on_customer_id", unique: true
     t.index ["subscription_id"], name: "index_memberships_on_subscription_id", unique: true
     t.index ["user_id"], name: "index_memberships_on_user_id", unique: true
@@ -81,6 +83,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_120000) do
     t.bigint "visits", null: false
     t.index ["month"], name: "index_monthly_ranks_on_month"
     t.index ["site_id", "month"], name: "index_monthly_ranks_on_site_id_and_month", unique: true
+  end
+
+  create_table "paid_starts", force: :cascade do |t|
+    t.bigint "site_id", null: false
+    t.string "providers", default: [], null: false, array: true
+    t.datetime "created_at", null: false
+    t.index ["created_at"], name: "index_paid_starts_on_created_at"
+    t.index ["site_id"], name: "index_paid_starts_on_site_id"
+  end
+
+  create_table "payment_checks", force: :cascade do |t|
+    t.bigint "site_id", null: false
+    t.boolean "free_before", default: false, null: false
+    t.boolean "pending", default: false, null: false
+    t.datetime "checked_at"
+    t.index ["checked_at"], name: "index_payment_checks_on_checked_at"
+    t.index ["site_id"], name: "index_payment_checks_on_site_id", unique: true
   end
 
   create_table "seo_pages", force: :cascade do |t|
@@ -120,6 +139,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_120000) do
     t.datetime "checked_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "price_url"
+    t.jsonb "audit", default: {}, null: false
     t.index ["site_id"], name: "index_site_checks_on_site_id", unique: true
   end
 
@@ -232,6 +253,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_120000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "password_digest"
+    t.boolean "alert_emails", default: true, null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["google_uid"], name: "index_users_on_google_uid", unique: true
   end
@@ -257,6 +279,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_120000) do
 
   add_foreign_key "memberships", "users"
   add_foreign_key "monthly_ranks", "sites"
+  add_foreign_key "paid_starts", "sites"
+  add_foreign_key "payment_checks", "sites"
   add_foreign_key "site_changes", "sites"
   add_foreign_key "site_checks", "sites"
   add_foreign_key "site_claims", "sites"

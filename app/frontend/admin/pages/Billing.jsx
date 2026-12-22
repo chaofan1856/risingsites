@@ -31,7 +31,7 @@ export default function Billing() {
         : <Alert type="info" showIcon message="还没有开始收费，访客看不到会员页面" description={<ol style={{ margin: 0, paddingLeft: 18 }}>{steps.map(([ok, t]) => <li key={t}>{t} {ok ? <Tag color="green">完成</Tag> : <Tag>未完成</Tag>}</li>)}</ol>} />}
       <Card size="small">
         <Row gutter={[16, 16]}>
-          {[['会员', c.members], ['其中年付', c.yearly], ['不再续费', c.cancelling], ['扣款失败', c.past_due], ['关注中的网站', c.watched]].map(([t, v]) => <Col xs={12} md={4} key={t}><Statistic title={t} value={v} formatter={fmtNum} /></Col>)}
+          {[['会员', c.members], ['其中年付', c.yearly], ['不再续费', c.cancelling], ['扣款失败', c.past_due], ['关注中的网站', c.watched], ['已扫描收费方式', c.radar], ['30 天内新收费', c.paid_starts]].map(([t, v]) => <Col xs={12} md={6} key={t}><Statistic title={t} value={v} formatter={fmtNum} /></Col>)}
         </Row>
       </Card>
       <Row gutter={16}>
@@ -63,7 +63,7 @@ export default function Billing() {
             <li>打开开关，用 Stripe 的测试卡走一遍开通和取消</li>
             <li>换成正式密钥（sk_live_ 开头），再点一次“连接 Stripe”</li>
           </ol>} />
-          <Alert style={{ marginTop: 16 }} type="warning" showIcon message="会员卖的是什么" description="网站变动提醒，只用我们自己抓取的首页内容。现在的排名数据里有禁止商用的来源，不要把榜单放进会员。" />
+          <Alert style={{ marginTop: 16 }} type="warning" showIcon message="会员卖的是什么" description="变动提醒、价格监控、网站体检和新收费网站名单，只用我们自己抓取的内容。现在的排名数据里有禁止商用的来源，不要把榜单放进会员。" />
         </Col>
       </Row>
     </Space>

@@ -1,0 +1,8 @@
+<h1 style="margin:0 0 8px;font-size:22px;"><%= t("member.radar.title") %></h1>
+<p style="margin:0 0 18px;font-size:14px;line-height:1.7;color:#374151;"><%= t("member.radar.lead") %></p>
+<% @starts.each do |x| %>
+  <p style="margin:0 0 12px;font-size:14px;line-height:1.6;color:#374151;"><a href="https://<%= x.site.domain %>" style="color:#2563eb;text-decoration:none;font-weight:700;"><%= x.site.domain %></a> · <%= x.providers.join(", ") %><% if x.site.description.present? %><br><%= x.site.description.truncate(120) %><% end %></p>
+<% end %>
+<p style="margin:18px 0;"><a href="<%= @url %>" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:10px;"><%= t("member.radar.mail_button") %></a></p>
+<p style="margin:0;font-size:12px;line-height:1.6;color:#6b7280;"><%= t("member.radar.credit") %></p>
+<% content_for :footer do %><%= t("member.radar.mail_footer") %> <a href="<%= @stop_url %>" style="color:#6b7280;"><%= t("member.stop.button") %></a><% end %>

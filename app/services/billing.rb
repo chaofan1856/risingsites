@@ -1,11 +1,13 @@
 # The paid plan (会员): what it costs, whether it is for sale, and the talks with Stripe.
-# It sells change alerts for chosen sites (WatchRunner), made from our own crawl only. The
+# It sells change alerts and health checks for chosen sites
+# (WatchRunner) and a list of sites that just started taking payment (PaymentRadar), made from our own crawl only. The
 # rankings are not part of it: some of their sources don't allow commercial use.
 module Billing
   Error = Class.new(StandardError)
   INTERVALS = %w[month year].freeze
   CURRENCY = "usd".freeze
   MAX_WATCHES = 50
+  FREE_WATCHES = 1 # a taste, for everyone with an account
   MAX_PRICE = 9999
   EVENTS = %w[checkout.session.completed customer.subscription.created customer.subscription.updated customer.subscription.deleted
               customer.subscription.paused customer.subscription.resumed].freeze
@@ -21,6 +23,8 @@ module Billing
 
   def price(interval) = Setting.get("billing.price_#{interval}").to_i
   def price_text(interval) = "$#{ActiveSupport::NumberHelper.number_to_delimited(price(interval))}"
+  def watch_limit(user) = user.member? ? MAX_WATCHES : FREE_WATCHES
+
   # How many percent a year costs less than twelve months.
   def yearly_saving = ((1 - price("year") / (price("month") * 12.0)) * 100).floor
 

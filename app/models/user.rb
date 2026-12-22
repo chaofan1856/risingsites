@@ -2,6 +2,7 @@
 # history of a site and CSV downloads. Passwords are stored only as bcrypt hashes.
 class User < ApplicationRecord
   has_one :membership, dependent: :destroy
+  generates_token_for(:stop_alerts)
   has_many :watches, dependent: :destroy
 
   EMAIL = /\A[^@\s]+@[^@\s]+\.[^@\s]+\z/

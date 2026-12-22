@@ -15,6 +15,7 @@
       <h2><%= t("member.free_name") %></h2>
       <p class="plan-price"><b>$0</b></p>
       <ul class="plain-list"><% t("member.free_items").each do |x| %><li><%= x %></li><% end %></ul>
+      <% unless member %><%= link_to "#{t("member.open_list")} ›", watches_path, class: "btn ghost block" %><% end %>
     </div>
     <div class="card plan plan-main">
       <h2><%= t("member.product") %></h2>

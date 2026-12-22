@@ -98,7 +98,13 @@ Rails.application.routes.draw do
     post "membership/portal" => "memberships#portal", as: :membership_portal
     get "account/alerts" => "watches#index", as: :watches
     post "account/alerts" => "watches#create"
-    delete "account/alerts/:id" => "watches#destroy", as: :watch, constraints: { id: /\d+/ }
+    get "account/alerts/:id" => "watches#show", as: :watch, constraints: { id: /\d+/ }
+    delete "account/alerts/:id" => "watches#destroy", constraints: { id: /\d+/ }
+    patch "account/alerts" => "watches#update"
+    get "alerts/stop/:token" => "alert_stops#show", as: :alert_stop, constraints: { token: %r{[^/]+} }
+    post "alerts/stop/:token" => "alert_stops#create", constraints: { token: %r{[^/]+} }
+    get "account/new-paid-sites" => "paid_starts#index", as: :paid_starts
+    patch "account/new-paid-sites" => "paid_starts#update"
     get "subscribe" => "subscriptions#new", as: :subscribe
     post "subscribe" => "subscriptions#create"
     get "subscribe/sent" => "subscriptions#sent", as: :subscribe_sent
