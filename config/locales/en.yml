@@ -1834,7 +1834,7 @@ en:
       - "Full rankings, site reports and history"
       - "CSV downloads"
       - "Compare and domain check tools"
-      - "Watch 1 site, with alerts and a health check"
+      - "Watch 1 site (change it once a week), with alerts and a health check"
     items:
       - "Everything in Free"
       - "Watch up to %n sites"
@@ -2032,6 +2032,9 @@ en:
     problem:
       unknown: "We couldn't find %{domain}. Please check the address."
       full: "You can watch up to %{n} sites. Remove one first."
+      swap: "Free accounts can change their site once a week. You can change it again from %{date}. Members have no such limit."
+    swap_note: "Free accounts can change the site they watch once a week."
+    swap_wait: "You can change it again from %{date}."
     mail:
       subject_one: "%{domain} has changed"
       subject_many: "%{n} sites you watch have changed"

@@ -24,11 +24,13 @@ class WatchesController < ApplicationController
     # Locked, so that several requests at once can't pass the limit together.
     added = current_user.with_lock do
       if current_user.watches.exists?(site: site) then :already
-      elsif current_user.watches.count < Billing.watch_limit(current_user) then current_user.watches.create!(site: site)
+      elsif current_user.watches.count >= Billing.watch_limit(current_user) then :full
+      elsif !Billing.free_site!(current_user, site.id) then :swap
+      else current_user.watches.create!(site: site) && :added
       end
     end
-    return problem(:full) unless added
-    FirstLookJob.perform_later(site.id) unless added == :already
+    return problem(added) if added.in?(%i[full swap])
+    FirstLookJob.perform_later(site.id) if added == :added
     redirect_to watches_path, status: :see_other
   end
 
@@ -72,13 +74,26 @@ class WatchesController < ApplicationController
   end
 
   def destroy
-    current_user.watches.find_by(id: params[:id])&.destroy!
+    removed = current_user.with_lock do
+      watch = current_user.watches.find_by(id: params[:id])
+      watch.nil? || (may_remove?(watch) && watch.destroy!)
+    end
+    return problem(:swap) unless removed
     redirect_to watches_path, status: :see_other
   end
 
   private
 
+  # Always, except where it would open the next site of an ended plan's list: that is a change too.
+  def may_remove?(watch)
+    return true if current_user.member? || Billing.open_watches(current_user).exclude?(watch)
+    Billing.free_site!(current_user, watch.site_id) if current_user.free_site_id.nil?
+    following = current_user.watches.where.not(id: watch.id).order(:id).first
+    following.nil? || Billing.free_site!(current_user, following.site_id)
+  end
+
   def load_list
+    @next_swap = Billing.next_swap(current_user)
     @limit = Billing.watch_limit(current_user)
     @watches = current_user.watches.includes(:site).order(id: :desc).to_a
     @open = Billing.open_watches(current_user).to_a

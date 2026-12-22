@@ -17,7 +17,10 @@
       <input type="text" name="domain" value="<%= @domain %>" placeholder="example.com" aria-label="<%= t("table.site") %>" required maxlength="253" autocapitalize="none" spellcheck="false">
       <button type="submit"><%= t("member.add") %></button>
     <% end %>
-    <% if @problem %><p class="claim-msg bad"><%= t("member.problem.#{@problem}", domain: @domain, n: @limit) %></p><% end %>
+    <% if @problem %><p class="claim-msg bad"><%= t("member.problem.#{@problem}", domain: @domain, n: @limit, date: (long_date(@next_swap) if @next_swap)) %></p><% end %>
+  <% end %>
+  <% unless member || @problem == :swap %>
+    <p class="note"><%= t("member.swap_note") %><% if @next_swap %> <b><%= t("member.swap_wait", date: long_date(@next_swap)) %></b><% end %></p>
   <% end %>
   <% unless member %>
     <section class="card empty-card"><p><%= t(@watches.size > @limit ? "member.ended" : "member.members_only", n: Billing::MAX_WATCHES) %></p><%= link_to "#{t("member.see_plan")} ›", membership_path, class: "btn" %></section>

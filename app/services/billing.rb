@@ -8,6 +8,7 @@ module Billing
   CURRENCY = "usd".freeze
   MAX_WATCHES = 50
   FREE_WATCHES = 1 # a taste, for everyone with an account
+  FREE_SWAP = 7 # days between changes of that site, so it can't be passed around to check many
   MAX_PRICE = 9999
   EVENTS = %w[checkout.session.completed customer.subscription.created customer.subscription.updated customer.subscription.deleted
               customer.subscription.paused customer.subscription.resumed].freeze
@@ -29,6 +30,20 @@ module Billing
   # The sites someone may look at now. After a plan ends the rest stay on the list, closed;
   # the same ones WatchRunner stops looking at.
   def open_watches(user) = user.watches.order(:id).limit(watch_limit(user))
+
+  # The day a free account may change its site again; nil when it may now.
+  def next_swap(user)
+    day = user.free_swapped_at && user.free_swapped_at.utc.to_date + FREE_SWAP
+    day if day && day > Time.now.utc.to_date && !user.member?
+  end
+
+  # Notes which site a free account has from now on. False when that is a change and it has
+  # had this week's. The first site, and the same one again, are no change.
+  def free_site!(user, site_id)
+    return true if user.member? || user.free_site_id == site_id
+    return false if user.free_site_id && next_swap(user)
+    user.update!(free_swapped_at: (Time.current if user.free_site_id), free_site_id: site_id)
+  end
 
   # What changed on these sites. Without the plan only since the site was added: what we
   # saw before that was seen for members.

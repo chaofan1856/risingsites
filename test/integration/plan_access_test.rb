@@ -120,4 +120,69 @@ class PlanAccessTest < ActionDispatch::IntegrationTest
     get "/account/compare", params: { ids: [ w.id, w.id ] }
     assert_no_match(/777/, response.body)
   end
+
+  def add(site) = post("/account/alerts", params: { domain: site.domain }, headers: same_origin)
+  def remove(site) = delete("/account/alerts/#{@user.watches.find_by!(site: site).id}", headers: same_origin)
+  def watched = @user.watches.order(:id).map(&:site)
+
+  test "free: the site can be changed once a week" do
+    sign_in
+    add @github
+    remove @github
+    add @github # the same one again is no change
+    remove @github
+    add @fresh # nor is anything lost by correcting a mistake at once
+    assert_equal [ @fresh ], watched
+    remove @fresh
+    add @fresh
+    remove @fresh
+    [ @github, @jp[0] ].each { |s| add s; assert_response :unprocessable_content }
+    assert_empty watched
+    [ "", "/en", "/ja", "/ko", "/ru", "/es" ].each do |prefix|
+      get "#{prefix}/account/alerts"
+      assert_no_match(/translation missing|translation_missing|%\{/i, response.body)
+      post "#{prefix}/account/alerts", params: { domain: @github.domain }, headers: same_origin
+      assert_no_match(/translation missing|translation_missing|%\{/i, response.body)
+    end
+    travel 6.days do
+      sign_in
+      add @github
+      assert_response :unprocessable_content
+    end
+    travel 7.days do
+      sign_in
+      add @github
+      assert_equal [ @github ], watched
+      remove @github
+      add @jp[0]
+      assert_response :unprocessable_content, "and then a week again"
+    end
+    plan
+    [ @jp[0], @jp[1] ].each { |s| add s }
+    remove @jp[0]
+    add @jp[2]
+    assert_equal [ @jp[1], @jp[2] ], watched, "members change as they like"
+  end
+
+  test "free: someone already watching before the rule, and an ended plan's list" do
+    sign_in
+    @user.watches.create!(site: @github)
+    remove @github
+    add @fresh
+    remove @fresh
+    add @jp[0]
+    assert_response :unprocessable_content
+    @user.update!(free_site_id: nil, free_swapped_at: nil)
+    @sites.each { |s| @user.watches.create!(site: s) }
+    plan(status: "canceled")
+    remove @sites[3] # a closed one: always
+    remove @sites[0] # opens the second
+    assert_equal @sites[1..2], watched
+    remove @sites[1]
+    assert_response :unprocessable_content
+    assert_equal @sites[1..2], watched
+    remove @sites[2]
+    remove @sites[1] # the last one: always
+    assert_empty watched
+  end
 end

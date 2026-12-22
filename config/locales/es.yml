@@ -1834,7 +1834,7 @@ es:
       - "Rankings completos, informes e historial"
       - "Descargas en CSV"
       - "Comparador y comprobación de dominios"
-      - "Vigilar 1 sitio, con avisos y revisión"
+      - "Vigilar 1 sitio (puedes cambiarlo una vez por semana), con avisos y revisión"
     items:
       - "Todo lo gratuito"
       - "Vigila hasta %n sitios"
@@ -2032,6 +2032,9 @@ es:
     problem:
       unknown: "No encontramos %{domain}. Comprueba la dirección."
       full: "Puedes vigilar hasta %{n} sitios. Quita uno primero."
+      swap: "Con una cuenta gratuita puedes cambiar de sitio una vez por semana. Podrás cambiarlo de nuevo a partir del %{date}. Con la suscripción no hay este límite."
+    swap_note: "Con una cuenta gratuita puedes cambiar el sitio que vigilas una vez por semana."
+    swap_wait: "Podrás cambiarlo de nuevo a partir del %{date}."
     mail:
       subject_one: "%{domain} ha cambiado"
       subject_many: "Han cambiado %{n} sitios que vigilas"
