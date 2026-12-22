@@ -28,7 +28,7 @@
     <h1><%= t("monthly.issue_title", month: month) %></h1>
     <p class="lead"><%= content_for(:description) %></p>
     <% if top_riser %>
-      <p class="mr-headline"><%= icon(:rocket) %> <%= t("monthly.headline", domain: top_riser.site.domain, pct: pct_text(top_riser.growth)) %></p>
+      <p class="mr-headline"><%= icon(:rocket) %> <%= t("monthly.headline", domain: top_riser.site.domain, pct: pct_text(top_riser.growth).delete("+")) %></p>
     <% end %>
     <div class="mr-stats">
       <div><b><%= number_with_delimiter(stats[:sites]) %></b><span><%= t("monthly.stat_sites") %></span></div>

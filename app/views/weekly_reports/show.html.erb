@@ -13,7 +13,7 @@
           <li><%= link_to site_path(id: e.site.domain) do %>
             <span class="rank-badge r<%= i + 1 %>"><%= i + 1 %></span>
             <%= site_avatar(e.site, size: 32) %>
-            <span class="rank-name"><b><%= e.site.domain %> <%= flag_tag(e.site) %></b><small><%= e.site.description.presence || t("monthly.rank_n", n: number_with_delimiter(e.rank)) %></small></span>
+            <span class="rank-name"><b><%= e.site.domain %> <%= flag_tag(e.site) %></b><small><%= e.site.description.presence&.truncate(90) || t("monthly.rank_n", n: number_with_delimiter(e.rank)) %></small></span>
             <span class="rank-value"><b><%= compact_number(e.visits) %></b><small><%= value.call(e) %></small></span>
           <% end %></li>
         <% end %>
@@ -35,7 +35,7 @@
     <h1><%= title %></h1>
     <p class="lead"><%= content_for(:description) %></p>
     <% if (lead = risers.first) %>
-      <p class="mr-headline"><%= icon(:rocket) %> <%= t("weekly.headline", domain: lead.site.domain, pct: pct_text(lead.growth)) %></p>
+      <p class="mr-headline"><%= icon(:rocket) %> <%= t("weekly.headline", domain: lead.site.domain, pct: pct_text(lead.growth).delete("+")) %></p>
     <% end %>
     <div class="mr-stats">
       <div><b><%= number_with_delimiter(stats[:sites]) %></b><span><%= t("monthly.stat_sites") %></span></div>

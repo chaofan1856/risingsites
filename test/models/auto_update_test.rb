@@ -20,10 +20,34 @@ class AutoUpdateTest < ActiveSupport::TestCase
     assert_equal %w[jp4.example.jp jp1.example.jp], report.risers.map { |e| e.site.domain }
     assert_equal %w[jp2.example.jp], report.fallers.map { |e| e.site.domain }
     assert_equal %w[jp4.example.jp], report.entered.map { |e| e.site.domain }
+    assert WeeklyReport.made?(Date.new(2026, 12, 21))
     assert_equal({ sites: 7, newcomers: 1, up: 4, down: 1 }, report.stats)
     @jp[3].update!(hidden: true)
     assert_equal %w[jp1.example.jp], WeeklyReport.find(report.id).risers.map { |e| e.site.domain }
     assert_no_difference("WeeklyReport.count") { WeeklyReportBuilder.new(Date.new(2026, 12, 21), source: source).call }
+  end
+
+  test "the weekly report leaves out junk, twins and sites from beyond the top 100,000" do
+    good = "A plain description of what this site does."
+    { "junk.example" => "优质的豆腐，香气四溢，让人食欲大增。结合自身实际情况，选择最适合自己的方案。总体来看不错，制作简单。",
+      "blackfaggot.example" => "some text that is long enough", "short.example" => "Home", "mulewosizeseha.com" => good,
+      "stuffed.example" => ([ "签证多少钱" ] * 5 + %w[签证多代办 签证多办理 签证多价格 签证多材料]).join(","),
+      "far.example" => good, "twin.io" => good, "twin.ru" => good }.each do |domain, text|
+      make_site(domain, name: "Some Name", category: "dev", base_rank: 50_000).update!(description: text)
+    end
+    names = %w[junk.example blackfaggot.example short.example mulewosizeseha.com stuffed.example twin.io twin.ru]
+    write("2026-12-14", names.to_h { |d| [ d, 60_000 ] }.merge("far.example" => 400_000))
+    write("2026-12-21", names.to_h { |d| [ d, 20_000 ] }.merge("far.example" => 20_001, "twin.ru" => 30_000))
+    build = -> { WeeklyReportBuilder.new(Date.new(2026, 12, 21), source: source).call.risers.map { |e| e.site.domain } }
+    assert_equal %w[twin.io], build.call
+    Site.find_by(domain: "short.example").update!(board_approved: true)
+    assert_equal %w[short.example twin.io], build.call.sort
+  end
+
+  test "an issue made with older rules is made again" do
+    WeeklyReport.create!(week: "2026-12-21", prev_week: "2026-12-14", data: { stats: {} })
+    UpdateRun.create!(kind: "weekly", period: "2026-12-21", status: "done", started_at: 1.hour.ago)
+    at([ 2026, 12, 22, 7 ]) { assert_equal "weekly", AutoUpdate.claim }
   end
 
   test "weekly: due from the chosen weekday, once, and again 6 hours after a failure" do

@@ -940,7 +940,7 @@ zh:
     stat_up: "排名上升"
     stat_down: "排名下降"
     risers_title: "本周涨得最快"
-    risers_desc: "估算访问量比一周前涨得最多的网站，只看第 1000 到 10 万名。"
+    risers_desc: "估算访问量比一周前涨得最多的网站。只看两周都在前 10 万名的网站，不含前 1000 名。"
     entered_title: "新进前 1 万名"
     entered_desc: "一周前还在 1 万名以外，现在进来了。"
     fallers_title: "本周降温最快"

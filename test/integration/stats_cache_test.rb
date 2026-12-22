@@ -64,6 +64,18 @@ class StatsCacheTest < ActionDispatch::IntegrationTest
     assert_not Rails.cache.exist?(key)
   end
 
+  test "past reports are kept through edits, and a hidden site still disappears from them" do
+    old = make_site("old.example", name: "Old", category: "dev", base_rank: 4_000, months: [ Date.new(2026, 5, 1), Date.new(2026, 6, 1) ], growth: 2.0)
+    old.update_columns(latest_rank: 2_000)
+    DataMonth.reset!
+    StatsCache.refresh!
+    report = -> { MonthlyReport.new(Date.new(2026, 6, 1)).risers.map { |e| e.site.domain } }
+    assert_equal %w[old.example], report.call
+    assert Rails.cache.exist?([ "monthly-archive", DataMonth.current, Date.new(2026, 6, 1), :risers, 10 ])
+    old.update!(hidden: true)
+    assert_empty report.call
+  end
+
   test "a failed refresh leaves the site on the old figures" do
     version = StatsCache.refresh!
     swap(CacheWarmer, :run, ->(**) { raise "boom" }) { assert_raises(RuntimeError) { StatsCache.refresh! } }

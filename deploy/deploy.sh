@@ -130,6 +130,8 @@ WARM_LOG="$REPO_ROOT/storage/warm-pages.log"
         "http://${WEB_BIND}:${WEB_PORT}${path}" || echo "failed ${path}"
     done
   done
+  # Past monthly reports, for the ones nobody has opened yet.
+  compose exec -T scheduler bin/rails runner 'CacheWarmer.archive(log: ->(m) { puts m })'
   echo "done $(date -u +%FT%TZ)"
 ) >"$WARM_LOG" 2>&1 </dev/null &
 disown || true

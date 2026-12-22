@@ -1,10 +1,12 @@
 # Compares the list of `week` with the one seven days earlier and stores the outcome as a
 # WeeklyReport. Same rules as the monthly report: only listed sites are shown, movers need a
 # real name and description, and the head of the list (which barely moves) is left out. Sites
-# past MAX_RANK are left out too: down there a rank jumps around from week to week.
+# past MAX_RANK in either week are left out too: down there a rank jumps around, and a site
+# coming from nowhere shows a rise of thousands of percent. ReportQuality has the last word.
 class WeeklyReportBuilder
   MAX_RANK = 100_000
   MILESTONE = 10_000 # "newly in the top 10,000"
+  CANDIDATES = 100
   KEEP = 15          # a few spare, in case some get hidden later
 
   def initialize(week, source: TrancoList.method(:path_for))
@@ -49,10 +51,10 @@ class WeeklyReportBuilder
   def figures
     listed = MonthlyReport::LISTED
     movers = "#{MonthlyReport::BOARD} AND a.rank > #{MonthlyReport::HEAD_RANK}"
-    { stats: stats,
-      risers: list("#{movers} AND a.rank <= #{MAX_RANK} AND a.visits > b.visits", "a.visits::float / b.visits DESC"),
-      entered: list("#{MonthlyReport::BOARD} AND a.rank <= #{MILESTONE} AND b.rank > #{MILESTONE}", "a.rank"),
-      fallers: list("#{movers} AND b.rank <= #{MAX_RANK} AND a.visits < b.visits", "a.visits::float / b.visits"),
+    { rules: WeeklyReport::RULES, stats: stats,
+      risers: list("#{movers} AND a.rank <= #{MAX_RANK} AND b.rank <= #{MAX_RANK} AND a.visits > b.visits", "a.visits::float / b.visits DESC"),
+      entered: list("#{MonthlyReport::BOARD} AND a.rank <= #{MILESTONE} AND b.rank BETWEEN #{MILESTONE + 1} AND #{MAX_RANK}", "a.rank"),
+      fallers: list("#{movers} AND a.rank <= #{MAX_RANK} AND b.rank <= #{MAX_RANK} AND a.visits < b.visits", "a.visits::float / b.visits"),
       categories: categories(listed) }
   end
 
@@ -65,7 +67,9 @@ class WeeklyReportBuilder
   end
 
   def list(where, order)
-    conn.select_rows("SELECT s.id, a.rank, a.visits, b.rank, b.visits #{FROM} WHERE #{where} ORDER BY #{order}, a.rank LIMIT #{KEEP}")
+    rows = conn.select_rows("SELECT s.id, a.rank, a.visits, b.rank, b.visits #{FROM} WHERE #{where} ORDER BY #{order}, a.rank LIMIT #{CANDIDATES}")
+    sites = Site.where(id: rows.map(&:first)).index_by(&:id)
+    rows.select { |id, *| ReportQuality.ok?(sites[id]) }.uniq { |id, *| ReportQuality.label(sites[id]) }.first(KEEP)
   end
 
   def categories(listed)

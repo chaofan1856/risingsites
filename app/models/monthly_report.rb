@@ -7,6 +7,7 @@ class MonthlyReport
     def rank_delta = prev_rank && prev_rank - rank
   end
 
+  RECENT = 3 # months whose figures follow edits in the console
   HEAD_RANK = 1_000 # head sites barely move in percent; same rule as the growth board
   # Same rule as Site.visible, for the "s" alias used below.
   LISTED = Site::VISIBLE_SQL.gsub("sites.", "s.").freeze
@@ -128,7 +129,12 @@ class MonthlyReport
 
   private
 
-  def cached(*key, &block) = self.class.cached(month, *key, &block)
+  # Past months don't change, so their figures are kept until the next import, through edits
+  # in the console too (a site hidden since is left out when the list is loaded).
+  def cached(*key, &block)
+    return self.class.cached(month, *key, &block) if month >= (DataMonth.current << (RECENT - 1))
+    Rails.cache.fetch([ "monthly-archive", DataMonth.current, month, *key ], expires_in: DataMonth::STATS_TTL, &block)
+  end
 
   def from_sql
     prev = prev_month ? "'#{prev_month.iso8601}'" : "NULL"

@@ -40,8 +40,9 @@ module AutoUpdate
     return false unless on?(kind)
     runs = UpdateRun.where(kind: kind, period: period(kind))
     failed = runs.where(status: "failed")
-    return false if runs.exists?(status: "done") || failed.exists?(started_at: RETRY_AFTER.ago..)
-    return !WeeklyReport.exists?(week: period(kind)) if kind == "weekly"
+    return false if failed.exists?(started_at: RETRY_AFTER.ago..)
+    return !WeeklyReport.made?(period(kind)) if kind == "weekly"
+    return false if runs.exists?(status: "done")
     today.day >= monthly_day && (DataMonth.current < period(kind) || failed.exists?)
   end
 

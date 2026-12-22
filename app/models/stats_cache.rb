@@ -58,6 +58,7 @@ module StatsCache
     switch_to(fresh)
     Rails.cache.delete_matched(/\Astats\/(?!#{[ fresh, old ].compact.join("|")})/) # keep the last one for pages being built
     File.delete(flag) if File.exist?(flag) && File.mtime(flag) < started # a later edit needs another round
+    CacheWarmer.archive(log: log)
     fresh
   end
 

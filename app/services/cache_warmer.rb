@@ -19,12 +19,20 @@ module CacheWarmer
     Site::CATEGORIES.each { |c| CategoryStats.new(c).figures }
     CountryStats.overview.each { |c| CountryStats.categories(c[:code]) }
     MonthlyReport.summaries
-    MonthlyReport.months.first(3).each do |m|
-      r = MonthlyReport.new(m)
-      r.stats
-      r.categories
-      r.highlights
-    end
+    MonthlyReport.months.first(MonthlyReport::RECENT).each { |m| report(m) }
     log&.call("cache warmed in #{(Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).round(1)} s")
+  end
+
+  # Older issues: up to 18 s each the first time, then kept until the next import. Run after
+  # the site has its new figures, and in the background of a deploy.
+  def archive(log: nil)
+    MonthlyReport.months.drop(MonthlyReport::RECENT).each { |m| report(m) }
+    log&.call("past reports ready")
+  end
+
+  # Everything a monthly report page shows.
+  def report(month)
+    r = MonthlyReport.new(month)
+    %i[stats categories highlights risers fallers newcomers top].each { |part| r.public_send(part) }
   end
 end

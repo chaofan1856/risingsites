@@ -2,6 +2,8 @@
 # kept (WeeklyReportBuilder), not a million ranks a week. A list averages 30 days of data, so
 # a week's change is a smoothed one; the page says so.
 class WeeklyReport < ApplicationRecord
+  # Raise this when the rules for the lists change: the newest issue is then made again.
+  RULES = 2
   LISTS = %w[risers entered fallers].freeze
 
   validates :week, presence: true, uniqueness: true
@@ -13,6 +15,8 @@ class WeeklyReport < ApplicationRecord
     date = Date.strptime(param.to_s, "%Y-%m-%d") rescue nil
     date && find_by(week: date)
   end
+
+  def self.made?(week) = where(week: week).pick(Arel.sql("data->>'rules'")).to_i >= RULES
 
   def to_param = week.iso8601
   def stats = data.fetch("stats", {}).symbolize_keys
