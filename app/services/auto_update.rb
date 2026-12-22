@@ -25,7 +25,9 @@ module AutoUpdate
   def period(kind)
     return today.beginning_of_month.prev_month if kind == "monthly"
     return today.beginning_of_week if kind == "lists"
-    today - ((today.cwday - weekly_day) % 7) - 1
+    # Never one older than the newest issue: after a change of weekday the last due day can lie
+    # before it, and the newest is the one to keep up to date.
+    [ today - ((today.cwday - weekly_day) % 7) - 1, WeeklyReport.maximum(:week) ].compact.max
   end
 
   # The kind to run now, marked as running; nil when there is nothing to do.

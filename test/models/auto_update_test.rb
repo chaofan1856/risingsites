@@ -93,6 +93,21 @@ class AutoUpdateTest < ActiveSupport::TestCase
     FileUtils.remove_entry(dir) if dir
   end
 
+  test "a new weekday doesn't bring an older issue; the newest is the one made again" do
+    Setting.update_all_from({ "updates.monthly_on" => false, "updates.weekly_day" => "5" })
+    issue = WeeklyReport.create!(week: "2026-12-21", prev_week: "2026-12-14", data: { rules: WeeklyReport::RULES })
+    at([ 2026, 12, 22, 4 ]) do
+      assert_nil AutoUpdate.claim
+      assert_equal Date.new(2026, 12, 25), AutoUpdate.next_on("weekly")
+      issue.update!(data: { rules: 1 })
+      assert_equal "weekly", AutoUpdate.claim
+      assert_equal issue.week, UpdateRun.last.period
+      issue.update!(data: { rules: WeeklyReport::RULES })
+      AutoUpdate.finish("weekly", true)
+    end
+    at([ 2026, 12, 25, 1 ]) { assert_equal Date.new(2026, 12, 24), AutoUpdate.period("weekly") }
+  end
+
   test "a run cut off by a deploy starts again at once, but not for ever" do
     Setting.update_all_from({ "updates.monthly_on" => false })
     at([ 2026, 12, 22, 1 ]) do
