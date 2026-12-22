@@ -28,6 +28,16 @@ class Setting < ApplicationRecord
     "social.x_access_token" => { group: "social", type: :secret, env: "X_ACCESS_TOKEN" },
     "social.x_access_secret" => { group: "social", type: :secret, env: "X_ACCESS_SECRET" },
 
+    # 自动更新（AutoUpdate；发邮件和发帖默认关闭）
+    "updates.monthly_on"      => { group: "updates", type: :bool, default: true },
+    "updates.monthly_day"     => { group: "updates", type: :string, env: "MONTHLY_DAY", default: "2" },
+    "updates.monthly_publish" => { group: "updates", type: :bool, default: false },
+    "updates.monthly_email"   => { group: "updates", type: :bool, default: false },
+    "updates.monthly_social"  => { group: "updates", type: :bool, default: false },
+    "updates.weekly_on"       => { group: "updates", type: :bool, default: true },
+    "updates.weekly_day"      => { group: "updates", type: :string, default: "2" },
+    "updates.weekly_social"   => { group: "updates", type: :bool, default: false },
+
     # SEO
     "seo.indexing"          => { group: "seo", type: :bool, default: false },
     "seo.titles"            => { group: "seo", type: :locales },

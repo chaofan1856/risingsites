@@ -929,6 +929,33 @@ zh:
             q: 怎么清除“最近看过”的记录？
             a: 这些记录只存在你自己的浏览器里，不会发给我们。打开隐私政策页，点“清除这些记录”按钮就能一键删除。
             link: privacy
+  weekly:
+    title: "每周变化"
+    short: "每周一期，看最新动向"
+    index_lead: "每周对比一次全球网站排名：这一周谁升得最快、谁新进了前 1 万名。"
+    issue_title: "网站流量周报：%{from} 至 %{to}"
+    lead: "这一周的榜单共有 %{sites} 个网站。和一周前相比，%{up} 个排名上升，%{down} 个下降。"
+    headline: "本周涨得最快的是 %{domain}，估算访问量比一周前增加了 %{pct}。"
+    stat_new: "新进榜单"
+    stat_up: "排名上升"
+    stat_down: "排名下降"
+    risers_title: "本周涨得最快"
+    risers_desc: "估算访问量比一周前涨得最多的网站，只看第 1000 到 10 万名。"
+    entered_title: "新进前 1 万名"
+    entered_desc: "一周前还在 1 万名以外，现在进来了。"
+    fallers_title: "本周降温最快"
+    fallers_desc: "估算访问量比一周前下降最多的网站。"
+    cats_desc: "每个分类里的网站，估算访问量合计比一周前的变化。"
+    none: "这一周没有符合条件的网站。"
+    empty: "第一期周报正在准备中，很快就来。"
+    archive_title: "往期周报"
+    all_issues: "全部周报"
+    note: "访问量是根据公开排名推算的估算值。每份榜单统计的是最近 30 天，所以一周的变化比较平缓，适合看趋势，不是精确数字。"
+    tg_title: "📊 飞网周报 · %{from} 至 %{to}"
+    tg_stats: "%{up} 个网站排名上升，%{down} 个下降。"
+    read: "看完整周报 ›"
+    x_head: "📊 飞网周报 %{to}｜涨得最快："
+    x_plain: "📊 飞网周报 %{to} 已更新：来看这一周涨得最快的网站。"
   monthly:
     title: 月度榜单
     short: 每月一期，回看历史

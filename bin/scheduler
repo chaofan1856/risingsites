@@ -2,7 +2,8 @@
 # Runs in the "scheduler" container (deploy/docker-compose.yml), so the data keeps itself up
 # to date without anyone logging in to the server:
 #   - once: look up registration dates for the newest sites (the "new sites" board needs them),
-#   - every month, from the MONTHLY_DAY (default the 2nd, UTC): bin/monthly.
+#   - the monthly update (bin/monthly) and the weekly report, on the days set in 后台 → 自动更新,
+#     or within seconds of "run now" there. AutoUpdate decides, and keeps the record.
 #   - every day, from BACKUP_HOUR (default 3, UTC): bin/backup (database dump into
 #     storage/backups/, the newest 14 kept; copied off the server when BACKUP_REMOTE is set).
 #   - within a minute or so of an edit in the console: new site figures (StatsCache), worked
@@ -14,16 +15,6 @@ STATE=storage/scheduler
 LOGS=storage/logs
 mkdir -p "$STATE" "$LOGS"
 log() { echo "[$(date -u +%FT%TZ)] $*"; }
-
-# On the first start, data that already covers last month counts as this month's update,
-# so the scheduler doesn't redo a fresh import straight away.
-if [ ! -f "$STATE/monthly.last" ]; then
-  data_month=$(bin/rails runner 'puts DataMonth.current.strftime("%Y-%m")' 2>/dev/null | tail -n 1)
-  if [ "$data_month" = "$(date -u -d "$(date -u +%Y-%m-01) -1 month" +%Y-%m)" ]; then
-    date -u +%Y-%m > "$STATE/monthly.last"
-    log "data already covers $data_month; next update next month"
-  fi
-fi
 
 if [ ! -f "$STATE/registration-dates.done" ]; then
   log "looking up registration dates for the newest sites"
@@ -54,10 +45,28 @@ refresh_stats() {
   fi
 }
 
-# Waits this many seconds, refreshing the figures when asked to.
+# Runs what is due or asked for, one after the other. A failed run is due again after 6 hours.
+REQUESTED="$STATE/update.requested"
+run_updates() {
+  local job ok
+  while true; do
+    rm -f "$REQUESTED"
+    job=$(bin/rails runner 'puts AutoUpdate.claim' 2>> "$LOGS/updates.log" | tail -n 1) || return 1 # database not ready
+    ok=true
+    case "$job" in
+      monthly) log "monthly update"; bin/monthly >> "$LOGS/monthly.log" 2>&1 || ok=false ;;
+      weekly)  log "weekly report"; bin/rails runner 'AutoUpdate.weekly!' >> "$LOGS/weekly.log" 2>&1 || ok=false ;;
+      *) return 0 ;;
+    esac
+    log "$job finished, ok=$ok (see $LOGS/$job.log)"
+    bin/rails runner "AutoUpdate.finish('$job', $ok)" >> "$LOGS/updates.log" 2>&1
+  done
+}
+
+# Waits this many seconds, or until the console asks for an update; refreshes the figures when asked to.
 idle() {
   local until=$(($(date +%s) + $1))
-  while [ "$(date +%s)" -lt "$until" ]; do
+  while [ "$(date +%s)" -lt "$until" ] && [ ! -f "$REQUESTED" ]; do
     refresh_stats
     sleep 10
   done
@@ -75,18 +84,5 @@ while true; do
     echo "$today" > "$STATE/backup.last" # one try a day, so a failing backup doesn't loop
   fi
 
-  month=$(date -u +%Y-%m)
-  day=$(date -u +%-d)
-  if [ "$day" -ge "${MONTHLY_DAY:-2}" ] && [ "$(cat "$STATE/monthly.last" 2>/dev/null)" != "$month" ]; then
-    log "monthly update for $month"
-    if bin/monthly >> "$LOGS/monthly.log" 2>&1; then
-      echo "$month" > "$STATE/monthly.last"
-      log "monthly update done"
-    else
-      log "monthly update failed (see $LOGS/monthly.log); trying again in 6 hours"
-      idle 21600
-      continue
-    fi
-  fi
-  idle 3600
+  if run_updates; then idle 3600; else idle 300; fi
 done

@@ -63,6 +63,7 @@ services:
       X_API_SECRET: ${X_API_SECRET:-}
       X_ACCESS_TOKEN: ${X_ACCESS_TOKEN:-}
       X_ACCESS_SECRET: ${X_ACCESS_SECRET:-}
+      MONTHLY_DAY: ${MONTHLY_DAY:-}
       BACKUP_REMOTE: ${BACKUP_REMOTE:-}
       KEEP: ${KEEP:-14}
       REMOTE_KEEP_DAYS: ${REMOTE_KEEP_DAYS:-60}
@@ -95,8 +96,8 @@ services:
       start_period: 30s
     logging: *default-logging
 
-  # Keeps the data current on its own: the monthly update (bin/monthly) from the 2nd of each
-  # month, and a one-time registration-date lookup. See bin/scheduler.
+  # Keeps the data current on its own: the monthly update and the weekly report (on the
+  # days set in 后台 → 自动更新), and a one-time registration-date lookup. See bin/scheduler.
   scheduler:
     image: risingsites-web:latest
     restart: unless-stopped
@@ -107,7 +108,6 @@ services:
     command: ["bin/scheduler"]
     environment:
       <<: *web-env
-      MONTHLY_DAY: ${MONTHLY_DAY:-2}
       BACKUP_HOUR: ${BACKUP_HOUR:-3}
     volumes:
       - ../storage:/rails/storage

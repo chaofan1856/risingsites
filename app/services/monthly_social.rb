@@ -1,6 +1,6 @@
 # The monthly post on the site's Telegram channel and X account: fastest risers, newcomers
 # and a link to the full report, in the language chosen in 后台 → 社交推送.
-# Posted from the admin, or by bin/monthly with SOCIAL=1 (script/post_social.rb).
+# Posted from the admin, or after the update when that is switched on (AutoUpdate).
 # A month is posted once per channel unless asked again.
 class MonthlySocial
   Error = Class.new(StandardError)
@@ -40,8 +40,9 @@ class MonthlySocial
     @locale = locale.to_s.presence_in(Setting::LOCALES) || "zh"
   end
 
+  def kind = "monthly"
   def month = report.month
-  def posted?(channel) = SocialPost.sent.exists?(channel: channel, kind: "monthly", month: month)
+  def posted?(channel) = SocialPost.sent.exists?(channel: channel, kind: kind, month: month)
 
   def telegram_text
     I18n.with_locale(locale) do
@@ -70,7 +71,7 @@ class MonthlySocial
   # One post within 280: as many risers as fit, then the report link.
   def x_text
     I18n.with_locale(locale) do
-      head = t("social.x_head", month: h.month_label(month))
+      head = x_head
       tail = "\n\n#{t("social.x_tail")} #{report_link}"
       items = []
       report.risers(5).each do |e|
@@ -78,7 +79,7 @@ class MonthlySocial
         break if self.class.x_length(head + candidate.join(t("social.x_sep")) + tail) > X_LIMIT
         items = candidate
       end
-      return t("social.x_plain", month: h.month_label(month)) + tail if items.empty?
+      return x_plain + tail if items.empty?
       head + items.join(t("social.x_sep")) + tail
     end
   end
@@ -91,7 +92,7 @@ class MonthlySocial
     raise Error, "未知的渠道" unless channel.in?(SocialPost::CHANNELS)
     raise Error, "#{channel == "x" ? "X" : "Telegram"} 还没有设置好" unless self.class.ready?(channel)
     raise Error, "#{report.to_param} 已经发过了" if posted?(channel) && !again
-    record = SocialPost.create!(channel: channel, kind: "monthly", month: month, locale: locale, body: text_for(channel), status: "sending")
+    record = SocialPost.create!(channel: channel, kind: kind, month: month, locale: locale, body: text_for(channel), status: "sending")
     begin
       if channel == "x"
         id = XClient.new.post(record.body)
@@ -108,6 +109,9 @@ class MonthlySocial
   end
 
   private
+
+  def x_head = t("social.x_head", month: h.month_label(month))
+  def x_plain = t("social.x_plain", month: h.month_label(month))
 
   def t(...) = I18n.t(...)
   def h = ApplicationController.helpers

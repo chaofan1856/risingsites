@@ -29,6 +29,7 @@ class SeoController < ActionController::Base
     @entries += Site::CATEGORIES.map { |c| [->(l) { category_url(id: c, locale: l) }, nil] }
     @entries += CountryStats.overview.map { |c| [->(l) { country_url(code: c[:code].downcase, locale: l) }, nil] }
     @entries += MonthlyRank.distinct.pluck(:month).map { |m| [->(l) { report_url(month: m.strftime("%Y-%m"), locale: l) }, m.next_month] }
+    @entries += WeeklyReport.newest.pluck(:week, :updated_at).map { |w, at| [->(l) { weekly_report_url(week: w.iso8601, locale: l) }, at.to_date] }
     render :urls, formats: :xml
   end
 
@@ -51,7 +52,7 @@ class SeoController < ActionController::Base
   def site_files = [(Site.visible.count / SITES_PER_FILE.to_f).ceil, 1].max
 
   def static_routes
-    %i[root boards trending yearly newly_listed top monetized categories countries reports articles compare tld_check
+    %i[root boards trending yearly newly_listed top monetized categories countries reports weekly_reports articles compare tld_check
        methodology faq about advertise badges contact privacy terms].map { |r| [r, {}] }
   end
 

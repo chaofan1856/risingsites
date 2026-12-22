@@ -5,7 +5,7 @@ module Admin
       NET_ERRORS = [ TelegramClient::Error, XClient::Error, Net::OpenTimeout, Net::ReadTimeout, SocketError, OpenSSL::SSL::SSLError, Errno::ECONNREFUSED ].freeze
 
       def show
-        posts = SocialPost.order(created_at: :desc).limit(30).map { |p| p.slice(:id, :channel, :month, :locale, :status, :url, :error, :body, :created_at) }
+        posts = SocialPost.order(created_at: :desc).limit(30).map { |p| p.slice(:id, :channel, :kind, :month, :locale, :status, :url, :error, :body, :created_at) }
         data = { telegram: { ready: MonthlySocial.ready?(:telegram), chat: MonthlySocial.telegram_chat }, x: { ready: MonthlySocial.ready?(:x) }, posts: posts }
         begin
           social = MonthlySocial.new

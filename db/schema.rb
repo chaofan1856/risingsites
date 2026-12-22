@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_190000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -168,6 +168,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_190000) do
     t.index ["email"], name: "index_subscribers_on_email", unique: true
   end
 
+  create_table "update_runs", force: :cascade do |t|
+    t.string "kind", null: false
+    t.date "period", null: false
+    t.string "status", null: false
+    t.boolean "manual", default: false, null: false
+    t.string "message"
+    t.datetime "started_at"
+    t.datetime "finished_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["kind", "period"], name: "index_update_runs_on_kind_and_period"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", null: false
     t.string "name"
@@ -183,6 +196,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_190000) do
     t.string "password_digest"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["google_uid"], name: "index_users_on_google_uid", unique: true
+  end
+
+  create_table "weekly_reports", force: :cascade do |t|
+    t.date "week", null: false
+    t.date "prev_week", null: false
+    t.jsonb "data", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["week"], name: "index_weekly_reports_on_week", unique: true
   end
 
   add_foreign_key "monthly_ranks", "sites"

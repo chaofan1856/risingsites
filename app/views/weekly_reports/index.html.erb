@@ -1,0 +1,50 @@
+<% content_for :title, t("weekly.title") %>
+<% content_for :description, t("weekly.index_lead") %>
+<% latest = @reports.first %>
+<div class="page monthpage">
+  <header class="board-hero card">
+    <div>
+      <h1><%= t("weekly.title") %></h1>
+      <p class="lead"><%= t("weekly.index_lead") %></p>
+    </div>
+    <span class="label muted"><%= t("monthly.archive_count", n: @reports.size) %></span>
+  </header>
+
+  <% if latest %>
+    <% leader = latest.risers(1).first %>
+    <%= link_to weekly_report_path(week: latest), class: "card mr-latest" do %>
+      <span class="mr-latest-tag"><%= t("monthly.latest") %></span>
+      <b class="mr-latest-title"><%= t("weekly.issue_title", from: date_label(latest.prev_week), to: date_label(latest.week)) %></b>
+      <span class="mr-latest-meta">
+        <span><%= t("monthly.sites", n: number_with_delimiter(latest.stats[:sites])) %></span>
+        <% if leader %><span><%= icon(:rocket) %> <%= t("monthly.leader") %> <b><%= leader.site.domain %></b> <%= growth_badge(leader.growth) %></span><% end %>
+      </span>
+      <span class="btn"><%= t("monthly.read") %> ›</span>
+    <% end %>
+  <% else %>
+    <section class="card empty-card"><p class="empty"><%= t("weekly.empty") %></p></section>
+  <% end %>
+
+  <% if @reports.size > 1 %>
+    <section>
+      <h2 class="mr-archive-title"><%= t("weekly.archive_title") %></h2>
+      <div class="mr-archive">
+        <% @reports.drop(1).each do |r| %>
+          <% leader = r.risers(1).first %>
+          <%= link_to weekly_report_path(week: r), class: "card mr-issue" do %>
+            <b><%= date_label(r.week) %></b>
+            <small class="muted"><%= t("monthly.sites", n: number_with_delimiter(r.stats[:sites])) %></small>
+            <% if leader %><span class="mr-issue-leader"><%= icon(:rocket) %> <%= leader.site.domain %> <%= growth_badge(leader.growth) %></span><% end %>
+          <% end %>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+
+  <%= render "shared/subscribe" %>
+  <p class="note">ⓘ <%= t("weekly.note") %></p>
+  <section class="card board-more">
+    <div><b><%= t("monthly.title") %></b><p class="muted"><%= t("monthly.short") %></p></div>
+    <div class="cta-btns"><%= link_to "#{t("monthly.all_issues")} ›", reports_path, class: "btn ghost" %></div>
+  </section>
+</div>

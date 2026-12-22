@@ -111,7 +111,7 @@ export default function Social() {
             <Col xs={24} lg={12}>{channelCard('x')}</Col>
           </Row>
           <Typography.Paragraph type="secondary" style={{ margin: '12px 0 0', fontSize: 12 }}>
-            每月数据更新后在这里检查数据再点发布；也可以在服务器上用 <code>SOCIAL=1 bin/monthly</code> 让更新完成后自动发布。同一个月每个渠道只发一次。
+            每月数据更新后在这里检查数据再点发布；想自动发布月报或周报，到“自动更新”里打开开关。同一期每个渠道只发一次。
           </Typography.Paragraph>
         </Card>
       )}
@@ -140,7 +140,7 @@ export default function Social() {
           columns={[
             { title: '时间', dataIndex: 'created_at', width: 170, render: fmtDate },
             { title: '渠道', dataIndex: 'channel', width: 90, render: (c) => CHANNEL[c] },
-            { title: '月份', dataIndex: 'month', width: 90, render: (m) => m?.slice(0, 7) },
+            { title: '期数', dataIndex: 'month', width: 130, render: (m, r) => (r.kind === 'weekly' ? `周报 ${m}` : `月报 ${m?.slice(0, 7)}`) },
             { title: '语言', dataIndex: 'locale', width: 90, render: (l) => LOCALE_NAMES[l] || l },
             { title: '状态', dataIndex: 'status', width: 80, render: (s) => STATUS[s] },
             { title: '结果', render: (_, r) => (r.url ? <a href={r.url} target="_blank" rel="noreferrer"><CheckCircleOutlined /> 查看帖子</a> : <Typography.Text type="danger">{r.error}</Typography.Text>) },

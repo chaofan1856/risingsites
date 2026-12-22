@@ -1358,6 +1358,7 @@ html:is([lang="ru"], [lang="es"]) .nav a { padding-left: 9px; padding-right: 9px
 .mr-grid .card-head p, .monthpage > .card > .card-head p { margin-top: 3px; font-weight: 400; }
 .mr-list a { grid-template-columns: 26px 32px minmax(0, 1fr) 72px minmax(64px, auto); }
 .mr-spark .spark { width: 72px; height: 26px; }
+.mr-list a:not(:has(.mr-spark)) { grid-template-columns: 26px 32px minmax(0, 1fr) minmax(64px, auto); } /* weekly: no trend line */
 .mr-none { padding: 20px; }
 .mr-cats { list-style: none; margin: 0; padding: 4px 0; }
 .mr-cats a { display: grid; grid-template-columns: minmax(0, 1fr) 90px 64px; gap: 12px; align-items: center; padding: 10px 20px; color: var(--ink); }

@@ -34,7 +34,7 @@
           <%= link_to t("nav2.home"), root_path, class: ("active" if current_page?(root_path)) %>
           <% board_links = board_paths %>
           <details class="nav-menu">
-            <summary class="<%= "active" if %w[boards reports countries].include?(controller_name) %>"><%= t("nav2.boards") %> <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <summary class="<%= "active" if %w[boards reports weekly_reports countries].include?(controller_name) %>"><%= t("nav2.boards") %> <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
             <div class="nav-panel">
               <% board_links.each do |key, path| %>
                 <%= link_to path, class: ("on" if current_page?(path)) do %>
@@ -45,6 +45,10 @@
               <%= link_to reports_path, class: ("on" if controller_name == "reports") do %>
                 <span class="np-icon" aria-hidden="true"><%= icon(:calendar) %></span>
                 <span class="np-text"><b><%= t("monthly.title") %></b><small><%= t("monthly.short") %></small></span>
+              <% end %>
+              <%= link_to weekly_reports_path, class: ("on" if controller_name == "weekly_reports") do %>
+                <span class="np-icon" aria-hidden="true"><%= icon(:trending_up) %></span>
+                <span class="np-text"><b><%= t("weekly.title") %></b><small><%= t("weekly.short") %></small></span>
               <% end %>
               <%= link_to countries_path, class: ("on" if controller_name == "countries") do %>
                 <span class="np-icon" aria-hidden="true"><%= icon(:globe) %></span>
@@ -106,6 +110,7 @@
           <%= link_to t("contact.title"), contact_path %>
           <%= link_to t("faq.title"), faq_path %>
           <%= link_to t("monthly.title"), reports_path %>
+          <%= link_to t("weekly.title"), weekly_reports_path %>
           <%= link_to t("articles.title"), articles_path %>
           <%= link_to t("sub.page_title"), subscribe_path %>
           <%= link_to t("adv.title"), advertise_path %>

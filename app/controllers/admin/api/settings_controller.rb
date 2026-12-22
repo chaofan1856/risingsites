@@ -50,6 +50,10 @@ module Admin
           h = v["site.#{k}"].to_s.strip.delete_prefix("@")
           return "账号名只能包含字母、数字和下划线" if h.present? && !h.match?(Setting::HANDLE)
         end
+        { "monthly_day" => [ AutoUpdate::DAYS, "日期只能是 1 到 28 号" ], "weekly_day" => [ AutoUpdate::WEEKDAYS, "请选择星期几" ] }.each do |k, (range, message)|
+          d = v["updates.#{k}"]
+          return message if v.key?("updates.#{k}") && !(d.to_s.match?(/\A\d{1,2}\z/) && range.cover?(d.to_i))
+        end
         return "发帖语言只能是网站的六种语言之一" if v.key?("social.locale") && !v["social.locale"].in?(Setting::LOCALES)
         return "频道填 @频道名，或以 -100 开头的数字 ID" if v["social.telegram_chat"].present? && v["social.telegram_chat"] !~ /\A(@[A-Za-z0-9_]{4,32}|-?\d{5,20})\z/
         return "机器人 Token 格式应为 数字:字母串（从 @BotFather 获得）" if v["social.telegram_bot_token"].present? && v["social.telegram_bot_token"] !~ /\A\d+:[\w-]{20,}\z/

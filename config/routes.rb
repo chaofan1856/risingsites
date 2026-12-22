@@ -46,6 +46,8 @@ Rails.application.routes.draw do
       resources :seo_pages, only: %i[index create update destroy]
       post "settings/mail/test" => "settings#mail_test"
       get "settings/mail/domains" => "settings#mail_domains"
+      get "updates" => "updates#show"
+      post "updates/run" => "updates#create"
       get "settings/:group" => "settings#show"
       patch "settings/:group" => "settings#update"
     end
@@ -115,6 +117,8 @@ Rails.application.routes.draw do
     get "articles/:slug" => "articles#show", as: :article, constraints: { slug: /[a-zA-Z0-9-]+/ }
     get "monthly" => "reports#index", as: :reports
     get "monthly/:month" => "reports#show", as: :report, constraints: { month: /\d{4}-\d{2}/ }
+    get "weekly" => "weekly_reports#index", as: :weekly_reports
+    get "weekly/:week" => "weekly_reports#show", as: :weekly_report, constraints: { week: /\d{4}-\d{2}-\d{2}/ }
 
     # Short addresses: /github.com (or /en/github.com) opens that site's report.
     # File names that bots and browsers ask for (favicon.ico, wp-login.php …) are left to the 404.
