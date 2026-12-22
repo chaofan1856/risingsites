@@ -8,6 +8,7 @@ module Admin
         render json: {
           monthly: status("monthly").merge(latest: DataMonth.current.strftime("%Y-%m")),
           weekly: status("weekly").merge(latest: latest&.to_param),
+          lists: status("lists").merge(FreeLists.summary),
           mail_ready: Setting.mail_ready?, subscribers: Subscriber.active.count,
           social_ready: SocialPost::CHANNELS.select { |c| MonthlySocial.ready?(c) },
           runs: UpdateRun.newest.limit(20).as_json(only: %i[id kind period status manual message created_at started_at finished_at])

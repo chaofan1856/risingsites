@@ -6,6 +6,7 @@ class AutoUpdateTest < ActiveSupport::TestCase
   setup do
     build_world # data up to 2026-11
     @lists = Dir.mktmpdir
+    Setting.update_all_from({ "updates.lists_on" => false })
     write("2026-12-14", "github.com" => 30, "jp1.example.jp" => 9_000, "jp2.example.jp" => 5_000, "jp4.example.jp" => 20_000, "adult.example" => 90_000, "hidden.example" => 90_000)
     write("2026-12-21", "github.com" => 30, "jp1.example.jp" => 6_000, "jp2.example.jp" => 8_000, "jp4.example.jp" => 9_500, "adult.example" => 2_000, "hidden.example" => 2_000, "brand-new.example" => 40_000)
   end
@@ -48,6 +49,48 @@ class AutoUpdateTest < ActiveSupport::TestCase
     WeeklyReport.create!(week: "2026-12-21", prev_week: "2026-12-14", data: { stats: {} })
     UpdateRun.create!(kind: "weekly", period: "2026-12-21", status: "done", started_at: 1.hour.ago)
     at([ 2026, 12, 22, 7 ]) { assert_equal "weekly", AutoUpdate.claim }
+  end
+
+  test "free rankings: saved once a week, and a failed list is fetched again on its own" do
+    Setting.update_all_from({ "updates.weekly_on" => false, "updates.monthly_on" => false, "updates.lists_on" => true })
+    dir = Dir.mktmpdir
+    ENV["FREE_LISTS_DIR"] = dir
+    calls = []
+    broken = true
+    fetch = lambda do |url, path|
+      calls << url
+      case url
+      when /majestic/ then File.write(path, "GlobalRank,TldRank,Domain,TLD\n1,1,google.com,com\n2,2,facebook.com,com\n")
+      when /umbrella/
+        raise FreeLists::Error, "对方返回 503" if broken
+        Dir.mktmpdir { |d| File.write("#{d}/top-1m.csv", "1,com\r\n2,google.com\r\n"); system("zip", "-qj", "#{d}/a.zip", "#{d}/top-1m.csv", exception: true); FileUtils.cp("#{d}/a.zip", path) }
+      else return_missing = :missing
+      end
+      return_missing
+    end
+    at([ 2026, 12, 22, 1 ]) do
+      assert_equal "lists", AutoUpdate.claim
+      assert_raises(AutoUpdate::Error) { AutoUpdate.lists!(fetch: fetch) }
+      AutoUpdate.finish("lists", false)
+      assert_match(/majestic.*503/, UpdateRun.last.message)
+      assert_nil AutoUpdate.claim
+    end
+    broken = false
+    calls.clear
+    at([ 2026, 12, 22, 8 ]) do
+      assert_equal "lists", AutoUpdate.claim
+      AutoUpdate.lists!(fetch: fetch)
+      AutoUpdate.finish("lists", true)
+      assert_nil AutoUpdate.claim
+      assert_equal Date.new(2026, 12, 28), AutoUpdate.next_on("lists")
+    end
+    assert_empty calls.grep(/majestic/)
+    assert_equal %w[majestic-2026-12-21.csv.gz umbrella-2026-12-21.csv.gz], Dir.children(dir).sort
+    assert_equal "1,google.com\n2,facebook.com\n", Zlib.gunzip(File.binread("#{dir}/majestic-2026-12-21.csv.gz"))
+    assert_equal "1,com\n2,google.com\n", Zlib.gunzip(File.binread("#{dir}/umbrella-2026-12-21.csv.gz"))
+  ensure
+    ENV.delete("FREE_LISTS_DIR")
+    FileUtils.remove_entry(dir) if dir
   end
 
   test "weekly: due from the chosen weekday, once, and again 6 hours after a failure" do

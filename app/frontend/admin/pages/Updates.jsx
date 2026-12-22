@@ -5,7 +5,7 @@ import { api } from '../api';
 import { fmtDate, useAction, useApi } from '../shared';
 import { useSettings } from './Settings';
 
-const KIND = { monthly: '月报', weekly: '周报' };
+const KIND = { monthly: '月报', weekly: '周报', lists: '免费榜单' };
 const STATUS = { requested: <Tag color="orange">排队中</Tag>, running: <Tag color="blue">运行中</Tag>, done: <Tag color="green">完成</Tag>, failed: <Tag color="red">失败</Tag> };
 const WEEKDAYS = ['一', '二', '三', '四', '五', '六', '日'].map((d, i) => ({ value: String(i + 1), label: `每周${d}` }));
 const DAYS = Array.from({ length: 28 }, (_, i) => ({ value: String(i + 1), label: `每月 ${i + 1} 号` }));
@@ -17,7 +17,7 @@ export default function Updates() {
   const { form, data: settings, loading, saving, save } = useSettings('updates');
   const [data, , reload] = useApi('/updates');
   const act = useAction();
-  const busy = data?.monthly?.open || data?.weekly?.open;
+  const busy = data?.monthly?.open || data?.weekly?.open || data?.lists?.open;
 
   useEffect(() => {
     if (!busy) return undefined;
@@ -28,6 +28,7 @@ export default function Updates() {
   if ((loading && !settings) || !data) return <Skeleton active />;
 
   const submit = async () => { await save(); reload(); };
+  const setLists = async (on) => { if (await act(() => api('/settings/updates', { method: 'PATCH', body: { settings: { 'updates.lists_on': on } } }))) reload(); };
   const run = async (kind) => { if (await act(() => api('/updates/run', { method: 'POST', body: { kind } }), '已提交，马上开始')) reload(); };
   const noSocial = data.social_ready.length === 0 && ' 目前两个渠道都还没设置，请先到“社交推送”里填写。';
   const noMail = !data.mail_ready && ' 目前还没设置发信服务，请先到“系统设置 → 邮件”里填写。';
@@ -72,6 +73,16 @@ export default function Updates() {
         </Row>
         <Button type="primary" loading={saving} onClick={submit} style={{ marginTop: 16 }}>保存设置</Button>
       </Form>
+      <Card size="small" title={<Space>保存免费榜单{data.lists.open ? STATUS[data.lists.open] : data.lists.on ? <Tag color="green">自动</Tag> : <Tag>已关闭</Tag>}</Space>}>
+        <Typography.Paragraph type="secondary">
+          每周一起保存 Chrome、Majestic 和 Umbrella 的公开排名，为以后换成自己的排名积累历史。现在网站还没有用到这些数据。
+          已保存 {data.lists.files} 个文件，共 {(data.lists.bytes / 1024 / 1024).toFixed(0)} MB。下次保存：{data.lists.open ? '正在进行' : data.lists.next_on || '不会自动保存'}
+        </Typography.Paragraph>
+        <Space>
+          <Switch checked={data.lists.on} onChange={setLists} />
+          <Button icon={<SyncOutlined />} disabled={!!data.lists.open} onClick={() => run('lists')}>立即保存</Button>
+        </Space>
+      </Card>
       <Card title="运行记录" size="small" extra={<Button size="small" onClick={reload}>刷新</Button>}>
         <Table rowKey="id" size="small" dataSource={data.runs} pagination={false} scroll={{ x: 760 }} locale={{ emptyText: '还没有运行过' }}
           columns={[

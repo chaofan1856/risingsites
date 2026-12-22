@@ -1,6 +1,6 @@
 # One run of an automatic update (AutoUpdate), kept so the console can show what happened.
 class UpdateRun < ApplicationRecord
-  KINDS = %w[monthly weekly].freeze
+  KINDS = %w[weekly lists monthly].freeze
   STATUSES = %w[requested running done failed].freeze
 
   validates :kind, inclusion: { in: KINDS }

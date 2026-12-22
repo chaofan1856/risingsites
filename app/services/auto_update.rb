@@ -3,6 +3,7 @@
 # run at any time (`request!`).
 #   monthly  bin/monthly, for the month that just ended, from the chosen day of the month (UTC)
 #   weekly   weekly!, for the list of the day before the chosen weekday (UTC)
+#   lists    lists!, once a week (from Monday, UTC): keeps the free rankings (FreeLists)
 # Emailing subscribers and posting to Telegram/X happen only when switched on.
 module AutoUpdate
   Error = Class.new(StandardError)
@@ -17,9 +18,11 @@ module AutoUpdate
   def monthly_day = Setting.get("updates.monthly_day").to_i.clamp(DAYS.min, DAYS.max)
   def weekly_day = Setting.get("updates.weekly_day").to_i.clamp(WEEKDAYS.min, WEEKDAYS.max)
 
-  # What the newest due issue covers: the first day of last month, or the day of the weekly list.
+  # What the newest due issue covers: the first day of last month, the day of the weekly list,
+  # or this week's Monday.
   def period(kind)
     return today.beginning_of_month.prev_month if kind == "monthly"
+    return today.beginning_of_week if kind == "lists"
     today - ((today.cwday - weekly_day) % 7) - 1
   end
 
@@ -43,6 +46,7 @@ module AutoUpdate
     return false if failed.exists?(started_at: RETRY_AFTER.ago..)
     return !WeeklyReport.made?(period(kind)) if kind == "weekly"
     return false if runs.exists?(status: "done")
+    return true if kind == "lists"
     today.day >= monthly_day && (DataMonth.current < period(kind) || failed.exists?)
   end
 
@@ -51,6 +55,7 @@ module AutoUpdate
     return unless on?(kind)
     return today if due?(kind)
     return today + ((weekly_day - today.cwday - 1) % 7) + 1 if kind == "weekly"
+    return today.beginning_of_week + 7 if kind == "lists"
     day = today.change(day: monthly_day)
     day > today ? day : day.next_month
   end
@@ -60,7 +65,8 @@ module AutoUpdate
     run.update!(status: ok ? "done" : "failed", finished_at: Time.current)
     # bin/monthly sends its own alert, naming the step.
     return if ok || kind == "monthly" || UpdateRun.where(kind: kind, period: run.period, status: "failed").where.not(id: run.id).exists?
-    AdminMailer.alert("周报更新失败", "#{run.period} 这一期没有生成：#{run.message.presence || "原因见服务器上的 storage/logs/weekly.log"}\n6 小时后会自动重试。").deliver_now
+    name = kind == "lists" ? "免费榜单保存" : "周报更新"
+    AdminMailer.alert("#{name}失败", "#{run.period} 这一期没有完成：#{run.message.presence || "原因见服务器上的 storage/logs/#{kind}.log"}\n6 小时后会自动重试。").deliver_now
   end
 
   # From the console: run now, or as soon as the current run is over.
@@ -88,6 +94,16 @@ module AutoUpdate
   rescue StandardError => e
     note(run, e.message)
     raise
+  end
+
+  # Keeps this week's free rankings. What was saved stays; the next try fetches only the rest.
+  def lists!(fetch: FreeLists.method(:download))
+    run = UpdateRun.current("lists")
+    saved, problems = FreeLists.save!(run&.period || period("lists"), fetch: fetch)
+    note(run, "已保存 #{saved.join("、")}") if saved.any?
+    return if problems.empty?
+    note(run, problems.join("；"))
+    raise Error, problems.join("；")
   end
 
   # Last step of bin/monthly, once the new month is in. The data is already live by now, so a

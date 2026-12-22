@@ -37,6 +37,7 @@ class Setting < ApplicationRecord
     "updates.weekly_on"       => { group: "updates", type: :bool, default: true },
     "updates.weekly_day"      => { group: "updates", type: :string, default: "2" },
     "updates.weekly_social"   => { group: "updates", type: :bool, default: false },
+    "updates.lists_on"        => { group: "updates", type: :bool, default: true },
 
     # SEO
     "seo.indexing"          => { group: "seo", type: :bool, default: false },
