@@ -66,6 +66,7 @@ daily_backup() {
 
 # Runs what is due or asked for, one after the other. A failed run is due again after 6 hours.
 REQUESTED="$STATE/update.requested"
+FIRST_LOOKS="$STATE/first-looks.requested"
 run_updates() {
   local job ok
   while true; do
@@ -83,11 +84,19 @@ run_updates() {
   done
 }
 
+# Sites members just added: the web app leaves this file (FirstLookJob).
+first_looks() {
+  [ -f "$FIRST_LOOKS" ] || return 0
+  rm -f "$FIRST_LOOKS"
+  bin/rails runner 'WatchRunner.new(log: ->(m) { puts "[#{Time.now.utc.iso8601}] #{m}" }).first_looks' >> "$LOGS/watches.log" 2>&1 || log "first looks failed (see $LOGS/watches.log)"
+}
+
 # Waits this many seconds, or until the console asks for an update; refreshes the figures when asked to.
 idle() {
   local until=$(($(date +%s) + $1))
   while [ "$(date +%s)" -lt "$until" ] && [ ! -f "$REQUESTED" ]; do
     refresh_stats
+    first_looks
     sleep 10
   done
 }

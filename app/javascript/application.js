@@ -31,3 +31,19 @@ document.addEventListener("input", (e) => {
   }
   list.replaceChildren(...matches.map((d) => Object.assign(document.createElement("option"), { value: d })))
 })
+
+// A page waiting for a result (<span data-refresh="6">) reloads itself every few seconds,
+// unless someone is typing or has a list open.
+let refreshTimer
+document.addEventListener("turbo:load", () => {
+  clearTimeout(refreshTimer)
+  const wait = document.querySelector("[data-refresh]")
+  if (!wait) return
+  const again = () => {
+    const busy = document.hidden || document.activeElement?.matches("input, textarea") || document.querySelector("details[open]")
+    if (busy) refreshTimer = setTimeout(again, 3000)
+    else window.Turbo.visit(location.href, { action: "replace" })
+  }
+  refreshTimer = setTimeout(again, Number(wait.dataset.refresh) * 1000)
+})
+document.addEventListener("turbo:before-visit", () => clearTimeout(refreshTimer))

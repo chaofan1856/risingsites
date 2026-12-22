@@ -1,6 +1,7 @@
 # A member's list of sites to be told about, and what changed on them lately.
 class WatchesController < ApplicationController
   include PaidPlan
+  WAIT = 15.minutes # how long the page of a site just added keeps refreshing itself
   rate_limit to: 100, within: 1.hour, by: -> { request.remote_ip }, only: %i[create destroy], with: -> { too_many_requests }
   before_action { require_login! }
   before_action :plan_pages_open!
@@ -17,11 +18,13 @@ class WatchesController < ApplicationController
 
   def create
     @domain = params[:domain].to_s.first(253)
-    site = Site.visible.find_by(domain: SiteSearch.normalize(@domain))
-    return problem(:unknown) unless site
+    # Any public site, listed or not; new ones are looked up like when someone opens their page.
+    site = SiteLookup.find_or_create(SiteSearch.normalize(@domain), ip: request.remote_ip)
+    return problem(:unknown) if site.nil? || site.adult? || site.spam? || site.hidden?
     unless current_user.watches.exists?(site: site)
       return problem(:full) if current_user.watches.count >= Billing.watch_limit(current_user)
       current_user.watches.create_or_find_by!(site: site)
+      FirstLookJob.perform_later(site.id)
     end
     redirect_to watches_path, status: :see_other
   end
@@ -37,6 +40,7 @@ class WatchesController < ApplicationController
       return send_csv(SitesCsv.problems(@watch.site, @scan), "#{@watch.site.domain}-check")
     end
     @changes = SiteChange.where(site_id: @watch.site_id).newest.limit(50).to_a
+    @waiting = @watch.created_at > WAIT.ago && (@check&.checked_at.nil? || (@member && @scan&.scanned_at.nil?))
   end
 
   # Up to five watched sites next to each other.
@@ -52,9 +56,14 @@ class WatchesController < ApplicationController
     @recent = SiteChange.where(site_id: sites, created_at: 30.days.ago..).to_a.group_by(&:site_id)
   end
 
-  # Turns the emails back on after "stop alert emails".
+  # Which alerts to email; without a choice, turns the emails back on after "stop alert emails".
   def update
-    current_user.update!(alert_emails: true)
+    if params[:choose]
+      kinds = Array(params[:kinds]).map(&:to_s)
+      current_user.update!(muted_alerts: SiteChange::ALERTS.keys - kinds)
+    else
+      current_user.update!(alert_emails: true)
+    end
     redirect_to watches_path, status: :see_other
   end
 
@@ -70,6 +79,7 @@ class WatchesController < ApplicationController
     @watches = current_user.watches.includes(:site).order(id: :desc).to_a
     ids = @watches.map(&:site_id)
     @checks = SiteCheck.where(site_id: ids).index_by(&:site_id)
+    @waiting = @watches.any? { |w| w.created_at > WAIT.ago && @checks[w.site_id]&.checked_at.nil? }
     @changes = SiteChange.where(site_id: ids).includes(:site).newest.limit(30).to_a
   end
 

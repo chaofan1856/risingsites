@@ -4,6 +4,7 @@
 <% audit = @check&.audit.presence %>
 <% prices = @check&.seen&.dig("prices") if @check&.price_url %>
 <div class="page watchpage">
+  <% if @waiting %><span hidden data-refresh="6"></span><% end %>
   <nav class="crumbs"><%= link_to t("member.list_title"), watches_path %><span>/</span><b><%= s.domain %></b></nav>
   <header class="page-head">
     <h1><%= s.domain %></h1>

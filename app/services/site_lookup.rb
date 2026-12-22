@@ -33,7 +33,7 @@ module SiteLookup
 
   # Fills in a site nobody has crawled yet. Returns quickly even if the site is slow.
   def refresh(site)
-    crawl = Thread.new { Timeout.timeout(CRAWL_SECONDS) { HomepageCrawl.new(site.domain).call } rescue nil }
+    crawl = Thread.new { Timeout.timeout(CRAWL_SECONDS) { HomepageCrawl.new(site.domain, public_only: true).call } rescue nil }
     rdap = Thread.new { site.registered_on ? nil : registration(site.domain) }
     result = crawl.value
     date = rdap.value

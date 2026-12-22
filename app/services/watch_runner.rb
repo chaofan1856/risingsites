@@ -19,6 +19,13 @@ class WatchRunner
     @log&.call("looked at #{looked} sites, sent #{sent} emails") if looked.positive? || sent.positive?
   end
 
+  # For sites just added (FirstLookJob): only those never looked at, and no emails.
+  def first_looks
+    seen = SiteCheck.where.not(checked_at: nil).select(:site_id)
+    each_in_threads(Site.where(id: self.class.active_watches.select(:site_id)).where.not(id: seen).limit(50).to_a, @watcher)
+    scan(only_new: true)
+  end
+
   # The watches that count: all of a member's, and the first one of anyone else (while the
   # plan is for sale). When a plan ends the list stays, but only its first site is looked at.
   def self.active_watches
@@ -49,9 +56,9 @@ class WatchRunner
   end
 
   # Members' sites as a whole, once a week each (SiteScanner), the longest waiting first.
-  def scan
+  def scan(only_new: false)
     due = Site.where(id: Watch.where(user: self.class.members).select(:site_id)).left_joins(:site_scan)
-              .where("site_scans.scanned_at IS NULL OR site_scans.scanned_at < ?", SiteScanner::EVERY.ago).order(Arel.sql("site_scans.scanned_at NULLS FIRST")).limit(SCANS)
+              .where("site_scans.scanned_at IS NULL OR site_scans.scanned_at < ?", only_new ? Time.at(0) : SiteScanner::EVERY.ago).order(Arel.sql("site_scans.scanned_at NULLS FIRST")).limit(SCANS)
     each_in_threads(due.to_a, @scanner)
   end
 
@@ -78,8 +85,11 @@ class WatchRunner
       next unless user.alert_emails
       news = watches.to_h { |w| [ w, SiteChange.where(site_id: w.site_id).where("id > ?", w.last_change_id).where(created_at: NEWS.ago..).order(:id).to_a ] }.reject { |_, c| c.empty? }
       next if news.empty?
-      WatchMailer.changes(user, news.values.flatten).deliver_now
+      muted = SiteChange::ALERTS.values_at(*user.muted_alerts).compact.flatten
+      wanted = news.values.flatten.reject { |c| c.kind.in?(muted) }
+      WatchMailer.changes(user, wanted).deliver_now if wanted.any?
       news.each { |w, changes| w.update_columns(last_change_id: changes.last.id) }
+      next if wanted.empty?
       sent += 1
       sleep 0.1 unless Rails.env.test? # stay under the mail provider's rate limit
     rescue StandardError => e

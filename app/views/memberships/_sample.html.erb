@@ -1,0 +1,28 @@
+<%# Made-up results for example.com, written by the same code as the real emails and reports. %>
+<%
+  changes = [
+    SiteChange.new(kind: "prices", details: { "added" => [ "$29" ], "removed" => [ "$19" ] }),
+    SiteChange.new(kind: "pages", details: { "count" => 2, "urls" => %w[https://example.com/blog/spring-launch https://example.com/teams] }),
+    SiteChange.new(kind: "payment", details: { "added" => [ "Stripe" ], "removed" => [] }),
+    SiteChange.new(kind: "layout", details: {})
+  ]
+  problems = { "broken" => 3, "same_title" => 6, "slow" => 2 }
+%>
+<section class="card">
+  <div class="card-head"><h2><%= t("member.sample.title") %></h2><small class="muted"><%= t("member.sample.note") %></small></div>
+  <div class="sample-grid">
+    <div class="sample">
+      <h3><%= icon(:mail) %> <%= t("member.sample.mail") %></h3>
+      <p><b><%= t("member.mail.subject_one", domain: "example.com") %></b></p>
+      <ul><% changes.each do |c| %><li><%= change_text(c) %></li><% end %></ul>
+    </div>
+    <div class="sample">
+      <h3><%= icon(:chart) %> <%= t("member.sample.report") %></h3>
+      <p><b>example.com</b> · <%= t("member.detail.audit_t") %> <%= t("member.detail.score", n: 85) %> · <%= t("member.scan.title") %> <%= t("member.detail.score", n: 98) %></p>
+      <ul>
+        <% %w[description structured].each do |c| %><li>✕ <b><%= t("member.audit.#{c}.t") %></b><small><%= t("member.audit.#{c}.fix") %></small></li><% end %>
+        <% problems.each do |k, n| %><li><b><%= t("member.problems.#{k}.t") %></b> <span class="chip"><%= n %></span><small><%= t("member.problems.#{k}.fix") %></small></li><% end %>
+      </ul>
+    </div>
+  </div>
+</section>

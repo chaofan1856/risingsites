@@ -1,6 +1,8 @@
 require "test_helper"
 
 class MembershipTest < ActionDispatch::IntegrationTest
+  include ActiveJob::TestHelper
+
   # Stands in for Stripe: remembers sessions and subscriptions, and every call made.
   class FakeStripe
     attr_reader :calls, :sessions, :subs
@@ -255,6 +257,40 @@ class MembershipTest < ActionDispatch::IntegrationTest
     other = User.create!(email: "o@example.com", password: "correct horse").watches.create!(site: @fresh)
     get "/account/alerts/#{other.id}"
     assert_redirected_to "/account/alerts"
+  end
+
+  test "any public site can be watched, and is looked at right away" do
+    sign_in
+    real = SiteLookup.method(:resolves?)
+    SiteLookup.define_singleton_method(:resolves?) { |d| d == "my-small-shop.com" }
+    assert_enqueued_with(job: FirstLookJob) { post "/account/alerts", params: { domain: "https://www.my-small-shop.com/about" }, headers: same_origin }
+    site = @user.watches.first.site
+    assert_equal "my-small-shop.com", site.domain
+    assert_not Site.visible.exists?(site.id), "not on any board"
+    [ "/account/alerts", "/account/alerts/#{@user.watches.first.id}" ].each { |u| get u; assert_match(/data-refresh/, response.body, u) }
+    SiteCheck.create!(site: site, status: "ok", checked_at: Time.current)
+    [ "/account/alerts", "/account/alerts/#{@user.watches.first.id}" ].each { |u| get u; assert_no_match(/data-refresh/, response.body, u) }
+    join!
+    get "/account/alerts/#{@user.watches.first.id}"
+    assert_match(/data-refresh/, response.body, "a member still waits for the whole-site check")
+    [ "adult.example", "spam.example", "hidden.example", "nosuch.example", "localhost", "10.0.0.1", "" ].each do |d|
+      post "/account/alerts", params: { domain: d }, headers: same_origin
+      assert_response :unprocessable_content, d
+    end
+  ensure
+    SiteLookup.define_singleton_method(:resolves?) { |d| real.call(d) }
+  end
+
+  test "choosing which alerts to email" do
+    sign_in
+    @user.watches.create!(site: @github)
+    patch "/account/alerts", params: { choose: 1, kinds: %w[prices status bogus] }, headers: same_origin
+    assert_equal %w[pages content design payment tech], @user.reload.muted_alerts
+    get "/account/alerts"
+    assert_equal 2, response.body.scan(/name="kinds\[\]"[^>]*checked/).size
+    patch "/account/alerts", params: { choose: 1 }, headers: same_origin
+    assert_equal SiteChange::ALERTS.keys, @user.reload.muted_alerts
+    assert_equal SiteChange::KINDS.sort, SiteChange::ALERTS.values.flatten.sort
   end
 
   test "whole-site check, comparison and downloads are for members" do

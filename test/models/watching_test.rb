@@ -134,6 +134,37 @@ class WatchingTest < ActiveSupport::TestCase
     assert_nil SiteScanner.score(SiteScan.find_by(site: @github).report)
   end
 
+  test "alerts someone doesn't want aren't emailed, now or later" do
+    Setting.update_all_from({ "mail.resend_api_key" => "re_x" })
+    ActionMailer::Base.delivery_method = :test
+    u = User.create!(email: "a@example.com", password: "correct horse", locale: "en", muted_alerts: %w[design pages])
+    Membership.create!(user: u, status: "active", paid_until: 60.days.from_now)
+    w = u.watches.create!(site: @github)
+    run = -> { WatchRunner.new(watcher: ->(_) {}, scanner: ->(_) {}).call }
+    SiteChange.create!(site: @github, kind: "layout")
+    run.call
+    assert_empty ActionMailer::Base.deliveries
+    assert_equal SiteChange.last.id, w.reload.last_change_id
+    u.update!(muted_alerts: %w[design])
+    SiteChange.create!(site: @github, kind: "layout")
+    SiteChange.create!(site: @github, kind: "down")
+    run.call
+    body = ActionMailer::Base.deliveries.sole.html_part.decoded
+    assert_includes body, "Down:"
+    assert_not_includes body, "redesigned"
+  end
+
+  test "first looks: only sites never looked at, without emails" do
+    u = User.create!(email: "a@example.com", password: "correct horse", locale: "en")
+    Membership.create!(user: u, status: "active", paid_until: 60.days.from_now)
+    [ @github, @fresh ].each { |s| u.watches.create!(site: s) }
+    SiteCheck.create!(site: @github, status: "ok", checked_at: 3.days.ago)
+    SiteScan.create!(site: @github, scanned_at: 30.days.ago)
+    looked, scanned = [], []
+    WatchRunner.new(watcher: ->(s) { looked << s.domain }, scanner: ->(s) { scanned << s.domain }).first_looks
+    assert_equal [ %w[fresh-tool.ai], %w[fresh-tool.ai] ], [ looked, scanned ]
+  end
+
   test "whole-site checks: members' sites only, once a week" do
     done = []
     run = -> { WatchRunner.new(watcher: ->(_) {}, scanner: ->(s) { done << s.domain; SiteScan.create_or_find_by!(site: s).update!(scanned_at: Time.current) }).call }

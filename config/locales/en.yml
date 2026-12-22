@@ -1838,16 +1838,52 @@ en:
     items:
       - "Everything in Free"
       - "Watch up to %n sites"
-      - "Alerts when prices or plans change on the pricing page"
-      - "Alerts for redesigns, new names, descriptions and payment services"
-      - "Alerts when a site goes down and comes back"
-      - "A 13-point health check for each site, with what to fix"
-      - "Sites that just started charging, by email every week"
-      - "Alerts when a competitor publishes new pages, so you see what they work on"
-      - "A weekly check of the whole site, up to 50 pages: broken links, repeated titles and more"
-      - "Compare up to 5 sites side by side"
-      - "See which site builder, analytics and ad tools a site uses"
-      - "Download changes, lists and check results as CSV"
+      - "Alerts for prices, redesigns, new pages and downtime"
+      - "Homepage check, plus a weekly check of the whole site"
+      - "Up to 5 sites side by side"
+      - "Newly paid sites by email every week"
+    get_title: "What members get"
+    groups:
+      watch:
+        t: "Watch sites"
+        items:
+          - "Alerts when prices or plans change on the pricing page"
+          - "Alerts for redesigns, new names, descriptions and payment services"
+          - "Alerts when a competitor publishes new pages, so you see what they work on"
+          - "Alerts when a site goes down and comes back"
+      check:
+        t: "Find problems"
+        items:
+          - "A 13-point health check for each site, with what to fix"
+          - "A weekly check of the whole site, up to 50 pages: broken links, repeated titles and more"
+      compare:
+        t: "Compare"
+        items:
+          - "Compare up to 5 sites side by side"
+          - "See which site builder, analytics and ad tools a site uses"
+      find:
+        t: "Spot opportunities"
+        items:
+          - "Sites that just started charging, by email every week"
+          - "Download changes, lists and check results as CSV"
+    sample:
+      title: "See an example"
+      note: "This is example data, not a real site's results."
+      mail: "Alert email"
+      report: "Check report"
+    prefs:
+      title: "Which alerts to email"
+      lead: "Unticked changes aren't emailed, but still show up here."
+      save: "Save"
+      count: "%{n} of %{total} on"
+      kinds:
+        prices: "Price changes"
+        status: "Down and back up"
+        pages: "New pages"
+        content: "Name and description"
+        design: "Redesigns"
+        payment: "Payment services"
+        tech: "Tools in use"
     detail:
       details: "Details"
       prices_t: "Pricing page"
@@ -1925,7 +1961,7 @@ en:
     scan:
       title: "Whole-site check"
       lead: "We read up to 50 pages a week, and only those the site lets us read."
-      wait: "For members, the first result usually arrives a few hours after adding a site."
+      wait: "Checking now; the result usually arrives within a few minutes. This page refreshes by itself."
       members_only: "The whole-site check is for members: up to 50 pages a week, with a list of what to fix."
       refused: "This site doesn't let us read its pages, so we can't check it."
       count: "%{n} pages checked, %{date}"
@@ -1985,13 +2021,13 @@ en:
       payment_added: "New payment service on the homepage: %{list}."
       payment_removed: "Payment service gone from the homepage: %{list}."
     state:
-      waiting: "Waiting for the first look (within about an hour)"
+      waiting: "First look under way, usually under a minute"
       checking: "Checking"
       ok: "OK"
       blocked: "Opens, but doesn't let us read it"
       down: "We can't open it"
     problem:
-      unknown: "We don't list %{domain}. Please check the address."
+      unknown: "We couldn't find %{domain}. Please check the address."
       full: "You can watch up to %{n} sites. Remove one first."
     mail:
       subject_one: "%{domain} has changed"
@@ -2007,7 +2043,7 @@ en:
       - q: "How soon do I hear about a change?"
         a: "Usually within a few hours to a day. To avoid false alarms, we email you once we've seen the same change twice in a row."
       - q: "Which sites can I watch?"
-        a: "Any site listed on RisingSites. Some don't let us read their pages; for those we can only tell you when they go down or come back."
+        a: "Any public website, including small ones RisingSites doesn't list. Some don't let us read their pages; for those we can only tell you when they go down or come back."
       - q: "What does the health check cover?"
         a: "13 things that search engines, AI search and shared links rely on, such as the title, description, mobile display, sitemap and whether AI readers are blocked. It reads the homepage's source only and doesn't predict rankings."
     terms_items:

@@ -34,6 +34,15 @@
   </section>
 
   <section class="card">
+    <div class="card-head"><h2><%= t("member.get_title") %></h2></div>
+    <div class="get-grid">
+      <% t("member.groups").each_value do |g| %><div><h3><%= g[:t] %></h3><ul class="plain-list"><% g[:items].each do |x| %><li><%= x %></li><% end %></ul></div><% end %>
+    </div>
+  </section>
+
+  <%= render "sample" %>
+
+  <section class="card">
     <div class="card-head"><h2><%= t("faq.title") %></h2></div>
     <div class="faq">
       <% t("member.faq").each do |x| %><details><summary><%= x[:q] %></summary><p><%= x[:a] %></p></details><% end %>

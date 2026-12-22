@@ -2,6 +2,7 @@
 <% content_for :noindex, true %>
 <% member = current_user.member? %>
 <div class="page watchpage">
+  <% if @waiting %><span hidden data-refresh="6"></span><% end %>
   <nav class="crumbs"><%= link_to t("account.title"), account_path %><span>/</span><b><%= t("member.list_title") %></b></nav>
   <header class="page-head">
     <h1><%= t("member.list_title") %></h1>
@@ -55,6 +56,18 @@
     </section>
   <% else %>
     <p class="empty"><%= t("member.empty") %></p>
+  <% end %>
+  <% if @watches.any? && current_user.alert_emails %>
+    <% on = SiteChange::ALERTS.keys - current_user.muted_alerts %>
+    <details class="card alert-prefs">
+      <summary><b><%= t("member.prefs.title") %></b> <span class="chip"><%= t("member.prefs.count", n: on.size, total: SiteChange::ALERTS.size) %></span></summary>
+      <%= form_with url: watches_path, method: :patch, data: { turbo: false } do %>
+        <input type="hidden" name="choose" value="1">
+        <div class="pref-list"><% SiteChange::ALERTS.each_key do |k| %><label><input type="checkbox" name="kinds[]" value="<%= k %>" <%= "checked" if k.in?(on) %>> <%= t("member.prefs.kinds.#{k}") %></label><% end %></div>
+        <p class="muted small"><%= t("member.prefs.lead") %></p>
+        <button type="submit" class="btn sm"><%= t("member.prefs.save") %></button>
+      <% end %>
+    </details>
   <% end %>
   <section class="card empty-card"><p><b><%= t("member.versus.title") %></b><br><%= t("member.versus.lead") %></p><%= link_to "#{t("member.versus.go")} ›", watch_versus_path, class: "btn ghost" %></section>
   <section class="card empty-card"><p><b><%= t("member.radar.title") %></b><br><%= t("member.radar.lead") %></p><%= link_to "#{t("member.radar.mail_button")} ›", paid_starts_path, class: "btn ghost" %></section>

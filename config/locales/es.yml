@@ -1838,16 +1838,52 @@ es:
     items:
       - "Todo lo gratuito"
       - "Vigila hasta %n sitios"
-      - "Avisos cuando cambian los precios o planes en la página de precios"
-      - "Avisos de rediseños y de cambios de nombre, descripción o servicios de pago"
-      - "Avisos cuando un sitio deja de abrir y cuando vuelve"
-      - "Revisión de 13 puntos por sitio, con qué mejorar"
-      - "Sitios que acaban de empezar a cobrar, cada semana por correo"
-      - "Avisos cuando un competidor publica páginas nuevas, para ver en qué trabaja"
-      - "Revisión semanal de todo el sitio, hasta 50 páginas: enlaces rotos, títulos repetidos y más"
-      - "Compara hasta 5 sitios lado a lado"
-      - "Mira qué herramientas de creación, analítica y publicidad usa un sitio"
-      - "Descarga cambios, listas y revisiones en CSV"
+      - "Avisos de precios, rediseños, páginas nuevas y caídas"
+      - "Revisión de la portada y, cada semana, de todo el sitio"
+      - "Hasta 5 sitios lado a lado"
+      - "Sitios que empiezan a cobrar, cada semana por correo"
+    get_title: "Qué incluye la suscripción"
+    groups:
+      watch:
+        t: "Vigilar sitios"
+        items:
+          - "Avisos cuando cambian los precios o planes en la página de precios"
+          - "Avisos de rediseños y de cambios de nombre, descripción o servicios de pago"
+          - "Avisos cuando un competidor publica páginas nuevas, para ver en qué trabaja"
+          - "Avisos cuando un sitio deja de abrir y cuando vuelve"
+      check:
+        t: "Encontrar problemas"
+        items:
+          - "Revisión de 13 puntos por sitio, con qué mejorar"
+          - "Revisión semanal de todo el sitio, hasta 50 páginas: enlaces rotos, títulos repetidos y más"
+      compare:
+        t: "Comparar"
+        items:
+          - "Compara hasta 5 sitios lado a lado"
+          - "Mira qué herramientas de creación, analítica y publicidad usa un sitio"
+      find:
+        t: "Detectar oportunidades"
+        items:
+          - "Sitios que acaban de empezar a cobrar, cada semana por correo"
+          - "Descarga cambios, listas y revisiones en CSV"
+    sample:
+      title: "Mira un ejemplo"
+      note: "Son datos de ejemplo, no resultados de un sitio real."
+      mail: "Correo de aviso"
+      report: "Informe de revisión"
+    prefs:
+      title: "Qué avisos recibir"
+      lead: "Los cambios sin marcar no se envían por correo, pero siguen apareciendo aquí."
+      save: "Guardar"
+      count: "%{n} de %{total} activados"
+      kinds:
+        prices: "Cambios de precio"
+        status: "Caídas y recuperación"
+        pages: "Páginas nuevas"
+        content: "Nombre y descripción"
+        design: "Rediseños"
+        payment: "Servicios de pago"
+        tech: "Herramientas que usa"
     detail:
       details: "Detalles"
       prices_t: "Página de precios"
@@ -1925,7 +1961,7 @@ es:
     scan:
       title: "Revisión de todo el sitio"
       lead: "Leemos hasta 50 páginas por semana, solo las que el sitio permite."
-      wait: "Con la suscripción, el primer resultado suele llegar unas horas después de añadir un sitio."
+      wait: "Revisión en curso; el resultado suele llegar en unos minutos. Esta página se actualiza sola."
       members_only: "La revisión de todo el sitio es parte de la suscripción: hasta 50 páginas por semana, con lo que hay que corregir."
       refused: "Este sitio no nos deja leer sus páginas, así que no podemos revisarlo."
       count: "%{n} páginas revisadas, %{date}"
@@ -1985,13 +2021,13 @@ es:
       payment_added: "Nuevo servicio de pago en la página de inicio: %{list}."
       payment_removed: "Servicio de pago retirado de la página de inicio: %{list}."
     state:
-      waiting: "A la espera de la primera revisión (en una hora, más o menos)"
+      waiting: "Primera visita en curso, suele tardar menos de un minuto"
       checking: "Comprobando"
       ok: "Correcto"
       blocked: "Se abre, pero no nos deja leerlo"
       down: "No podemos abrirlo"
     problem:
-      unknown: "%{domain} no está en nuestro listado. Revisa la dirección."
+      unknown: "No encontramos %{domain}. Comprueba la dirección."
       full: "Puedes vigilar hasta %{n} sitios. Quita uno primero."
     mail:
       subject_one: "%{domain} ha cambiado"
@@ -2007,7 +2043,7 @@ es:
       - q: "¿Cuánto tarda un aviso?"
         a: "Normalmente entre unas horas y un día. Para evitar falsas alarmas, te escribimos cuando hemos visto el mismo cambio dos veces seguidas."
       - q: "¿Qué sitios puedo vigilar?"
-        a: "Cualquiera que esté en RisingSites. Algunos no nos dejan leer sus páginas; de esos solo avisamos si dejan de abrirse o vuelven."
+        a: "Cualquier sitio público, también los pequeños que RisingSites no recoge. Algunos no nos dejan leer sus páginas: de esos solo podemos avisar cuando dejan de abrir o vuelven."
       - q: "¿Qué mira la revisión?"
         a: "13 puntos que usan los buscadores, la búsqueda con IA y los enlaces compartidos: título, descripción, vista en móvil, mapa del sitio, si se bloquea a la IA y otros. Solo lee el código de la portada y no predice posiciones."
     terms_items:

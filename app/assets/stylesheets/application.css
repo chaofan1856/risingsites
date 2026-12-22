@@ -1915,3 +1915,15 @@ input[list]::-webkit-calendar-picker-indicator { display: none !important; opaci
 .versus th, .versus td { padding: 12px 16px; text-align: left; vertical-align: top; border-top: 1px solid var(--line-2); min-width: 150px; overflow-wrap: anywhere; }
 .versus thead th { border-top: 0; font-weight: 700; }
 .versus tbody th { font-weight: 600; color: var(--muted); min-width: 120px; }
+.get-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px 28px; padding: 18px 20px 20px; }
+.get-grid h3, .sample h3 { font-size: 16px; font-weight: 700; margin: 0 0 8px; }
+.sample-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; padding: 18px 20px 20px; }
+.sample { border: 1px solid var(--line); border-radius: 12px; padding: 16px; font-size: 14.5px; }
+.sample h3 { display: flex; align-items: center; gap: 8px; }
+.sample p { margin: 0 0 8px; }
+.sample ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+.sample small { display: block; color: var(--muted); }
+.alert-prefs { padding: 16px 20px; }
+.alert-prefs summary { cursor: pointer; }
+.alert-prefs form { display: grid; gap: 12px; margin-top: 14px; justify-items: start; }
+.pref-list { display: flex; flex-wrap: wrap; gap: 10px 20px; }
