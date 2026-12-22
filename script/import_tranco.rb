@@ -110,5 +110,5 @@ log.("hand-checked: #{meta.size}")
 
 conn.execute("ANALYZE sites")
 DataMonth.reset!
-Rails.cache.clear
+StatsCache.reset!
 log.("done: #{Site.count} sites, #{Site.where.not(latest_rank: nil).count} ranked, #{Site.visible.count} listed")

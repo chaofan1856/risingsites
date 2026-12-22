@@ -67,10 +67,10 @@ module Admin
         attrs[:name] = attrs[:name].to_s.strip.presence if attrs.key?(:name)
         attrs[:description] = attrs[:description].to_s.strip.presence if attrs.key?(:description)
         return render(json: { error: "国家代码是两个字母，例如 CN、US" }, status: :unprocessable_content) if attrs[:country] && attrs[:country] !~ /\A[A-Z]{2}\z/
+        before = standing(site)
         site.assign_attributes(attrs)
         site.reviewed_at = params[:locked] == false ? nil : Time.current
-        site.save!(validate: false)
-        clear_public_cache
+        refresh_site(before, site) { site.save!(validate: false) }
         render json: row(site)
       end
 
@@ -80,7 +80,7 @@ module Admin
         ids = Array(params[:ids]).map(&:to_i).uniq.first(500)
         return render(json: { error: "请先勾选网站" }, status: :unprocessable_content) if ids.empty?
         n = Site.where(id: ids).update_all(attrs.merge(reviewed_at: Time.current, updated_at: Time.current))
-        clear_public_cache
+        StatsCache.changed!
         render json: { updated: n }
       end
 
@@ -89,12 +89,19 @@ module Admin
         site = Site.find(params[:id])
         result = Timeout.timeout(15) { HomepageCrawl.new(site.domain).call } rescue nil
         return render(json: { error: "首页没有打开（超时或拒绝访问）" }, status: :unprocessable_content) unless result
-        site.apply_crawl!(result)
-        clear_public_cache
-        render json: row(site.reload)
+        refresh_site(standing(site), site) { site.apply_crawl!(result); site.reload }
+        render json: row(site)
       end
 
       private
+
+      # What the counts and boards depend on. A new name or description alone only needs new pages.
+      def standing(s) = [ visible?(s), s.board_ready?, s.category, s.country, s.payment_providers ]
+
+      def refresh_site(before, site)
+        yield
+        standing(site) == before ? StatsCache.drop_pages : StatsCache.changed!
+      end
 
       def row(s)
         { id: s.id, domain: s.domain, name: s.name, category: s.category, country: s.country, latest_rank: s.latest_rank,

@@ -45,7 +45,7 @@ class Site < ApplicationRecord
   scope :monetized, -> { visible.board_ready.where("cardinality(payment_providers) > 0").order(:latest_rank) }
 
   # Every domain in the latest ranked list (the top million), cached until the data changes.
-  def self.ranked_count = Rails.cache.fetch(["ranked-count", DataMonth.current], expires_in: DataMonth::STATS_TTL) { where.not(latest_rank: nil).count }
+  def self.ranked_count = StatsCache.fetch("ranked-count", DataMonth.current) { where.not(latest_rank: nil).count }
 
   def to_param = domain
 
@@ -154,7 +154,7 @@ class Site < ApplicationRecord
   # Each board's order as {site id => place}, worked out once per data month: counting the
   # sites ahead of one site on every page view took half a second.
   def self.board_places(key)
-    Rails.cache.fetch(["board-places", key, DataMonth.current], expires_in: DataMonth::STATS_TTL) do
+    StatsCache.fetch("board-places", key, DataMonth.current) do
       BOARD_SCOPES.fetch(key).call.pluck(:id).each_with_index.to_h { |id, i| [id, i + 1] }
     end
   end
@@ -162,7 +162,16 @@ class Site < ApplicationRecord
   # How many sites a scope holds this month. The same figure appears on the home and boards
   # pages in all six languages, so it is counted once per data month, not once per language.
   def self.cached_count(name, &scope)
-    Rails.cache.fetch(["scope-count", name, DataMonth.current], expires_in: DataMonth::STATS_TTL) { scope.call.count }
+    StatsCache.fetch("scope-count", name, DataMonth.current) { scope.call.count }
+  end
+
+  # {category => visible sites} and {category => id of its fastest riser}.
+  def self.category_counts = StatsCache.fetch("category-counts", DataMonth.current) { visible.group(:category).count }
+
+  def self.category_leader_ids
+    StatsCache.fetch("category-leaders", DataMonth.current) do
+      trending.unscope(:order).select("DISTINCT ON (category) sites.id, sites.category").order(:category, growth_3m: :desc).to_h { |s| [ s.category, s.id ] }
+    end
   end
 
   # Where the site sits on each board this month, nil when it isn't on one.

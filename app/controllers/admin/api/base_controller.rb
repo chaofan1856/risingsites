@@ -31,13 +31,6 @@ module Admin
         page, per = page_params(default)
         [ scope.offset((page - 1) * per).limit(per), { page: page, per: per, total: scope.count } ]
       end
-
-      # Public pages are cached by data month; after a hand edit drop the cache so it shows at once.
-      def clear_public_cache
-        Rails.cache.clear
-        RankIndex.reset!
-        WarmCacheJob.perform_later
-      end
     end
   end
 end

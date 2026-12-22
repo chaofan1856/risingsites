@@ -52,6 +52,6 @@ threads.times.map do
   end
 end.each(&:join)
 
-Rails.cache.clear
+StatsCache.reset!
 puts "done in #{((Time.now - started) / 60).round(1)} min: #{stats.to_h}"
 puts "listed now: #{Site.visible.count}, monetized: #{Site.monetized.count}"

@@ -8,7 +8,6 @@ class MonthlyReport
   end
 
   HEAD_RANK = 1_000 # head sites barely move in percent; same rule as the growth board
-  CACHE_FOR = DataMonth::STATS_TTL
   # Same rule as Site.visible, for the "s" alias used below.
   LISTED = Site::VISIBLE_SQL.gsub("sites.", "s.").freeze
   # Movers and newcomers also need a real name and description, like the boards.
@@ -16,7 +15,7 @@ class MonthlyReport
 
   attr_reader :month, :prev_month
 
-  def self.cached(*key, &block) = Rails.cache.fetch(["monthly-report", DataMonth.current, *key], expires_in: CACHE_FOR, &block)
+  def self.cached(*key, &block) = StatsCache.fetch("monthly-report", DataMonth.current, *key, &block)
 
   def self.months = cached(:months) { MonthlyRank.distinct.order(month: :desc).pluck(:month) }
 
@@ -151,7 +150,7 @@ class MonthlyReport
 
   def load_entries(ids)
     return [] if ids.empty?
-    sites = Site.where(id: ids).index_by(&:id)
+    sites = Site.visible.where(id: ids).index_by(&:id) # hidden since: gone at once
     ranks = MonthlyRank.where(site_id: ids, month: [month, prev_month].compact).pluck(:site_id, :month, :rank, :visits)
                        .group_by(&:first)
     ids.filter_map do |id|

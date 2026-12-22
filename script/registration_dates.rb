@@ -32,5 +32,5 @@ threads.times.map do
   end
 end.each(&:join)
 
-Rails.cache.clear
+StatsCache.reset!
 puts "done: #{found}/#{jobs.size} dates found; new-sites board now has #{Site.newly_listed.count}"

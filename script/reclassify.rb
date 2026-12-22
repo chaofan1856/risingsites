@@ -47,7 +47,7 @@ Site.where.not(crawled_at: nil).where(claimed_at: nil, reviewed_at: nil).select(
   end
 end
 
-Rails.cache.clear
+StatsCache.reset!
 puts "checked #{checked}: #{changes.to_h}"
 # Sites their owners claimed, or that were looked at in the admin, keep a category a person
 # chose. "Other" is not a choice (approving a batch of sites for the boards marks them

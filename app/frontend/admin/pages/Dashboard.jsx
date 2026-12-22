@@ -90,9 +90,9 @@ export default function Dashboard() {
             )} />
           </Card>
           <Card size="small" title="前台缓存" style={{ marginTop: 16 }}>
-            <Typography.Paragraph type="secondary" style={{ marginTop: 0 }}>在后台改动的内容会立即生效。用脚本导入数据或改了数据库后，清除缓存让前台马上显示新数据。</Typography.Paragraph>
-            <Popconfirm title="清除前台缓存？之后几次打开页面会稍慢" onConfirm={async () => { if (await act(() => api('/cache/clear', { method: 'POST' }), '缓存已清除')) reload(); }}>
-              <Button icon={<ClearOutlined />}>清除缓存</Button>
+            <Typography.Paragraph type="secondary" style={{ marginTop: 0 }}>在后台改动的内容会立即生效，数量统计和榜单名次一两分钟后自动更新。用脚本改了数据库后，点这里让前台更新。</Typography.Paragraph>
+            <Popconfirm title="更新前台？统计数字一两分钟后刷新" onConfirm={async () => { if (await act(() => api('/cache/clear', { method: 'POST' }), '已开始更新，一两分钟后完成')) reload(); }}>
+              <Button icon={<ClearOutlined />}>更新前台</Button>
             </Popconfirm>
           </Card>
         </Col>

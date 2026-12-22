@@ -1,7 +1,7 @@
 # Whole-page cache for pages that look the same to every visitor. Per-visitor bits (theme,
 # follows, consent) stay in the browser, so one stored copy per address serves everyone who
 # isn't signed in; signed-in visitors (rs_user cookie) always get a fresh page. Copies are dropped when the data month changes, when they expire,
-# and whenever the admin saves anything (Admin::Api::BaseController#clear_public_cache).
+# and whenever the admin saves anything (StatsCache.drop_pages).
 #
 #   cache_page :index, :show, params: %w[sort page]
 #
@@ -36,7 +36,7 @@ module PageCache
     unless request.get? && (query.keys - allowed).empty?
       return yield
     end
-    key = ["page", Rails.configuration.x.code_stamp, request.path, query.sort, DataMonth.current]
+    key = ["page", Rails.configuration.x.code_stamp, StatsCache.pages_stamp, request.path, query.sort, DataMonth.current]
     if (body = Rails.cache.read(key))
       response.headers["Cache-Control"] = CACHE_CONTROL
       response.headers["Vary"] = "Cookie"

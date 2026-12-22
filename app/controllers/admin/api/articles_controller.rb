@@ -14,14 +14,14 @@ module Admin
       def create
         article = Article.new(article_params)
         return render_errors(article) unless article.save
-        clear_public_cache
+        StatsCache.drop_pages
         render json: row(article), status: :created
       end
 
       def update
         article = Article.find(params[:id])
         return render_errors(article) unless article.update(article_params)
-        clear_public_cache
+        StatsCache.drop_pages
         render json: row(article)
       end
 
@@ -29,7 +29,7 @@ module Admin
         article = Article.find(params[:id])
         ArticleCover.remove(article.cover_url) unless Article.where(cover_url: article.cover_url).where.not(id: article.id).exists?
         article.destroy!
-        clear_public_cache
+        StatsCache.drop_pages
         head :no_content
       end
 
@@ -46,7 +46,7 @@ module Admin
       def cover
         article = Article.find(params[:id])
         article.update!(cover_url: ArticleCover.save!(article, params[:image]))
-        clear_public_cache
+        StatsCache.drop_pages
         render json: row(article)
       rescue ArgumentError => e
         render json: { error: e.message }, status: :unprocessable_content

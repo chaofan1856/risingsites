@@ -1,4 +1,4 @@
-# CacheWarmer in the background, after the admin clears the cache.
+# New figures in the background, where no scheduler container does it (development).
 class WarmCacheJob < ApplicationJob
-  def perform = CacheWarmer.run(log: ->(m) { Rails.logger.info("[cache] #{m}") })
+  def perform = StatsCache.refresh!(log: ->(m) { Rails.logger.info("[cache] #{m}") })
 end

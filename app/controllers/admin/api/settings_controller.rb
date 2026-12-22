@@ -12,7 +12,7 @@ module Admin
           return render(json: { error: error }, status: :unprocessable_content)
         end
         Setting.update_all_from(values, clear: Array(params[:clear]) & fields.keys)
-        clear_public_cache if @group.in?(%w[site seo analytics ads]) # these show on cached pages
+        StatsCache.drop_pages if @group.in?(%w[site seo analytics ads]) # these show on cached pages
         render json: Setting.group_values(@group)
       end
 

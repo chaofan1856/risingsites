@@ -5,6 +5,8 @@
 #   - every month, from the MONTHLY_DAY (default the 2nd, UTC): bin/monthly.
 #   - every day, from BACKUP_HOUR (default 3, UTC): bin/backup (database dump into
 #     storage/backups/, the newest 14 kept; copied off the server when BACKUP_REMOTE is set).
+#   - within a minute or so of an edit in the console: new site figures (StatsCache), worked
+#     out here so the website itself stays quick.
 # What ran is remembered in storage/scheduler/, the output goes to storage/logs/.
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -33,6 +35,34 @@ if [ ! -f "$STATE/registration-dates.done" ]; then
   fi
 fi
 
+# The console touches this file when an edit changes the figures. Several edits in a row become
+# one refresh: it starts once the file has been left alone for REFRESH_QUIET seconds.
+REFRESH="$STATE/stats-refresh.requested"
+refresh_after=0
+refresh_stats() {
+  [ -f "$REFRESH" ] || return 0
+  local now touched
+  now=$(date +%s)
+  touched=$(stat -c %Y "$REFRESH" 2>/dev/null) || return 0
+  [ "$now" -ge "$refresh_after" ] && [ $((now - touched)) -ge "${REFRESH_QUIET:-20}" ] || return 0
+  # StatsCache.refresh! removes the file, unless another edit came in meanwhile.
+  if bin/rails runner 'StatsCache.refresh!(log: ->(m) { puts "[#{Time.now.utc.iso8601}] #{m}" })' >> "$LOGS/stats.log" 2>&1; then
+    log "site figures refreshed"
+  else
+    log "site figures refresh failed (see $LOGS/stats.log); trying again in 10 minutes"
+    refresh_after=$((now + 600))
+  fi
+}
+
+# Waits this many seconds, refreshing the figures when asked to.
+idle() {
+  local until=$(($(date +%s) + $1))
+  while [ "$(date +%s)" -lt "$until" ]; do
+    refresh_stats
+    sleep 10
+  done
+}
+
 while true; do
   today=$(date -u +%F)
   if [ "$(date -u +%-H)" -ge "${BACKUP_HOUR:-3}" ] && [ "$(cat "$STATE/backup.last" 2>/dev/null)" != "$today" ]; then
@@ -54,9 +84,9 @@ while true; do
       log "monthly update done"
     else
       log "monthly update failed (see $LOGS/monthly.log); trying again in 6 hours"
-      sleep 21600
+      idle 21600
       continue
     fi
   fi
-  sleep 3600
+  idle 3600
 done

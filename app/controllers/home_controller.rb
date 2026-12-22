@@ -26,11 +26,8 @@ class HomeController < ApplicationController
   private
 
   def category_cards
-    counts = Rails.cache.fetch(["category-counts", DataMonth.current], expires_in: DataMonth::STATS_TTL) { Site.visible.group(:category).count }
-    leader_ids = Rails.cache.fetch(["category-leaders", DataMonth.current], expires_in: DataMonth::STATS_TTL) do
-      Site.trending.unscope(:order).select("DISTINCT ON (category) sites.id, sites.category").order(:category, growth_3m: :desc).to_h { |s| [s.category, s.id] }
-    end
-    leaders = Site.where(id: leader_ids.values).index_by(&:category)
+    counts = Site.category_counts
+    leaders = Site.visible.where(id: Site.category_leader_ids.values).index_by(&:category)
     Site::CATEGORIES.map { |c| { key: c, count: counts[c].to_i, leader: leaders[c] } }
   end
 end

@@ -1,3 +1,3 @@
 class Current < ActiveSupport::CurrentAttributes
-  attribute :settings
+  attribute :settings, :stats_version
 end

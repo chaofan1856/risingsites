@@ -24,7 +24,7 @@ module Admin
         site = claim.site
         claim.destroy!
         site.update_columns(claimed_at: nil) unless site.site_claims.where.not(verified_at: nil).exists?
-        clear_public_cache
+        StatsCache.changed!
         head :no_content
       end
 
