@@ -30,6 +30,13 @@
     <% end %>
   </section>
 
+  <% if @check&.seen&.key?("tech") %>
+    <section class="card">
+      <div class="card-head"><h2><%= t("member.tech.title") %></h2></div>
+      <% if @check.seen["tech"].any? %><p class="chips"><% @check.seen["tech"].each do |x| %><span class="chip"><%= x %></span><% end %></p><% else %><p class="muted"><%= t("member.tech.none") %></p><% end %>
+    </section>
+  <% end %>
+
   <section class="card">
     <div class="card-head"><h2><%= t("member.detail.audit_t") %></h2><% if audit %><b><%= t("member.detail.score", n: SiteAudit.score(audit)) %></b><% end %></div>
     <% if audit %>
@@ -45,5 +52,31 @@
     <% else %>
       <p class="muted"><%= t("member.detail.audit_wait") %></p>
     <% end %>
+  </section>
+
+  <section class="card">
+    <% report = @scan&.report.presence %>
+    <% ok = @member && report && report["status"] == "ok" %>
+    <div class="card-head"><h2><%= t("member.scan.title") %></h2><% if ok %><b><%= t("member.detail.score", n: SiteScanner.score(report)) %></b><% end %></div>
+    <div class="scan">
+      <% if !@member %>
+        <p><%= t("member.scan.members_only") %></p><%= link_to "#{t("member.see_plan")} ›", membership_path, class: "btn sm" %>
+      <% elsif report.nil? %>
+        <p class="muted"><%= t("member.scan.wait") %></p>
+      <% elsif !ok %>
+        <p class="muted"><%= t("member.scan.refused") %></p>
+      <% else %>
+        <p class="muted"><%= t("member.scan.count", n: report["pages"], date: long_date(@scan.scanned_at.to_date)) %><% if @scan.map_pages %> · <%= t("member.scan.map_pages", n: number_with_delimiter(@scan.map_pages)) %><% end %><% if report["problems"].any? %> · <%= link_to t("member.csv"), watch_path(id: @watch.id, format: :csv), rel: "nofollow" %><% end %></p>
+        <% if report["problems"].empty? %><p><%= t("member.scan.good") %></p><% end %>
+        <% SiteScanner::PROBLEMS.each do |k| %>
+          <% found = report["problems"][k] or next %>
+          <details>
+            <summary><b><%= t("member.problems.#{k}.t") %></b> <span class="chip"><%= found["count"] %></span><small><%= t("member.problems.#{k}.fix") %></small></summary>
+            <ul><% found["urls"].each do |u| %><li><%= link_to page_path(u), u, target: "_blank", rel: "noopener nofollow" %></li><% end %><% if found["count"] > found["urls"].size %><li>…</li><% end %></ul>
+          </details>
+        <% end %>
+      <% end %>
+      <p class="note"><%= t("member.scan.lead") %></p>
+    </div>
   </section>
 </div>

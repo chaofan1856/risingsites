@@ -7,6 +7,10 @@ class WatchesController < ApplicationController
   before_action :private_page!
 
   def index
+    if request.format.csv?
+      return redirect_to(membership_path, status: :see_other) unless current_user.member?
+      return send_csv(SitesCsv.changes(SiteChange.where(site_id: current_user.watches.select(:site_id)).includes(:site).newest.limit(SitesCsv::MAX_ROWS)), "risingsites-changes")
+    end
     load_list
     @domain = params[:domain].to_s.first(253)
   end
@@ -26,7 +30,26 @@ class WatchesController < ApplicationController
   def show
     @watch = current_user.watches.includes(:site).find_by(id: params[:id]) or return redirect_to(watches_path, status: :see_other)
     @check = SiteCheck.find_by(site_id: @watch.site_id)
+    @member = current_user.member?
+    @scan = SiteScan.select(SiteScan::LIGHT).find_by(site_id: @watch.site_id)
+    if request.format.csv?
+      return redirect_to(membership_path, status: :see_other) unless @member
+      return send_csv(SitesCsv.problems(@watch.site, @scan), "#{@watch.site.domain}-check")
+    end
     @changes = SiteChange.where(site_id: @watch.site_id).newest.limit(50).to_a
+  end
+
+  # Up to five watched sites next to each other.
+  VERSUS = 5
+  def versus
+    @watches = current_user.watches.includes(:site).order(:id).limit(Billing.watch_limit(current_user)).to_a
+    ids = Array(params[:ids]).first(VERSUS).map(&:to_i)
+    @picked = @watches.select { |w| w.id.in?(ids) }
+    @picked = @watches.first(2) if @picked.size < 2 && ids.empty?
+    sites = @picked.map(&:site_id)
+    @checks = SiteCheck.where(site_id: sites).index_by(&:site_id)
+    @scans = SiteScan.select(SiteScan::LIGHT).where(site_id: sites).index_by(&:site_id)
+    @recent = SiteChange.where(site_id: sites, created_at: 30.days.ago..).to_a.group_by(&:site_id)
   end
 
   # Turns the emails back on after "stop alert emails".

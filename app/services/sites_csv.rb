@@ -35,6 +35,28 @@ module SitesCsv
     end
   end
 
+  # What changed on a member's watched sites.
+  def changes(list)
+    build(%w[date domain change from to added removed]) do |csv|
+      list.each do |c|
+        d = c.details
+        added = c.kind == "pages" ? d["urls"] : d["added"]
+        csv << [ c.created_at.to_date, c.site.domain, c.kind, d["from"], d["to"], Array(added).join(" | "), Array(d["removed"]).join(" | ") ]
+      end
+    end
+  end
+
+  def paid_starts(list)
+    build(%w[date domain name payment_services]) { |csv| list.each { |x| csv << [ x.created_at.to_date, x.site.domain, x.site.name, x.providers.join(" | ") ] } }
+  end
+
+  # The whole-site check, one line per page and problem.
+  def problems(site, scan)
+    build(%w[checked domain problem page]) do |csv|
+      (scan&.report || {}).fetch("problems", {}).each { |kind, p| p["urls"].each { |u| csv << [ scan.scanned_at.to_date, site.domain, kind, u ] } }
+    end
+  end
+
   def build(headers)
     rows = [headers]
     yield rows

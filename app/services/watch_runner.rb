@@ -2,16 +2,19 @@
 # member one email with everything new. Also picks up renewals Stripe's webhook missed.
 class WatchRunner
   THREADS = 4
+  SCANS = 12 # whole-site checks per hour
   NEWS = 14.days # older changes are not emailed any more, e.g. to someone who was away
 
-  def initialize(watcher: ->(site) { SiteWatcher.new(site).call }, log: nil)
+  def initialize(watcher: ->(site) { SiteWatcher.new(site).call }, scanner: ->(site) { SiteScanner.new(site).call }, log: nil)
     @watcher = watcher
+    @scanner = scanner
     @log = log
   end
 
   def call
     renew
     looked = look
+    scan
     sent = Setting.mail_ready? ? notify + digest : 0
     @log&.call("looked at #{looked} sites, sent #{sent} emails") if looked.positive? || sent.positive?
   end
@@ -41,20 +44,31 @@ class WatchRunner
   def look
     checks = SiteCheck.all.index_by(&:site_id)
     sites = Site.where(id: self.class.active_watches.select(:site_id)).select { |s| checks[s.id].nil? || checks[s.id].due? }
+    each_in_threads(sites, @watcher)
+    sites.size
+  end
+
+  # Members' sites as a whole, once a week each (SiteScanner), the longest waiting first.
+  def scan
+    due = Site.where(id: Watch.where(user: self.class.members).select(:site_id)).left_joins(:site_scan)
+              .where("site_scans.scanned_at IS NULL OR site_scans.scanned_at < ?", SiteScanner::EVERY.ago).order(Arel.sql("site_scans.scanned_at NULLS FIRST")).limit(SCANS)
+    each_in_threads(due.to_a, @scanner)
+  end
+
+  def each_in_threads(sites, work)
     queue = Queue.new
     sites.each { |s| queue << s }
     Array.new([ THREADS, sites.size ].min) do
       Thread.new do
         while (site = (queue.pop(true) rescue nil))
           begin
-            ActiveRecord::Base.connection_pool.with_connection { @watcher.call(site) }
+            ActiveRecord::Base.connection_pool.with_connection { work.call(site) }
           rescue StandardError => e
             @log&.call("#{site.domain}: #{e.class}: #{e.message.first(200)}")
           end
         end
       end
     end.each(&:join)
-    sites.size
   end
 
   def notify

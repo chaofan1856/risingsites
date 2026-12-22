@@ -257,6 +257,40 @@ class MembershipTest < ActionDispatch::IntegrationTest
     assert_redirected_to "/account/alerts"
   end
 
+  test "whole-site check, comparison and downloads are for members" do
+    sign_in
+    w = @user.watches.create!(site: @github)
+    SiteCheck.create!(site: @github, status: "ok", checked_at: 1.hour.ago, price_url: "https://github.com/pricing", seen: { prices: [ "$4" ], tech: [ "Next.js" ], payment: [ "Stripe" ], description: "Code" })
+    SiteScan.create!(site: @github, map_pages: 1234, scanned_at: 1.day.ago, report: { status: "ok", pages: 50, problems: { broken: { count: 2, urls: [ "https://github.com/old%20page", "https://github.com/x" ] } } })
+    SiteChange.create!(site: @github, kind: "pages", details: { count: 7, urls: (1..7).map { |i| "https://github.com/blog/#{i}" } })
+    SiteChange.create!(site: @github, kind: "tech", details: { added: [ "Hotjar" ], removed: [ "=Crisp" ] })
+    PaidStart.create!(site: @github, providers: [ "Stripe" ])
+    get "/account/alerts/#{w.id}"
+    assert_no_match(/old page/, response.body)
+    get "/account/compare"
+    assert_no_match(/<table/, response.body)
+    csvs = [ "/account/alerts.csv", "/account/alerts/#{w.id}.csv", "/account/new-paid-sites.csv" ]
+    csvs.each { |c| get c; assert_redirected_to "/membership", c }
+    join!
+    v = @user.watches.create!(site: @fresh)
+    [ "", "/en", "/ja", "/ko", "/ru", "/es" ].each do |prefix|
+      get "#{prefix}/account/alerts/#{w.id}"
+      assert_includes response.body, "old page"
+      assert_includes response.body, "/blog/5 …"
+      assert_no_match(/translation missing|translation_missing|%\{/i, response.body)
+      get "#{prefix}/account/compare", params: { ids: [ w.id, v.id, 999_999 ] }
+      assert_response :success
+      assert_match(/1.{0,6}234/, response.body)
+      assert_no_match(/translation missing|translation_missing|%\{/i, response.body)
+    end
+    csvs.each { |c| get c; assert_response :success, c; assert_equal "text/csv", response.media_type; assert_includes response.body, "github.com" }
+    get csvs[0]
+    assert_match(/no-store|private/, response.headers["Cache-Control"])
+    other = User.create!(email: "o@example.com", password: "correct horse").watches.create!(site: @jp[0])
+    get "/account/alerts/#{other.id}.csv"
+    assert_redirected_to "/account/alerts"
+  end
+
   test "the alert list: listed sites only, up to the limit" do
     sign_in
     get "/account/alerts"

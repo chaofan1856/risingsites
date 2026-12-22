@@ -9,6 +9,7 @@
 
   <% if @member && (m = current_user.membership) %>
     <%= button_to t(m.digest ? "member.radar.off" : "member.radar.on"), paid_starts_path, method: :patch, params: { digest: m.digest ? "0" : "1" }, class: "btn ghost sm", form: { data: { turbo: false } } %>
+    <% if @starts.any? %><%= link_to t("member.csv"), paid_starts_path(format: :csv), class: "btn ghost sm", rel: "nofollow" %><% end %>
   <% end %>
 
   <% if @starts.any? %>

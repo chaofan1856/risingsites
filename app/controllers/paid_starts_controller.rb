@@ -10,6 +10,10 @@ class PaidStartsController < ApplicationController
     @member = current_user.member?
     scope = PaidStart.showable.includes(:site).newest
     @total = scope.where(created_at: 90.days.ago..).count
+    if request.format.csv?
+      return redirect_to(membership_path, status: :see_other) unless @member
+      return send_csv(SitesCsv.paid_starts(scope.where(created_at: 90.days.ago..).limit(SitesCsv::MAX_ROWS)), "risingsites-newly-paid")
+    end
     @starts = scope.where(created_at: 90.days.ago..).limit(@member ? 300 : SAMPLE).to_a
   end
 

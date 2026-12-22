@@ -1843,6 +1843,11 @@ es:
       - "Avisos cuando un sitio deja de abrir y cuando vuelve"
       - "Revisión de 13 puntos por sitio, con qué mejorar"
       - "Sitios que acaban de empezar a cobrar, cada semana por correo"
+      - "Avisos cuando un competidor publica páginas nuevas, para ver en qué trabaja"
+      - "Revisión semanal de todo el sitio, hasta 50 páginas: enlaces rotos, títulos repetidos y más"
+      - "Compara hasta 5 sitios lado a lado"
+      - "Mira qué herramientas de creación, analítica y publicidad usa un sitio"
+      - "Descarga cambios, listas y revisiones en CSV"
     detail:
       details: "Detalles"
       prices_t: "Página de precios"
@@ -1913,7 +1918,60 @@ es:
       ai_open:
         t: "Abierto a la búsqueda con IA"
         fix: "Permite GPTBot, PerplexityBot y otros en robots.txt"
+    csv: "Descargar CSV"
+    tech:
+      title: "Herramientas que usa"
+      none: "No reconocimos herramientas habituales."
+    scan:
+      title: "Revisión de todo el sitio"
+      lead: "Leemos hasta 50 páginas por semana, solo las que el sitio permite."
+      wait: "Con la suscripción, el primer resultado suele llegar unas horas después de añadir un sitio."
+      members_only: "La revisión de todo el sitio es parte de la suscripción: hasta 50 páginas por semana, con lo que hay que corregir."
+      refused: "Este sitio no nos deja leer sus páginas, así que no podemos revisarlo."
+      count: "%{n} páginas revisadas, %{date}"
+      good: "No encontramos problemas en estas páginas."
+      map_pages: "El mapa del sitio tiene unas %{n} páginas"
+    versus:
+      title: "Lado a lado"
+      lead: "Elige de 2 a 5 sitios que vigilas y compara sus precios, herramientas, revisiones y últimos movimientos."
+      go: "Comparar"
+      need_two: "Para comparar hay que vigilar al menos 2 sitios. Con una cuenta gratuita puedes vigilar 1; con la suscripción, %{n}."
+      map_pages: "Páginas en el mapa del sitio"
+      new_pages: "Páginas nuevas, 30 días"
+      changes: "Otros cambios, 30 días"
+      about: "Descripción"
+    problems:
+      broken:
+        t: "La página no abre"
+        fix: "Arregla la página o quita los enlaces a ella"
+      no_title:
+        t: "Sin título"
+        fix: "Pon un título a cada página"
+      same_title:
+        t: "Título repetido"
+        fix: "Da a cada página su propio título"
+      no_description:
+        t: "Sin descripción"
+        fix: "Añade una meta description"
+      same_description:
+        t: "Descripción repetida"
+        fix: "Da a cada página su propia descripción"
+      h1:
+        t: "No hay un único título principal"
+        fix: "Usa un solo H1 por página"
+      thin:
+        t: "Muy poco texto"
+        fix: "Añade contenido o une páginas"
+      slow:
+        t: "Tarda en abrir (más de 3 segundos)"
+        fix: "Comprime imágenes y usa caché"
+      noindex:
+        t: "Cerrada a los buscadores"
+        fix: "Comprueba que noindex sea intencionado"
     change:
+      pages: "Páginas nuevas: %{n}. %{list}"
+      tech_added: "Herramientas nuevas en la portada: %{list}."
+      tech_removed: "Ya no están en la portada: %{list}."
       prices: "La página de precios cambió. Nuevos: %{added}. Ya no están: %{removed}."
       down: "No se abre: la página de inicio falló varias veces seguidas."
       up: "Ha vuelto: la página de inicio se abre de nuevo."

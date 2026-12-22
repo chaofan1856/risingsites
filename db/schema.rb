@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_130000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_140000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -159,6 +159,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_130000) do
     t.index ["site_id"], name: "index_site_claims_on_site_id"
   end
 
+  create_table "site_scans", force: :cascade do |t|
+    t.bigint "site_id", null: false
+    t.jsonb "maps", default: {}, null: false
+    t.integer "map_pages"
+    t.datetime "maps_at"
+    t.jsonb "report", default: {}, null: false
+    t.datetime "scanned_at"
+    t.index ["site_id"], name: "index_site_scans_on_site_id", unique: true
+  end
+
   create_table "sites", force: :cascade do |t|
     t.string "domain", null: false
     t.string "name"
@@ -284,6 +294,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_130000) do
   add_foreign_key "site_changes", "sites"
   add_foreign_key "site_checks", "sites"
   add_foreign_key "site_claims", "sites"
+  add_foreign_key "site_scans", "sites"
   add_foreign_key "watches", "sites"
   add_foreign_key "watches", "users"
 end

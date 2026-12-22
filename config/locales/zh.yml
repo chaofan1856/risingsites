@@ -1855,6 +1855,11 @@ zh:
       - "打不开和恢复时提醒"
       - "每个网站 13 项体检，告诉你哪里要改"
       - "新收费网站名单，每周发到邮箱"
+      - "对手发布新页面时提醒，看它最近在写什么、做什么"
+      - "每周全站体检，最多 50 页，找出坏链接、重复标题等问题"
+      - "同行对比：最多 5 个网站并排看"
+      - "看对手用什么建站、统计和广告工具"
+      - "变化、名单和体检结果都能导出 CSV"
     detail:
       details: "查看详情"
       prices_t: "价格页"
@@ -1925,7 +1930,60 @@ zh:
       ai_open:
         t: "允许 AI 搜索读取"
         fix: "在 robots.txt 里放行 GPTBot、PerplexityBot 等"
+    csv: "下载 CSV"
+    tech:
+      title: "用到的工具"
+      none: "没有认出常见工具。"
+    scan:
+      title: "全站体检"
+      lead: "每周读一遍网站，最多 50 页，只看它允许我们看的页面。"
+      wait: "会员添加网站后，通常几小时内会有第一次结果。"
+      members_only: "全站体检是会员功能：每周检查最多 50 页，列出要改的地方。"
+      refused: "这个网站不让我们读取页面，没法做全站体检。"
+      count: "检查了 %{n} 页，%{date}"
+      good: "这些页面没有发现问题。"
+      map_pages: "网站地图里约有 %{n} 个页面"
+    versus:
+      title: "同行对比"
+      lead: "选 2 到 5 个你关注的网站，并排看它们的价格、工具、体检和最近动作。"
+      go: "对比"
+      need_two: "至少关注 2 个网站才能对比。免费账号可以关注 1 个，会员可以关注 %{n} 个。"
+      map_pages: "网站地图页数"
+      new_pages: "30 天内新页面"
+      changes: "30 天内其他变化"
+      about: "介绍"
+    problems:
+      broken:
+        t: "页面打不开"
+        fix: "修好页面，或去掉指向它的链接"
+      no_title:
+        t: "没有标题"
+        fix: "给每个页面写标题"
+      same_title:
+        t: "标题重复"
+        fix: "让每个页面的标题都不一样"
+      no_description:
+        t: "没有介绍"
+        fix: "加上 meta description"
+      same_description:
+        t: "介绍重复"
+        fix: "让每个页面的介绍都不一样"
+      h1:
+        t: "主标题不是一个"
+        fix: "每个页面只放一个 H1"
+      thin:
+        t: "内容太少"
+        fix: "补充内容，或合并页面"
+      slow:
+        t: "打开太慢（超过 3 秒）"
+        fix: "压缩图片，加缓存"
+      noindex:
+        t: "不让搜索引擎收录"
+        fix: "确认是不是故意加了 noindex"
     change:
+      pages: "新增了 %{n} 个页面：%{list}"
+      tech_added: "首页新用了：%{list}。"
+      tech_removed: "首页不再用：%{list}。"
       prices: "价格页有变化。新出现：%{added}；不见了：%{removed}。"
       down: "打不开了：我们连续几次都没能打开首页。"
       up: "恢复正常，又能打开了。"

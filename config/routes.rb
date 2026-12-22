@@ -103,6 +103,7 @@ Rails.application.routes.draw do
     patch "account/alerts" => "watches#update"
     get "alerts/stop/:token" => "alert_stops#show", as: :alert_stop, constraints: { token: %r{[^/]+} }
     post "alerts/stop/:token" => "alert_stops#create", constraints: { token: %r{[^/]+} }
+    get "account/compare" => "watches#versus", as: :watch_versus
     get "account/new-paid-sites" => "paid_starts#index", as: :paid_starts
     patch "account/new-paid-sites" => "paid_starts#update"
     get "subscribe" => "subscriptions#new", as: :subscribe

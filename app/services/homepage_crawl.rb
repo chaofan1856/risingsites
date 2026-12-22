@@ -10,6 +10,7 @@
 require "net/http"
 require "ipaddr"
 require "socket"
+require "zlib"
 
 class HomepageCrawl
   USER_AGENT = "Mozilla/5.0 (compatible; RisingSitesBot/1.0; +https://risingsites.com/about)".freeze
@@ -48,6 +49,49 @@ class HomepageCrawl
   rescue URI::InvalidURIError
     nil
   end
+
+  # The same, with how it went: { code:, seconds:, address:, html:, body: }. nil when it isn't
+  # allowed, leaves the site or doesn't answer.
+  def visit(url)
+    uri = URI(url)
+    began = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    4.times do
+      return unless own?(uri.host) && path_allowed?(uri.path.presence || "/")
+      res = get(uri, max: MAX_BYTES) or return
+      if res.is_a?(Net::HTTPRedirection)
+        uri = URI.join(uri.to_s, res["location"].to_s)
+        next
+      end
+      type = res["content-type"].to_s
+      return { code: res.code.to_i, seconds: Process.clock_gettime(Process::CLOCK_MONOTONIC) - began, address: uri.to_s,
+               html: type.blank? || type.include?("html"), body: res.is_a?(Net::HTTPSuccess) ? to_utf8(res.body.to_s, type) : "" }
+    end
+    nil
+  rescue URI::Error
+    nil
+  end
+
+  # A sitemap file, unpacked; nil when it is missing or longer than max.
+  def file(url, max:)
+    uri = URI(url)
+    4.times do
+      return unless uri.is_a?(URI::HTTP) && own?(uri.host)
+      res = get(uri, max: max) or return
+      if res.is_a?(Net::HTTPRedirection)
+        uri = URI.join(uri.to_s, res["location"].to_s)
+        next
+      end
+      return unless res.is_a?(Net::HTTPSuccess)
+      body = res.body.to_s
+      body = Zlib::GzipReader.new(StringIO.new(body)).read(max + 1).to_s if body.byteslice(0, 2) == "\x1F\x8B".b
+      return (body.dup.force_encoding("UTF-8").scrub("") if body.bytesize <= max)
+    end
+    nil
+  rescue URI::Error, Zlib::Error
+    nil
+  end
+
+  def own?(host) = same_site?(host)
 
   # Whether robots.txt shuts this reader out of the whole site.
   def closed_to?(agent) = home_closed?(rules_for(agent))

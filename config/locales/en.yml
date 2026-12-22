@@ -1843,6 +1843,11 @@ en:
       - "Alerts when a site goes down and comes back"
       - "A 13-point health check for each site, with what to fix"
       - "Sites that just started charging, by email every week"
+      - "Alerts when a competitor publishes new pages, so you see what they work on"
+      - "A weekly check of the whole site, up to 50 pages: broken links, repeated titles and more"
+      - "Compare up to 5 sites side by side"
+      - "See which site builder, analytics and ad tools a site uses"
+      - "Download changes, lists and check results as CSV"
     detail:
       details: "Details"
       prices_t: "Pricing page"
@@ -1913,7 +1918,60 @@ en:
       ai_open:
         t: "Open to AI search"
         fix: "Allow GPTBot, PerplexityBot and others in robots.txt"
+    csv: "Download CSV"
+    tech:
+      title: "Tools in use"
+      none: "We didn't recognise any common tools."
+    scan:
+      title: "Whole-site check"
+      lead: "We read up to 50 pages a week, and only those the site lets us read."
+      wait: "For members, the first result usually arrives a few hours after adding a site."
+      members_only: "The whole-site check is for members: up to 50 pages a week, with a list of what to fix."
+      refused: "This site doesn't let us read its pages, so we can't check it."
+      count: "%{n} pages checked, %{date}"
+      good: "No problems found on these pages."
+      map_pages: "The sitemap lists about %{n} pages"
+    versus:
+      title: "Side by side"
+      lead: "Pick 2 to 5 sites you watch to compare their prices, tools, checks and recent moves."
+      go: "Compare"
+      need_two: "Watch at least 2 sites to compare them. A free account can watch 1; members can watch %{n}."
+      map_pages: "Pages in sitemap"
+      new_pages: "New pages, 30 days"
+      changes: "Other changes, 30 days"
+      about: "Description"
+    problems:
+      broken:
+        t: "Page doesn't open"
+        fix: "Fix the page or remove links to it"
+      no_title:
+        t: "No title"
+        fix: "Give every page a title"
+      same_title:
+        t: "Repeated title"
+        fix: "Give each page its own title"
+      no_description:
+        t: "No description"
+        fix: "Add a meta description"
+      same_description:
+        t: "Repeated description"
+        fix: "Give each page its own description"
+      h1:
+        t: "Not exactly one main heading"
+        fix: "Use one H1 per page"
+      thin:
+        t: "Very little text"
+        fix: "Add content or merge pages"
+      slow:
+        t: "Slow to open (over 3 seconds)"
+        fix: "Compress images and use caching"
+      noindex:
+        t: "Closed to search engines"
+        fix: "Check that noindex is there on purpose"
     change:
+      pages: "%{n} new pages: %{list}"
+      tech_added: "New tools on the homepage: %{list}."
+      tech_removed: "Tools gone from the homepage: %{list}."
       prices: "The pricing page changed. New: %{added}. Gone: %{removed}."
       down: "Down: we couldn't open the homepage several times in a row."
       up: "Back up: the homepage opens again."

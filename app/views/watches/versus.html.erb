@@ -1,0 +1,45 @@
+<% content_for :title, t("member.versus.title") %>
+<% content_for :noindex, true %>
+<div class="page watchpage">
+  <nav class="crumbs"><%= link_to t("member.list_title"), watches_path %><span>/</span><b><%= t("member.versus.title") %></b></nav>
+  <header class="page-head">
+    <h1><%= t("member.versus.title") %></h1>
+    <p class="lead"><%= t("member.versus.lead") %></p>
+  </header>
+
+  <% if @watches.size < 2 %>
+    <section class="card empty-card"><p><%= t("member.versus.need_two", n: Billing::MAX_WATCHES) %></p><%= link_to "#{t(current_user.member? ? "member.open_list" : "member.see_plan")} ›", current_user.member? ? watches_path : membership_path, class: "btn" %></section>
+  <% else %>
+    <%= form_with url: watch_versus_path, method: :get, class: "card versus-pick" do %>
+      <% @watches.each do |w| %><label><input type="checkbox" name="ids[]" value="<%= w.id %>" <%= "checked" if @picked.include?(w) %>> <%= w.site.domain %></label><% end %>
+      <button type="submit" class="btn sm"><%= t("member.versus.go") %></button>
+    <% end %>
+  <% end %>
+
+  <% if @picked.size >= 2 %>
+    <%
+      seen = ->(w, k) { @checks[w.site_id]&.seen&.dig(k) }
+      recent = ->(w) { @recent[w.site_id] || [] }
+      score = ->(n) { n ? t("member.detail.score", n: n) : "—" }
+      rows = [
+        [ t("member.state_label"), ->(w) { check_text(@checks[w.site_id]) } ],
+        [ t("member.versus.about"), ->(w) { seen.(w, "description").presence || "—" } ],
+        [ t("member.detail.prices_t"), ->(w) { (@checks[w.site_id]&.price_url && seen.(w, "prices")).presence&.first(12)&.join(" · ") || "—" } ],
+        [ t("member.radar.pay"), ->(w) { seen.(w, "payment").presence&.join(", ") || "—" } ],
+        [ t("member.tech.title"), ->(w) { seen.(w, "tech").presence&.join(", ") || "—" } ],
+        [ t("member.detail.audit_t"), ->(w) { score.(SiteAudit.score(@checks[w.site_id]&.audit || {})) } ],
+        [ t("member.scan.title"), ->(w) { score.(SiteScanner.score(@scans[w.site_id]&.report || {})) } ],
+        [ t("member.versus.map_pages"), ->(w) { (n = @scans[w.site_id]&.map_pages) ? number_with_delimiter(n) : "—" } ],
+        [ t("member.versus.new_pages"), ->(w) { recent.(w).select { |c| c.kind == "pages" }.sum { |c| c.details["count"] } } ],
+        [ t("member.versus.changes"), ->(w) { recent.(w).count { |c| c.kind != "pages" } } ]
+      ]
+    %>
+    <section class="board-card"><div class="table-wrap">
+      <table class="versus">
+        <thead><tr><th></th><% @picked.each do |w| %><th scope="col"><%= link_to w.site.domain, watch_path(id: w.id) %></th><% end %></tr></thead>
+        <tbody><% rows.each do |label, value| %><tr><th scope="row"><%= label %></th><% @picked.each do |w| %><td><%= value.(w) %></td><% end %></tr><% end %></tbody>
+      </table>
+    </div></section>
+  <% end %>
+  <p class="note"><%= t("member.limits") %></p>
+</div>

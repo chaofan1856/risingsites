@@ -3,6 +3,7 @@ class Site < ApplicationRecord
 
   has_many :monthly_ranks, -> { order(:month) }, dependent: :delete_all
   has_many :site_claims, dependent: :delete_all
+  has_one :site_scan
 
   validates :domain, presence: true, uniqueness: true
 

@@ -44,7 +44,7 @@
     </section>
 
     <section class="card">
-      <div class="card-head"><h2><%= t("member.changes_title") %></h2></div>
+      <div class="card-head"><h2><%= t("member.changes_title") %></h2><% if member && @changes.any? %><%= link_to t("member.csv"), watches_path(format: :csv), rel: "nofollow" %><% end %></div>
       <% if @changes.empty? %>
         <p class="empty"><%= t("member.no_changes") %></p>
       <% else %>
@@ -56,6 +56,7 @@
   <% else %>
     <p class="empty"><%= t("member.empty") %></p>
   <% end %>
+  <section class="card empty-card"><p><b><%= t("member.versus.title") %></b><br><%= t("member.versus.lead") %></p><%= link_to "#{t("member.versus.go")} ›", watch_versus_path, class: "btn ghost" %></section>
   <section class="card empty-card"><p><b><%= t("member.radar.title") %></b><br><%= t("member.radar.lead") %></p><%= link_to "#{t("member.radar.mail_button")} ›", paid_starts_path, class: "btn ghost" %></section>
   <p class="note"><%= t("member.limits") %></p>
 </div>

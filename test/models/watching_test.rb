@@ -6,6 +6,7 @@ class WatchingTest < ActiveSupport::TestCase
     def robots = "User-agent: GPTBot\nDisallow: /\n\nSitemap: https://github.com/sitemap.xml"
     def closed_to?(agent) = agent == "gptbot"
     def read(url) = pages.to_h[url]
+    def file(url, max:) = pages.to_h[url]
   end
   PAGE = (1..60).map { |i| "<div class=\"box-#{("a".."zz").to_a[i]} row\">x</div>" }.join.freeze
   NEW_PAGE = (1..60).map { |i| "<section class=\"panel-#{("a".."zz").to_a[i]} grid\">x</section>" }.join.freeze
@@ -73,6 +74,78 @@ class WatchingTest < ActiveSupport::TestCase
     crawl.instance_variable_set(:@robots, "User-agent: *\nDisallow: /private\nDisallow: /*.php$\nAllow: /private/ok")
     { "/pricing" => true, "/private/x" => false, "/private/ok" => true, "/a.php" => false, "/a.php5" => true }.each { |path, ok| assert_equal ok, crawl.send(:path_allowed?, path), path }
     assert_not crawl.closed_to?("gptbot")
+  end
+
+  test "new pages from the sitemap: only what a known file gains" do
+    map = ->(*paths) { "<urlset>" + paths.map { |x| "<url><loc>https://github.com/#{x}</loc></url>" }.join + "</urlset>" }
+    day = lambda do |files|
+      travel 1.day
+      look(pages: { "https://github.com/sitemap.xml" => "<sitemapindex>#{files.keys.map { |f| "<sitemap><loc>https://github.com/#{f}</loc></sitemap>" }.join}</sitemapindex>" }.merge(files.transform_keys { |f| "https://github.com/#{f}" }))
+    end
+    assert_empty day.({ "blog.xml" => map.("a", "b"), "docs.xml" => map.("d") })
+    assert_equal [ "pages" ], day.({ "blog.xml" => map.("a", "b", "c&amp;1"), "docs.xml" => map.("d") })
+    assert_equal({ "count" => 1, "urls" => [ "https://github.com/c&1" ] }, SiteChange.last.details)
+    assert_empty day.({ "blog.xml" => nil, "docs.xml" => map.("d", "a") }), "one file didn't load, a page moved"
+    assert_empty day.({ "blog.xml" => map.("a", "b", "c&amp;1"), "docs.xml" => map.("d"), "new.xml" => map.("x", "y") }), "a new file sets its starting point"
+    assert_empty day.({ "blog.xml" => map.(*(1..300).map { |i| "blog/#{i}" }) }), "all addresses changed: a move"
+    assert_equal 300, SiteScan.find_by(site: @github).map_pages
+  end
+
+  test "tools on the homepage: noticed when added" do
+    look
+    html = PAGE + '<script src="https://static.hotjar.com/c/x.js"></script>'
+    assert_empty look(html: html)
+    assert_equal [ "tech" ], look(html: html)
+    assert_equal [ "Hotjar" ], SiteChange.last.details["added"]
+    assert_equal [ "WordPress", "Google Tag Manager" ], TechScan.call('<link href="/wp-content/x.css"><script src="https://www.googletagmanager.com/gtm.js?id=1">')
+  end
+
+  # A small site in memory: path => html, or a status code.
+  class TinySite
+    attr_reader :asked
+    def initialize(pages) = (@pages = pages; @asked = [])
+    def call = HomepageCrawl::Result.new(status: :ok)
+    def address = "https://github.com/"
+    def robots = "Sitemap: https://github.com/map.xml"
+    def file(_, max:) = "<urlset><loc>https://github.com/hidden</loc></urlset>"
+    def own?(host) = host == "github.com"
+    def visit(url)
+      @asked << url
+      page = @pages[URI(url).path] or return
+      { code: page.is_a?(Integer) ? page : 200, seconds: 0.1, address: url, html: true, body: page.is_a?(Integer) ? "" : page }
+    end
+  end
+
+  test "whole-site check: finds what is wrong, stops when turned away" do
+    body = "<h1>x</h1>" + "word " * 200
+    head = ->(t, d) { "<head><title>#{t}</title><meta name=description content='#{d}'></head>" }
+    pages = {
+      "/" => head.("Home", "One") + body + '<a href="/a?x=1#y">a</a><a href="/b">b</a><a href="/gone">g</a><a href="/f.pdf">f</a><a href="https://other.com/">o</a><a href="mailto:a@b.c">m</a>',
+      "/a" => head.("Same", "Two") + body, "/b" => head.("Same", "") + "<h1>1</h1><h1>2</h1>short", "/gone" => 404,
+      "/hidden" => "<head><title>Copy</title><link rel=canonical href='https://github.com/a'></head>"
+    }
+    tiny = TinySite.new(pages)
+    report = SiteScanner.new(@github, crawler: tiny, pause: 0).call
+    assert_equal %w[/ /a /b /gone /hidden], tiny.asked.map { |u| URI(u).path }.sort
+    assert_equal 5, report["pages"]
+    assert_equal({ "broken" => 1, "same_title" => 2, "no_description" => 1, "h1" => 1, "thin" => 1 }, report["problems"].transform_values { |x| x["count"] })
+    assert_equal 87, SiteScanner.score(report)
+    assert_equal "refused", SiteScanner.new(@github, crawler: TinySite.new("/" => 403), pause: 0).call["status"]
+    assert_nil SiteScanner.score(SiteScan.find_by(site: @github).report)
+  end
+
+  test "whole-site checks: members' sites only, once a week" do
+    done = []
+    run = -> { WatchRunner.new(watcher: ->(_) {}, scanner: ->(s) { done << s.domain; SiteScan.create_or_find_by!(site: s).update!(scanned_at: Time.current) }).call }
+    a, b = %w[a b].map { |n| User.create!(email: "#{n}@example.com", password: "correct horse", locale: "en") }
+    Membership.create!(user: a, status: "active", paid_until: 60.days.from_now)
+    a.watches.create!(site: @github)
+    b.watches.create!(site: @fresh)
+    2.times { run.call }
+    assert_equal %w[github.com], done
+    travel 8.days
+    run.call
+    assert_equal %w[github.com github.com], done
   end
 
   test "health check" do
