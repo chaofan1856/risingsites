@@ -113,6 +113,7 @@
           <%= link_to t("weekly.title"), weekly_reports_path %>
           <%= link_to t("articles.title"), articles_path %>
           <%= link_to t("sub.page_title"), subscribe_path %>
+          <% if Billing.ready? %><%= link_to t("member.nav"), membership_path %><% end %>
           <%= link_to t("adv.title"), advertise_path %>
           <%= link_to t("badgepage.title"), badges_path %>
           <%= link_to t("privacy.title"), privacy_path %>

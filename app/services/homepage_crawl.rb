@@ -8,6 +8,8 @@
 # - A domain whose homepage doesn't answer, isn't HTML, or forwards to a different site
 #   (CDNs, APIs, ad and DNS hosts, aliases) is not listed.
 require "net/http"
+require "ipaddr"
+require "socket"
 
 class HomepageCrawl
   USER_AGENT = "Mozilla/5.0 (compatible; RisingSitesBot/1.0; +https://risingsites.com/about)".freeze
@@ -35,8 +37,12 @@ class HomepageCrawl
     "#{name} #{domain}".downcase.match?(ADULT_WORDS) || "#{name} #{description}".match?(ADULT_DESCRIPTION_WORDS)
   end
 
-  def initialize(domain)
+  attr_reader :html # the homepage as read, after call
+
+  # public_only: refuse addresses inside our own network (for domains a visitor picked).
+  def initialize(domain, public_only: false)
     @domain = domain.to_s.downcase
+    @public_only = public_only
   end
 
   def call
@@ -48,7 +54,7 @@ class HomepageCrawl
     # A web page that turns bots away (a Cloudflare check, a 403 page) still means a real website.
     return Result.new(status: :blocked, listed: same_site?(page[:host]), providers: []) if page[:blocked]
 
-    html = page[:body]
+    html = @html = page[:body]
     head = html
     title = clean(head[%r{<title[^>]*>(.*?)</title>}im, 1])
     site_name = meta(head, "og:site_name")
@@ -123,6 +129,7 @@ class HomepageCrawl
   end
 
   def get(uri, max:)
+    return if @public_only && !public_host?(uri.host)
     Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https", open_timeout: 4, read_timeout: 6, ssl_timeout: 4) do |http|
       req = Net::HTTP::Get.new(uri.request_uri.presence || "/", "User-Agent" => USER_AGENT, "Accept" => "text/html,*/*;q=0.5",
                                                                 "Accept-Language" => "en;q=0.8,*;q=0.5")
@@ -138,6 +145,13 @@ class HomepageCrawl
     end
   rescue StandardError
     nil
+  end
+
+  def public_host?(host)
+    ips = Addrinfo.getaddrinfo(host, nil, nil, :STREAM).map { |a| IPAddr.new(a.ip_address.sub(/%.*/, "")) }
+    ips.any? && ips.none? { |ip| ip.private? || ip.loopback? || ip.link_local? || ip.to_i.zero? }
+  rescue SocketError, IPAddr::Error
+    false
   end
 
   def to_utf8(body, type)

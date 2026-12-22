@@ -11,8 +11,11 @@ module Admin
         if (error = invalid(values))
           return render(json: { error: error }, status: :unprocessable_content)
         end
-        Setting.update_all_from(values, clear: Array(params[:clear]) & fields.keys)
-        StatsCache.drop_pages if @group.in?(%w[site seo analytics ads]) # these show on cached pages
+        clear = Array(params[:clear]) & fields.keys
+        # A new Stripe key may belong to another account: connect again (Billing.connect!).
+        clear |= %w[billing.stripe_webhook_secret billing.portal_id] if values["billing.stripe_secret_key"].present? || clear.include?("billing.stripe_secret_key")
+        Setting.update_all_from(values.except("billing.stripe_webhook_secret", "billing.portal_id"), clear: clear)
+        StatsCache.drop_pages if @group.in?(%w[site seo analytics ads billing mail]) # these show on cached pages
         render json: Setting.group_values(@group)
       end
 
@@ -58,6 +61,11 @@ module Admin
         return "频道填 @频道名，或以 -100 开头的数字 ID" if v["social.telegram_chat"].present? && v["social.telegram_chat"] !~ /\A(@[A-Za-z0-9_]{4,32}|-?\d{5,20})\z/
         return "机器人 Token 格式应为 数字:字母串（从 @BotFather 获得）" if v["social.telegram_bot_token"].present? && v["social.telegram_bot_token"] !~ /\A\d+:[\w-]{20,}\z/
         return "币种只能是 #{AdSlot::CURRENCIES.keys.join(" / ")}" if v.key?("ads.currency") && !v["ads.currency"].in?(AdSlot::CURRENCIES.keys)
+        return "Stripe 密钥应以 sk_ 或 rk_ 开头（不是 pk_ 开头的公开密钥）" if v["billing.stripe_secret_key"].present? && v["billing.stripe_secret_key"].strip !~ /\A(sk|rk)_(test|live)_\w+\z/
+        Billing::INTERVALS.each do |i|
+          p = v["billing.price_#{i}"]
+          return "价格只填整数（1 到 #{Billing::MAX_PRICE} 美元）" if v.key?("billing.price_#{i}") && !(p.to_s.match?(/\A\d{1,4}\z/) && p.to_i.between?(1, Billing::MAX_PRICE))
+        end
         AdSlot::FORMATS.each_key do |slot|
           p = v["ads.price_#{slot}"].to_s.strip
           return "价格只填整数（1 到 #{AdSlot::MAX_PRICE}），留空表示联系获取报价" if p.present? && !(p.match?(/\A\d{1,7}\z/) && p.to_i.between?(1, AdSlot::MAX_PRICE))

@@ -1,0 +1,9 @@
+<% content_for :title, t("member.title") %>
+<% content_for :noindex, true %>
+<div class="page">
+  <section class="card empty-card">
+    <h1><%= t(@member ? "member.done_t" : "member.pending_t") %></h1>
+    <p class="lead"><%= t(@member ? "member.done_d" : "member.pending_d") %></p>
+    <div class="cta-btns"><%= link_to "#{t("member.open_list")} ›", watches_path, class: "btn" %><%= link_to t("account.title"), account_path(anchor: "membership"), class: "btn ghost" %></div>
+  </section>
+</div>

@@ -26,6 +26,7 @@ class SeoController < ActionController::Base
 
   def pages
     @entries = static_routes.map { |name, args| [->(l) { send("#{name}_url", **args, locale: l) }, nil] }
+    @entries << [->(l) { membership_url(locale: l) }, nil] if Billing.ready?
     @entries += Site::CATEGORIES.map { |c| [->(l) { category_url(id: c, locale: l) }, nil] }
     @entries += CountryStats.overview.map { |c| [->(l) { country_url(code: c[:code].downcase, locale: l) }, nil] }
     @entries += MonthlyRank.distinct.pluck(:month).map { |m| [->(l) { report_url(month: m.strftime("%Y-%m"), locale: l) }, m.next_month] }

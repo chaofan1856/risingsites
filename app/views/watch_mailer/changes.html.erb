@@ -1,0 +1,9 @@
+<h1 style="margin:0 0 16px;font-size:22px;"><%= t("member.mail.title") %></h1>
+<% @groups.each do |site, changes| %>
+  <div style="margin:0 0 18px;padding:0 0 16px;border-bottom:1px solid #e5e7eb;">
+    <p style="margin:0 0 6px;font-size:16px;font-weight:700;"><a href="https://<%= site.domain %>" style="color:#2563eb;text-decoration:none;"><%= site.domain %></a></p>
+    <% changes.each do |c| %><p style="margin:0 0 6px;font-size:14px;line-height:1.7;color:#374151;"><%= change_text(c) %></p><% end %>
+  </div>
+<% end %>
+<p style="margin:0;"><a href="<%= @url %>" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:10px;"><%= t("member.mail.button") %></a></p>
+<% content_for :footer do %><%= t("member.mail.footer") %><% end %>

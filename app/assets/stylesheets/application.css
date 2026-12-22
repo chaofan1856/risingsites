@@ -1871,3 +1871,25 @@ main:focus { outline: none; }
 
 /* Search boxes with site suggestions: no dropdown arrow (Chrome/Edge draw one for any input with a list). */
 input[list]::-webkit-calendar-picker-indicator { display: none !important; opacity: 0; }
+
+/* ---- paid plan and change alerts ---- */
+.plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.plan { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.plan h2 { font-size: 18px; font-weight: 700; }
+.plan-main { border-color: var(--brand); }
+.plan-price b { font-size: 34px; font-weight: 800; }
+.plan .btn { width: 100%; }
+.watchpage .cta-btns, .memberpage .cta-btns { justify-content: center; }
+.change-list { list-style: none; margin: 0; padding: 0; }
+.change-list li { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 14px; padding: 12px 20px; border-top: 1px solid var(--line-2); font-size: 14.5px; }
+.change-list li:first-child { border-top: 0; }
+.change-list b, .change-list span { overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .plan-grid { grid-template-columns: minmax(0, 1fr); }
+  .change-list li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+@media (max-width: 1080px) {
+  .report-head { flex-wrap: wrap; }
+  .report-head .report-title { flex: 1 1 calc(100% - 100px); }
+  .report-head .site-actions { flex-basis: 100%; }
+}

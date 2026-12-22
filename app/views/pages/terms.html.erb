@@ -1,5 +1,6 @@
 <% content_for :title, t("terms.title") %>
 <% toc = %i[short accept service data use cite badge ads links ip liability changes contact] %>
+<% toc.insert(3, :membership) if Billing.ready? %>
 <% date = long_date(@updated_on) %>
 <div class="page method privacypage">
   <header class="method-hero card">
@@ -12,14 +13,16 @@
   <div class="method-layout">
     <nav class="method-toc" aria-label="<%= t("site2.on_this_page") %>">
       <span class="toc-title"><%= t("site2.on_this_page") %></span>
-      <% toc.each do |k| %><a href="#<%= k %>"><%= t("terms.toc.#{k}") %></a><% end %>
+      <% toc.each do |k| %><a href="#<%= k %>"><%= k == :membership ? t("member.terms_toc") : t("terms.toc.#{k}") %></a><% end %>
     </nav>
 
     <div class="method-main">
       <section id="short" class="m-section">
         <h2><%= t("terms.toc.short") %></h2>
         <div class="short-grid">
-          <% t("terms.short").each do |x| %>
+          <% short = t("terms.short") %>
+          <% short = [ { ok: true, t: t("member.terms_short_t"), d: t("member.terms_short_d") } ] + short.drop(1) if Billing.ready? %>
+          <% short.each do |x| %>
             <div class="short-item <%= x[:ok] ? "ok" : "info" %>"><span class="short-mark" aria-hidden="true"><%= x[:ok] ? "✓" : "!" %></span><span><b><%= x[:t] %></b><small><%= x[:d] %></small></span></div>
           <% end %>
         </div>
@@ -27,8 +30,8 @@
 
       <% (toc - %i[short contact]).each do |k| %>
         <section id="<%= k %>" class="m-section card">
-          <h2><%= t("terms.toc.#{k}") %></h2>
-          <ul class="plain-list"><% t("terms.#{k}").each do |x| %><li><%= x %></li><% end %></ul>
+          <h2><%= k == :membership ? t("member.terms_toc") : t("terms.toc.#{k}") %></h2>
+          <ul class="plain-list"><% t(k == :membership ? "member.terms_items" : "terms.#{k}").each do |x| %><li><%= x %></li><% end %></ul>
           <% if k == :cite %><div class="cite-box"><span class="muted small"><%= t("terms.cite_example_label") %></span><code><%= t("terms.cite_example", month: DataMonth.current.strftime("%Y-%m")) %></code></div><% end %>
         </section>
       <% end %>

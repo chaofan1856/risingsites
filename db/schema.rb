@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_110000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -57,6 +57,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_110000) do
     t.index ["to_address"], name: "index_email_messages_on_to_address"
   end
 
+  create_table "memberships", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "customer_id"
+    t.string "subscription_id"
+    t.string "checkout_id"
+    t.string "status"
+    t.string "interval"
+    t.datetime "paid_until"
+    t.boolean "cancels", default: false, null: false
+    t.datetime "synced_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["customer_id"], name: "index_memberships_on_customer_id", unique: true
+    t.index ["subscription_id"], name: "index_memberships_on_subscription_id", unique: true
+    t.index ["user_id"], name: "index_memberships_on_user_id", unique: true
+  end
+
   create_table "monthly_ranks", force: :cascade do |t|
     t.bigint "site_id", null: false
     t.date "month", null: false
@@ -83,6 +100,27 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_110000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["key"], name: "index_settings_on_key", unique: true
+  end
+
+  create_table "site_changes", force: :cascade do |t|
+    t.bigint "site_id", null: false
+    t.string "kind", null: false
+    t.jsonb "details", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.index ["site_id"], name: "index_site_changes_on_site_id"
+  end
+
+  create_table "site_checks", force: :cascade do |t|
+    t.bigint "site_id", null: false
+    t.string "status"
+    t.jsonb "seen", default: {}, null: false
+    t.jsonb "pending", default: {}, null: false
+    t.integer "failures", default: 0, null: false
+    t.datetime "down_since"
+    t.datetime "checked_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["site_id"], name: "index_site_checks_on_site_id", unique: true
   end
 
   create_table "site_claims", force: :cascade do |t|
@@ -198,6 +236,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_110000) do
     t.index ["google_uid"], name: "index_users_on_google_uid", unique: true
   end
 
+  create_table "watches", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "site_id", null: false
+    t.bigint "last_change_id", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["site_id"], name: "index_watches_on_site_id"
+    t.index ["user_id", "site_id"], name: "index_watches_on_user_id_and_site_id", unique: true
+  end
+
   create_table "weekly_reports", force: :cascade do |t|
     t.date "week", null: false
     t.date "prev_week", null: false
@@ -207,6 +255,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_110000) do
     t.index ["week"], name: "index_weekly_reports_on_week", unique: true
   end
 
+  add_foreign_key "memberships", "users"
   add_foreign_key "monthly_ranks", "sites"
+  add_foreign_key "site_changes", "sites"
+  add_foreign_key "site_checks", "sites"
   add_foreign_key "site_claims", "sites"
+  add_foreign_key "watches", "sites"
+  add_foreign_key "watches", "users"
 end

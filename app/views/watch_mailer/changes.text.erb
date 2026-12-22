@@ -1,0 +1,8 @@
+<%= t("member.mail.title") %>
+
+<% @groups.each do |site, changes| %><%= site.domain %>
+<% changes.each do |c| %>- <%= raw change_text(c) %>
+<% end %>
+<% end %><%= t("member.mail.button") %>: <%= @url %>
+
+<%= t("member.mail.footer") %>

@@ -3,7 +3,7 @@
 <% u = current_user %>
 <div class="page account-page">
   <% if @welcome %><p class="claim-msg good"><%= icon(:check_circle) %> <%= t("account.welcome") %></p><% end %>
-  <% if @notice %><p class="claim-msg good"><%= icon(:check_circle) %> <%= t("account.#{@notice}") %></p><% end %>
+  <% if @notice == :delete_failed %><p class="claim-msg bad"><%= t("member.delete_failed") %></p><% elsif @notice %><p class="claim-msg good"><%= icon(:check_circle) %> <%= t("account.#{@notice}") %></p><% end %>
   <section class="card account-card">
     <%= user_avatar(u, size: 64) %>
     <div class="account-who">
@@ -22,6 +22,20 @@
       <% end %>
     </ul>
   </section>
+
+  <% m = u.membership %>
+  <% if Billing.ready? || m&.subscription_id %>
+    <section class="card account-danger" id="membership">
+      <h2><%= t("member.account_t") %></h2>
+      <div class="account-row">
+        <p><% if !u.member? %><%= t("member.account_none") %><% elsif m.status == "past_due" %><%= t("member.account_past_due") %><% elsif m.paid_until %><%= t(m.cancels ? "member.account_ends" : "member.account_on", date: long_date(m.paid_until.to_date)) %><% end %></p>
+        <div class="cta-btns">
+          <% if u.member? %><%= link_to t("member.open_list"), watches_path, class: "btn sm" %><% elsif Billing.ready? %><%= link_to t("member.see_plan"), membership_path, class: "btn sm" %><% end %>
+          <% if m&.customer_id %><%= button_to t("member.manage"), membership_portal_path, method: :post, class: "btn ghost sm", form: { data: { turbo: false } } %><% end %>
+        </div>
+      </div>
+    </section>
+  <% end %>
 
   <section class="card account-password" id="password">
     <h2><%= t(u.password? ? "account.password_t" : "account.password_set_t") %></h2>

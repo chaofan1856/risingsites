@@ -1,5 +1,6 @@
 <% content_for :title, t("privacy.title") %>
 <% toc = %i[short collect local analytics server lookups account subscribe ads third rights changes contact] %>
+<% toc.insert(7, :membership) if Billing.ready? %>
 <div class="page method privacypage">
   <header class="method-hero card">
     <span class="hero-badge"><%= icon("🔒") %> <%= t("privacy.badge") %></span>
@@ -11,7 +12,7 @@
   <div class="method-layout">
     <nav class="method-toc" aria-label="<%= t("site2.on_this_page") %>">
       <span class="toc-title"><%= t("site2.on_this_page") %></span>
-      <% toc.each do |k| %><a href="#<%= k %>"><%= t("privacy.toc.#{k}") %></a><% end %>
+      <% toc.each do |k| %><a href="#<%= k %>"><%= k == :membership ? t("member.privacy_toc") : t("privacy.toc.#{k}") %></a><% end %>
     </nav>
 
     <div class="method-main">
@@ -89,6 +90,13 @@
         <h2><%= t("privacy.toc.account") %></h2>
         <ul class="plain-list"><% t("privacy.account_items").each do |x| %><li><%= x %></li><% end %></ul>
       </section>
+
+      <% if Billing.ready? %>
+        <section id="membership" class="m-section card">
+          <h2><%= t("member.privacy_toc") %></h2>
+          <ul class="plain-list"><% t("member.privacy_items").each do |x| %><li><%= x %></li><% end %></ul>
+        </section>
+      <% end %>
 
       <section id="subscribe" class="m-section card">
         <h2><%= t("privacy.toc.subscribe") %></h2>

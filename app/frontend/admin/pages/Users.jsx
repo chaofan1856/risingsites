@@ -44,12 +44,13 @@ export default function Users() {
               </Space>
             ) },
             { title: '方式', dataIndex: 'via', width: 110, render: (v) => (v === 'google' ? <Tag icon={<GoogleOutlined />} color="blue">Google</Tag> : <Tag icon={<MailOutlined />}>邮箱</Tag>) },
+            { title: '会员', dataIndex: 'member', width: 90, render: (m, u) => (m ? <Tag color={u.member_cancels ? 'orange' : 'gold'} title={u.member_until ? `到 ${fmtDate(u.member_until)}` : ''}>{u.member_cancels ? '不再续费' : '会员'}</Tag> : null) },
             { title: '语言', dataIndex: 'locale', width: 90, render: (l) => LOCALE_NAMES[l] || l },
             { title: '登录次数', dataIndex: 'sign_in_count', width: 90, align: 'right' },
             { title: '最近登录', dataIndex: 'last_sign_in_at', width: 170, render: (v) => (v ? fmtDate(v) : <Typography.Text type="secondary">还没登录</Typography.Text>) },
             { title: '注册时间', dataIndex: 'created_at', width: 170, render: fmtDate },
             { title: '', width: 70, render: (_, u) => (
-              <Popconfirm title="删除这个用户？" description="账号会被删除，对方会被退出登录。" onConfirm={() => remove(u)}>
+              <Popconfirm title="删除这个用户？" description="账号会被删除，对方会被退出登录；如果是会员，会马上取消订阅。" onConfirm={() => remove(u)}>
                 <Button type="text" danger size="small">删除</Button>
               </Popconfirm>
             ) },

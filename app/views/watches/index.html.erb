@@ -1,0 +1,56 @@
+<% content_for :title, t("member.list_title") %>
+<% content_for :noindex, true %>
+<% member = current_user.member? %>
+<div class="page watchpage">
+  <nav class="crumbs"><%= link_to t("account.title"), account_path %><span>/</span><b><%= t("member.list_title") %></b></nav>
+  <header class="page-head">
+    <h1><%= t("member.list_title") %></h1>
+    <p class="lead"><%= t("member.list_lead", email: current_user.email) %></p>
+  </header>
+
+  <% if member %>
+    <%= form_with url: watches_path, class: "box-form", data: { turbo: false } do %>
+      <input type="text" name="domain" value="<%= @domain %>" placeholder="example.com" aria-label="<%= t("table.site") %>" required maxlength="253" autocapitalize="none" spellcheck="false">
+      <button type="submit"><%= t("member.add") %></button>
+    <% end %>
+    <% if @problem %><p class="claim-msg bad"><%= t("member.problem.#{@problem}", domain: @domain, n: Billing::MAX_WATCHES) %></p><% end %>
+  <% else %>
+    <section class="card empty-card"><p><%= t(@watches.any? ? "member.ended" : "member.members_only") %></p><%= link_to "#{t("member.see_plan")} ›", membership_path, class: "btn" %></section>
+  <% end %>
+
+  <% if @watches.any? %>
+    <section class="board-card">
+      <header class="board-head"><h2><%= t("member.watching", n: @watches.size, max: Billing::MAX_WATCHES) %></h2></header>
+      <div class="table-wrap">
+        <table class="sites">
+          <thead><tr><th><%= t("table.site") %></th><th><%= t("member.state_label") %></th><th class="hide-sm"><%= t("member.last_look") %></th><th></th></tr></thead>
+          <tbody>
+            <% @watches.each do |w| %>
+              <% check = @checks[w.site_id] %>
+              <tr>
+                <td><%= link_to site_path(id: w.site.domain), class: "site-cell" do %><%= site_avatar(w.site) %><span><span class="domain"><%= w.site.domain %></span><small><%= site_blurb(w.site) %></small></span><% end %></td>
+                <td><%= check_text(check) %></td>
+                <td class="hide-sm muted"><% if check&.checked_at %><%= check.checked_at.utc.strftime("%Y-%m-%d %H:%M UTC") %><% else %>—<% end %></td>
+                <td class="num"><%= button_to t("follow.remove"), watch_path(id: w.id), method: :delete, class: "btn ghost sm", form: { data: { turbo: false } } %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2><%= t("member.changes_title") %></h2></div>
+      <% if @changes.empty? %>
+        <p class="empty"><%= t("member.no_changes") %></p>
+      <% else %>
+        <ul class="change-list">
+          <% @changes.each do |c| %><li><b><%= c.site.domain %></b><span><%= change_text(c) %></span><small class="muted"><%= long_date(c.created_at.to_date) %></small></li><% end %>
+        </ul>
+      <% end %>
+    </section>
+  <% elsif member %>
+    <p class="empty"><%= t("member.empty") %></p>
+  <% end %>
+  <p class="note"><%= t("member.limits") %></p>
+</div>

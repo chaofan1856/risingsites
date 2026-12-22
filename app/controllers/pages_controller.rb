@@ -13,7 +13,7 @@ class PagesController < ApplicationController
     }
   end
 
-  UPDATED_ON = Date.new(2026, 12, 15)
+  UPDATED_ON = Date.new(2026, 12, 22)
 
   def privacy
     @updated_on = UPDATED_ON

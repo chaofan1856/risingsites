@@ -10,6 +10,8 @@ Rails.application.routes.draw do
   get "auth/google/callback" => "logins#google_callback", as: :google_callback
   get "covers/:file.jpg" => "covers#show", as: :cover, constraints: { file: /[a-z0-9-]+/ }, format: false
   get "sitemaps/sites-:n.xml" => "seo#sites", as: :sitemap_sites, format: false, constraints: { n: /\d+/ }
+  # Stripe reports payments here (Billing.connect! registers the address).
+  post "stripe/webhook" => "stripe_webhooks#create", as: :stripe_webhook, format: false
   get "badge/:id" => "badges#show", as: :badge, constraints: { id: %r{[^/]+} }, format: false
 
   # 管理后台: React + Ant Design console (app/frontend/admin) and its JSON API.
@@ -48,6 +50,8 @@ Rails.application.routes.draw do
       get "settings/mail/domains" => "settings#mail_domains"
       get "updates" => "updates#show"
       post "updates/run" => "updates#create"
+      get "billing" => "billing#show"
+      post "billing/connect" => "billing#connect"
       get "settings/:group" => "settings#show"
       patch "settings/:group" => "settings#update"
     end
@@ -88,6 +92,13 @@ Rails.application.routes.draw do
     patch "account/password" => "accounts#password", as: :account_password
     post "account/sign-out-everywhere" => "accounts#sign_out_everywhere", as: :account_sign_out_everywhere
     delete "account" => "accounts#destroy"
+    get "membership" => "memberships#show", as: :membership
+    post "membership/checkout" => "memberships#checkout", as: :membership_checkout
+    get "membership/done" => "memberships#done", as: :membership_done
+    post "membership/portal" => "memberships#portal", as: :membership_portal
+    get "account/alerts" => "watches#index", as: :watches
+    post "account/alerts" => "watches#create"
+    delete "account/alerts/:id" => "watches#destroy", as: :watch, constraints: { id: /\d+/ }
     get "subscribe" => "subscriptions#new", as: :subscribe
     post "subscribe" => "subscriptions#create"
     get "subscribe/sent" => "subscriptions#sent", as: :subscribe_sent

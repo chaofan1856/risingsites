@@ -1,6 +1,9 @@
 # A visitor account (email + their own password, or Google) that unlocks full boards, the whole
 # history of a site and CSV downloads. Passwords are stored only as bcrypt hashes.
 class User < ApplicationRecord
+  has_one :membership, dependent: :destroy
+  has_many :watches, dependent: :destroy
+
   EMAIL = /\A[^@\s]+@[^@\s]+\.[^@\s]+\z/
   PASSWORD_MIN = 8
   RESET_TTL = 30.minutes
@@ -41,6 +44,15 @@ class User < ApplicationRecord
     return if reset_sent_at && reset_sent_at > RESEND_AFTER.ago
     UserMailer.password_reset(self, locale).deliver_now
     update_column(:reset_sent_at, Time.current)
+  end
+
+  def member? = membership&.active? || false
+
+  # Deletes the account. The plan is ended at Stripe first; if that fails, so does this,
+  # so nobody is charged for an account that is gone.
+  def close!
+    Billing.cancel_now!(membership) if membership
+    destroy!
   end
 
   def password? = password_digest.present?

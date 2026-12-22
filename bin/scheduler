@@ -5,6 +5,7 @@
 #   - the monthly update (bin/monthly) and the weekly report, on the days set in 后台 → 自动更新,
 #     or within seconds of "run now" there. AutoUpdate decides, and keeps the record.
 #   - every week: a copy of the free rankings in storage/free-lists/ (FreeLists).
+#   - every hour: the homepages members watch, and one email to each about what changed (WatchRunner).
 #   - every day, from BACKUP_HOUR (default 3, UTC): bin/backup (database dump into
 #     storage/backups/, the newest 14 kept; copied off the server when BACKUP_REMOTE is set).
 #   - within a minute or so of an edit in the console: new site figures (StatsCache), worked
@@ -91,6 +92,8 @@ idle() {
 
 while true; do
   if run_updates; then wait=3600; else wait=300; fi
+  # Members' change alerts. Looks only at sites that are due.
+  bin/rails runner 'WatchRunner.new(log: ->(m) { puts "[#{Time.now.utc.iso8601}] #{m}" }).call' >> "$LOGS/watches.log" 2>&1 || log "change alerts failed (see $LOGS/watches.log)"
   daily_backup
   idle "$wait"
 done

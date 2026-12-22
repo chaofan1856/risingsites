@@ -32,8 +32,13 @@ class AccountsController < ApplicationController
   end
 
   def destroy
-    current_user.destroy!
+    current_user.close!
     sign_out!
     redirect_to root_path(account_deleted: 1), status: :see_other
+  rescue StripeClient::Error => e
+    Rails.error.report(e, handled: false)
+    @notice = :delete_failed
+    response.headers["Cache-Control"] = PageCache::PRIVATE
+    render :show, status: :service_unavailable
   end
 end
