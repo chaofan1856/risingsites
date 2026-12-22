@@ -1948,3 +1948,4 @@ input[list]::-webkit-calendar-picker-indicator { display: none !important; opaci
 /* On inner pages the menu shares the row with the search box, at every width. */
 .header-row:has(.header-search) :is(.nav > a, .nav-menu summary) { padding-left: 7px; padding-right: 7px; font-size: 14px; }
 .header-row:has(.header-search) .login-btn .hide-sm { display: none; }
+.closed .site-cell { opacity: .55; }

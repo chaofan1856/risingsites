@@ -32,6 +32,15 @@
           <tbody>
             <% @watches.each do |w| %>
               <% check = @checks[w.site_id] %>
+              <% unless @open.include?(w) %>
+                <tr class="closed">
+                  <td><span class="site-cell off"><%= site_avatar(w.site) %><span><span class="domain"><%= w.site.domain %></span><small><%= site_blurb(w.site) %></small></span></span></td>
+                  <td><%= link_to "#{t("member.see_plan")} ›", membership_path, class: "small" %></td>
+                  <td class="hide-sm muted">—</td>
+                  <td class="num"><%= button_to t("follow.remove"), watch_path(id: w.id), method: :delete, class: "btn ghost sm", form: { data: { turbo: false } } %></td>
+                </tr>
+                <% next %>
+              <% end %>
               <tr>
                 <td><%= link_to watch_path(id: w.id), class: "site-cell" do %><%= site_avatar(w.site) %><span><span class="domain"><%= w.site.domain %></span><small><%= site_blurb(w.site) %></small></span><% end %></td>
                 <td><%= check_text(check) %><% if (score = SiteAudit.score(check&.audit || {})) %><br><%= link_to "#{t("member.detail.audit_t")} #{t("member.detail.score", n: score)} ›", watch_path(id: w.id), class: "small" %><% end %></td>

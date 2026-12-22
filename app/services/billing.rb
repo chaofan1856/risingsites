@@ -26,6 +26,16 @@ module Billing
   def price(interval) = Setting.get("billing.price_#{interval}").to_i
   def price_text(interval) = "$#{ActiveSupport::NumberHelper.number_to_delimited(price(interval))}"
   def watch_limit(user) = user.member? ? MAX_WATCHES : FREE_WATCHES
+  # The sites someone may look at now. After a plan ends the rest stay on the list, closed;
+  # the same ones WatchRunner stops looking at.
+  def open_watches(user) = user.watches.order(:id).limit(watch_limit(user))
+
+  # What changed on these sites. Without the plan only since the site was added: what we
+  # saw before that was seen for members.
+  def changes(user, watches)
+    return SiteChange.where(site_id: watches.map(&:site_id)) if user.member?
+    watches.map { |w| SiteChange.where(site_id: w.site_id, created_at: w.created_at..) }.reduce(:or) || SiteChange.none
+  end
 
   # How many percent a year costs less than twelve months.
   def yearly_saving = ((1 - price("year") / (price("month") * 12.0)) * 100).floor
