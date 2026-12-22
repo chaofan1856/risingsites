@@ -38,6 +38,17 @@
   <% end %>
 </section>
 
+<% if Billing.shown? %>
+  <section class="card plan-band">
+    <span class="plan-band-icon" aria-hidden="true"><%= icon(:eye) %></span>
+    <div>
+      <h2><%= t("member.h1") %><% unless Billing.ready? %> <span class="chip"><%= t("member.soon.button") %></span><% end %></h2>
+      <p><%= t("member.lead") %></p>
+    </div>
+    <%= link_to "#{t("member.see_plan")} · #{Billing.price_text("month")} #{t("member.per_month")}", membership_path, class: "btn" %>
+  </section>
+<% end %>
+
 <div class="home-main">
   <section class="card rank-card">
     <% @boards.keys.each_with_index do |key, i| %><input type="radio" name="board" id="tab-<%= key %>" <%= "checked" if i.zero? %> hidden><% end %>

@@ -1,5 +1,5 @@
 # For the pages of the paid plan: they don't exist while it isn't for sale, except for
-# people who already have it.
+# people who already have it. The page that presents it may show earlier (Billing.shown?).
 module PaidPlan
   extend ActiveSupport::Concern
 

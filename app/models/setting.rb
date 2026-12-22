@@ -62,6 +62,7 @@ class Setting < ApplicationRecord
 
     # 会员收费（Stripe；网站变动提醒）
     "billing.on"                    => { group: "billing", type: :bool, default: false },
+    "billing.show"                  => { group: "billing", type: :bool, default: true },
     "billing.price_month"           => { group: "billing", type: :string, default: "9" },
     "billing.price_year"            => { group: "billing", type: :string, default: "90" },
     "billing.stripe_secret_key"     => { group: "billing", type: :secret, env: "STRIPE_SECRET_KEY" },

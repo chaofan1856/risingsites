@@ -2,7 +2,7 @@
 class MembershipsController < ApplicationController
   include PaidPlan
   rate_limit to: 20, within: 1.hour, by: -> { request.remote_ip }, only: %i[checkout portal done], with: -> { too_many_requests }
-  before_action :plan_pages_open!
+  before_action :plan_pages_open!, unless: -> { action_name == "show" && Billing.shown? }
   cache_page :show
 
   def show

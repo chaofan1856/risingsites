@@ -1866,6 +1866,9 @@ es:
         items:
           - "Sitios que acaban de empezar a cobrar, cada semana por correo"
           - "Descarga cambios, listas y revisiones en CSV"
+    soon:
+      button: "Muy pronto"
+      note: "La suscripción y el seguimiento de sitios abrirán pronto; todavía no se puede pagar. Podrás suscribirte en esta página, al precio que se muestre entonces."
     sample:
       title: "Mira un ejemplo"
       note: "Son datos de ejemplo, no resultados de un sitio real."

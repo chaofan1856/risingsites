@@ -19,6 +19,8 @@ module Billing
   def configured? = %w[stripe_secret_key stripe_webhook_secret portal_id].all? { |k| Setting.get("billing.#{k}").present? }
   # Alerts are emails, so without a mail service there is nothing to sell.
   def ready? = Setting.get("billing.on") && configured? && Setting.mail_ready? || false
+  # Whether visitors see the plan: always while it is for sale, and before that as "coming soon".
+  def shown? = ready? || Setting.get("billing.show") || false
   def test_mode? = Setting.get("billing.stripe_secret_key").to_s.match?(/\A(sk|rk)_test_/)
 
   def price(interval) = Setting.get("billing.price_#{interval}").to_i

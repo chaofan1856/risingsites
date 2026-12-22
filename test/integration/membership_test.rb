@@ -86,6 +86,7 @@ class MembershipTest < ActionDispatch::IntegrationTest
   end
 
   test "nothing of the plan shows while it isn't for sale" do
+    Setting.update_all_from({ "billing.show" => false })
     [ { "billing.on" => false }, { "billing.on" => true, "billing.portal_id" => "" } ].each do |off|
       Setting.update_all_from(off)
       get "/membership"
@@ -95,6 +96,30 @@ class MembershipTest < ActionDispatch::IntegrationTest
       get "/terms"
       assert_no_match(/id="membership"/, response.body)
     end
+  end
+
+  test "before it is for sale the plan is presented, but can't be bought or used" do
+    Setting.update_all_from({ "billing.on" => false })
+    [ "", "/en", "/ja", "/ko", "/ru", "/es" ].each do |prefix|
+      get "#{prefix}/membership"
+      assert_response :success
+      assert_no_match(/translation missing|translation_missing|membership\/checkout|account\/alerts/i, response.body)
+      assert_match(/<button[^>]*disabled/, response.body)
+      get prefix.presence || "/"
+      assert_operator response.body.scan(%r{href="#{prefix}/membership"}).size, :>=, 4, "both menus, homepage and footer"
+    end
+    get "/sites/github.com"
+    assert_match(%r{class="btn ghost"[^>]*href="/membership"|href="/membership"[^>]*class="btn ghost"|rel="nofollow"[^>]*href="/membership"}, response.body)
+    get "/sitemaps/pages.xml"
+    assert_includes response.body, "/membership<"
+    sign_in
+    get "/account/alerts"
+    assert_response :not_found
+    post "/membership/checkout", params: { interval: "month" }, headers: same_origin
+    assert_response :not_found
+    assert_empty @stripe.calls
+    get "/terms"
+    assert_no_match(/id="membership"/, response.body)
   end
 
   test "the plan, terms and privacy pages in every language" do

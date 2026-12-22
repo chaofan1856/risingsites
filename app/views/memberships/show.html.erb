@@ -15,7 +15,7 @@
       <h2><%= t("member.free_name") %></h2>
       <p class="plan-price"><b>$0</b></p>
       <ul class="plain-list"><% t("member.free_items").each do |x| %><li><%= x %></li><% end %></ul>
-      <% unless member %><%= link_to "#{t("member.open_list")} ›", watches_path, class: "btn ghost block" %><% end %>
+      <% if Billing.ready? && !member %><%= link_to "#{t("member.open_list")} ›", watches_path, class: "btn ghost block" %><% end %>
     </div>
     <div class="card plan plan-main">
       <h2><%= t("member.product") %></h2>
@@ -29,6 +29,9 @@
           <%= button_to t("member.buy_#{i}", price: Billing.price_text(i)), membership_checkout_path, method: :post, params: { interval: i }, class: "btn block#{" ghost" if i == "year"}", form: { data: { turbo: false } } %>
         <% end %>
         <p class="note"><%= t("member.buy_note") %> <%= link_to t("terms.title"), terms_path(anchor: "membership") %></p>
+      <% else %>
+        <button type="button" class="btn block" disabled><%= t("member.soon.button") %></button>
+        <p class="note"><%= t("member.soon.note") %></p>
       <% end %>
     </div>
   </section>

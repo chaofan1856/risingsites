@@ -28,7 +28,7 @@ export default function Billing() {
     <Space direction="vertical" size={16} style={{ width: '100%' }}>
       {data.ready
         ? <Alert type={data.test_mode ? 'warning' : 'success'} showIcon message={data.test_mode ? '正在用测试密钥：付款是假的，任何人用测试卡都能开通。正式收费前请换成 sk_live_ 开头的密钥。' : '会员正在销售'} />
-        : <Alert type="info" showIcon message="还没有开始收费，访客看不到会员页面" description={<ol style={{ margin: 0, paddingLeft: 18 }}>{steps.map(([ok, t]) => <li key={t}>{t} {ok ? <Tag color="green">完成</Tag> : <Tag>未完成</Tag>}</li>)}</ol>} />}
+        : <Alert type="info" showIcon message={data.shown ? '会员页已公开，按钮显示“即将开放”，还不能付款。完成下面几步就能开卖' : '还没有开始收费，访客看不到会员页面'} description={<ol style={{ margin: 0, paddingLeft: 18 }}>{steps.map(([ok, t]) => <li key={t}>{t} {ok ? <Tag color="green">完成</Tag> : <Tag>未完成</Tag>}</li>)}</ol>} />}
       <Card size="small">
         <Row gutter={[16, 16]}>
           {[['会员', c.members], ['其中年付', c.yearly], ['不再续费', c.cancelling], ['扣款失败', c.past_due], ['关注中的网站', c.watched], ['已扫描收费方式', c.radar], ['30 天内新收费', c.paid_starts]].map(([t, v]) => <Col xs={12} md={6} key={t}><Statistic title={t} value={v} formatter={fmtNum} /></Col>)}
@@ -36,7 +36,7 @@ export default function Billing() {
       </Card>
       <Row gutter={16}>
         <Col xs={24} lg={14}>
-          <Card title="收费设置" extra={<Space>对外收费<Switch checked={s['billing.on']} onChange={toggle} /></Space>}>
+          <Card title="收费设置" extra={<Space wrap>{!data.ready && <>开卖前展示<Switch checked={s['billing.show']} onChange={async (on) => { if (await patch({ 'billing.show': on })) reload(); }} /></>}对外收费<Switch checked={s['billing.on']} onChange={toggle} /></Space>}>
             <Form form={form} layout="vertical" onFinish={save}>
               <Space size={16} wrap>
                 <Form.Item name="price_month" label="每月（美元）" rules={[{ required: true }]}><InputNumber min={1} max={9999} precision={0} prefix="$" style={{ width: 140 }} /></Form.Item>

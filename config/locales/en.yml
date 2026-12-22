@@ -1866,6 +1866,9 @@ en:
         items:
           - "Sites that just started charging, by email every week"
           - "Download changes, lists and check results as CSV"
+    soon:
+      button: "Coming soon"
+      note: "Membership and site watching open soon; you can't pay yet. You'll be able to join on this page, at the price shown when it opens."
     sample:
       title: "See an example"
       note: "This is example data, not a real site's results."

@@ -427,17 +427,19 @@ table.anchors { max-width: 440px; background: var(--card); border: 1px solid var
   .contenders { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
   .nav a { padding: 7px 9px; font-size: 14px; }
 }
-@media (max-width: 860px) {
+@media (max-width: 1060px) {
   .nav { display: none; }
   .header-search { width: auto; flex: 1; }
-  .two-col { grid-template-columns: 1fr; }
-  .stat-grid { grid-template-columns: 1fr 1fr; }
-  .tld-grid { grid-template-columns: 1fr 1fr; }
-  .presets { grid-template-columns: 1fr 1fr; }
   .tabbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: var(--card); border-top: 1px solid var(--line); padding: 6px 0 calc(6px + env(safe-area-inset-bottom)); }
   .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11.5px; color: var(--ink-3); padding: 2px 0; }
   .tabbar a.on { color: var(--brand); font-weight: 600; }
   body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 860px) {
+  .two-col { grid-template-columns: 1fr; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .tld-grid { grid-template-columns: 1fr 1fr; }
+  .presets { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 14px; }
@@ -1927,3 +1929,22 @@ input[list]::-webkit-calendar-picker-indicator { display: none !important; opaci
 .alert-prefs summary { cursor: pointer; }
 .alert-prefs form { display: grid; gap: 12px; margin-top: 14px; justify-items: start; }
 .pref-list { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.plan-band { display: flex; align-items: center; gap: 16px; padding: 18px 20px; margin: 16px 0; }
+.plan-band > div { flex: 1; min-width: 0; }
+.plan-band h2 { font-size: 17px; font-weight: 700; margin: 0 0 4px; }
+.plan-band p { margin: 0; font-size: 14px; color: var(--ink-3); }
+.plan-band-icon { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: var(--brand); background: var(--brand-soft); }
+.plan-band .btn { flex: none; }
+.plan .btn[disabled] { opacity: .6; cursor: not-allowed; }
+@media (max-width: 720px) { .plan-band { flex-wrap: wrap; } .plan-band .btn { width: 100%; } }
+/* The menu has six entries; between phone and full width everything around them gives way. */
+@media (max-width: 1240px) {
+  .nav > a, .nav-menu summary { padding: 7px 8px; font-size: 14px; }
+  .login-btn .hide-sm, .account-btn .hide-sm { display: none; }
+}
+/* On phones the search box needs the room more than the name next to the logo. */
+@media (max-width: 640px) { .header-row:has(.header-search) .logo span { display: none; } }
+@media (max-width: 360px) { .logo span { display: none; } }
+/* On inner pages the menu shares the row with the search box, at every width. */
+.header-row:has(.header-search) :is(.nav > a, .nav-menu summary) { padding-left: 7px; padding-right: 7px; font-size: 14px; }
+.header-row:has(.header-search) .login-btn .hide-sm { display: none; }
