@@ -6,7 +6,7 @@ module PaidPlan
   private
 
   def plan_pages_open!
-    return if Billing.ready? || (signed_in? && current_user.membership&.subscription_id)
+    return if Billing.ready? || (signed_in? && current_user.membership&.bought?)
     @path = request.path
     @guesses = []
     @site_guesses = []

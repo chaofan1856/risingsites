@@ -25,6 +25,16 @@ class WatchMailer < ApplicationMailer
     end
   end
 
+  # Time paid for with cryptocurrency runs out soon. About the plan, so it has no stop link.
+  def ending(user, ends_at)
+    locale = user.locale.to_s
+    I18n.with_locale(locale) do
+      @date = ends_at.utc.to_date
+      @url = membership_url(locale: (locale unless locale == I18n.default_locale.to_s))
+      mail to: user.email, subject: t("member.crypto.mail_subject", date: ApplicationController.helpers.long_date(@date))
+    end
+  end
+
   private
 
   # Stops these emails without signing in; one click in Gmail, Outlook, Apple Mail (RFC 8058).

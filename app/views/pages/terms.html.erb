@@ -31,7 +31,7 @@
       <% (toc - %i[short contact]).each do |k| %>
         <section id="<%= k %>" class="m-section card">
           <h2><%= k == :membership ? t("member.terms_toc") : t("terms.toc.#{k}") %></h2>
-          <ul class="plain-list"><% t(k == :membership ? "member.terms_items" : "terms.#{k}").each do |x| %><li><%= x %></li><% end %></ul>
+          <ul class="plain-list"><% (k == :membership ? plan_terms : t("terms.#{k}")).each do |x| %><li><%= x %></li><% end %></ul>
           <% if k == :cite %><div class="cite-box"><span class="muted small"><%= t("terms.cite_example_label") %></span><code><%= t("terms.cite_example", month: DataMonth.current.strftime("%Y-%m")) %></code></div><% end %>
         </section>
       <% end %>

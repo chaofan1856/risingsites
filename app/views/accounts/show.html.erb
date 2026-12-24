@@ -24,13 +24,14 @@
   </section>
 
   <% m = u.membership %>
-  <% if Billing.ready? || m&.subscription_id %>
+  <% if Billing.ready? || m&.bought? %>
     <section class="card account-danger" id="membership">
       <h2><%= t("member.account_t") %></h2>
       <div class="account-row">
-        <p><% if !u.member? %><%= t("member.account_none") %><% elsif m.status == "past_due" %><%= t("member.account_past_due") %><% elsif m.paid_until %><%= t(m.cancels ? "member.account_ends" : "member.account_on", date: long_date(m.paid_until.to_date)) %><% end %></p>
+        <p><% if !u.member? %><%= t("member.account_none") %><% elsif m.crypto_active? && !m.renews? %><%= t("member.crypto.account_until", date: long_date(m.ends_at.to_date)) %><% elsif m.status == "past_due" %><%= t("member.account_past_due") %><% elsif m.paid_until %><%= t(m.cancels ? "member.account_ends" : "member.account_on", date: long_date(m.paid_until.to_date)) %><% end %></p>
         <div class="cta-btns">
           <% if u.member? %><%= link_to t("member.open_list"), watches_path, class: "btn sm" %><% elsif Billing.ready? %><%= link_to t("member.see_plan"), membership_path, class: "btn sm" %><% end %>
+          <% if u.member? && CryptoBilling.ready? && !m.renews? %><%= link_to t("member.crypto.mail_button"), membership_path, class: "btn ghost sm" %><% end %>
           <% if m&.customer_id %><%= button_to t("member.manage"), membership_portal_path, method: :post, class: "btn ghost sm", form: { data: { turbo: false } } %><% end %>
         </div>
       </div>

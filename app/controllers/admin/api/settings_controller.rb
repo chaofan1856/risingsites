@@ -62,6 +62,7 @@ module Admin
         return "机器人 Token 格式应为 数字:字母串（从 @BotFather 获得）" if v["social.telegram_bot_token"].present? && v["social.telegram_bot_token"] !~ /\A\d+:[\w-]{20,}\z/
         return "币种只能是 #{AdSlot::CURRENCIES.keys.join(" / ")}" if v.key?("ads.currency") && !v["ads.currency"].in?(AdSlot::CURRENCIES.keys)
         return "Stripe 密钥应以 sk_ 或 rk_ 开头（不是 pk_ 开头的公开密钥）" if v["billing.stripe_secret_key"].present? && v["billing.stripe_secret_key"].strip !~ /\A(sk|rk)_(test|live)_\w+\z/
+        return "NOWPayments 密钥格式不对，应该是 xxxxxxx-xxxxxxx-xxxxxxx-xxxxxxx 这样的字符" if v["billing.crypto_api_key"].present? && v["billing.crypto_api_key"].strip !~ /\A[\w-]{20,80}\z/
         Billing::INTERVALS.each do |i|
           p = v["billing.price_#{i}"]
           return "价格只填整数（1 到 #{Billing::MAX_PRICE} 美元）" if v.key?("billing.price_#{i}") && !(p.to_s.match?(/\A\d{1,4}\z/) && p.to_i.between?(1, Billing::MAX_PRICE))

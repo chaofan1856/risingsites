@@ -1,9 +1,12 @@
 <% content_for :title, t("member.title") %>
 <% content_for :noindex, true %>
+<% short = @order&.short? %>
 <div class="page">
+  <% if @order && !@member && !short %><span hidden data-refresh="15"></span><% end %>
   <section class="card empty-card">
-    <h1><%= t(@member ? "member.done_t" : "member.pending_t") %></h1>
-    <p class="lead"><%= t(@member ? "member.done_d" : "member.pending_d") %></p>
-    <div class="cta-btns"><%= link_to "#{t("member.open_list")} ›", watches_path, class: "btn" %><%= link_to t("account.title"), account_path(anchor: "membership"), class: "btn ghost" %></div>
+    <h1><%= t(@member ? "member.done_t" : (short ? "member.crypto.short_t" : "member.pending_t")) %></h1>
+    <p class="lead"><%= t(@member ? "member.done_d" : (short ? "member.crypto.short_d" : (@order ? "member.crypto.pending_d" : "member.pending_d"))) %></p>
+    <% if @order && !@member %><p class="muted small"><%= t("member.crypto.order") %> <%= @order.token %></p><% end %>
+    <div class="cta-btns"><% if short %><%= link_to t("contact.title"), contact_path, class: "btn" %><% else %><%= link_to "#{t("member.open_list")} ›", watches_path, class: "btn" %><% end %><%= link_to t("account.title"), account_path(anchor: "membership"), class: "btn ghost" %></div>
   </section>
 </div>

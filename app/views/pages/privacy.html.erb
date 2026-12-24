@@ -94,7 +94,7 @@
       <% if Billing.ready? %>
         <section id="membership" class="m-section card">
           <h2><%= t("member.privacy_toc") %></h2>
-          <ul class="plain-list"><% t("member.privacy_items").each do |x| %><li><%= x %></li><% end %></ul>
+          <ul class="plain-list"><% plan_privacy.each do |x| %><li><%= x %></li><% end %></ul>
         </section>
       <% end %>
 

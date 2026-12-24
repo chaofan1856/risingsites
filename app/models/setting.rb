@@ -60,7 +60,7 @@ class Setting < ApplicationRecord
     "analytics.ga_property_id"    => { group: "analytics", type: :string },
     "analytics.ga_credentials"    => { group: "analytics", type: :secret },
 
-    # 会员收费（Stripe；网站变动提醒）
+    # 会员收费（Stripe 银行卡、NOWPayments 加密货币；网站变动提醒）
     "billing.on"                    => { group: "billing", type: :bool, default: false },
     "billing.show"                  => { group: "billing", type: :bool, default: true },
     "billing.price_month"           => { group: "billing", type: :string, default: "9" },
@@ -68,6 +68,9 @@ class Setting < ApplicationRecord
     "billing.stripe_secret_key"     => { group: "billing", type: :secret, env: "STRIPE_SECRET_KEY" },
     "billing.stripe_webhook_secret" => { group: "billing", type: :secret, env: "STRIPE_WEBHOOK_SECRET" },
     "billing.portal_id"             => { group: "billing", type: :string },
+    "billing.crypto_api_key"        => { group: "billing", type: :secret, env: "NOWPAYMENTS_API_KEY" },
+    "billing.crypto_ipn_secret"     => { group: "billing", type: :secret, env: "NOWPAYMENTS_IPN_SECRET" },
+    "billing.crypto_sandbox"        => { group: "billing", type: :bool, default: false },
 
     # 广告价格（投放说明页公开显示；每个广告位每月的价格，留空显示“联系获取报价”）
     "ads.currency" => { group: "ads", type: :string, default: "USD" }

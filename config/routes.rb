@@ -12,6 +12,7 @@ Rails.application.routes.draw do
   get "sitemaps/sites-:n.xml" => "seo#sites", as: :sitemap_sites, format: false, constraints: { n: /\d+/ }
   # Stripe reports payments here (Billing.connect! registers the address).
   post "stripe/webhook" => "stripe_webhooks#create", as: :stripe_webhook, format: false
+  post "crypto/webhook" => "crypto_webhooks#create", as: :crypto_webhook, format: false
   get "badge/:id" => "badges#show", as: :badge, constraints: { id: %r{[^/]+} }, format: false
 
   # 管理后台: React + Ant Design console (app/frontend/admin) and its JSON API.
@@ -52,6 +53,8 @@ Rails.application.routes.draw do
       post "updates/run" => "updates#create"
       get "billing" => "billing#show"
       post "billing/connect" => "billing#connect"
+      post "billing/crypto-check" => "billing#crypto_check"
+      post "billing/crypto-orders/:id/settle" => "billing#settle"
       get "settings/:group" => "settings#show"
       patch "settings/:group" => "settings#update"
     end
@@ -95,6 +98,8 @@ Rails.application.routes.draw do
     get "membership" => "memberships#show", as: :membership
     post "membership/checkout" => "memberships#checkout", as: :membership_checkout
     get "membership/done" => "memberships#done", as: :membership_done
+    post "membership/crypto" => "memberships#crypto", as: :membership_crypto
+    get "membership/crypto/done" => "memberships#crypto_done", as: :membership_crypto_done
     post "membership/portal" => "memberships#portal", as: :membership_portal
     get "account/alerts" => "watches#index", as: :watches
     post "account/alerts" => "watches#create"

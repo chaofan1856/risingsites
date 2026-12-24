@@ -13,9 +13,10 @@ class WatchRunner
 
   def call
     renew
+    CryptoBilling.catch_up(@log)
     looked = look
     scan
-    sent = Setting.mail_ready? ? notify + digest : 0
+    sent = Setting.mail_ready? ? notify + digest + CryptoBilling.remind(@log) : 0
     @log&.call("looked at #{looked} sites, sent #{sent} emails") if looked.positive? || sent.positive?
   end
 
@@ -34,7 +35,7 @@ class WatchRunner
     all.or(Watch.where("watches.id IN (SELECT id FROM (SELECT id, row_number() OVER (PARTITION BY user_id ORDER BY id) AS n FROM watches) w WHERE n <= ?)", Billing::FREE_WATCHES))
   end
 
-  def self.members = User.joins(:membership).merge(Membership.subscribed).where("memberships.paid_until IS NULL OR memberships.paid_until > ?", Membership::GRACE.ago)
+  def self.members = User.where(id: Membership.active.select(:user_id))
 
   private
 

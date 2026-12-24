@@ -19,7 +19,9 @@ module Billing
 
   def configured? = %w[stripe_secret_key stripe_webhook_secret portal_id].all? { |k| Setting.get("billing.#{k}").present? }
   # Alerts are emails, so without a mail service there is nothing to sell.
-  def ready? = Setting.get("billing.on") && configured? && Setting.mail_ready? || false
+  def card_ready? = Setting.get("billing.on") && configured? && Setting.mail_ready? || false
+  # For sale, by card or with cryptocurrency.
+  def ready? = card_ready? || CryptoBilling.ready?
   # Whether visitors see the plan: always while it is for sale, and before that as "coming soon".
   def shown? = ready? || Setting.get("billing.show") || false
   def test_mode? = Setting.get("billing.stripe_secret_key").to_s.match?(/\A(sk|rk)_test_/)
@@ -58,11 +60,11 @@ module Billing
   # The address of Stripe's payment page for this person.
   def checkout_url(user, interval:, success_url:, cancel_url:, locale:)
     raise Error, "unknown interval" unless interval.in?(INTERVALS)
-    raise Error, "not for sale" unless ready?
+    raise Error, "not for sale" unless card_ready?
     membership = Membership.create_or_find_by!(user: user)
     url = membership.with_lock do
       close_open_checkout(membership)
-      next if membership.subscribed? # raising here would undo what was just picked up
+      next if membership.subscribed? || membership.active? # raising here would undo what was just picked up
       session = start_checkout(membership, {
         mode: "subscription", client_reference_id: user.id, success_url: success_url, cancel_url: cancel_url, locale: LOCALES.fetch(locale.to_s, "auto"),
         line_items: [ { quantity: 1, price_data: { currency: CURRENCY, unit_amount: price(interval) * 100, recurring: { interval: interval },

@@ -1,4 +1,5 @@
-# Someone's paid plan, as Stripe last told us (Billing.sync).
+# Someone's paid plan: a subscription as Stripe last told us (Billing.sync), and/or time paid
+# for with cryptocurrency (crypto_until, CryptoOrder).
 class Membership < ApplicationRecord
   ON = %w[active trialing past_due].freeze # past_due: Stripe is still trying the card
   ENDED = %w[canceled incomplete_expired].freeze
@@ -8,9 +9,16 @@ class Membership < ApplicationRecord
 
   scope :subscribed, -> { where(status: ON) }
 
+  scope :active, -> { subscribed.where("memberships.paid_until IS NULL OR memberships.paid_until > ?", GRACE.ago).or(where("memberships.crypto_until > ?", Time.current)) }
+
   def subscribed? = status.in?(ON)
   def ended? = status.blank? || status.in?(ENDED)
-  def active? = subscribed? && (paid_until.nil? || paid_until + GRACE > Time.current)
+  def card_active? = subscribed? && (paid_until.nil? || paid_until + GRACE > Time.current)
+  def crypto_active? = crypto_until.present? && crypto_until > Time.current
+  def active? = card_active? || crypto_active?
+  def renews? = card_active? && !cancels
+  def ends_at = [ (paid_until if card_active?), crypto_until ].compact.max || paid_until
+  def bought? = subscription_id.present? || crypto_until.present?
 
   def apply!(sub, customer)
     # An old subscription's news must not close a newer one that is running.

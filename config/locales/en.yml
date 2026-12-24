@@ -1866,6 +1866,31 @@ en:
         items:
           - "Sites that just started charging, by email every week"
           - "Download changes, lists and check results as CSV"
+    crypto:
+      title: "Pay with cryptocurrency"
+      buy_month: "1 month for %{price}"
+      buy_year: "1 year for %{price}"
+      note: "Pay in USDT and other coins on NOWPayments' page. One payment, no automatic renewal. Choose the right network and send the full amount: coins sent on the wrong network may be lost."
+      extend: "Extend with cryptocurrency"
+      order: "Order"
+      pending_d: "The blockchain usually confirms within minutes, sometimes longer. This page refreshes itself; you can also leave, and your membership opens once the payment arrives."
+      short_t: "The amount received is too low"
+      short_d: "We received a payment, but less than the price, so your membership isn't open yet. Send us the order number and we'll sort it out."
+      account_until: "You can use it until %{date}. Payments with cryptocurrency don't renew automatically."
+      faq_q: "Can I pay with cryptocurrency?"
+      faq_a: "Yes. Choose 1 month or 1 year and pick a coin on NOWPayments' page; your membership opens once the blockchain confirms. It doesn't renew automatically: we email you before it ends, and if you extend early, the new time is added on."
+      mail_subject: "Your membership ends on %{date}"
+      mail_title: "Your membership is about to end"
+      mail_body: "You can use your membership until %{date}. Payments with cryptocurrency don't renew automatically. To keep going, extend before then; no remaining time is lost. If you don't, your list of sites is kept."
+      mail_button: "Extend"
+      terms:
+        - "Prices for cryptocurrency are set in US dollars and converted on the payment page. Each payment buys one month or one year and never renews automatically; time bought early is added on."
+        - "Cryptocurrency payments count once the blockchain confirms them and can't be reversed. Send the full amount on the right network: a smaller amount doesn't open the plan automatically, so contact us; coins sent on the wrong network may be lost."
+        - "Payments with cryptocurrency are not refunded unless the law requires it. The payer bears network fees."
+      privacy:
+        - "Cryptocurrency payments are handled by NOWPayments under its own privacy policy, including what you enter on its page. We send it only the order number, amount and product name, not your email."
+        - "We store the order number, amount, coin, payment status and when your membership ends, never your wallet keys. Transfers on a blockchain are public and nobody can delete them."
+        - "When you delete your account, cryptocurrency orders are detached from it; only payment records without your email remain."
     soon:
       button: "Coming soon"
       note: "Membership and site watching open soon; you can't pay yet. You'll be able to join on this page, at the price shown when it opens."

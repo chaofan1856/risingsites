@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_22_160000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -44,6 +44,28 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_160000) do
     t.index ["locale", "slug"], name: "index_articles_on_locale_and_slug", unique: true
   end
 
+  create_table "crypto_orders", force: :cascade do |t|
+    t.bigint "user_id"
+    t.string "token", null: false
+    t.string "interval", null: false
+    t.integer "price", null: false
+    t.boolean "sandbox", default: false, null: false
+    t.string "invoice_id"
+    t.string "invoice_url"
+    t.string "payment_id"
+    t.string "status", default: "new", null: false
+    t.string "coin"
+    t.string "paid"
+    t.boolean "review", default: false, null: false
+    t.datetime "credited_at"
+    t.datetime "checked_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["invoice_id"], name: "index_crypto_orders_on_invoice_id"
+    t.index ["token"], name: "index_crypto_orders_on_token", unique: true
+    t.index ["user_id"], name: "index_crypto_orders_on_user_id"
+  end
+
   create_table "email_messages", force: :cascade do |t|
     t.string "kind"
     t.string "to_address", null: false
@@ -71,6 +93,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_160000) do
     t.datetime "updated_at", null: false
     t.boolean "digest", default: true, null: false
     t.date "digest_sent_on"
+    t.datetime "crypto_until"
+    t.datetime "reminded_for"
     t.index ["customer_id"], name: "index_memberships_on_customer_id", unique: true
     t.index ["subscription_id"], name: "index_memberships_on_subscription_id", unique: true
     t.index ["user_id"], name: "index_memberships_on_user_id", unique: true
@@ -290,6 +314,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_22_160000) do
     t.index ["week"], name: "index_weekly_reports_on_week", unique: true
   end
 
+  add_foreign_key "crypto_orders", "users", on_delete: :nullify
   add_foreign_key "memberships", "users"
   add_foreign_key "monthly_ranks", "sites"
   add_foreign_key "paid_starts", "sites"

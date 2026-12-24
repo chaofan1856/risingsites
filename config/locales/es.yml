@@ -1866,6 +1866,31 @@ es:
         items:
           - "Sitios que acaban de empezar a cobrar, cada semana por correo"
           - "Descarga cambios, listas y revisiones en CSV"
+    crypto:
+      title: "Pagar con criptomonedas"
+      buy_month: "1 mes por %{price}"
+      buy_year: "1 año por %{price}"
+      note: "USDT y otras monedas, en la página de NOWPayments. Un solo pago, sin renovación automática. Elige la red correcta y envía el importe completo: lo enviado por una red equivocada puede perderse."
+      extend: "Ampliar con criptomonedas"
+      order: "Pedido"
+      pending_d: "La cadena de bloques suele confirmar en unos minutos, a veces más. Esta página se actualiza sola; también puedes salir, y la suscripción se activará cuando llegue el pago."
+      short_t: "El importe recibido no es suficiente"
+      short_d: "Hemos recibido un pago, pero inferior al precio, así que la suscripción aún no está activa. Envíanos el número de pedido y lo resolveremos."
+      account_until: "Puedes usarla hasta el %{date}. Los pagos con criptomonedas no se renuevan automáticamente."
+      faq_q: "¿Puedo pagar con criptomonedas?"
+      faq_a: "Sí. Elige 1 mes o 1 año y una moneda en la página de NOWPayments; la suscripción se activa cuando la cadena de bloques lo confirma. No se renueva automáticamente: te avisamos por correo antes de que termine, y si amplías antes, el tiempo nuevo se suma."
+      mail_subject: "Tu suscripción termina el %{date}"
+      mail_title: "Tu suscripción está a punto de terminar"
+      mail_body: "Puedes usar tu suscripción hasta el %{date}. Los pagos con criptomonedas no se renuevan automáticamente. Para seguir, amplíala antes; no se pierde el tiempo restante. Si no lo haces, tu lista de sitios se conserva."
+      mail_button: "Ampliar"
+      terms:
+        - "Los precios en criptomonedas se fijan en dólares y se convierten en la página de pago. Cada pago da un mes o un año y nunca se renueva automáticamente; el tiempo comprado antes se suma."
+        - "Los pagos con criptomonedas cuentan cuando la cadena de bloques los confirma y no se pueden revertir. Envía el importe completo por la red correcta: con un importe menor la suscripción no se activa sola, así que escríbenos. Lo enviado por una red equivocada puede perderse."
+        - "Los pagos con criptomonedas no se devuelven, salvo que la ley lo exija. Las comisiones de red corren a cargo de quien paga."
+      privacy:
+        - "Los pagos con criptomonedas los gestiona NOWPayments según su propia política de privacidad, incluido lo que escribas en su página. Solo le enviamos el número de pedido, el importe y el nombre del producto, no tu correo."
+        - "Guardamos el número de pedido, el importe, la moneda, el estado del pago y cuándo termina la suscripción, nunca las claves de tu cartera. Las transferencias en una cadena de bloques son públicas y nadie puede borrarlas."
+        - "Al eliminar tu cuenta, los pedidos con criptomonedas se desvinculan de ella; solo quedan registros de pago sin tu correo."
     soon:
       button: "Muy pronto"
       note: "La suscripción y el seguimiento de sitios abrirán pronto; todavía no se puede pagar. Podrás suscribirte en esta página, al precio que se muestre entonces."

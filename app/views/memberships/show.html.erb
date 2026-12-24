@@ -24,14 +24,25 @@
       <ul class="plain-list"><% t("member.items").each do |x| %><li><%= x.gsub("%n", Billing::MAX_WATCHES.to_s) %></li><% end %></ul>
       <% if member %>
         <%= link_to "#{t("member.open_list")} ›", watches_path, class: "btn block" %>
-      <% elsif Billing.ready? %>
+      <% elsif Billing.card_ready? %>
         <% Billing::INTERVALS.each do |i| %>
           <%= button_to t("member.buy_#{i}", price: Billing.price_text(i)), membership_checkout_path, method: :post, params: { interval: i }, class: "btn block#{" ghost" if i == "year"}", form: { data: { turbo: false } } %>
         <% end %>
         <p class="note"><%= t("member.buy_note") %> <%= link_to t("terms.title"), terms_path(anchor: "membership") %></p>
-      <% else %>
+      <% elsif !Billing.ready? %>
         <button type="button" class="btn block" disabled><%= t("member.soon.button") %></button>
         <p class="note"><%= t("member.soon.note") %></p>
+      <% end %>
+      <% if CryptoBilling.ready? && CryptoBilling.open_to?(signed_in? ? current_user.membership : nil) %>
+        <div class="crypto-pay">
+          <h3><%= icon(:coin) %> <%= t(member ? "member.crypto.extend" : "member.crypto.title") %></h3>
+          <div class="crypto-btns">
+            <% Billing::INTERVALS.each do |i| %>
+              <%= button_to t("member.crypto.buy_#{i}", price: Billing.price_text(i)), membership_crypto_path, method: :post, params: { interval: i }, class: "btn ghost block", form: { data: { turbo: false } } %>
+            <% end %>
+          </div>
+          <p class="note"><%= t("member.crypto.note") %> <%= link_to t("terms.title"), terms_path(anchor: "membership") %></p>
+        </div>
       <% end %>
     </div>
   </section>
@@ -48,7 +59,7 @@
   <section class="card">
     <div class="card-head"><h2><%= t("faq.title") %></h2></div>
     <div class="faq">
-      <% t("member.faq").each do |x| %><details><summary><%= x[:q] %></summary><p><%= x[:a] %></p></details><% end %>
+      <% plan_faq.each do |x| %><details><summary><%= x[:q] %></summary><p><%= x[:a] %></p></details><% end %>
     </div>
   </section>
 </div>
