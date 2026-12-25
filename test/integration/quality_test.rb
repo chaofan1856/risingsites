@@ -165,6 +165,32 @@ class MoreQualityTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_content
   end
 
+  test "covers still to draw: missing ones and those with an older title" do
+    Dir.mktmpdir do |dir|
+      ENV["COVERS_DIR"] = dir
+      new = ->(slug, **more) { Article.create!(locale: "zh", slug: slug, title: slug, body: "x", published_at: 1.hour.ago, **more) }
+      art = new.("mine")
+      new.("draft", published_at: nil)
+      new.("elsewhere", cover_url: "https://a.com/x.jpg")
+      new.("before", cover_url: "/covers/before-zh-0123abcd.jpg")
+      get "/admin/api/articles/covers_due"
+      assert_response :unauthorized
+      post "/admin/api/session", params: { email: "admin", password: "admin" }, as: :json
+      due = -> { get "/admin/api/articles/covers_due"; response.parsed_body }
+      assert_equal [ [ art.id ], DataMonth.current.strftime("%Y-%m") ], due.().values_at("articles", "report")
+      jpeg = Base64.strict_encode64("\xFF\xD8\xFF\xE0picture".b)
+      post "/admin/api/articles/#{art.id}/cover", params: { image: jpeg }, as: :json
+      I18n.available_locales.each { |l| post "/admin/api/reports/latest/cover", params: { locale: l, image: jpeg }, as: :json }
+      assert_equal [ [], nil ], due.().values_at("articles", "report")
+      art.reload.update!(summary: "new summary")
+      assert_equal [], due.()["articles"], "the picture doesn't show the summary"
+      art.update!(title: "Another title")
+      assert_equal [ art.id ], due.()["articles"]
+    ensure
+      ENV.delete("COVERS_DIR")
+    end
+  end
+
   test "article covers: drawn in the console, uploaded as JPEG, served and replaced" do
     Dir.mktmpdir do |dir|
       ENV["COVERS_DIR"] = dir
@@ -176,7 +202,7 @@ class MoreQualityTest < ActionDispatch::IntegrationTest
       jpeg = "\xFF\xD8\xFF\xE0fakejpeg".b
       post "/admin/api/articles/#{art.id}/cover", params: { image: "data:image/jpeg;base64,#{Base64.strict_encode64(jpeg)}" }, as: :json
       url = art.reload.cover_url
-      assert_match %r{\A/covers/covered-zh-[0-9a-f]{8}\.jpg\z}, url
+      assert_match %r{\A/covers/covered-zh-a[0-9a-f]{12}\.jpg\z}, url
       get url
       assert_equal "image/jpeg", response.media_type
       assert_equal jpeg, response.body.b

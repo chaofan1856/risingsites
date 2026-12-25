@@ -135,6 +135,7 @@ export default function Agent() {
             <li>粘贴这个地址：<Typography.Text code copyable>{data.url}</Typography.Text></li>
             <li>浏览器会跳到这里，登录后台后点“允许”</li>
             <li>回到 Grok 直接说，例如“把英文首页标题改成……”</li>
+            <li>新文章的封面图不用管：打开后台时会自动画好</li>
           </ol>} />
           <Alert style={{ marginTop: 16 }} type="warning" showIcon message="Grok 碰不到的内容" description="密钥、会员收费和订单、用户、邮件、登录设置和统计代码，它看不到也改不了。" />
         </Col>

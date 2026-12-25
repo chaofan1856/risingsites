@@ -38,7 +38,7 @@ class AgentTools
                              { kind: { type: "string", enum: %w[monthly weekly] } }, required: %i[kind], write: true),
     "propose_article" => tool("提交文章", "Add an article (leave out id; locale, slug, title and body are needed) or change one (id and only the fields that change). " \
                                        "Translations share the slug. Body: Markdown with ## and ### headings, lists, quotes, links, images on their own line, and {{site example.com}} on its own line for a site card. No HTML. " \
-                                       "publish true puts it online, false takes it back to a draft; a new article without it is a draft.",
+                                       "publish true puts it online, false takes it back to a draft; a new article without it is a draft. The cover picture is made by the site itself.",
                               { id: { type: "integer" }, locale: { type: "string", enum: LOCALES }, slug: { **TEXT, description: "Lower-case letters, digits and hyphens" },
                                 title: { **TEXT, maxLength: 120 }, summary: { **TEXT, maxLength: 300 }, body: { **TEXT, maxLength: 100_000 }, publish: { type: "boolean" } }, write: true),
     "propose_site" => tool("提交网站资料", "Change a listed site's entry. Give only the fields that change. Ranks and visits can't be changed.",

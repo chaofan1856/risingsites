@@ -3,7 +3,7 @@ import { Alert, App as AntApp, Button, Card, Col, DatePicker, Drawer, Form, Inpu
 import { EyeOutlined, PictureOutlined, PlusOutlined, TranslationOutlined } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import { api } from '../api';
-import { drawCover } from '../cover';
+import { makeCover, reportCovers } from '../covers';
 import { LOCALE_NAMES, LOCALES, fmtDate, useAction, useApi } from '../shared';
 
 const STATUS = { published: <Tag color="green">已发布</Tag>, scheduled: <Tag color="blue">定时发布</Tag>, draft: <Tag>草稿</Tag> };
@@ -144,19 +144,6 @@ export default function Articles() {
   const remove = async (row) => { if (await act(() => api(`/articles/${row.id}`, { method: 'DELETE' }), '已删除')) reload(); };
   const [drafting, setDrafting] = useState(false);
   const [covering, setCovering] = useState(null);
-  // Draw the cover here and upload it.
-  const makeCover = async (id) => {
-    const data = await api(`/articles/${id}/cover`);
-    await document.fonts?.ready;
-    return api(`/articles/${id}/cover`, { method: 'POST', body: { image: drawCover(data) } });
-  };
-  // Share pictures of a monthly report page, one per language.
-  const reportCovers = async (month = 'latest') => {
-    const data = await api(`/reports/${month}/cover`);
-    await document.fonts?.ready;
-    for (const d of data.locales) await api(`/reports/${month}/cover`, { method: 'POST', body: { locale: d.locale, image: drawCover(d) } });
-    return data.month;
-  };
   const [reporting, setReporting] = useState(false);
   const makeReportCovers = async () => {
     setReporting(true);

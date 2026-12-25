@@ -9,6 +9,7 @@ import {
   AppstoreOutlined, BarChartOutlined, DashboardOutlined, ExportOutlined, LogoutOutlined, MailOutlined, MoonOutlined, NotificationOutlined, SafetyCertificateOutlined, SettingOutlined, SunOutlined, SyncOutlined, CreditCardOutlined, TeamOutlined, SendOutlined, ReadOutlined, RobotOutlined, UserOutlined,
 } from '@ant-design/icons';
 import { api, setCsrf, setUnauthorizedHandler } from './api';
+import { drawMissing } from './covers';
 import { MetaContext, RouterContext } from './shared';
 import { BrandMark, Splash, Wordmark, adminTheme } from './brand';
 import Login from './pages/Login';
@@ -54,6 +55,7 @@ const currentPath = () => window.location.pathname.replace(/\/+$/, '') || '/admi
 const readDark = () => { try { const t = localStorage.getItem('theme'); return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; } catch { return false; } };
 
 function Shell({ dark, setDark }) {
+  const { message } = AntApp.useApp();
   const [session, setSession] = useState(null);
   const [meta, setMeta] = useState(null);
   const [path, setPath] = useState(currentPath());
@@ -81,6 +83,15 @@ function Shell({ dark, setDark }) {
     api('/agent/pending').then((d) => add({ agent_pending: d.count })).catch(() => {});
   }, []);
   useEffect(() => { if (session?.signed_in) { loadMeta(); loadBadges(); } }, [session, loadMeta, loadBadges]);
+
+  // Covers for articles written elsewhere (Grok, the monthly update) are drawn while the console is open.
+  useEffect(() => {
+    if (!session?.signed_in) return undefined;
+    const draw = () => drawMissing().then((n) => { if (n > 0) message.success(`已自动生成 ${n} 张封面图`); });
+    draw();
+    const timer = setInterval(draw, 5 * 60 * 1000);
+    return () => clearInterval(timer);
+  }, [session, message]);
 
   const router = useMemo(() => ({ path, navigate, reloadBadges: loadBadges }), [path, navigate, loadBadges]);
 

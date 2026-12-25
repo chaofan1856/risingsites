@@ -40,6 +40,13 @@ module Admin
         render json: { html: md.to_html, missing_sites: missing }
       end
 
+      # What the console still has to draw (covers.js): articles, and the newest monthly report.
+      def covers_due
+        month = DataMonth.current
+        report = MonthlyReport.find(month.strftime("%Y-%m")) if I18n.available_locales.any? { |l| !ReportCover.path(month, l).file? }
+        render json: { articles: ArticleCover.due.first(30).map(&:id), report: report&.to_param }
+      end
+
       def cover_data = render(json: ArticleCover.data_for(Article.find(params[:id])))
 
       # The cover drawn in the console, as a JPEG data URL.

@@ -48,6 +48,7 @@ Rails.application.routes.draw do
       post "reports/:month/cover" => "report_covers#create", constraints: { month: /\d{4}-\d{2}|latest/ }
       resources :articles, only: %i[index show create update destroy] do
         post :preview, on: :collection
+        get :covers_due, on: :collection
         post :monthly_draft, on: :collection
         get :cover, on: :member, action: :cover_data
         post :cover, on: :member
