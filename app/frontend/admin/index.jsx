@@ -6,7 +6,7 @@ import zhCN from 'antd/locale/zh_CN';
 import dayjs from 'dayjs';
 import 'dayjs/locale/zh-cn';
 import {
-  AppstoreOutlined, BarChartOutlined, DashboardOutlined, ExportOutlined, LogoutOutlined, MailOutlined, MoonOutlined, NotificationOutlined, SafetyCertificateOutlined, SettingOutlined, SunOutlined, SyncOutlined, CreditCardOutlined, TeamOutlined, SendOutlined, ReadOutlined, UserOutlined,
+  AppstoreOutlined, BarChartOutlined, DashboardOutlined, ExportOutlined, LogoutOutlined, MailOutlined, MoonOutlined, NotificationOutlined, SafetyCertificateOutlined, SettingOutlined, SunOutlined, SyncOutlined, CreditCardOutlined, TeamOutlined, SendOutlined, ReadOutlined, RobotOutlined, UserOutlined,
 } from '@ant-design/icons';
 import { api, setCsrf, setUnauthorizedHandler } from './api';
 import { MetaContext, RouterContext } from './shared';
@@ -25,6 +25,8 @@ import Articles from './pages/Articles';
 import Settings from './pages/Settings';
 import Updates from './pages/Updates';
 import Billing from './pages/Billing';
+import Agent from './pages/Agent';
+import AgentAuthorize from './pages/AgentAuthorize';
 
 dayjs.locale('zh-cn');
 
@@ -41,9 +43,12 @@ const ROUTES = [
   { key: '/admin/billing', label: '会员收费', icon: <CreditCardOutlined />, page: Billing },
   { key: '/admin/updates', label: '自动更新', icon: <SyncOutlined />, page: Updates },
   { key: '/admin/social', label: '社交推送', icon: <SendOutlined />, page: Social },
+  { key: '/admin/agent', label: 'Grok 连接', icon: <RobotOutlined />, page: Agent, badge: 'agent_pending' },
   { key: '/admin/emails', label: '邮件记录', icon: <MailOutlined />, page: Emails },
   { key: '/admin/settings', label: '系统设置', icon: <SettingOutlined />, page: Settings },
 ];
+// Opened from Grok when it asks for access; not in the menu.
+const AUTHORIZE = { key: '/admin/oauth/authorize', label: '允许连接', page: AgentAuthorize };
 
 const currentPath = () => window.location.pathname.replace(/\/+$/, '') || '/admin';
 const readDark = () => { try { const t = localStorage.getItem('theme'); return t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; } catch { return false; } };
@@ -70,7 +75,11 @@ function Shell({ dark, setDark }) {
   }, []);
 
   const loadMeta = useCallback(() => api('/meta').then(setMeta), []);
-  const loadBadges = useCallback(() => api('/dashboard').then((d) => setBadges({ feedback_open: d.claims.feedback_open })).catch(() => {}), []);
+  const loadBadges = useCallback(() => {
+    const add = (b) => setBadges((old) => ({ ...old, ...b }));
+    api('/dashboard').then((d) => add({ feedback_open: d.claims.feedback_open })).catch(() => {});
+    api('/agent/pending').then((d) => add({ agent_pending: d.count })).catch(() => {});
+  }, []);
   useEffect(() => { if (session?.signed_in) { loadMeta(); loadBadges(); } }, [session, loadMeta, loadBadges]);
 
   const router = useMemo(() => ({ path, navigate, reloadBadges: loadBadges }), [path, navigate, loadBadges]);
@@ -81,7 +90,7 @@ function Shell({ dark, setDark }) {
   }
   if (!meta) return <Splash label="正在载入后台" />;
 
-  const route = ROUTES.find((r) => r.key === path) || ROUTES.find((r) => r.key !== '/admin' && path.startsWith(r.key));
+  const route = (path === AUTHORIZE.key && AUTHORIZE) || ROUTES.find((r) => r.key === path) || ROUTES.find((r) => r.key !== '/admin' && path.startsWith(r.key));
   const Page = route?.page;
 
   const logout = async () => {

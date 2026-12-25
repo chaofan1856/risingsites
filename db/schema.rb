@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_25_100000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -28,6 +28,42 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_100000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["slot"], name: "index_ads_on_slot"
+  end
+
+  create_table "agent_changes", force: :cascade do |t|
+    t.bigint "agent_key_id", null: false
+    t.string "kind", null: false
+    t.string "target"
+    t.jsonb "payload", null: false
+    t.jsonb "before", default: {}, null: false
+    t.text "reason"
+    t.string "status", default: "pending", null: false
+    t.datetime "decided_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["agent_key_id"], name: "index_agent_changes_on_agent_key_id"
+    t.index ["status"], name: "index_agent_changes_on_status"
+  end
+
+  create_table "agent_keys", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "kind", null: false
+    t.string "token_digest"
+    t.string "client_digest"
+    t.string "redirect_uri"
+    t.string "code_digest"
+    t.string "code_challenge"
+    t.datetime "code_expires_at"
+    t.integer "refresh_gen", default: 0, null: false
+    t.datetime "refreshed_at"
+    t.datetime "connected_at"
+    t.datetime "last_used_at"
+    t.datetime "expires_at"
+    t.datetime "revoked_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["code_digest"], name: "index_agent_keys_on_code_digest", unique: true
+    t.index ["token_digest"], name: "index_agent_keys_on_token_digest", unique: true
   end
 
   create_table "articles", force: :cascade do |t|
@@ -314,6 +350,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_100000) do
     t.index ["week"], name: "index_weekly_reports_on_week", unique: true
   end
 
+  add_foreign_key "agent_changes", "agent_keys"
   add_foreign_key "crypto_orders", "users", on_delete: :nullify
   add_foreign_key "memberships", "users"
   add_foreign_key "monthly_ranks", "sites"

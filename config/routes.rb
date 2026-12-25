@@ -13,6 +13,14 @@ Rails.application.routes.draw do
   # Stripe reports payments here (Billing.connect! registers the address).
   post "stripe/webhook" => "stripe_webhooks#create", as: :stripe_webhook, format: false
   post "crypto/webhook" => "crypto_webhooks#create", as: :crypto_webhook, format: false
+  # Outside assistants (Grok) connect here over MCP; they read, and suggest changes for the owner
+  # to agree to in the console (AgentTools, AgentChange).
+  post "mcp" => "mcp#create", as: :mcp, format: false
+  match "mcp" => "mcp#unsupported", via: %i[get delete], format: false
+  get ".well-known/oauth-protected-resource(/mcp)" => "agent_oauth#resource", as: :agent_resource, format: false
+  get ".well-known/oauth-authorization-server" => "agent_oauth#server", format: false
+  post "oauth/register" => "agent_oauth#register", as: :agent_register, format: false
+  post "oauth/token" => "agent_oauth#token", as: :agent_token, format: false
   get "badge/:id" => "badges#show", as: :badge, constraints: { id: %r{[^/]+} }, format: false
 
   # 管理后台: React + Ant Design console (app/frontend/admin) and its JSON API.
@@ -55,10 +63,19 @@ Rails.application.routes.draw do
       post "billing/connect" => "billing#connect"
       post "billing/crypto-check" => "billing#crypto_check"
       post "billing/crypto-orders/:id/settle" => "billing#settle"
+      get "agent" => "agent#show"
+      get "agent/pending" => "agent#pending"
+      get "agent/authorize" => "agent#request_info"
+      post "agent/authorize" => "agent#allow"
+      post "agent/keys" => "agent#create_key"
+      delete "agent/keys/:id" => "agent#revoke"
+      post "agent/changes/:id/approve" => "agent#approve"
+      post "agent/changes/:id/reject" => "agent#reject"
       get "settings/:group" => "settings#show"
       patch "settings/:group" => "settings#update"
     end
     root "app#show"
+    get "oauth/authorize" => "app#authorize", as: :agent_authorize, format: false
     get "*path" => "app#show", format: false
   end
 
