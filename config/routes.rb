@@ -71,6 +71,7 @@ Rails.application.routes.draw do
       post "agent/keys" => "agent#create_key"
       delete "agent/keys/:id" => "agent#revoke"
       post "agent/changes/:id/approve" => "agent#approve"
+      post "agent/changes/:id/undo" => "agent#undo"
       post "agent/changes/:id/reject" => "agent#reject"
       get "settings/:group" => "settings#show"
       patch "settings/:group" => "settings#update"

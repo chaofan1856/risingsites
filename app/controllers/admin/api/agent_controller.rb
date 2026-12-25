@@ -1,12 +1,12 @@
 module Admin
   module Api
-    # Grok 连接: who may connect to /mcp, and the changes they suggested.
+    # Grok 连接: who may connect to /mcp, and the changes they sent.
     class AgentController < BaseController
       rescue_from(AgentChange::Invalid) { |e| render json: { error: e.message }, status: :unprocessable_content }
 
       def show
         render json: {
-          url: mcp_url, waiting: AgentChange.pending.newest.includes(:agent_key).map { |c| change_row(c) },
+          url: mcp_url, direct: AgentChange.direct?, waiting: AgentChange.pending.newest.includes(:agent_key).map { |c| change_row(c) },
           done: AgentChange.where.not(status: "pending").newest.includes(:agent_key).limit(50).map { |c| change_row(c) },
           keys: AgentKey.connected.order(id: :desc).limit(50).map { |k| key_row(k) }
         }
@@ -18,7 +18,7 @@ module Admin
       def request_info
         return unless ask
         host = URI.parse(@back).host
-        render json: { name: @client.name, host: host, known: AgentClient.known_host?(host) }
+        render json: { name: @client.name, host: host, known: AgentClient.known_host?(host), direct: AgentChange.direct? }
       end
 
       def allow
@@ -43,6 +43,14 @@ module Admin
       def approve
         change = AgentChange.find(params[:id])
         change.apply!(force: params[:force] == true)
+        render json: change_row(change)
+      rescue AgentChange::Outdated => e
+        render json: { error: e.message, outdated: true }, status: :conflict
+      end
+
+      def undo
+        change = AgentChange.find(params[:id])
+        change.undo!(force: params[:force] == true)
         render json: change_row(change)
       rescue AgentChange::Outdated => e
         render json: { error: e.message, outdated: true }, status: :conflict
@@ -80,7 +88,7 @@ module Admin
 
       def change_row(c)
         gone = c.gone?
-        { id: c.id, kind: c.kind, target: c.target, title: title(c), new_article: c.new_article?, by: c.agent_key.name, reason: c.reason, status: c.status, created_at: c.created_at, decided_at: c.decided_at,
+        { id: c.id, kind: c.kind, target: c.target, title: title(c), new_article: c.new_article?, by: c.agent_key.name, reason: c.reason, status: c.status, direct: c.direct, undoable: c.undoable?, created_at: c.created_at, decided_at: c.decided_at,
           gone: gone, outdated: !gone && c.outdated?, sends: (c.sends if c.pending?),
           fields: c.payload.sort_by { |k, _| AgentChange::ORDER.index(k) || 99 }.map { |k, v| { key: k, label: (AgentChange.setting_label(k) if c.kind == "settings"), before: c.before[k], after: v } } }
       end

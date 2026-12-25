@@ -30,11 +30,11 @@ export default function AgentAuthorize() {
       <Typography.Paragraph strong style={{ marginBottom: 4 }}>它可以</Typography.Paragraph>
       <ul style={{ marginTop: 0, paddingLeft: 20 }}>
         <li>查看文章（包括草稿）、网站资料、SEO 和部分系统设置</li>
-        <li>提交修改或申请更新数据，由你在“Grok 连接”里确认后才生效</li>
+        <li>{info.direct ? '直接修改这些内容和更新数据，马上在网站上生效' : '提交修改或申请更新数据，由你在“Grok 连接”里确认后才生效'}</li>
       </ul>
       <Typography.Paragraph strong style={{ marginBottom: 4 }}>它不可以</Typography.Paragraph>
       <ul style={{ marginTop: 0, paddingLeft: 20 }}>
-        <li>自己让修改上线，或删除内容</li>
+        <li>{info.direct ? '删除内容、隐藏网站，或自己打开自动发邮件和发帖' : '自己让修改上线，或删除内容'}</li>
         <li>看到密钥、会员和订单、用户邮箱、邮件记录</li>
       </ul>
       <Space>

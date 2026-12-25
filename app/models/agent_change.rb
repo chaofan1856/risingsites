@@ -1,10 +1,14 @@
-# A change an assistant suggested through /mcp. Nothing happens until the owner agrees in the
-# console. `before` holds the same fields as they were, so a later edit by hand isn't lost unseen.
+# A change an assistant sent through /mcp. With "agent.direct" on it takes effect at once, except
+# the few HELD ones; otherwise it waits for the owner in the console. `before` holds the same
+# fields as they were: to undo it, and so that a later edit by hand isn't lost unseen.
 class AgentChange < ApplicationRecord
   class Invalid < StandardError; end
   class Outdated < StandardError; end
 
   MAX_PENDING = 200
+  MAX_DIRECT = 300 # a day; what comes after waits for the owner
+  # Not to be taken back once done, or gone from search engines for weeks: always asked.
+  HELD = %w[updates.monthly_email updates.monthly_social updates.weekly_social seo.indexing].freeze
   ORDER = %w[title name locale slug summary description category country body publish hidden noindex].freeze # as shown to the owner
 
   # What an assistant may suggest in 系统设置. Left out on purpose: every key and password, payments
@@ -34,6 +38,17 @@ class AgentChange < ApplicationRecord
     %w[publish email social].map { |n| "updates.#{target}_#{n}" }.select { |k| SETTINGS.key?(k) && Setting.get(k) }.map { |k| SETTINGS[k] }
   end
 
+  def self.direct? = Setting.get("agent.direct")
+
+  # Why this one waits although changes take effect directly, or nil.
+  def held_because
+    return "Taking a site off every page needs the owner." if kind == "site" && payload["hidden"]
+    if kind == "settings" && (keys = payload.keys & HELD).any?
+      return "The owner has to agree to #{keys.join(", ")}. Send other settings separately to have them take effect now."
+    end
+    "Too many changes today; this one waits for the owner." if AgentChange.where(direct: true, decided_at: 1.day.ago..).count >= MAX_DIRECT
+  end
+
   # Checks a suggestion the way the console would, and stores it.
   def self.suggest!(key, kind:, target: nil, payload:, reason: nil)
     change = new(agent_key: key, kind: kind, target: target&.to_s, payload: payload.as_json, reason: reason.to_s.strip.first(500).presence)
@@ -53,6 +68,7 @@ class AgentChange < ApplicationRecord
     self.payload = payload.reject { |k, v| before.key?(k) && before[k] == v } unless new_article?
     raise Invalid, "Nothing would change: these values are already in place." if payload.empty?
     check!
+    @record = nil # check! filled in the new values; read it afresh from here on
     if new_article? && AgentChange.pending.where(kind: "article", target: nil).any? { |c| c.payload.values_at("locale", "slug") == payload.values_at("locale", "slug") }
       raise Invalid, "A new article with this language and slug is already waiting. Withdraw it first."
     end
@@ -76,16 +92,33 @@ class AgentChange < ApplicationRecord
   def outdated? = pending? && before != current
   def gone? = pending? && record_missing?
 
-  def apply!(force: false)
+  def undoable? = status == "applied" && kind != "update" && !record_missing?
+
+  # Puts the fields back as they were; a new article goes back to being a draft.
+  def undo!(force: false)
+    with_lock do
+      raise Invalid, "这条修改不能改回" unless undoable?
+      raise Outdated, "生效之后这里又改过" if !force && !new_article? && payload != current
+      new_article? ? record.update!(published_at: nil) : write!(before)
+      update!(status: "undone")
+    end
+    StatsCache.drop_pages
+  end
+
+  def apply!(force: false, direct: false)
     with_lock do
       raise Invalid, "这条修改已经处理过了" unless pending?
       raise Invalid, "找不到要修改的内容，可能已经删除" if record_missing?
       raise Outdated, "提交之后这里又改过" if outdated? && !force
       check!
-      write!
-      update!(status: "applied", decided_at: Time.current)
+      write!(payload)
+      @record = nil
+      self.payload = current unless new_article? || kind == "update" # as stored, for undo!
+      update!(status: "applied", direct: direct, decided_at: Time.current)
     end
     StatsCache.drop_pages
+  rescue AutoUpdate::Error => e
+    raise Invalid, e.message
   end
 
   def close!(status)
@@ -99,7 +132,11 @@ class AgentChange < ApplicationRecord
 
   def record
     @record ||= case kind
-    when "article" then target ? Article.find(target) : Article.new
+    when "article"
+      if target then Article.find(target)
+      elsif status.in?(%w[applied undone]) then Article.find_by!(payload.slice("locale", "slug"))
+      else Article.new
+      end
     when "site" then Site.find_by!(domain: target)
     when "seo_page" then SeoPage.find_or_initialize_by(path: target)
     end
@@ -118,25 +155,25 @@ class AgentChange < ApplicationRecord
     when "site" then SiteEdit.clean(payload).last
     when "update" then "这个更新已经在运行或排队了" if UpdateRun.open.exists?(kind: target)
     else
-      assign
+      assign(payload)
       record.errors.map(&:message).uniq.join("；") unless record.valid?
     end
     raise Invalid, error if error.present?
   end
 
-  def assign
-    record.assign_attributes(payload.except("publish"))
-    return unless kind == "article" && payload.key?("publish")
-    record.published_at = payload["publish"] ? record.published_at || Time.current : nil
+  def assign(values)
+    record.assign_attributes(values.except("publish"))
+    return unless kind == "article" && values.key?("publish")
+    record.published_at = values["publish"] ? record.published_at || Time.current : nil
   end
 
-  def write!
+  def write!(values)
     case kind
-    when "settings" then Setting.update_all_from(payload)
-    when "site" then SiteEdit.apply!(record, SiteEdit.clean(payload).first)
+    when "settings" then Setting.update_all_from(values)
+    when "site" then SiteEdit.apply!(record, SiteEdit.clean(values).first)
     when "update" then AutoUpdate.request!(target)
     else
-      assign
+      assign(values)
       record.save!
     end
   end

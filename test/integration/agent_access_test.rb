@@ -7,6 +7,7 @@ class AgentAccessTest < ActionDispatch::IntegrationTest
 
   setup do
     build_world
+    Setting.update_all_from({ "agent.direct" => false }) # most tests: every change waits
     @key, @token = AgentKey.make_key!("Grok Bot")
   end
 
@@ -80,7 +81,7 @@ class AgentAccessTest < ActionDispatch::IntegrationTest
     assert_response :accepted
     tools = rpc("tools/list").dig("result", "tools")
     assert_equal AgentTools::TOOLS.keys, tools.map { |t| t["name"] }
-    tools.each { |t| assert_equal !t["name"].match?(/propose|withdraw/), t.dig("annotations", "readOnlyHint"), t["name"] }
+    tools.each { |t| assert_equal !t["name"].match?(/propose|withdraw|undo/), t.dig("annotations", "readOnlyHint"), t["name"] }
     assert_equal(-32601, rpc("nope").dig("error", "code"))
     assert_equal(-32602, rpc("tools/call", { name: "instance_eval", arguments: {} }).dig("error", "code"))
     post "/mcp", params: "{oops", headers: { "Content-Type" => "text/plain", "Authorization" => "Bearer #{@token}" }
@@ -97,7 +98,7 @@ class AgentAccessTest < ActionDispatch::IntegrationTest
     assert_response :created
     sign_in
     get "/admin/api/agent/authorize", params: ask(client)
-    assert_equal({ "name" => "Grok", "host" => "grok.com", "known" => true }, response.parsed_body)
+    assert_equal({ "name" => "Grok", "host" => "grok.com", "known" => true, "direct" => false }, response.parsed_body)
 
     base = { grant_type: "authorization_code", client_id: client, redirect_uri: BACK, code_verifier: PROOF }
     assert_equal "invalid_grant", swap(**base, code: "")["error"]
@@ -250,6 +251,67 @@ class AgentAccessTest < ActionDispatch::IntegrationTest
     ensure
       ENV.delete("SCHEDULER_STATE")
     end
+  end
+
+  test "direct changes are live at once and can be undone" do
+    Setting.where(key: "agent.direct").delete_all # on unless switched off
+    Current.settings = nil
+    r = tool("propose_article", { locale: "en", slug: "ai-tools", title: "AI tools", body: "Text.", publish: true })[0]
+    assert_equal [ "applied", "/en/articles/ai-tools" ], r.values_at("status", "url")
+    get "/en/articles/ai-tools"
+    assert_response :success
+    article = Article.last
+    assert_equal "applied", tool("propose_article", { id: article.id, title: "Second" })[0]["status"]
+    second = AgentChange.last
+    assert_equal "applied", tool("propose_site", { domain: "github.com", name: " GitHub! ", country: "jp" })[0]["status"]
+    site = AgentChange.last
+    assert_equal [ "GitHub!", "JP" ], [ @github.reload.name, @github.country ]
+    tool("propose_settings", { settings: { "seo.titles" => { "en" => " New " }, "ads.currency" => "EUR" } })
+    settings = AgentChange.last
+    assert_equal({ "en" => "New" }, Setting.get("seo.titles"))
+    tool("propose_seo_page", { path: "/en/trending", title: "Rising" })
+    seo = AgentChange.last
+
+    sign_in
+    [ second, site, settings, seo ].each { |c| post "/admin/api/agent/changes/#{c.id}/undo", as: :json; assert_response :success, "#{c.kind} #{response.body}" }
+    Current.settings = nil
+    assert_equal [ "AI tools", "GitHub", "US" ], [ article.reload.title, @github.reload.name, @github.country ]
+    assert_equal [ true, "USD" ], [ Setting.get("seo.titles").blank?, Setting.get("ads.currency") ]
+    assert SeoPage.find_by(path: "/en/trending").title.blank?
+    post "/admin/api/agent/changes/#{site.id}/undo", as: :json
+    assert_response :unprocessable_content, "only once"
+
+    # Changed by hand since: ask first.
+    tool("propose_site", { domain: "github.com", name: "Again" })
+    @github.reload.update!(name: "By hand")
+    assert tool("undo_change", { id: AgentChange.last.id })[1]
+    post "/admin/api/agent/changes/#{AgentChange.last.id}/undo", as: :json
+    assert_response :conflict
+    post "/admin/api/agent/changes/#{AgentChange.last.id}/undo", params: { force: true }, as: :json
+    assert_equal "GitHub", @github.reload.name
+
+    first = AgentChange.where(kind: "article").first
+    _, other = AgentKey.make_key!("other")
+    assert tool("undo_change", { id: first.id }, token: other)[1]
+    refute tool("undo_change", { id: first.id })[1]
+    refute article.reload.published?
+    get "/admin/api/agent"
+    assert_response :success
+  end
+
+  test "a few direct changes still wait for the owner" do
+    Setting.update_all_from({ "agent.direct" => true })
+    [ [ "propose_site", { domain: "github.com", hidden: true } ], [ "propose_settings", { settings: { "seo.indexing" => true } } ],
+      [ "propose_settings", { settings: { "updates.monthly_email" => true, "site.notice" => false } } ], [ "propose_settings", { settings: { "updates.weekly_social" => true } } ] ].each do |name, args|
+      r = tool(name, args)[0]
+      assert_equal "pending", r["status"], args.inspect
+      assert r["note"].present?
+    end
+    refute @github.reload.hidden
+    assert Setting.get("site.notice")
+    assert tool("propose_settings", { settings: { "agent.direct" => false } })[1], "not its own switch"
+    AgentChange.insert_all!(Array.new(AgentChange::MAX_DIRECT) { { agent_key_id: @key.id, kind: "site", target: "x", payload: {}, status: "applied", direct: true, decided_at: Time.current } })
+    assert_equal "pending", tool("propose_site", { domain: "github.com", name: "Flood" })[0]["status"]
   end
 
   test "bad values are refused with a reason" do

@@ -72,6 +72,9 @@ class Setting < ApplicationRecord
     "billing.crypto_ipn_secret"     => { group: "billing", type: :secret, env: "NOWPAYMENTS_IPN_SECRET" },
     "billing.crypto_sandbox"        => { group: "billing", type: :bool, default: false },
 
+    # Grok 连接：提交的修改直接生效，不等确认（AgentChange）
+    "agent.direct" => { group: "agent", type: :bool, default: true },
+
     # 广告价格（投放说明页公开显示；每个广告位每月的价格，留空显示“联系获取报价”）
     "ads.currency" => { group: "ads", type: :string, default: "USD" }
   }.merge(AdSlot::FORMATS.keys.to_h { |slot| ["ads.price_#{slot}", { group: "ads", type: :string }] }).freeze
