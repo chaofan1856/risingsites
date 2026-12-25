@@ -17,7 +17,8 @@ Rails.application.routes.draw do
   # to agree to in the console (AgentTools, AgentChange).
   post "mcp" => "mcp#create", as: :mcp, format: false
   match "mcp" => "mcp#unsupported", via: %i[get delete], format: false
-  get ".well-known/oauth-protected-resource(/mcp)" => "agent_oauth#resource", as: :agent_resource, format: false
+  get ".well-known/oauth-protected-resource/mcp" => "agent_oauth#resource", as: :agent_resource, format: false
+  get ".well-known/oauth-protected-resource" => "agent_oauth#resource", format: false
   get ".well-known/oauth-authorization-server" => "agent_oauth#server", format: false
   post "oauth/register" => "agent_oauth#register", as: :agent_register, format: false
   post "oauth/token" => "agent_oauth#token", as: :agent_token, format: false

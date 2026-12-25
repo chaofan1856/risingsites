@@ -30,7 +30,7 @@ class McpController < ActionController::API
   def require_key
     @key = AgentKey.authenticate(request.authorization)
     unless @key
-      response.headers["WWW-Authenticate"] = %(Bearer resource_metadata="#{agent_resource_url}/mcp"#{', error="invalid_token"' if request.authorization.present?})
+      response.headers["WWW-Authenticate"] = %(Bearer resource_metadata="#{agent_resource_url}"#{', error="invalid_token"' if request.authorization.present?})
       return render(json: { error: "Sign in first" }, status: :unauthorized)
     end
     used = Rails.cache.increment([ "mcp", @key.id, Time.current.to_i / 60 ], 1, expires_in: 2.minutes) || 1

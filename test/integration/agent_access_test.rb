@@ -55,7 +55,9 @@ class AgentAccessTest < ActionDispatch::IntegrationTest
     [ nil, "rsk_wrong", "nonsense" ].each do |t|
       rpc("tools/list", token: t)
       assert_response :unauthorized
-      assert_includes response.headers["WWW-Authenticate"], "/.well-known/oauth-protected-resource/mcp"
+      where = response.headers["WWW-Authenticate"][/resource_metadata="([^"]+)"/, 1]
+      assert_equal "http://www.example.com/.well-known/oauth-protected-resource/mcp", where
+      [ where, where.delete_suffix("/mcp") ].each { |u| get u; assert_equal "http://www.example.com/mcp", response.parsed_body["resource"] }
     end
     @key.revoke!
     rpc("tools/list")
