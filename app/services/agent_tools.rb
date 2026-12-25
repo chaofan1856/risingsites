@@ -14,6 +14,7 @@ class AgentTools
 
   LOCALES = Setting::LOCALES
   TEXT = { type: "string" }.freeze
+  NOTE = "Visits are estimates for 30 days. Links: put https://risingsites.io before url; for English /en goes before the path. Leave out adult and gambling sites.".freeze
   REASON = { type: "string", description: "One short sentence in Chinese for the owner: what changes and why." }.freeze
 
   def self.tool(title, description, properties = {}, required: [], write: false)
@@ -32,6 +33,9 @@ class AgentTools
     "list_seo_pages" => tool("SEO 设置列表", "Pages with their own SEO title or description. The homepage texts are in get_settings (seo.titles, seo.descriptions)."),
     "get_settings" => tool("读后台设置", "The settings you may change, with their meaning and current values."),
     "list_changes" => tool("我提交的修改", "Your latest changes and their status (applied, pending, rejected, withdrawn, undone)."),
+    "get_report" => tool("读周报或月报", "The full figures of one weekly or monthly report: totals, biggest risers and fallers, new entries, categories. Use this instead of opening the web page. " \
+                                      "Without issue: the newest. Visits are estimates.",
+                         { kind: { type: "string", enum: %w[weekly monthly] }, issue: { **TEXT, description: "Weekly: the date in its address, such as 2026-12-24. Monthly: such as 2026-11" } }, required: %i[kind]),
     "update_status" => tool("数据更新进度", "The automatic data updates: month or week they cover, whether one is queued or running, when the next starts by itself, and the latest runs with their result."),
     "propose_update" => tool("提交数据更新", "Run a data update now: monthly (new ranks, homepages and the monthly report; may take hours) or weekly (the weekly report; minutes). " \
                                           "Both also run by themselves, so check update_status first and use this only when one is missing or failed.",
@@ -138,6 +142,38 @@ class AgentTools
   def list_changes
     @key.agent_changes.newest.limit(50).map { |c| { id: c.id, kind: c.kind, target: c.target, fields: c.payload.keys, status: c.status, suggested_at: c.created_at, decided_at: c.decided_at } }
   end
+
+  def get_report(kind:, issue: nil)
+    report = if kind == "weekly"
+      issue ? WeeklyReport.for_param(issue) : WeeklyReport.newest.first
+    else
+      MonthlyReport.find(issue || DataMonth.current.strftime("%Y-%m"))
+    end
+    kind == "weekly" ? weekly(found(report)) : monthly(found(report))
+  end
+
+  def weekly(r)
+    { issue: r.to_param, compares: [ r.prev_week, r.week ], url: "/weekly/#{r.to_param}", totals: r.stats, risers: entries(r.risers), new_in_top_10000: entries(r.entered),
+      fallers: entries(r.fallers), categories: r.categories.map { |c| { category: c[:key], sites: c[:count], growth: percent(c[:growth]) } },
+      other_issues: WeeklyReport.where.not(id: r.id).newest.limit(12).map(&:to_param), note: NOTE }
+  end
+
+  def monthly(r)
+    { issue: r.to_param, compares: [ r.prev_month, r.month ].compact.map { |m| m.strftime("%Y-%m") }, url: "/monthly/#{r.to_param}", totals: r.stats, risers: entries(r.risers), newcomers: entries(r.newcomers),
+      fallers: entries(r.fallers), top: entries(r.top),
+      categories: r.categories.map { |c| { category: c[:key], sites: c[:count], growth: percent(c[:growth]), leader: c[:leader]&.site&.domain } },
+      other_issues: MonthlyReport.months.map { |m| m.strftime("%Y-%m") } - [ r.to_param ], note: NOTE }
+  end
+
+  def entries(list)
+    list.map do |e|
+      { domain: e.site.domain, name: e.site.name, about: e.site.description&.truncate(300), category: e.site.category, country: e.site.country,
+        rank: e.rank, rank_before: e.prev_rank, visits: e.visits, visits_before: e.prev_visits, growth: percent(e.growth) }.compact
+    end
+  end
+
+  # As shown on the page.
+  def percent(growth) = growth && ApplicationController.helpers.pct_text(growth)
 
   def update_status
     kinds = %w[monthly weekly].to_h do |k|

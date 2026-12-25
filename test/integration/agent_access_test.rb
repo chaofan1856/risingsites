@@ -314,6 +314,24 @@ class AgentAccessTest < ActionDispatch::IntegrationTest
     assert_equal "pending", tool("propose_site", { domain: "github.com", name: "Flood" })[0]["status"]
   end
 
+  test "reading the weekly and monthly reports" do
+    assert tool("get_report", { kind: "weekly" })[1], "none yet"
+    row = ->(s) { [ s.id, 3000, 900_000, 6000, 500_000 ] }
+    data = { stats: { sites: 1000, newcomers: 5, up: 400, down: 300 }, risers: [ row.(@jp[0]), row.(@hidden) ], entered: [], fallers: [], categories: [ { key: "dev", count: 12, growth: 0.031 } ] }
+    %w[2026-12-14 2026-12-21].each { |w| WeeklyReport.create!(week: w, prev_week: Date.parse(w) - 7, data: data) }
+    r = tool("get_report", { kind: "weekly" })[0]
+    assert_equal [ "2026-12-21", "/weekly/2026-12-21", 1000, [ "2026-12-14" ] ], [ r["issue"], r["url"], r["totals"]["sites"], r["other_issues"] ]
+    assert_equal [ [ "jp1.example.jp", 900_000, 6000, "+80%" ] ], r["risers"].map { |e| e.values_at("domain", "visits", "rank_before", "growth") }, "hidden sites stay out"
+    get r["url"]
+    assert_includes response.body, "80%"
+    assert_equal "2026-12-14", tool("get_report", { kind: "weekly", issue: "2026-12-14" })[0]["issue"]
+    m = tool("get_report", { kind: "monthly" })[0]
+    assert_equal [ "2026-11", %w[2026-10 2026-11] ], m.values_at("issue", "compares")
+    assert m["fallers"].any? && m["categories"].any?
+    [ m["fallers"], m["top"], r["risers"] ].each { |x| x.each { |e| assert_not_includes %w[adult.example hidden.example spam.example], e["domain"] } }
+    [ [ "weekly", "2026-12-20" ], [ "weekly", "x" ], [ "monthly", "2020-01" ], [ "daily", nil ] ].each { |k, i| assert tool("get_report", { kind: k, issue: i }.compact)[1], "#{k} #{i}" }
+  end
+
   test "bad values are refused with a reason" do
     [ [ "propose_settings", { settings: { "site.notice" => "no" } } ], [ "propose_settings", { settings: { "updates.monthly_day" => "31" } } ],
       [ "propose_settings", { settings: {} } ], [ "propose_site", { domain: "github.com", country: "USA" } ], [ "propose_site", { domain: "github.com", name: "GitHub" } ],
