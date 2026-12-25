@@ -81,7 +81,7 @@ module Admin
       def change_row(c)
         gone = c.gone?
         { id: c.id, kind: c.kind, target: c.target, title: title(c), new_article: c.new_article?, by: c.agent_key.name, reason: c.reason, status: c.status, created_at: c.created_at, decided_at: c.decided_at,
-          gone: gone, outdated: !gone && c.outdated?,
+          gone: gone, outdated: !gone && c.outdated?, sends: (c.sends if c.pending?),
           fields: c.payload.sort_by { |k, _| AgentChange::ORDER.index(k) || 99 }.map { |k, v| { key: k, label: (AgentChange.setting_label(k) if c.kind == "settings"), before: c.before[k], after: v } } }
       end
 
@@ -89,6 +89,7 @@ module Admin
         case c.kind
         when "article" then c.payload["title"] || Article.where(id: c.target).pick(:title)
         when "settings" then "系统设置"
+        when "update" then c.target == "monthly" ? "月度数据和月报（#{c.before["period"].to_s[0, 7]}）" : "周报（#{c.before["period"]}）"
         else c.target
         end
       end

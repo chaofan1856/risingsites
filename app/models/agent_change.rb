@@ -28,6 +28,12 @@ class AgentChange < ApplicationRecord
     slot ? "#{SETTINGS[key]}（#{I18n.t("adv.slots.#{slot}.t", locale: :zh)}）" : SETTINGS[key]
   end
 
+  # What an update run also sends or publishes by itself, as switched on now (for the owner to see).
+  def sends
+    return [] unless kind == "update"
+    %w[publish email social].map { |n| "updates.#{target}_#{n}" }.select { |k| SETTINGS.key?(k) && Setting.get(k) }.map { |k| SETTINGS[k] }
+  end
+
   # Checks a suggestion the way the console would, and stores it.
   def self.suggest!(key, kind:, target: nil, payload:, reason: nil)
     change = new(agent_key: key, kind: kind, target: target&.to_s, payload: payload.as_json, reason: reason.to_s.strip.first(500).presence)
@@ -50,6 +56,7 @@ class AgentChange < ApplicationRecord
     if new_article? && AgentChange.pending.where(kind: "article", target: nil).any? { |c| c.payload.values_at("locale", "slug") == payload.values_at("locale", "slug") }
       raise Invalid, "A new article with this language and slug is already waiting. Withdraw it first."
     end
+    raise Invalid, "This update is already waiting for the owner." if kind == "update" && AgentChange.pending.exists?(kind: kind, target: target)
   end
 
   def new_article? = kind == "article" && target.nil?
@@ -60,6 +67,8 @@ class AgentChange < ApplicationRecord
     case kind
     when "article" then new_article? ? {} : record.attributes.merge("publish" => record.published_at.present?).slice(*payload.keys)
     when "settings" then payload.keys.to_h { |k| [ k, Setting.get(k) ] }
+    # Out of date once a new issue is due, or the same one was made in the meantime.
+    when "update" then { period: AutoUpdate.period(target), last_run: UpdateRun.where(kind: target, status: "done").maximum(:id) }
     else record.attributes.slice(*payload.keys)
     end.as_json
   end
@@ -107,6 +116,7 @@ class AgentChange < ApplicationRecord
     error = case kind
     when "settings" then SettingsCheck.error(payload)
     when "site" then SiteEdit.clean(payload).last
+    when "update" then "这个更新已经在运行或排队了" if UpdateRun.open.exists?(kind: target)
     else
       assign
       record.errors.map(&:message).uniq.join("；") unless record.valid?
@@ -124,6 +134,7 @@ class AgentChange < ApplicationRecord
     case kind
     when "settings" then Setting.update_all_from(payload)
     when "site" then SiteEdit.apply!(record, SiteEdit.clean(payload).first)
+    when "update" then AutoUpdate.request!(target)
     else
       assign
       record.save!

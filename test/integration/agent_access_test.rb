@@ -220,6 +220,38 @@ class AgentAccessTest < ActionDispatch::IntegrationTest
     [ "re_very_secret", "private@example.com", "billing.", "resend" ].each { |s| assert_not_includes seen, s }
   end
 
+  test "a data update starts only when the owner agrees" do
+    travel_to Time.utc(2027, 1, 5, 6)
+    status = tool("update_status")[0]
+    assert_equal [ "2026-11", "2026-12-01", nil ], [ status["data_month"], status["monthly"]["covers"], status["monthly"]["open"] ]
+    assert tool("propose_update", { kind: "lists" })[1]
+    refute tool("propose_update", { kind: "monthly", reason: "12 月的数据还没有" })[1]
+    assert tool("propose_update", { kind: "monthly" })[1], "asked twice"
+    assert_equal 0, UpdateRun.count
+    Setting.update_all_from({ "updates.monthly_email" => true })
+    sign_in
+    get "/admin/api/agent"
+    row = response.parsed_body["waiting"][0]
+    assert_equal [ "月度数据和月报（2026-12）", [ "自动给订阅用户发月报邮件" ] ], row.values_at("title", "sends")
+
+    Dir.mktmpdir do |dir|
+      ENV["SCHEDULER_STATE"] = dir
+      change = AgentChange.last
+      # Made by itself in the meantime: ask again before running it twice.
+      UpdateRun.create!(kind: "monthly", period: "2026-12-01", status: "done")
+      approve(change.id)
+      assert_response :conflict
+      approve(change.id, force: true)
+      assert_response :success
+      assert_equal [ "monthly", "requested", true ], UpdateRun.newest.first.values_at(:kind, :status, :manual)
+      assert_path_exists "#{dir}/update.requested"
+      assert_equal "requested", tool("update_status")[0]["monthly"]["open"]
+      assert tool("propose_update", { kind: "monthly" })[1], "already queued"
+    ensure
+      ENV.delete("SCHEDULER_STATE")
+    end
+  end
+
   test "bad values are refused with a reason" do
     [ [ "propose_settings", { settings: { "site.notice" => "no" } } ], [ "propose_settings", { settings: { "updates.monthly_day" => "31" } } ],
       [ "propose_settings", { settings: {} } ], [ "propose_site", { domain: "github.com", country: "USA" } ], [ "propose_site", { domain: "github.com", name: "GitHub" } ],

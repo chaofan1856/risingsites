@@ -30,7 +30,7 @@ export default function AgentAuthorize() {
       <Typography.Paragraph strong style={{ marginBottom: 4 }}>它可以</Typography.Paragraph>
       <ul style={{ marginTop: 0, paddingLeft: 20 }}>
         <li>查看文章（包括草稿）、网站资料、SEO 和部分系统设置</li>
-        <li>提交修改，由你在“Grok 连接”里确认后才上线</li>
+        <li>提交修改或申请更新数据，由你在“Grok 连接”里确认后才生效</li>
       </ul>
       <Typography.Paragraph strong style={{ marginBottom: 4 }}>它不可以</Typography.Paragraph>
       <ul style={{ marginTop: 0, paddingLeft: 20 }}>

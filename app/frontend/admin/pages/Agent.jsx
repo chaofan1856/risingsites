@@ -3,8 +3,8 @@ import { Alert, App as AntApp, Button, Card, Col, Empty, Form, Input, Modal, Pop
 import { api } from '../api';
 import { LOCALE_NAMES, fmtDate, siteUrl, useAction, useApi, useMeta, useRouter } from '../shared';
 
-const KIND = { article: '文章', site: '网站资料', seo_page: '页面 SEO', settings: '系统设置' };
-const FIELD = { locale: '语言', slug: '网址名', title: '标题', summary: '摘要', body: '正文', publish: '发布', name: '名称', description: '介绍', category: '分类', country: '国家', hidden: '隐藏网站', noindex: '不让搜索引擎收录' };
+const KIND = { article: '文章', site: '网站资料', seo_page: '页面 SEO', settings: '系统设置', update: '更新数据' };
+const FIELD = { locale: '语言', slug: '网址名', title: '标题', summary: '摘要', body: '正文', publish: '发布', name: '名称', description: '介绍', category: '分类', country: '国家', hidden: '隐藏网站', noindex: '不让搜索引擎收录', run: '更新数据' };
 const STATUS = { applied: <Tag color="green">已上线</Tag>, rejected: <Tag>没采用</Tag>, withdrawn: <Tag>Grok 已撤回</Tag> };
 const STATE = { on: <Tag color="green">可用</Tag>, expired: <Tag color="orange">已过期</Tag>, revoked: <Tag>已断开</Tag> };
 const OUTWARD = ['updates.monthly_email', 'updates.monthly_social', 'updates.weekly_social', 'updates.monthly_publish'];
@@ -28,16 +28,17 @@ function Change({ c, onDone }) {
   const [html, setHtml] = useState(null);
   const body = c.fields.find((f) => f.key === 'body')?.after;
   const publishes = c.fields.some((f) => f.key === 'publish' && f.after);
-  const sends = c.fields.filter((f) => OUTWARD.includes(f.key) && f.after);
+  const update = c.kind === 'update';
+  const sends = [...c.fields.filter((f) => OUTWARD.includes(f.key) && f.after).map((f) => f.label), ...(c.sends || [])];
 
   const approve = async (force) => {
     setBusy(true);
     try {
       await api(`/agent/changes/${c.id}/approve`, { method: 'POST', body: { force } });
-      message.success(c.new_article && !publishes ? '已存成草稿' : '已生效');
+      message.success(update ? '已提交，马上开始' : c.new_article && !publishes ? '已存成草稿' : '已生效');
       onDone();
     } catch (e) {
-      if (e.data?.outdated) modal.confirm({ title: '提交之后，这里又改过', content: '继续会用 Grok 的内容盖掉后来的修改。', okText: '仍然使用', cancelText: '先不用', onOk: () => approve(true) });
+      if (e.data?.outdated) modal.confirm({ title: update ? '提交之后，已经更新过或到了新的一期' : '提交之后，这里又改过', content: update ? '继续会按现在这一期再更新一次。' : '继续会用 Grok 的内容盖掉后来的修改。', okText: update ? '仍然更新' : '仍然使用', cancelText: '先不用', onOk: () => approve(true) });
       else message.error(e.message);
     } finally { setBusy(false); }
   };
@@ -50,9 +51,10 @@ function Change({ c, onDone }) {
       <Space direction="vertical" size={12} style={{ width: '100%' }}>
         {c.reason && <Typography.Text>说明：{c.reason}</Typography.Text>}
         {c.gone && <Alert type="warning" showIcon message="要修改的内容已经找不到了，可能已被删除" />}
-        {c.outdated && <Alert type="warning" showIcon message="提交之后，这里又改过。确认会盖掉后来的修改。" />}
-        {sends.length > 0 && <Alert type="warning" showIcon message={`打开后会自动对外发送或公开：${sends.map((f) => f.label).join('、')}`} />}
-        {c.fields.map((f) => (
+        {c.outdated && <Alert type="warning" showIcon message={update ? '提交之后，已经更新过或到了新的一期，可能不用再更新。' : '提交之后，这里又改过。确认会盖掉后来的修改。'} />}
+        {sends.length > 0 && <Alert type="warning" showIcon message={`${update ? '更新完' : '打开后'}会自动对外发送或公开：${sends.join('、')}`} />}
+        {update && <Typography.Text type="secondary">{c.target === 'monthly' ? '会重新导入排名、扫描网站首页并生成月报，可能要几个小时，网站照常访问。' : '会重新下载榜单并生成这一期周报，一般几分钟。'}进度在“自动更新”里看。</Typography.Text>}
+        {!update && c.fields.map((f) => (
           <div key={f.key}>
             <Typography.Text strong>{f.label || FIELD[f.key] || f.key}</Typography.Text>
             <Row gutter={[12, 8]} style={{ marginTop: 4 }}>
@@ -62,7 +64,7 @@ function Change({ c, onDone }) {
           </div>
         ))}
         <Space wrap>
-          <Button type="primary" loading={busy} disabled={c.gone} onClick={() => approve(false)}>{c.new_article && !publishes ? '存成草稿' : '确认上线'}</Button>
+          <Button type="primary" loading={busy} disabled={c.gone} onClick={() => approve(false)}>{update ? '开始更新' : c.new_article && !publishes ? '存成草稿' : '确认上线'}</Button>
           <Button onClick={reject}>不采用</Button>
           {body && <Button type="link" onClick={preview}>看文章效果</Button>}
         </Space>
@@ -122,12 +124,12 @@ export default function Agent() {
       {data.done.length > 0 && (
         <Card size="small" title="处理记录（最近 50 条）">
           <Table rowKey="id" size="small" scroll={{ x: 700 }} pagination={{ pageSize: 10, hideOnSinglePage: true }} dataSource={data.done}
-            expandable={{ expandedRowRender: (c) => c.fields.map((f) => <div key={f.key} style={{ marginBottom: 8 }}><Typography.Text strong>{f.label || FIELD[f.key] || f.key}</Typography.Text>{!c.new_article && <div style={{ ...box, opacity: 0.75, margin: '4px 0' }}><Value field={f} value={f.before} /></div>}<div style={{ ...box, borderColor: '#91caff' }}><Value field={f} value={f.after} /></div></div>) }}
+            expandable={{ rowExpandable: (c) => c.kind !== 'update', expandedRowRender: (c) => c.fields.map((f) => <div key={f.key} style={{ marginBottom: 8 }}><Typography.Text strong>{f.label || FIELD[f.key] || f.key}</Typography.Text>{!c.new_article && <div style={{ ...box, opacity: 0.75, margin: '4px 0' }}><Value field={f} value={f.before} /></div>}<div style={{ ...box, borderColor: '#91caff' }}><Value field={f} value={f.after} /></div></div>) }}
             columns={[
               { title: '内容', render: (_, c) => <Space><Tag>{c.new_article ? '新文章' : KIND[c.kind]}</Tag>{c.title}</Space> },
               { title: '改了', render: (_, c) => c.fields.map((f) => f.label || FIELD[f.key] || f.key).join('、') },
               { title: '来自', dataIndex: 'by' },
-              { title: '结果', render: (_, c) => STATUS[c.status] },
+              { title: '结果', render: (_, c) => (c.kind === 'update' && c.status === 'applied' ? <Tag color="green">已开始</Tag> : STATUS[c.status]) },
               { title: '时间', render: (_, c) => fmtDate(c.decided_at) },
             ]} />
         </Card>

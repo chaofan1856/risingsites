@@ -31,6 +31,10 @@ class AgentTools
     "list_seo_pages" => tool("SEO 设置列表", "Pages with their own SEO title or description. The homepage texts are in get_settings (seo.titles, seo.descriptions)."),
     "get_settings" => tool("读后台设置", "The settings you may suggest changes to, with their meaning and current values."),
     "list_changes" => tool("我提交的修改", "Your latest suggestions and whether the owner agreed (pending, applied, rejected, withdrawn)."),
+    "update_status" => tool("数据更新进度", "The automatic data updates: month or week they cover, whether one is queued or running, when the next starts by itself, and the latest runs with their result."),
+    "propose_update" => tool("提交数据更新", "Ask to run a data update now: monthly (new ranks, homepages and the monthly report; may take hours) or weekly (the weekly report; minutes). " \
+                                          "It starts once the owner agrees. Both also run by themselves, so check update_status first and ask only when one is missing or failed.",
+                             { kind: { type: "string", enum: %w[monthly weekly] } }, required: %i[kind], write: true),
     "propose_article" => tool("提交文章", "Suggest a new article (leave out id; locale, slug, title and body are needed) or a change to one (id and only the fields that change). " \
                                        "Translations share the slug. Body: Markdown with ## and ### headings, lists, quotes, links, images on their own line, and {{site example.com}} on its own line for a site card. No HTML. " \
                                        "publish true puts it online once the owner agrees; otherwise it is kept as a draft.",
@@ -132,6 +136,16 @@ class AgentTools
   def list_changes
     @key.agent_changes.newest.limit(50).map { |c| { id: c.id, kind: c.kind, target: c.target, fields: c.payload.keys, status: c.status, suggested_at: c.created_at, decided_at: c.decided_at } }
   end
+
+  def update_status
+    kinds = %w[monthly weekly].to_h do |k|
+      [ k, { runs_by_itself: AutoUpdate.on?(k), covers: AutoUpdate.period(k), open: UpdateRun.open.where(kind: k).newest.pick(:status), next_on: AutoUpdate.next_on(k) } ]
+    end
+    { data_month: DataMonth.current.strftime("%Y-%m"), newest_weekly: WeeklyReport.newest.first&.to_param, **kinds.symbolize_keys,
+      runs: UpdateRun.where(kind: %w[monthly weekly]).newest.limit(10).as_json(only: %i[kind period status message started_at finished_at]) }
+  end
+
+  def propose_update(kind:, reason: nil) = suggest("update", kind, { run: kind }, reason)
 
   def propose_article(id: nil, reason: nil, **fields)
     found(Article.find_by(id: id)) if id
